@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/world/map.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[node name="AncientMap" type="Node2D"]
+script = ExtResource("1")
+map_id = "ancient"
+title = "水门夜"
+subtitle = "古代 · 守下来"
+width = 1800.0
+sky = Color(0.09411764705882353, 0.16862745098039217, 0.23137254901960785, 1)
+stone = Color(0.3254901960784314, 0.3764705882352941, 0.36470588235294116, 1)
+ground = Color(0.1607843137254902, 0.23137254901960785, 0.24313725490196078, 1)
+[node name="Spawns" type="Node2D" parent="."]
+[node name="entry" type="Marker2D" parent="Spawns"]
+position = Vector2(100, 440)
+[node name="memory" type="Marker2D" parent="Spawns"]
+position = Vector2(450, 440)
+[node name="house" type="Marker2D" parent="Spawns"]
+position = Vector2(710, 440)
+[node name="return" type="Marker2D" parent="Spawns"]
+position = Vector2(1400, 440)
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Family" type="Node2D" parent="Interactions"]
+position = Vector2(360, 440)
+script = ExtResource("2")
+entity_id = "ancient.family"
+prompt = "与工匠家人交谈"
+action_id = "ancient.family"
+target_map = ""
+target_spawn = "entry"
+kind = "person"
+[node name="House" type="Node2D" parent="Interactions"]
+position = Vector2(640, 440)
+script = ExtResource("2")
+entity_id = "ancient.house"
+prompt = "进入工匠小屋"
+action_id = ""
+target_map = "workshop"
+target_spawn = "entry"
+kind = "door"
+[node name="Gate" type="Node2D" parent="Interactions"]
+position = Vector2(1110, 440)
+script = ExtResource("2")
+entity_id = "ancient.gate"
+prompt = "协调水门撤离"
+action_id = "ancient.gate"
+target_map = ""
+target_spawn = "entry"
+kind = "gate"
+[node name="Passage" type="Node2D" parent="Interactions"]
+position = Vector2(1550, 440)
+script = ExtResource("2")
+entity_id = "ancient.passage"
+prompt = "走向现代院落"
+action_id = ""
+target_map = "modern"
+target_spawn = "entry"
+kind = "door"

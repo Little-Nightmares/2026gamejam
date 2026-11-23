@@ -1,0 +1,6 @@
+{
+  "ancient": {"scene": "res://scenes/maps/ancient/ancient.tscn", "era": "ancient", "requires": ""},
+  "modern": {"scene": "res://scenes/maps/modern/modern.tscn", "era": "modern", "requires": "ancient.complete"},
+  "future": {"scene": "res://scenes/maps/future/future.tscn", "era": "future", "requires": "modern.complete"},
+  "workshop": {"scene": "res://scenes/maps/workshop/workshop.tscn", "era": "ancient", "requires": ""}
+}

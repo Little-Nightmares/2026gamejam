@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/world/map.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[node name="ModernMap" type="Node2D"]
+script = ExtResource("1")
+map_id = "modern"
+title = "未完的传承"
+subtitle = "现代 · 传下去"
+width = 1800.0
+sky = Color(0.18823529411764706, 0.28627450980392155, 0.32941176470588235, 1)
+stone = Color(0.40784313725490196, 0.4549019607843137, 0.42745098039215684, 1)
+ground = Color(0.23921568627450981, 0.3058823529411765, 0.2823529411764706, 1)
+[node name="Spawns" type="Node2D" parent="."]
+[node name="entry" type="Marker2D" parent="Spawns"]
+position = Vector2(100, 440)
+[node name="memory" type="Marker2D" parent="Spawns"]
+position = Vector2(450, 440)
+[node name="house" type="Marker2D" parent="Spawns"]
+position = Vector2(710, 440)
+[node name="return" type="Marker2D" parent="Spawns"]
+position = Vector2(1400, 440)
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Organizer" type="Node2D" parent="Interactions"]
+position = Vector2(350, 440)
+script = ExtResource("2")
+entity_id = "modern.organizer"
+prompt = "与排演组织者交谈"
+action_id = "modern.organizer"
+target_map = ""
+target_spawn = "entry"
+kind = "person"
+[node name="Memory" type="Node2D" parent="Interactions"]
+position = Vector2(670, 440)
+script = ExtResource("2")
+entity_id = "modern.memory"
+prompt = "回望古代院落"
+action_id = ""
+target_map = "ancient"
+target_spawn = "memory"
+kind = "door"
+[node name="Practice" type="Node2D" parent="Interactions"]
+position = Vector2(1050, 440)
+script = ExtResource("2")
+entity_id = "modern.practice"
+prompt = "参与协作排演"
+action_id = "modern.practice"
+target_map = ""
+target_spawn = "entry"
+kind = "person"
+[node name="Passage" type="Node2D" parent="Interactions"]
+position = Vector2(1540, 440)
+script = ExtResource("2")
+entity_id = "modern.passage"
+prompt = "走向未来河岸"
+action_id = ""
+target_map = "future"
+target_spawn = "entry"
+kind = "door"

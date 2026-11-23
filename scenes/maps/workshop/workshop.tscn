@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/world/map.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/interaction.gd" id="2"]
+[node name="WorkshopMap" type="Node2D"]
+script = ExtResource("1")
+map_id = "workshop"
+title = "工匠小屋"
+subtitle = "古代 · 院落内室"
+width = 1200.0
+sky = Color(0.14901960784313725, 0.17647058823529413, 0.2196078431372549, 1)
+stone = Color(0.4196078431372549, 0.3803921568627451, 0.3333333333333333, 1)
+ground = Color(0.2235294117647059, 0.23137254901960785, 0.23137254901960785, 1)
+[node name="Spawns" type="Node2D" parent="."]
+[node name="entry" type="Marker2D" parent="Spawns"]
+position = Vector2(100, 440)
+[node name="memory" type="Marker2D" parent="Spawns"]
+position = Vector2(450, 440)
+[node name="house" type="Marker2D" parent="Spawns"]
+position = Vector2(710, 440)
+[node name="return" type="Marker2D" parent="Spawns"]
+position = Vector2(1000, 440)
+[node name="Interactions" type="Node2D" parent="."]
+[node name="Letter" type="Node2D" parent="Interactions"]
+position = Vector2(390, 440)
+script = ExtResource("2")
+entity_id = "workshop.letter"
+prompt = "阅读桌上的家书"
+action_id = "side.letter"
+target_map = ""
+target_spawn = "entry"
+kind = "bench"
+[node name="Exit" type="Node2D" parent="Interactions"]
+position = Vector2(950, 440)
+script = ExtResource("2")
+entity_id = "workshop.exit"
+prompt = "回到古代街巷"
+action_id = ""
+target_map = "ancient"
+target_spawn = "house"
+kind = "door"

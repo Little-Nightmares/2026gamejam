@@ -1,0 +1,7 @@
+{
+  "ancient.family": {"speaker": "工匠长辈", "text": "人都到齐了。先照应走得慢的人，再让大家一起过水门。\n我会带孩子去集合，你去和水门的人打个招呼。", "fact": "ancient.family_ready"},
+  "ancient.memory": {"speaker": "工匠长辈", "text": "那晚我们能顺利撤离，是因为前面的人停下来，等后面的人跟上。\n一起做事，要先看见彼此。", "fact": "knowledge.cooperation"},
+  "modern.organizer": {"speaker": "年轻组织者", "text": "每个人都记住了自己的动作，连起来却总会乱。\n也许旧院落里，留着一些关于如何配合的线索。", "fact": "modern.started"},
+  "future.chat": {"speaker": "小店老板", "text": "今天河边风小，坐一会儿吧。\n孩子刚去那边学表演了，饭还留在桌上呢。", "fact": ""},
+  "side.letter": {"speaker": "桌上的家书", "text": "“等平安了，再把没教完的手艺慢慢教给你。”\n纸角压着一个尚未做完的小物件。", "fact": "side.letter_read"}
+}

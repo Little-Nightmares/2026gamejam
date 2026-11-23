@@ -1,0 +1,17 @@
+# Godot cache and generated Android build files
+/.godot/
+/android/
+/export_credentials.cfg
+
+# Local test data and build output
+/.runtime/
+/build/
+/dist/
+/exports/
+
+# Local credentials and system files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

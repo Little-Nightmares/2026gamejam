@@ -35,7 +35,9 @@ func travel(map_id: String, spawn_id: String = "entry") -> String:
 		current_map.queue_free()
 	current_map = next
 	player.teleport_to(destination)
-	camera.frame_map(next.width, player.position.x)
+	player.set_lantern_available(map_id == "ancient")
+	player.use_riverbank_visuals(map_id in ["ancient", "workshop"])
+	camera.frame_map(next.width, player.position.x, map_id != "workshop")
 	GameState.location = {"map": map_id, "spawn": spawn_id}
 	travelling = false
 	travelled.emit()
@@ -44,6 +46,9 @@ func travel(map_id: String, spawn_id: String = "entry") -> String:
 func _process(delta: float) -> void:
 	if current_map != null:
 		camera.follow_player(player.get_render_position().x, delta, player.get_real_velocity().x)
+		var scenery: Node = current_map.get_node_or_null("Scenery")
+		if scenery != null and scenery.has_method("set_gaze_weight"):
+			scenery.set_gaze_weight(camera.gaze_weight)
 
 func nearest_interaction() -> Node2D:
 	if current_map == null:

@@ -1,11 +1,98 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=11 format=3]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/lantern_glow.gdshader" id="2"]
 [sub_resource type="RectangleShape2D" id="Body"]
 size = Vector2(20, 64)
+[sub_resource type="Gradient" id="CarriedLightGradient"]
+offsets = PackedFloat32Array(0, 0.14, 0.28, 0.45, 0.64, 0.82, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.78, 0.78, 0.78, 1, 0.52, 0.52, 0.52, 1, 0.29, 0.29, 0.29, 1, 0.13, 0.13, 0.13, 1, 0.04, 0.04, 0.04, 1, 0, 0, 0, 1)
+[sub_resource type="GradientTexture2D" id="CarriedLightTexture"]
+gradient = SubResource("CarriedLightGradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+[sub_resource type="ShaderMaterial" id="LanternHaloMaterial"]
+shader = ExtResource("2")
+shader_parameter/intensity = 0.48
+shader_parameter/dither_strength = 0.04
+shader_parameter/pixel_grid = 64.0
+[sub_resource type="Gradient" id="ContactShadowGradient"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.05, 0.08, 0.13, 0.62, 0.05, 0.08, 0.13, 0.28, 0.05, 0.08, 0.13, 0)
+[sub_resource type="GradientTexture2D" id="ContactShadowTexture"]
+gradient = SubResource("ContactShadowGradient")
+width = 32
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+[sub_resource type="CanvasItemMaterial" id="UnshadedLantern"]
+light_mode = 1
+[sub_resource type="Gradient" id="DustFade"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.76, 0.80, 0.78, 0.45, 0.68, 0.72, 0.74, 0.28, 0.68, 0.72, 0.74, 0)
 [node name="Player" type="CharacterBody2D"]
 z_index = 3
 script = ExtResource("1")
+[node name="ContactShadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, -1)
+texture = SubResource("ContactShadowTexture")
+[node name="StepDust" type="CPUParticles2D" parent="."]
+z_index = 1
+position = Vector2(0, -2)
+emitting = false
+amount = 6
+lifetime = 0.36
+one_shot = true
+explosiveness = 0.85
+emission_shape = 3
+emission_rect_extents = Vector2(6, 1.5)
+direction = Vector2(-1, -0.5)
+spread = 35.0
+gravity = Vector2(0, 18)
+initial_velocity_min = 12.0
+initial_velocity_max = 32.0
+damping_min = 35.0
+damping_max = 55.0
+scale_amount_min = 1.2
+scale_amount_max = 2.4
+color_ramp = SubResource("DustFade")
 [node name="Artwork" type="AnimatedSprite2D" parent="."]
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -32)
 shape = SubResource("Body")
+[node name="CarriedLantern" type="Node2D" parent="."]
+visible = false
+position = Vector2(16, -43)
+[node name="Light" type="PointLight2D" parent="CarriedLantern"]
+color = Color(1, 0.68, 0.34, 1)
+energy = 1.08
+texture = SubResource("CarriedLightTexture")
+texture_scale = 2.15
+height = 92.0
+range_z_min = -1
+range_z_max = 5
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 0.8
+shadow_item_cull_mask = 2
+[node name="Halo" type="ColorRect" parent="CarriedLantern"]
+z_index = 1
+material = SubResource("LanternHaloMaterial")
+offset_left = -72.0
+offset_top = -72.0
+offset_right = 72.0
+offset_bottom = 72.0
+mouse_filter = 2
+[node name="Frame" type="Polygon2D" parent="CarriedLantern"]
+z_index = 2
+material = SubResource("UnshadedLantern")
+color = Color(0.18, 0.12, 0.09, 1)
+polygon = PackedVector2Array(-4, -7, 4, -7, 5, -3, 4, 6, -4, 6, -5, -3)
+[node name="Paper" type="Polygon2D" parent="CarriedLantern/Frame"]
+material = SubResource("UnshadedLantern")
+color = Color(1, 0.67, 0.28, 1)
+polygon = PackedVector2Array(-2, -4, 2, -4, 3, 3, -3, 3)

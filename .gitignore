@@ -21,9 +21,34 @@ mono_crash.*.json
 /exports/
 *.exe
 
+# Retired approaches and offline backups (kept outside the game project)
+/archives/
+/archive/
+/_archive/
+/backups/
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Generated previews, recordings, and one-off work
+/captures/
+/screenshots/
+/recordings/
+/scratch/
+/tmp/
+/temp/
+*.log
+
 # Local credentials and system files
 .env
 .env.*
 !.env.example
 .DS_Store
 Thumbs.db
+/.agents/
+/.codex/
+/.gemini/
+/.vscode/
+/.idea/

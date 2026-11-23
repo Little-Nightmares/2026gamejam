@@ -6,8 +6,11 @@ extends Node2D
 @export var target_spawn: String = "entry"
 @export var kind: String = "person"
 @export var tint: Color = Color("d6bc8d")
+@export var show_placeholder := true
 
 func _draw() -> void:
+	if not show_placeholder:
+		return
 	if kind == "person":
 		draw_rect(Rect2(-5, -62, 10, 10), tint.lightened(0.2))
 		draw_rect(Rect2(-6, -64, 12, 4), tint.darkened(0.55))

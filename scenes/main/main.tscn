@@ -1,28 +1,45 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 [ext_resource type="Script" path="res://scripts/main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/world_controller.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/story/story_controller.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="5"]
-[ext_resource type="Texture2D" path="res://art/samples/watergate/REF-01B.png" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/samples/watergate_stage_3d.tscn" id="7"]
 [ext_resource type="Script" path="res://scripts/world/follow_camera.gd" id="8"]
+[ext_resource type="Shader" path="res://shaders/world_present.gdshader" id="9"]
+[ext_resource type="Script" path="res://scripts/visual/world_viewport.gd" id="10"]
+[sub_resource type="ShaderMaterial" id="AtmosphereGradeMaterial"]
+shader = ExtResource("9")
 [node name="Main" type="Node"]
 script = ExtResource("1")
-[node name="EditorPreview2D" type="Sprite2D" parent="."]
-scale = Vector2(0.57416, 0.57386)
-texture = ExtResource("6")
-centered = false
-[node name="EditorPreview3D" parent="." instance=ExtResource("7")]
-[node name="WorldController" type="Node2D" parent="."]
+[node name="WorldViewport" type="SubViewport" parent="."]
+disable_3d = true
+use_hdr_2d = true
+size = Vector2i(960, 480)
+size_2d_override = Vector2i(960, 480)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+script = ExtResource("10")
+[node name="WorldController" type="Node2D" parent="WorldViewport"]
 script = ExtResource("2")
-[node name="MapHost" type="Node2D" parent="WorldController"]
-[node name="Player" parent="WorldController" instance=ExtResource("3")]
-[node name="Camera2D" type="Camera2D" parent="WorldController"]
+[node name="MapHost" type="Node2D" parent="WorldViewport/WorldController"]
+[node name="Player" parent="WorldViewport/WorldController" instance=ExtResource("3")]
+[node name="Camera2D" type="Camera2D" parent="WorldViewport/WorldController"]
 physics_interpolation_mode = 2
 position = Vector2(480, 270)
 script = ExtResource("8")
 [node name="StoryController" type="Node" parent="."]
 script = ExtResource("4")
+[node name="AtmospherePost" type="CanvasLayer" parent="."]
+layer = 1
+[node name="WorldPresent" type="TextureRect" parent="AtmospherePost"]
+material = SubResource("AtmosphereGradeMaterial")
+expand_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 [node name="UI" type="CanvasLayer" parent="."]
+layer = 2
 script = ExtResource("5")

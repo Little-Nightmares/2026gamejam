@@ -13,10 +13,7 @@ const SceneScale = preload("res://scripts/world/scene_scale.gd")
 const FLOOR_Y = SceneScale.WALKWAY_Y
 
 func _ready() -> void:
-	var scenery := Scenery.new()
-	scenery.name = "Scenery"
-	scenery.configure(map_id, width, FLOOR_Y, sky, stone, ground, interactions(), artwork)
-	add_child(scenery)
+	Scenery.attach(self, FLOOR_Y)
 	var body := StaticBody2D.new()
 	var collision := CollisionShape2D.new()
 	var shape := RectangleShape2D.new()

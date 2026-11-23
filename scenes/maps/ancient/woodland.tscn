@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://hyi1ewmmq8xr"]
+
+[ext_resource type="Texture2D" uid="uid://c8fv5frbgxx8e" path="res://art/environment/ancient_riverbank/woodland_v01.png" id="1"]
+
+[node name="Woodland" type="Sprite2D" unique_id=881152173]
+modulate = Color(0.8, 0.87, 0.92, 1)
+texture_filter = 2
+texture_repeat = 3
+position = Vector2(-36, 167)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4944, 370)

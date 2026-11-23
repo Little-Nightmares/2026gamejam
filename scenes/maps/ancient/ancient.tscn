@@ -29,6 +29,7 @@ action_id = "ancient.family"
 target_map = ""
 target_spawn = "entry"
 kind = "person"
+show_placeholder = false
 [node name="House" type="Node2D" parent="Interactions"]
 position = Vector2(728, 364)
 script = ExtResource("2")
@@ -38,6 +39,7 @@ action_id = ""
 target_map = "workshop"
 target_spawn = "entry"
 kind = "door"
+show_placeholder = false
 [node name="Gate" type="Node2D" parent="Interactions"]
 position = Vector2(1274, 364)
 script = ExtResource("2")
@@ -47,6 +49,7 @@ action_id = "ancient.gate"
 target_map = ""
 target_spawn = "entry"
 kind = "gate"
+show_placeholder = false
 [node name="Passage" type="Node2D" parent="Interactions"]
 position = Vector2(1794, 364)
 script = ExtResource("2")
@@ -56,3 +59,4 @@ action_id = ""
 target_map = "modern"
 target_spawn = "entry"
 kind = "door"
+show_placeholder = false

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cyyp001tq136d"]
+
+[ext_resource type="Texture2D" uid="uid://nmt68gh418kh" path="res://art/environment/ancient_riverbank/ridge_v01.png" id="1"]
+
+[node name="DistantRidge" type="Sprite2D" unique_id=291972065]
+modulate = Color(0.81, 0.86, 0.95, 1)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-24, 141)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4896, 244)

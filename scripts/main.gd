@@ -1,11 +1,15 @@
 extends Node
-@onready var world = $WorldController
+const LIGHTING_STUDY := "res://scenes/cinematic/lighting_study.tscn"
+var lighting_study: Node
+var ancient_street: Node
+@onready var world = $WorldViewport/WorldController
 @onready var story = $StoryController
 @onready var ui = $UI
 
 func _ready() -> void:
-	$EditorPreview2D.free()
-	$EditorPreview3D.free()
+	$AtmospherePost/WorldPresent.texture = $WorldViewport.get_texture()
+	get_viewport().size_changed.connect(fit_world_view)
+	fit_world_view()
 	configure_inputs()
 	ui.closed.connect(func(): world.player.controllable = true)
 	ui.fact_confirmed.connect(commit_fact)
@@ -21,9 +25,19 @@ func _ready() -> void:
 	elif loaded:
 		ui.notify("已从最近的检查点继续旅程。")
 	refresh_labels()
+	var ancient_scene := load(LIGHTING_STUDY) as PackedScene
+	ancient_street = ancient_scene.instantiate()
+	ancient_street.embedded = true
+	ancient_street.external_player = world.player
+	add_child(ancient_street)
+	world.travelled.connect(update_ancient_renderer)
+	update_ancient_renderer()
+
+func fit_world_view() -> void:
+	$WorldViewport.fit(Vector2($WorldViewport.size_2d_override) * get_viewport().get_stretch_transform().get_scale())
 
 func configure_inputs() -> void:
-	var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "pause": [KEY_ESCAPE], "save_checkpoint": [KEY_F5]}
+	var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "pause": [KEY_ESCAPE], "save_checkpoint": [KEY_F5], "toggle_lantern": [KEY_L], "toggle_fog": [KEY_F], "sprint": [KEY_SHIFT]}
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -33,8 +47,10 @@ func configure_inputs() -> void:
 			if not InputMap.action_has_event(action, event):
 				InputMap.action_add_event(action, event)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	update_ancient_renderer()
 	world.player.controllable = not ui.busy
+	ui.update_stamina(world.player.stamina / world.player.MAX_STAMINA, world.player.sprint_exhausted, delta)
 	var target: Node2D = world.nearest_interaction()
 	ui.prompt_label.visible = target != null and not ui.busy
 	if target != null:
@@ -43,11 +59,10 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.echo:
 		return
-	if event is InputEventKey and event.pressed and event.physical_keycode == KEY_F8:
+	if event is InputEventKey and event.pressed and event.physical_keycode == KEY_F7:
 		get_viewport().set_input_as_handled()
-		var error := get_tree().change_scene_to_file("res://scenes/samples/watergate_3d.tscn")
-		if error != OK:
-			ui.notify("镜头样片打开失败，请重试。")
+		if not ui.busy:
+			open_lighting_study()
 		return
 	if event.is_action_pressed("pause"):
 		if ui.busy:
@@ -58,13 +73,65 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if ui.busy:
 		return
-	if event.is_action_pressed("save_checkpoint"):
+	if event.is_action_pressed("toggle_lantern") and world.player.lantern_available:
+		var enabled: bool = world.player.toggle_lantern()
+		ui.notify("随身灯已开启" if enabled else "随身灯已关闭")
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_fog") and world.current_map != null:
+		if ancient_street.display.visible:
+			ancient_street.fog_on = not ancient_street.fog_on
+			ui.notify("雾气图层已开启" if ancient_street.fog_on else "雾气图层已关闭")
+			get_viewport().set_input_as_handled()
+			return
+		var scenery: Node = world.current_map.get_node_or_null("Scenery")
+		if scenery != null and scenery.has_method("toggle_fog"):
+			var fog_on: bool = scenery.toggle_fog()
+			ui.notify("雾气图层已开启" if fog_on else "雾气图层已关闭")
+			get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("save_checkpoint"):
 		save_checkpoint()
 	elif event.is_action_pressed("interact"):
 		var target: Node2D = world.nearest_interaction()
 		if target != null:
 			interact(target)
 		get_viewport().set_input_as_handled()
+
+func open_lighting_study() -> void:
+	if is_instance_valid(lighting_study):
+		return
+	var packed := load(LIGHTING_STUDY) as PackedScene
+	if packed == null:
+		ui.notify("光影样段暂不可用。")
+		return
+	lighting_study = packed.instantiate()
+	ancient_street.display.hide()
+	ancient_street.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	ancient_street.mirror.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	lighting_study.process_mode = Node.PROCESS_MODE_ALWAYS
+	lighting_study.return_callback = close_lighting_study
+	add_child(lighting_study)
+	process_mode = Node.PROCESS_MODE_DISABLED
+	$WorldViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+func close_lighting_study() -> void:
+	lighting_study.queue_free()
+	lighting_study = null
+	$WorldViewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	process_mode = Node.PROCESS_MODE_INHERIT
+	update_ancient_renderer()
+
+func update_ancient_renderer() -> void:
+	if not is_instance_valid(ancient_street):
+		return
+	var map = world.current_map
+	var active: bool = map != null and world.registry[map.map_id].get("era") == "ancient"
+	if active:
+		ancient_street.set_location(map)
+	ancient_street.display.visible = active
+	ancient_street.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	ancient_street.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if active else SubViewport.UPDATE_DISABLED
+	ancient_street.mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if active and map.map_id == "ancient" else SubViewport.UPDATE_DISABLED
+	$WorldViewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if active else SubViewport.UPDATE_ALWAYS
 
 func interact(target: Node2D) -> void:
 	if not target.target_map.is_empty():
@@ -96,6 +163,7 @@ func save_checkpoint(show_success: bool = true) -> void:
 
 func restart() -> void:
 	GameState.reset()
+	world.player.reset_stamina()
 	world.travel("ancient", "entry")
 	save_checkpoint(false)
 	refresh_labels()
@@ -103,5 +171,7 @@ func restart() -> void:
 func refresh_labels() -> void:
 	if world.current_map == null:
 		return
+	$AtmospherePost/WorldPresent.material.set_shader_parameter("exposure", 1.0)
+	$AtmospherePost/WorldPresent.material.set_shader_parameter("grade_amount", 0.0)
 	ui.title_label.text = world.current_map.title + "  /  " + world.current_map.subtitle
 	ui.objective_label.text = story.objective(world.current_map.map_id)

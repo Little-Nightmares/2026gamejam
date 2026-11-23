@@ -1,13 +1,25 @@
-# Godot cache and generated Android build files
-/.godot/
+# Godot caches and generated files
+.godot/
+.import/
 /android/
-/export_credentials.cfg
+export.cfg
+export_credentials.cfg
+*.translation
+*.tmp
+~*.dll
+.nomedia
 
-# Local test data and build output
+# Mono-generated data
+.mono/
+data_*/
+mono_crash.*.json
+
+# Local test data and export output
 /.runtime/
 /build/
 /dist/
 /exports/
+*.exe
 
 # Local credentials and system files
 .env

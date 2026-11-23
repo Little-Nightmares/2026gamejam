@@ -1,11 +1,14 @@
 extends Node2D
+const FollowCamera = preload("res://scripts/world/follow_camera.gd")
+const PlayerController = preload("res://scripts/player/player.gd")
+
 signal travelled
 var registry: Dictionary = {}
 var current_map: Node2D
 var travelling := false
 @onready var host: Node2D = $MapHost
-@onready var player: CharacterBody2D = $Player
-@onready var camera: Camera2D = $Camera2D
+@onready var player: PlayerController = $Player
+@onready var camera: FollowCamera = $Camera2D
 
 func _ready() -> void:
 	registry = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps.json"))
@@ -31,20 +34,16 @@ func travel(map_id: String, spawn_id: String = "entry") -> String:
 		host.remove_child(current_map)
 		current_map.queue_free()
 	current_map = next
-	player.position = destination
-	player.velocity = Vector2.ZERO
-	camera.limit_left = 0
-	camera.limit_right = int(next.width)
-	camera.position = Vector2(clampf(player.position.x, 480.0, next.width - 480.0), 270)
-	camera.reset_smoothing()
+	player.teleport_to(destination)
+	camera.frame_map(next.width, player.position.x)
 	GameState.location = {"map": map_id, "spawn": spawn_id}
 	travelling = false
 	travelled.emit()
 	return ""
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if current_map != null:
-		camera.position.x = clampf(player.position.x, 480.0, current_map.width - 480.0)
+		camera.follow_player(player.get_render_position().x, delta, player.get_real_velocity().x)
 
 func nearest_interaction() -> Node2D:
 	if current_map == null:

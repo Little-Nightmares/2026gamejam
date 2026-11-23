@@ -6,22 +6,22 @@ script = ExtResource("1")
 map_id = "future"
 title = "灯火人间"
 subtitle = "未来 · 生活下去"
-width = 1800.0
+width = 2080.0
 sky = Color(0.1411764705882353, 0.28627450980392155, 0.35294117647058826, 1)
 stone = Color(0.44313725490196076, 0.5372549019607843, 0.5333333333333333, 1)
 ground = Color(0.22745098039215686, 0.3333333333333333, 0.3411764705882353, 1)
 [node name="Spawns" type="Node2D" parent="."]
 [node name="entry" type="Marker2D" parent="Spawns"]
-position = Vector2(100, 440)
+position = Vector2(104, 364)
 [node name="memory" type="Marker2D" parent="Spawns"]
-position = Vector2(450, 440)
+position = Vector2(520, 364)
 [node name="house" type="Marker2D" parent="Spawns"]
-position = Vector2(710, 440)
+position = Vector2(832, 364)
 [node name="return" type="Marker2D" parent="Spawns"]
-position = Vector2(1400, 440)
+position = Vector2(1612, 364)
 [node name="Interactions" type="Node2D" parent="."]
 [node name="Vendor" type="Node2D" parent="Interactions"]
-position = Vector2(350, 440)
+position = Vector2(416, 364)
 script = ExtResource("2")
 entity_id = "future.vendor"
 prompt = "和小店老板闲聊"
@@ -30,7 +30,7 @@ target_map = ""
 target_spawn = "entry"
 kind = "person"
 [node name="Bench" type="Node2D" parent="Interactions"]
-position = Vector2(730, 440)
+position = Vector2(832, 364)
 script = ExtResource("2")
 entity_id = "future.bench"
 prompt = "在河边坐一会儿"
@@ -39,7 +39,7 @@ target_map = ""
 target_spawn = "entry"
 kind = "bench"
 [node name="View" type="Node2D" parent="Interactions"]
-position = Vector2(1150, 440)
+position = Vector2(1326, 364)
 script = ExtResource("2")
 entity_id = "future.view"
 prompt = "驻足观看"
@@ -48,7 +48,7 @@ target_map = ""
 target_spawn = "entry"
 kind = "bench"
 [node name="Passage" type="Node2D" parent="Interactions"]
-position = Vector2(1540, 440)
+position = Vector2(1794, 364)
 script = ExtResource("2")
 entity_id = "future.passage"
 prompt = "回到现代街区"

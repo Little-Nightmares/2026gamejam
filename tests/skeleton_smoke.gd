@@ -1,4 +1,7 @@
 extends SceneTree
+const FollowCamera = preload("res://scripts/world/follow_camera.gd")
+const SceneScale = preload("res://scripts/world/scene_scale.gd")
+
 var failures := 0
 var game: Node
 var state: Node
@@ -32,9 +35,14 @@ func run() -> void:
 	await process_frame
 	check(game.world.current_map.map_id == "ancient", "normal entry starts ancient")
 	var scenery: Node = game.world.current_map.get_node("Scenery")
+	var river: ColorRect = scenery.get_node("River")
+	check(game.world.current_map.width == SceneScale.OUTDOOR_WIDTH and game.world.player.position.y == SceneScale.WALKWAY_Y, "outdoor map and spawn use the updated layout")
+	check(river.position.y == SceneScale.RIVER_Y and river.size.x == SceneScale.OUTDOOR_WIDTH and river.position.y + river.size.y >= 540, "resized river covers the camera foreground")
 	check(scenery.find_children("*", "Parallax2D", false, false).size() == 4, "outdoor map has four parallax layers")
 	check(scenery.find_children("*", "PointLight2D", false, false).size() > 0, "outdoor map has working light nodes")
 	check(scenery.get_node("ReflectionCapture").z_index > game.world.player.z_index, "reflection capture follows player drawing")
+	if "--motion-check" in OS.get_cmdline_user_args():
+		await check_rendered_motion()
 	if "--capture" in OS.get_cmdline_user_args():
 		for output_size in [Vector2i(1280, 720), Vector2i(1920, 1080), Vector2i(2560, 1440)]:
 			root.size = output_size
@@ -49,7 +57,7 @@ func run() -> void:
 			await create_timer(0.35).timeout
 			await RenderingServer.frame_post_draw
 			var later := root.get_texture().get_image()
-			var water_top := roundi(output_size.y * 449.0 / 540.0)
+			var water_top := roundi(output_size.y * (SceneScale.RIVER_Y + 1.0) / 540.0)
 			var water := Rect2i(0, water_top, output_size.x, output_size.y - water_top)
 			check(frame.get_region(water).get_data() != later.get_region(water).get_data(), "river animates at %s" % output_size)
 		root.size = Vector2i(960, 540)
@@ -65,20 +73,37 @@ func run() -> void:
 		await physics_frame
 	Input.action_release("move_right")
 	check(game.world.player.position.x > start_x + 30, "player input moves through physics")
+	check(absf(game.world.player.position.y - SceneScale.WALKWAY_Y) < 0.1, "larger player collision keeps the feet on the walkway")
+	var camera: FollowCamera = game.world.camera
+	check(is_equal_approx(camera.position.x, 480.0), "camera stays at the left map boundary")
+	check_camera_follow(camera, game.world.current_map.width)
+	var left_bank_position: Vector2 = game.world.player.position
+	game.world.player.teleport_to(Vector2(600.0, left_bank_position.y))
+	camera.frame_map(game.world.current_map.width, 600.0)
+	Input.action_press("move_right")
+	for index in range(240):
+		await physics_frame
+	Input.action_release("move_right")
+	check(absf(camera.get_screen_center_position().x - game.world.player.position.x) < 12.0, "held movement input brings the player near the rendered center")
+	game.world.player.teleport_to(left_bank_position)
+	camera.frame_map(game.world.current_map.width, game.world.player.position.x)
+	await process_frame
 	var sky: Node2D = scenery.get_node("Sky/Artwork")
 	var hills: Node2D = scenery.get_node("DistantHills/Artwork")
 	var shore: Node2D = scenery.get_node("FarShore/Artwork")
 	var sky_before := sky.get_global_transform_with_canvas().origin.x
 	var hills_before := hills.get_global_transform_with_canvas().origin.x
 	var shore_before := shore.get_global_transform_with_canvas().origin.x
-	game.world.player.position.x = 1090
-	await process_frame
-	await process_frame
-	game.world.camera.reset_smoothing()
+	var gate_x: float = game.world.current_map.get_node("Interactions/Gate").position.x
+	game.world.player.teleport_to(Vector2(gate_x, left_bank_position.y))
+	for index in range(30):
+		camera.follow_player(gate_x, 1.0 / 60.0)
+	camera.force_update_scroll()
 	await process_frame
 	var hills_shift := hills_before - hills.get_global_transform_with_canvas().origin.x
 	var shore_shift := shore_before - shore.get_global_transform_with_canvas().origin.x
-	check(is_equal_approx(sky_before, sky.get_global_transform_with_canvas().origin.x) and hills_shift > 0 and shore_shift > hills_shift, "camera movement separates parallax speeds")
+	var sky_shift := sky_before - sky.get_global_transform_with_canvas().origin.x
+	check(absf(sky_shift) < 0.1 and hills_shift > 0 and shore_shift > hills_shift, "camera movement separates parallax speeds (sky %.2f, hills %.2f, shore %.2f)" % [sky_shift, hills_shift, shore_shift])
 	if "--capture" in OS.get_cmdline_user_args():
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://.runtime/ancient_watergate.png")
@@ -93,6 +118,8 @@ func run() -> void:
 	check(state.has_fact("ancient.complete"), "family and gate complete ancient")
 	game.interact(game.world.current_map.get_node("Interactions/House"))
 	check(game.world.current_map.map_id == "workshop", "independent room loads through registry")
+	check(game.world.player.get_render_position().is_equal_approx(game.world.player.position), "map travel clears the player's previous render position")
+	check(game.world.current_map.width == SceneScale.WORKSHOP_WIDTH and is_equal_approx(camera.get_screen_center_position().x, SceneScale.WORKSHOP_WIDTH * 0.5), "map travel centers the narrow workshop in the viewport")
 	check(game.world.current_map.get_node_or_null("Scenery/River") == null, "interior omits river and reflection pass")
 	game.interact(game.world.current_map.get_node("Interactions/Letter"))
 	confirm_dialogue()
@@ -144,6 +171,98 @@ func run() -> void:
 	await check_artwork_slots()
 	print("SMOKE RESULT failures=", failures)
 	quit(1 if failures else 0)
+
+func check_rendered_motion() -> void:
+	var original_tick_rate := Engine.physics_ticks_per_second
+	var original_window := root.size
+	Engine.physics_ticks_per_second = 30
+	root.size = Vector2i(960, 540)
+	var player: CharacterBody2D = game.world.player
+	var start: Vector2 = player.position
+	var marker := Polygon2D.new()
+	marker.polygon = PackedVector2Array([Vector2(-3, -32), Vector2(3, -32), Vector2(3, -24), Vector2(-3, -24)])
+	marker.color = Color.MAGENTA
+	marker.z_index = 2
+	var marker_material := CanvasItemMaterial.new()
+	marker_material.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	marker.material = marker_material
+	player.add_child(marker)
+
+	var previous_physics_x := -1.0
+	var previous_marker_x := -1
+	var movement_between_ticks := false
+	Input.action_press("move_right")
+	for index in range(22):
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var frame := root.get_texture().get_image()
+		var marker_x := -1
+		for x in range(70, 270):
+			var pixel := frame.get_pixel(x, roundi(start.y) - 29)
+			if pixel.r > 0.9 and pixel.b > 0.9 and pixel.g < 0.1:
+				marker_x = x
+				break
+		if is_equal_approx(previous_physics_x, player.position.x) and previous_marker_x >= 0 and marker_x > previous_marker_x:
+			movement_between_ticks = true
+			break
+		previous_physics_x = player.position.x
+		previous_marker_x = marker_x
+	Input.action_release("move_right")
+	check(movement_between_ticks, "player moves on rendered frames between 30 Hz physics ticks")
+	marker.queue_free()
+	player.teleport_to(start)
+	game.world.camera.frame_map(game.world.current_map.width, start.x)
+	root.size = original_window
+	Engine.physics_ticks_per_second = original_tick_rate
+
+func check_camera_follow(camera: FollowCamera, width: float) -> void:
+	const STEP := 1.0 / 60.0
+	const CENTER := 900.0
+	camera.frame_map(width, CENTER)
+	for offset in [-80.0, 40.0, 80.0, -40.0]:
+		camera.follow_player(CENTER + offset, STEP)
+	check(is_equal_approx(camera.position.x, CENTER), "camera holds while the player moves inside the dead zone")
+
+	camera.follow_player(CENTER + 104.0, STEP)
+	var near_step := camera.position.x - CENTER
+	check(near_step > 0.0 and near_step < 1.0, "camera eases in just outside the dead zone")
+	camera.frame_map(width, CENTER)
+	camera.follow_player(CENTER + 260.0, STEP)
+	var far_step := camera.position.x - CENTER
+	check(far_step > near_step * 4.0 and far_step < 164.0, "camera catches up faster at a large distance without snapping")
+	for index in range(240):
+		camera.follow_player(CENTER + 260.0, STEP)
+	check(absf(camera.position.x - (CENTER + 164.0)) < 0.1, "camera slows and settles at the dead zone edge without overshooting")
+
+	camera.frame_map(width, width - 490.0)
+	for index in range(240):
+		camera.follow_player(width - 20.0, STEP)
+	check(absf(camera.position.x - (width - 480.0)) < 0.1, "camera stops at the right map boundary")
+
+	camera.frame_map(width, 600.0)
+	var moving_x := 600.0
+	for index in range(15):
+		moving_x += 160.0 * STEP
+		camera.follow_player(moving_x, STEP, 160.0)
+	check(is_equal_approx(camera.position.x, 600.0), "short movement preserves the full dead zone")
+	for index in range(225):
+		moving_x += 160.0 * STEP
+		camera.follow_player(moving_x, STEP, 160.0)
+	check(absf(camera.position.x - moving_x) < 4.0, "sustained walking returns the player to the center while moving")
+	var before_turn := camera.position.x
+	moving_x -= 160.0 * STEP
+	camera.follow_player(moving_x, STEP, -160.0)
+	check(absf(camera.position.x - before_turn) < 4.0, "direction reversal does not jerk the camera")
+	for index in range(210):
+		moving_x -= 160.0 * STEP
+		camera.follow_player(moving_x, STEP, -160.0)
+	check(absf(camera.position.x - moving_x) < 4.0, "camera also centers during sustained walking to the left")
+	for index in range(180):
+		camera.follow_player(moving_x, STEP)
+	var stopped_x := camera.position.x
+	for index in range(15):
+		camera.follow_player(moving_x + 30.0, STEP, 160.0)
+	check(absf(camera.position.x - stopped_x) < 0.1, "stopping restores the dead zone for the next short movement")
 
 func check_artwork_slots() -> void:
 	var layer := Node2D.new()

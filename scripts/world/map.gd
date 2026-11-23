@@ -1,15 +1,16 @@
 extends Node2D
 const Scenery = preload("res://scripts/world/map_scenery.gd")
 const MapArtwork = preload("res://scripts/world/map_artwork.gd")
+const SceneScale = preload("res://scripts/world/scene_scale.gd")
 @export var map_id: String = "ancient"
 @export var title: String = "水门夜"
 @export var subtitle: String = "古代 · 守下来"
-@export var width: float = 1800.0
+@export var width: float = SceneScale.OUTDOOR_WIDTH
 @export var sky: Color = Color("182b3b")
 @export var stone: Color = Color("40525b")
 @export var ground: Color = Color("26383d")
 @export var artwork: MapArtwork
-const FLOOR_Y = 440.0
+const FLOOR_Y = SceneScale.WALKWAY_Y
 
 func _ready() -> void:
 	var scenery := Scenery.new()

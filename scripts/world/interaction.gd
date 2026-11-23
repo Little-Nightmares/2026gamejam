@@ -9,18 +9,19 @@ extends Node2D
 
 func _draw() -> void:
 	if kind == "person":
-		draw_rect(Rect2(-6, -31, 12, 11), tint.lightened(0.2))
-		draw_rect(Rect2(-8, -20, 16, 17), tint)
-		draw_rect(Rect2(-6, -3, 4, 3), Color("273038"))
-		draw_rect(Rect2(2, -3, 4, 3), Color("273038"))
+		draw_rect(Rect2(-5, -62, 10, 10), tint.lightened(0.2))
+		draw_rect(Rect2(-6, -64, 12, 4), tint.darkened(0.55))
+		draw_rect(Rect2(-9, -52, 18, 25), tint)
+		draw_rect(Rect2(-7, -27, 6, 27), Color("273038"))
+		draw_rect(Rect2(1, -27, 6, 27), Color("273038"))
 	elif kind == "door":
-		draw_rect(Rect2(-15, -46, 30, 46), Color("151e2b"))
-		draw_rect(Rect2(-17, -48, 34, 3), tint)
+		draw_rect(Rect2(-18, -92, 36, 92), Color("151e2b"))
+		draw_rect(Rect2(-21, -95, 42, 3), tint)
 	elif kind == "gate":
-		draw_rect(Rect2(-20, -54, 40, 54), Color("434851"))
-		for x in range(-16, 20, 8):
-			draw_rect(Rect2(x, -50, 3, 46), tint)
+		draw_rect(Rect2(-33, -110, 66, 110), Color("434851"))
+		for x in range(-27, 30, 10):
+			draw_rect(Rect2(x, -106, 4, 102), tint)
 	else:
-		draw_rect(Rect2(-16, -12, 32, 5), tint)
-		draw_rect(Rect2(-12, -7, 3, 7), tint)
-		draw_rect(Rect2(9, -7, 3, 7), tint)
+		draw_rect(Rect2(-28, -22, 56, 5), tint)
+		draw_rect(Rect2(-22, -17, 4, 17), tint)
+		draw_rect(Rect2(18, -17, 4, 17), tint)

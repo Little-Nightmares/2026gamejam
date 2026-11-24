@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D painting : source_color, filter_nearest, repeat_disable;
-uniform sampler2D relief_map : hint_normal, filter_nearest_mipmap, repeat_disable;
+uniform sampler2D relief_map : hint_normal, filter_nearest, repeat_disable;
 uniform vec4 uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec4 tint : source_color = vec4(1.0);
 uniform vec4 painted_door = vec4(-1.0);
@@ -10,6 +10,7 @@ uniform vec4 lit_window = vec4(-1.0);
 uniform vec4 amber : source_color = vec4(1.0, 0.65, 0.28, 1.0);
 uniform vec4 rim_color : source_color = vec4(0.24, 0.38, 0.48, 1.0);
 uniform float lamp_core = 0.0;
+uniform float warm_emissive_strength = 1.35;
 uniform float normal_strength = 0.38;
 uniform float auto_bump = 0.0;
 uniform float pom_depth = 0.0;
@@ -104,9 +105,22 @@ void fragment() {
 
 	ALBEDO = mix(base_col, vec3(0.337), gray);
 
+	float upward_catch = 0.0;
 	if (normal_strength > 0.001) {
-		NORMAL_MAP = texture(relief_map, at).rgb;
+		vec3 nm = texture(relief_map, at).rgb;
+		if (auto_bump > 0.001) {
+			float l_l = luma_of(texture(painting, clamp(at - vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+			float l_r = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+			float l_u = luma_of(texture(painting, clamp(at - vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float l_d = luma_of(texture(painting, clamp(at + vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
+			vec3 micro = vec3((l_l - l_r) * 1.4, (l_u - l_d) * 1.4, 0.0) * auto_bump * 0.28;
+			vec3 base_n = nm * 2.0 - vec3(1.0);
+			nm = normalize(base_n + micro) * 0.5 + vec3(0.5);
+		}
+		NORMAL_MAP = nm;
 		NORMAL_MAP_DEPTH = normal_strength * (1.0 - gray);
+		// Upward-facing roof tiles and damp stone ledges catch crisp grazing moonlight.
+		upward_catch = smoothstep(0.46, 0.24, nm.g) * (1.0 - gray);
 	} else if (auto_bump > 0.001) {
 		float l_l = luma_of(texture(painting, clamp(at - vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
 		float l_r = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
@@ -117,9 +131,14 @@ void fragment() {
 		NORMAL_MAP_DEPTH = auto_bump * (1.0 - gray);
 	}
 
-	ROUGHNESS = roughness;
-	float paper = smoothstep(0.065, 0.26, luma_of(art.rgb));
-	EMISSION = amber.rgb * (0.52 * inside_rect(at, lit_window) + lamp_core) * paper;
+	ROUGHNESS = clamp(roughness - upward_catch * 0.22, 0.32, 0.96);
+	SPECULAR = mix(0.28, 0.56, upward_catch);
+	float art_luma = luma_of(art.rgb);
+	float paper = smoothstep(0.065, 0.26, art_luma);
+	// Auto-detect painted warm glowing windows/lanterns so they cross HDR > 1.0 for physical Soft Bloom.
+	float warmth = smoothstep(0.46, 0.72, art.r) * smoothstep(1.28, 1.78, art.r / max(art.b, 0.08)) * smoothstep(0.28, 0.52, art_luma);
+	float explicit_emit = 1.85 * inside_rect(at, lit_window) + lamp_core * 2.25;
+	EMISSION = (amber.rgb * explicit_emit * paper + art.rgb * amber.rgb * warmth * warm_emissive_strength) * (1.0 - gray);
 
 	if (carving_strength > 0.001 && gray < 0.5) {
 		float lc = luma_of(art.rgb);

@@ -4,19 +4,33 @@ const Geometry = preload("res://scripts/cinematic/study_geometry.gd")
 const PaintedStage = preload("res://scripts/cinematic/painted_stage.gd")
 const OpeningStreet = preload("res://scripts/cinematic/opening_street.gd")
 const WorkshopInterior = preload("res://scripts/cinematic/workshop_interior.gd")
+const StreetLife = preload("res://scripts/cinematic/street_life.gd")
+const PropsAtlas = preload("res://scripts/cinematic/street_props_atlas.gd")
 const PLAYER = preload("res://scenes/player/player.tscn")
 const MAIN := "res://scenes/main/main.tscn"
 const FIELD = preload("res://art/environment/riverbank_rebuild/air_density.png")
 const DISTANT = preload("res://shaders/cinematic/distant_bank.gdshader")
 const WATER = preload("res://shaders/cinematic/river.gdshader")
 const MIST = preload("res://shaders/cinematic/mist.gdshader")
-const GODRAYS = preload("res://shaders/cinematic/godrays_3d.gdshader")
+const FILM_GRADE = preload("res://shaders/cinematic/film_grade.gdshader")
+const ACTOR_NORMAL = preload("res://shaders/cinematic/actor_normal.gdshader")
 const WORLD_SIZE := Vector2i(960, 480)
 const WATER_HEIGHT := -0.39
+# --- Telephoto Cinema Camera & Physical DOF ---
 const EYE_HEIGHT := 1.88
 const CAMERA_Z := 27.5
 const BASE_FOV := 20.5
 const GAZE_FOV := 22.2
+const DOF_NEAR_DIST := 17.5
+const DOF_NEAR_TRANSITION := 6.5
+const DOF_FAR_DIST := 48.0
+const DOF_FAR_TRANSITION := 28.0
+const DOF_AMOUNT := 0.14
+# --- Global Night Lighting & Tonemap Baseline ---
+const AMBIENT_EXTERIOR := 0.34
+const AMBIENT_INDOOR := 0.32
+const TONEMAP_EXPOSURE := 1.24
+const MOON_ENERGY := 0.74
 const FOCUS := 0.4
 const ORIGIN := 544.0
 const FLOOR_Y := 364.0
@@ -42,13 +56,17 @@ var static_bounce: Array[SpotLight3D] = []
 var lantern_light: OmniLight3D
 var lantern_view: MeshInstance3D
 var sprite: Sprite3D
+var actor_material: ShaderMaterial
+var _last_actor_tex: Texture2D
+var contact_shadow: MeshInstance3D
+var street_life: StreetLife
 var player: CharacterBody2D
 var material_slots: Dictionary[MeshInstance3D, Material] = {}
 var sky_cards: Array[ShaderMaterial] = []
 var water: ShaderMaterial
 var water_view: MeshInstance3D
 var vapors: Array[ShaderMaterial] = []
-var godray_materials: Array[ShaderMaterial] = []
+var film_grade: ShaderMaterial
 var display: TextureRect
 var label: Label
 var physics_view: SubViewport
@@ -87,6 +105,10 @@ func _ready() -> void:
 	(alley_lamp.material_override as ShaderMaterial).set_shader_parameter("lamp_core", 0.22)
 	if embedded:
 		build_route_lights()
+		street_life = StreetLife.new()
+		street_life.name = "StreetLife"
+		world.add_child(street_life)
+		street_life.build(true)
 		for child in world.get_children():
 			if child is Node3D and child not in [camera,geometry,lantern_light,bounce_light]:
 				exterior_nodes.append(child)
@@ -132,12 +154,12 @@ func setup_renderer() -> void:
 	camera.far = 155.0
 	var lens := CameraAttributesPractical.new()
 	lens.dof_blur_near_enabled = true
-	lens.dof_blur_near_distance = 17.5
-	lens.dof_blur_near_transition = 6.5
+	lens.dof_blur_near_distance = DOF_NEAR_DIST
+	lens.dof_blur_near_transition = DOF_NEAR_TRANSITION
 	lens.dof_blur_far_enabled = true
-	lens.dof_blur_far_distance = 48.0
-	lens.dof_blur_far_transition = 28.0
-	lens.dof_blur_amount = 0.14
+	lens.dof_blur_far_distance = DOF_FAR_DIST
+	lens.dof_blur_far_transition = DOF_FAR_TRANSITION
+	lens.dof_blur_amount = DOF_AMOUNT
 	camera.attributes = lens
 	world.add_child(camera)
 
@@ -160,32 +182,48 @@ func build_scene() -> void:
 	geometry.name = "Ground"
 	world.add_child(geometry)
 	geometry.build(embedded)
+	if geometry.paving_material:
+		geometry.paving_material.set_shader_parameter("mirror_frame", mirror.get_texture())
 	for item in geometry.authored_surfaces:
 		material_slots[item] = item.material_override
 
 	environment = Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	environment.ambient_light_energy = 0.36
-	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	environment.tonemap_exposure = 1.00
-	environment.tonemap_white = 2.3
+	environment.ambient_light_energy = AMBIENT_EXTERIOR
+	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
+	environment.tonemap_exposure = TONEMAP_EXPOSURE
+	environment.tonemap_white = 2.8
+	environment.ssao_enabled = true
+	environment.ssao_radius = 0.45
+	environment.ssao_intensity = 1.35
+	environment.ssao_power = 1.6
+	environment.ssao_detail = 0.4
 	environment.volumetric_fog_density = 0.0
-	environment.volumetric_fog_length = 42.0
+	environment.volumetric_fog_length = 44.0
 	environment.volumetric_fog_sky_affect = 0.0
-	environment.volumetric_fog_ambient_inject = 0.24
-	environment.volumetric_fog_anisotropy = 0.56
-	environment.volumetric_fog_temporal_reprojection_enabled = false
-	environment.glow_bloom = 0.0
-	environment.glow_intensity = 0.24
-	environment.glow_hdr_threshold = 1.12
+	environment.volumetric_fog_ambient_inject = 0.14
+	environment.volumetric_fog_anisotropy = 0.72
+	environment.volumetric_fog_detail_spread = 1.4
+	environment.volumetric_fog_temporal_reprojection_enabled = true
+	environment.volumetric_fog_temporal_reprojection_amount = 0.85
+	environment.glow_bloom = 0.14
+	environment.glow_intensity = 0.46
+	environment.glow_hdr_threshold = 0.92
+	environment.glow_hdr_scale = 1.8
 	environment.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	environment.set_glow_level(0, 0.0)
+	environment.set_glow_level(1, 0.65)
+	environment.set_glow_level(2, 0.90)
+	environment.set_glow_level(3, 0.70)
+	environment.set_glow_level(4, 0.40)
+	environment.set_glow_level(5, 0.18)
 	var dome := ProceduralSkyMaterial.new()
-	dome.sky_top_color = Color("#3a4d62")
-	dome.sky_horizon_color = Color("#5d7582")
-	dome.ground_bottom_color = Color("#1b2226")
-	dome.ground_horizon_color = Color("#334750")
-	dome.sky_curve = 0.23
+	dome.sky_top_color = Color("#2c3f52")
+	dome.sky_horizon_color = Color("#4c6678")
+	dome.ground_bottom_color = Color("#182228")
+	dome.ground_horizon_color = Color("#2a3d47")
+	dome.sky_curve = 0.24
 	dome.ground_curve = 0.16
 	sky = Sky.new()
 	sky.sky_material = dome
@@ -194,12 +232,13 @@ func build_scene() -> void:
 	mirror_environment = environment.duplicate()
 	mirror_environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	mirror_environment.tonemap_exposure = 1.0
+	mirror_environment.ssao_enabled = false
 	mirror_camera.environment = mirror_environment
 
 	sun = DirectionalLight3D.new()
 	sun.name = "MoonKey"
-	sun.light_color = Color("#c1d6dd")
-	sun.light_energy = 0.54
+	sun.light_color = Color("#a8cce0")
+	sun.light_energy = MOON_ENERGY
 	sun.light_angular_distance = 1.25
 	sun.directional_shadow_max_distance = 32.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -211,25 +250,27 @@ func build_scene() -> void:
 	world.add_child(sun)
 
 	window_light = spot("WindowPractical", Vector3(6.59, 2.33, -1.43), Vector3(5.92, -0.05, 1.38),
-		Color("#ffd29a"), 2.05, 5.3, 40.0)
+		Color("#ffd092"), 2.75, 5.8, 42.0)
 	window_light.light_bake_mode = Light3D.BAKE_DYNAMIC
+	window_light.light_volumetric_fog_energy = 1.85
 	moon_opening = spot("CloudOpening", Vector3(-0.69, 7.2, -5.27), Vector3(1.16, -0.04, 1.29),
-		Color("#bed9e3"), 2.0, 12.0, 10.5)
+		Color("#b4d5e4"), 2.35, 13.5, 11.5)
 	moon_opening.light_bake_mode = Light3D.BAKE_DISABLED
-	moon_opening.light_size = 0.15
-	moon_opening.light_volumetric_fog_energy = 2.65
-	door_light = omni("ThresholdPractical", Vector3(3.66, 2.43, -1.18), Color("#ffc18c"), 1.24, 4.6, true)
+	moon_opening.light_size = 0.18
+	moon_opening.light_volumetric_fog_energy = 5.4
+	door_light = omni("ThresholdPractical", Vector3(3.66, 2.43, -1.18), Color("#ffbc7d"), 1.75, 5.2, true)
 	door_light.light_bake_mode = Light3D.BAKE_DYNAMIC
+	door_light.light_volumetric_fog_energy = 1.95
 	var market_light := spot("NeighborPractical", Vector3(-3.07, 2.32, -2.59), Vector3(-2.07, 0, -0.64),
-		Color("#e6b685"), 1.01, 3.85, 44.0)
-	market_light.light_volumetric_fog_energy = 0.17
+		Color("#ebb47a"), 1.55, 4.4, 46.0)
+	market_light.light_volumetric_fog_energy = 1.45
 	var alley_light := spot("AlleyPractical", Vector3(0.06, 1.73, -5.75), Vector3(0.51, 0, -4.33),
-		Color("#dac4a0"), 0.55, 3.05, 46.0)
-	alley_light.light_volumetric_fog_energy = 0.30
-	lantern_light = omni("PlayerLantern", Vector3(0.0, 1.0, 0.5), Color("#ffb25e"), 1.28, 3.6, true)
+		Color("#e2b884"), 0.95, 3.8, 48.0)
+	alley_light.light_volumetric_fog_energy = 1.65
+	lantern_light = omni("PlayerLantern", Vector3(0.0, 1.0, 0.5), Color("#ffae54"), 1.72, 4.1, true)
 	lantern_light.light_bake_mode = Light3D.BAKE_DISABLED
-	lantern_light.light_size = 0.13
-	lantern_light.light_volumetric_fog_energy = 1.45
+	lantern_light.light_size = 0.14
+	lantern_light.light_volumetric_fog_energy = 2.15
 	bounce_light = spot("LocalLanternBounce", Vector3(0, 0.71, 0), Vector3(0, 2, -2),
 		Color("#d7aa78"), 0.0, 1.6, 57.0)
 	bounce_light.light_bake_mode = Light3D.BAKE_DISABLED
@@ -270,29 +311,69 @@ func build_scene() -> void:
 	add_fog(Vector3(0.0, 0.72, 0.9), Vector3(22, 1.85, 4.6), Color("#738f96"), 0.082)
 	add_fog(Vector3(0.51, 2.65, -1.47), Vector3(6.2, 6.6, 6.4), Color("#7e98a8"), 0.095)
 	if embedded:
-		add_fog(Vector3(28, 1.4, -7.2), Vector3(48, 3.8, 7.5), Color("#5c7b8c"), 0.058)
-		add_fog(Vector3(28, 0.72, 0.9), Vector3(52, 1.85, 4.6), Color("#738f96"), 0.076)
-		add_fog(Vector3(29.25, 2.5, -1.3), Vector3(6.5, 5.6, 5.7), Color("#7e98a8"), 0.082)
-		for gx in [9.4, 29.0, 42.2]:
-			add_godrays("MoonGodRays", Vector3(gx, 3.4, -1.1), Vector2(10.5, 6.8), 0.22)
-	else:
-		add_godrays("MoonGodRays", Vector3(0.4, 3.4, -1.1), Vector2(10.5, 6.8), 0.22)
+		add_fog(Vector3(28, 1.4, -7.2), Vector3(48, 3.8, 7.5), Color("#5c7b8c"), 0.068)
+		add_fog(Vector3(28, 0.72, 0.9), Vector3(52, 1.85, 4.6), Color("#738f96"), 0.088)
+		add_fog(Vector3(11.4, 1.85, -5.2), Vector3(4.2, 4.4, 5.4), Color("#708b9a"), 0.125)
+		add_fog(Vector3(35.0, 1.85, -5.4), Vector3(4.4, 4.4, 5.6), Color("#708b9a"), 0.125)
+		add_fog(Vector3(12.2, 2.5, -1.3), Vector3(7.0, 6.0, 6.0), Color("#7e98a8"), 0.092)
+		add_fog(Vector3(29.25, 2.5, -1.3), Vector3(6.8, 5.8, 5.8), Color("#7e98a8"), 0.094)
 
 func build_route_lights() -> void:
+	# Primary shadowed practical street lamps along the main route.
 	for lamp in [
-		["Workshop",Vector3(16.9,2.5,-1.35),1.5],
-		["MiddleShops",Vector3(22.3,2.2,-1.7),1.05],
-		["Watergate",Vector3(28.0,2.7,-1.1),1.3],
-		["EastPassage",Vector3(43.0,2.2,-1.2),1.4],
+		["Workshop", Vector3(16.9, 2.5, -1.35), 2.25],
+		["MiddleShops", Vector3(22.3, 2.2, -1.7), 1.85],
+		["Watergate", Vector3(28.0, 2.7, -1.1), 2.15],
+		["EastTeahouse", Vector3(38.6, 2.45, -1.35), 2.15],
+		["EastPassage", Vector3(43.0, 2.2, -1.2), 2.10],
 	]:
-		painted_stage.lantern(lamp[0]+"Lantern",lamp[1],0.37)
-		var light := spot(lamp[0]+"Practical",lamp[1]+Vector3(0,0,0.15),
-			lamp[1]+Vector3(0.25,-2.5,2.3),Color("#ffd09a"),lamp[2],5.6,49)
-		light.light_volumetric_fog_energy = 0.35
-		add_bounce(lamp[0]+"Return",lamp[1]+Vector3(0.3,-2.25,1.1),
-			lamp[1]+Vector3(0,-1.0,-0.7),Color("#d7ae86"),0.28,2.5)
-	var gate_moon := spot("GateCloudOpening",Vector3(30,7,-5),Vector3(28.5,0,1),Color("#bdd8e1"),1.6,12,14)
-	gate_moon.light_volumetric_fog_energy = 1.6
+		painted_stage.lantern(lamp[0] + "Lantern", lamp[1], 0.37)
+		var light := spot(lamp[0] + "Practical", lamp[1] + Vector3(0, 0, 0.15),
+			lamp[1] + Vector3(0.25, -2.5, 2.3), Color("#ffca88"), lamp[2], 6.8, 56)
+		light.light_volumetric_fog_energy = 1.95
+		add_bounce(lamp[0] + "Return", lamp[1] + Vector3(0.3, -2.25, 1.1),
+			lamp[1] + Vector3(0, -1.0, -0.7), Color("#d7ae86"), 0.42, 3.0)
+
+	# Secondary unshadowed practical lights filling dark gaps, upper windows, and recessed foggy alleys.
+	for accent in [
+		["WillowPier", Vector3(9.8, 2.05, 2.55), Color("#ffc178"), 1.65, 6.4, 0.32, 1.75],
+		["WestAlleyDeep", Vector3(11.4, 2.15, -5.6), Color("#ffaa58"), 1.95, 7.2, 0.28, 2.60],
+		["WorkshopWest", Vector3(13.4, 2.45, -1.35), Color("#ffca8a"), 1.75, 5.8, 0.34, 1.55],
+		["MidUpperWindow", Vector3(20.6, 3.55, -1.65), Color("#ffd296"), 1.45, 5.6, 0.0, 1.35],
+		["GateWestShop", Vector3(25.8, 2.38, -1.45), Color("#ffc682"), 1.70, 5.8, 0.33, 1.50],
+		["EastAlleyDeep", Vector3(35.0, 2.15, -5.8), Color("#ffaa58"), 2.10, 7.6, 0.28, 2.75],
+		["EastShopMid", Vector3(33.2, 2.40, -1.35), Color("#ffc684"), 1.65, 6.0, 0.34, 1.55],
+		["FarEastShop", Vector3(48.2, 2.35, -1.55), Color("#ffc480"), 1.85, 6.6, 0.35, 1.65],
+	]:
+		if accent[5] > 0.0:
+			var lview := painted_stage.lantern(accent[0] + "Lantern", accent[1], accent[5])
+			(lview.material_override as ShaderMaterial).set_shader_parameter("lamp_core", 0.54)
+		var o := omni(accent[0] + "Practical", accent[1] + Vector3(0, 0, 0.22), accent[2], accent[3], accent[4], false)
+		o.light_bake_mode = Light3D.BAKE_DISABLED
+		o.light_volumetric_fog_energy = accent[6]
+
+	# Warm bow oil lamps on moored boats (creates rich broken-gold reflections across the river!).
+	for bx in [6.1, 20.7, 35.9]:
+		var bpos := Vector3(bx, 0.06, 4.92)
+		var blamp := painted_stage.lantern("BoatLamp", bpos, 0.22)
+		(blamp.material_override as ShaderMaterial).set_shader_parameter("lamp_core", 0.62)
+		var bo := omni("BoatLight", bpos + Vector3(0, 0.08, 0.12), Color("#ffae52"), 1.05, 4.2, false)
+		bo.light_bake_mode = Light3D.BAKE_DISABLED
+		bo.light_volumetric_fog_energy = 1.15
+
+	# Subtle cool river-reflected moonlight skimming upward onto eaves and dark facades.
+	for rx in [4.0, 21.0, 37.5]:
+		var river_fill := spot("RiverCoolBounce", Vector3(rx, 0.45, 5.4), Vector3(rx, 2.4, -2.0),
+			Color("#7eaec9"), 0.84, 15.0, 74.0)
+		river_fill.shadow_enabled = false
+		river_fill.light_specular = 0.15
+		river_fill.light_volumetric_fog_energy = 0.0
+		static_bounce.append(river_fill)
+
+	var mid_moon := spot("MidCloudOpening", Vector3(10.8, 7.2, -5.0), Vector3(12.4, 0, 1.2), Color("#b4d5e4"), 2.1, 13.5, 13.5)
+	mid_moon.light_volumetric_fog_energy = 5.0
+	var gate_moon := spot("GateCloudOpening", Vector3(30, 7, -5), Vector3(28.5, 0, 1), Color("#b4d5e4"), 2.15, 13.5, 14.5)
+	gate_moon.light_volumetric_fog_energy = 5.2
 
 func set_location(map: Node2D) -> void:
 	if map.get_instance_id() == location_instance_id:
@@ -311,7 +392,7 @@ func set_location(map: Node2D) -> void:
 		painted_stage.bind_landmarks(map,mapping_origin,UNITS)
 	route_end = (map.width-mapping_origin)/UNITS
 	camera_x = desired_camera_x(player.position.x)
-	environment.ambient_light_energy = 0.28 if indoor else 0.36
+	environment.ambient_light_energy = AMBIENT_INDOOR if indoor else AMBIENT_EXTERIOR
 	environment.background_mode = Environment.BG_COLOR if indoor else Environment.BG_SKY
 	environment.background_color = Color("#151c21")
 	environment.volumetric_fog_enabled = not indoor
@@ -363,15 +444,6 @@ func add_fog(at: Vector3, extent: Vector3, tint: Color, density: float) -> void:
 	volume.material = material
 	world.add_child(volume)
 	vapors.append(material)
-
-func add_godrays(title: String, at: Vector3, extent: Vector2, strength: float) -> void:
-	var mesh := QuadMesh.new()
-	mesh.size = extent
-	var mat := ShaderMaterial.new()
-	mat.shader = GODRAYS
-	mat.set_shader_parameter("ray_strength", strength)
-	mount_mesh(title, mesh, mat, at)
-	godray_materials.append(mat)
 
 func omni(title: String, at: Vector3, tint: Color, energy: float, reach: float, cast_shadows: bool) -> OmniLight3D:
 	var light := OmniLight3D.new()
@@ -435,7 +507,19 @@ func build_actor_view() -> void:
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	actor_material = ShaderMaterial.new()
+	actor_material.shader = ACTOR_NORMAL
+	sprite.material_override = actor_material
 	world.add_child(sprite)
+	var shadow_mesh := QuadMesh.new()
+	shadow_mesh.size = Vector2(0.86, 0.40)
+	contact_shadow = MeshInstance3D.new()
+	contact_shadow.name = "PlayerContactShadow"
+	contact_shadow.mesh = shadow_mesh
+	contact_shadow.material_override = PropsAtlas.contact_shadow_material()
+	contact_shadow.rotation_degrees.x = -90.0
+	contact_shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	world.add_child(contact_shadow)
 	lantern_view = painted_stage.lantern("CarriedLanternView", Vector3.ZERO, 0.43)
 
 func collision(at: Vector2, extent: Vector2) -> void:
@@ -454,6 +538,9 @@ func setup_display() -> void:
 	display.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	display.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	display.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	film_grade = ShaderMaterial.new()
+	film_grade.shader = FILM_GRADE
+	display.material = film_grade
 	var layer := CanvasLayer.new()
 	layer.layer = 1
 	add_child(layer)
@@ -480,12 +567,17 @@ func set_mode(value: int) -> void:
 	painted_stage.set_gray(mode < 2)
 	for fill in static_bounce:
 		fill.visible = mode >= 1
-	environment.ambient_light_energy = 0.36 if mode >= 1 else 0.115
-	environment.volumetric_fog_enabled = mode == 3
+	environment.ambient_light_energy = (AMBIENT_INDOOR if indoor else AMBIENT_EXTERIOR) if mode >= 1 else 0.08
+	environment.ssao_enabled = mode >= 2
+	environment.volumetric_fog_enabled = mode == 3 and not indoor
 	environment.glow_enabled = mode == 3
 	mirror_environment.ambient_light_energy = environment.ambient_light_energy
 	mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS if mode == 3 else SubViewport.UPDATE_DISABLED
 	water.set_shader_parameter("sky_sheen", float(mode == 3))
+	if geometry.paving_material:
+		geometry.paving_material.set_shader_parameter("puddle_reflect", float(mode == 3))
+	if film_grade:
+		film_grade.set_shader_parameter("grade_strength", float(mode == 3))
 	label.text = [
 		"01  主光与结构投影",
 		"02  天空填光与局部反弹",
@@ -518,23 +610,34 @@ func sync_views() -> void:
 	var p: Vector2 = player.get_render_position()
 	var art: AnimatedSprite2D = player.artwork
 	if art.sprite_frames and art.sprite_frames.has_animation(art.animation):
-		sprite.texture = art.sprite_frames.get_frame_texture(art.animation, art.frame)
+		var frame_tex := art.sprite_frames.get_frame_texture(art.animation, art.frame)
+		sprite.texture = frame_tex
 		sprite.pixel_size = absf(art.scale.y) / UNITS
 		sprite.flip_h = art.flip_h
 		sprite.offset = Vector2(art.offset.x, -art.offset.y - sprite.texture.get_height())
 		sprite.scale.x = absf(art.scale.x / art.scale.y)
+		if actor_material:
+			if frame_tex != _last_actor_tex:
+				_last_actor_tex = frame_tex
+				actor_material.set_shader_parameter("actor_tex", frame_tex)
+			actor_material.set_shader_parameter("flip_x", float(art.flip_h))
+			actor_material.set_shader_parameter("gray", float(mode < 2))
 	sprite.position = map_point(p)
+	if contact_shadow:
+		contact_shadow.position = Vector3(sprite.position.x, 0.012, sprite.position.z + 0.04)
+	if street_life:
+		street_life.update_life(visual_time, not indoor and mode == 3)
 	var lamp := map_point(p + Vector2(player.carried_lantern.position))
 	lantern_view.visible = player.carried_lantern.visible
 	lantern_light.visible = lantern_view.visible
-	lantern_light.light_energy = 1.28 + 0.032 * sin(visual_time * 5.2)
-	moon_opening.light_energy = 2.15 + 0.22 * sin(visual_time * 0.29)
+	lantern_light.light_energy = 1.72 + 0.045 * sin(visual_time * 5.2)
+	moon_opening.light_energy = 2.35 + 0.24 * sin(visual_time * 0.29)
 	lantern_view.position = lamp + Vector3(0, 0, 0.05)
 	lantern_light.position = lamp + Vector3(0, 0, 0.40)
 	# This short, shadowed fill approximates light returning from the nearest lit path.
 	var threshold := 1.0 - smoothstep(0.35, 1.35, absf(lamp.x - 4.55))
 	bounce_light.position = Vector3(lamp.x, 0.18, -0.22)
-	bounce_light.light_energy = 0.12 * threshold if lantern_view.visible and mode >= 1 else 0.0
+	bounce_light.light_energy = 0.16 * threshold if lantern_view.visible and mode >= 1 else 0.0
 	bounce_light.look_at(bounce_light.position + Vector3(0.12, 0.68, -0.50))
 	camera.position.x = camera_x
 	mirror_camera.position = Vector3(camera_x, 2.0 * WATER_HEIGHT - camera.position.y, camera.position.z)
@@ -544,10 +647,8 @@ func sync_views() -> void:
 	painted_stage.set_visual_time(visual_time)
 	water.set_shader_parameter("visual_time", visual_time)
 	water.set_shader_parameter("memory_echo", gaze_weight if not indoor else 0.0)
-	var ray_weather := lerpf(0.35, 1.0, fog_weight) * (1.0 + gaze_weight * 0.25) * float(mode == 3)
-	for ray_mat in godray_materials:
-		ray_mat.set_shader_parameter("visual_time", visual_time)
-		ray_mat.set_shader_parameter("weather_factor", ray_weather)
+	if film_grade:
+		film_grade.set_shader_parameter("visual_time", visual_time)
 	for material in vapors:
 		material.set_shader_parameter("amount", float(material.get_meta("base_density")) * fog_weight)
 		material.set_shader_parameter("visual_time", visual_time)

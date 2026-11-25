@@ -201,8 +201,11 @@ def bake_prop(rgba: np.ndarray, mode: str = "dome") -> Image.Image:
 def main() -> None:
 	jobs = [
 		("art/environment/riverbank_rebuild/street/connected_shops_186.png", "facade", {"roof_ratio": 0.22, "eave_px": 4.0}),
+		("art/environment/riverbank_rebuild/street/canal_shops_codixel_style.png", "facade", {"roof_ratio": 0.25, "eave_px": 4.0}),
 		("art/environment/riverbank_rebuild/opening/workshop.png", "facade", {"roof_ratio": 0.28, "eave_px": 4.0}),
 		("art/environment/riverbank_rebuild/opening/watergate.png", "facade", {"roof_ratio": 0.30, "eave_px": 4.0}),
+		("art/environment/riverbank_rebuild/opening/watergate_facade.png", "facade", {"roof_ratio": 0.30, "eave_px": 4.0}),
+		("art/environment/riverbank_rebuild/opening/watergate_leaf.png", "box", {}),
 		("art/environment/riverbank_rebuild/opening/passage.png", "facade", {"roof_ratio": 0.24, "eave_px": 3.5}),
 		("art/environment/riverbank_rebuild/opening/jars.png", "dome", {}),
 		("art/environment/riverbank_rebuild/opening/crocks.png", "dome", {}),

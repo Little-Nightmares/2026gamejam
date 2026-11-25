@@ -60,6 +60,7 @@
 不要：3D建模或渲染、2.5D沙盘、等距俯视、斜向透视街道、微缩模型、照片质感、PBR材质、镜头景深模糊、平滑矢量插画、简单剪纸色块、过度简陋的8-bit大方块、随机像素噪点、整张画面套像素化滤镜、写实插画缩小后伪装像素画。
 ```
 
+<<<<<<< Updated upstream
 核对重点为建筑正立面、人物侧身、水平行走线和可独立拆开的平面图层。出现斜向街道或同时突出建筑正面与侧面的画法时，先修正画风母版。
 
 ## 1. 使用方式
@@ -116,6 +117,18 @@
 - 目标规格为16∶9，最终预览 2560×1440；构图参考。
 - 参考输入为无需参考图，先生成构图候选。
 
+=======
+### B. 古代水门石拱与闸板（目标立面 `~82×68 px / 6.7m`）
+```text
+Create one straight-on, orthographic, eye-level elevation of an old Jiangnan canal watergate, about 6.7 m wide and 5.6 m high. A round-topped blue-grey ashlar arch has a true transparent opening all the way down to the shared ground baseline. Cool lime-plaster side walls, muted tobacco-brown timber, dark slate tile roof and restrained moss at the stone bases. Broad shapes and low grain for Codixel reduction. High-resolution painted source art in soft neutral lighting. No gate leaf, filler inside the arch, sill across the opening, ground, water, scenery, text, or baked glow. Genuine transparent RGBA.
+
+Separately, create one strictly rectangular timber lift gate, straight-on and orthographic. Seven broad upright planks, two dark horizontal crossbars with restrained iron rivets, desaturated weathered brown wood and cool gray at the base. Flat top and bottom with clean square corners. High-resolution non-pixel source art with neutral lighting. No arch, wall, frame, platform, text, or cast shadow. Genuine transparent RGBA.
+```
+
+布景中的闸板与石拱用相同像素密度和底边。尺寸、合成锚点和重建入口见 [美术资产制作清单](美术资产制作清单.md#已出图资产)。
+
+### C. 工匠屋正式室内立面（替换 `workshop_interior.gd` 复用素材，目标 `~90×68 px / 7.4m`）
+>>>>>>> Stashed changes
 ```text
 视觉参考效果：以我上传的《王国：两位君主》官方实机截图为视觉风格参考，学习纯二维横向卷轴的镜头、小比例人物与大环境的关系、精细像素色簇、自然材质纹理、远近景空气感、局部暖光和断续水面倒影。画面内容采用《永昌刻痕》的原创水门街区、居民和灯景。
 

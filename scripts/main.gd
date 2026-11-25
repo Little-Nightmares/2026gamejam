@@ -5,6 +5,7 @@ var ancient_street: Node
 @onready var world = $WorldViewport/WorldController
 @onready var story = $StoryController
 @onready var ui = $UI
+@onready var audio = $AudioController
 
 func _ready() -> void:
 	$AtmospherePost/WorldPresent.texture = $WorldViewport.get_texture()
@@ -31,7 +32,10 @@ func _ready() -> void:
 	ancient_street.external_player = world.player
 	add_child(ancient_street)
 	world.travelled.connect(update_ancient_renderer)
+	world.travelled.connect(update_audio_state)
+	world.player.footstep.connect(audio.play_footstep)
 	update_ancient_renderer()
+	update_audio_state(true)
 
 func fit_world_view() -> void:
 	$WorldViewport.fit(Vector2($WorldViewport.size_2d_override) * get_viewport().get_stretch_transform().get_scale())
@@ -49,6 +53,9 @@ func configure_inputs() -> void:
 
 func _process(delta: float) -> void:
 	update_ancient_renderer()
+	audio.set_dialogue_ducking(ui.busy)
+	if world.current_map != null:
+		audio.update_riverbank_presence(world.player.position.x, world.current_map.width)
 	world.player.controllable = not ui.busy
 	ui.update_stamina(world.player.stamina / world.player.MAX_STAMINA, world.player.sprint_exhausted, delta)
 	var target: Node2D = world.nearest_interaction()
@@ -64,6 +71,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not ui.busy:
 			open_lighting_study()
 		return
+	if event is InputEventKey and event.pressed:
+		match event.physical_keycode:
+			KEY_1, KEY_KP_1:
+				switch_bgm(0)
+				get_viewport().set_input_as_handled()
+				return
+			KEY_2, KEY_KP_2:
+				switch_bgm(1)
+				get_viewport().set_input_as_handled()
+				return
+			KEY_3, KEY_KP_3:
+				switch_bgm(2)
+				get_viewport().set_input_as_handled()
+				return
 	if event.is_action_pressed("pause"):
 		if ui.busy:
 			ui.close_panel()
@@ -75,6 +96,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("toggle_lantern") and world.player.lantern_available:
 		var enabled: bool = world.player.toggle_lantern()
+		audio.play_lantern(enabled)
 		ui.notify("随身灯已开启" if enabled else "随身灯已关闭")
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_fog") and world.current_map != null:
@@ -95,6 +117,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if target != null:
 			interact(target)
 		get_viewport().set_input_as_handled()
+
+func switch_bgm(index: int) -> void:
+	var label: String = audio.select_bgm(index)
+	if not label.is_empty():
+		ui.notify("当前配乐：" + label)
+
+func update_audio_state(immediate: bool = false) -> void:
+	if world.current_map == null:
+		return
+	var map_id: String = world.current_map.map_id
+	var era: String = str(world.registry.get(map_id, {}).get("era", "ancient"))
+	audio.apply_map_state(map_id, era, immediate)
 
 func open_lighting_study() -> void:
 	if is_instance_valid(lighting_study):
@@ -137,10 +171,12 @@ func interact(target: Node2D) -> void:
 	if not target.target_map.is_empty():
 		var error: String = world.travel(target.target_map, target.target_spawn)
 		if error.is_empty():
+			audio.play_door_transition()
 			save_checkpoint(false)
 		else:
 			ui.notify(error)
 		return
+	audio.play_ui_interact()
 	var result: Dictionary = story.resolve(target.action_id)
 	if result.has("activity"):
 		ui.practice()

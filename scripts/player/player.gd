@@ -10,6 +10,8 @@ const MOTION_CLIPS := [&"idle", &"start", &"walk", &"brake", &"turn",
 
 enum Motion { IDLE, START, WALK, BRAKE, TURN, SPRINT_START, SPRINT, SPRINT_STOP, SPRINT_BRAKE }
 
+signal footstep(kind: StringName)
+
 @export var character_visual: CharacterVisualProfile
 @export_range(20.0, 360.0, 1.0) var speed := 160.0
 @export_range(100.0, 2400.0, 10.0) var acceleration := 700.0
@@ -243,8 +245,14 @@ func update_ground_feedback(previous_motion: Motion, prev_phase: float) -> void:
 	contact_shadow.scale.x = turn_width() * lerpf(1.0, 1.18, sprint_blend)
 	var entered_brake := (motion == Motion.BRAKE or motion == Motion.SPRINT_BRAKE) and previous_motion != motion and brake_entry_speed > 65.0
 	var contacts := character_visual.foot_contacts if character_visual != null else PROXY_VISUAL.foot_contacts
+	var step_crossed := (prev_phase < contacts.y and walk_phase >= contacts.y) or walk_phase < prev_phase
+	var moving_step := (motion == Motion.WALK or motion == Motion.SPRINT) and step_crossed
 	var walking := motion == Motion.SPRINT or (riverbank_visuals and motion == Motion.WALK)
-	var step := walking and ((prev_phase < contacts.y and walk_phase >= contacts.y) or walk_phase < prev_phase)
+	var step := walking and step_crossed
+	if entered_brake:
+		footstep.emit(&"brake")
+	elif moving_step:
+		footstep.emit(&"sprint" if motion == Motion.SPRINT else &"walk")
 	if entered_brake or step:
 		step_dust.direction = Vector2(-facing, -0.45)
 		step_dust.amount = 6 if motion == Motion.SPRINT_BRAKE else (2 if motion == Motion.WALK else 4)

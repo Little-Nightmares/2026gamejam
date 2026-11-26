@@ -1,0 +1,70 @@
+{
+  "id": "chr_c04_zhouzhou",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "inspect_console",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "cut_power",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "talk_at_rail",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "pass_terminal",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "inspect_console",
+      "cut_power",
+      "talk_at_rail",
+      "pass_terminal"
+    ]
+  }
+}

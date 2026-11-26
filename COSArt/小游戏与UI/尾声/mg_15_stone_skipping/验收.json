@@ -1,0 +1,103 @@
+{
+  "id": "mg_15_stone_skipping",
+  "components": [
+    {
+      "id": "flat_skipping_stone",
+      "size": [
+        25,
+        14
+      ],
+      "files": {
+        "贴图/flat_skipping_stone.png": "3e87246b26e6511b03e6c212a042d43a4ae156995827a4b5ae599c62d0ebb3d9"
+      }
+    },
+    {
+      "id": "charge_angle_arc",
+      "size": [
+        81,
+        40
+      ],
+      "files": {
+        "贴图/charge_angle_arc.png": "6a046b7a1d07d1bfe8776c655b60f293a7d6fa68d26aaf23ddc418b2d44cef0c"
+      }
+    },
+    {
+      "id": "ripple_00",
+      "size": [
+        94,
+        31
+      ],
+      "files": {
+        "贴图/ripple_00.png": "69e48662d565b368785ac642537377521216421367a9da473f50658cbc95df3b"
+      }
+    },
+    {
+      "id": "ripple_01",
+      "size": [
+        94,
+        31
+      ],
+      "files": {
+        "贴图/ripple_01.png": "946fe46c5e0bedbbaf0faaa94617077c5a76d6f76b908444c11010d398946558"
+      }
+    },
+    {
+      "id": "ripple_02",
+      "size": [
+        94,
+        31
+      ],
+      "files": {
+        "贴图/ripple_02.png": "c6bb0ae84569f10223c20495187b305e52b5df03b6688f96df32ed4cc5c8d818"
+      }
+    },
+    {
+      "id": "ripple_03",
+      "size": [
+        94,
+        31
+      ],
+      "files": {
+        "贴图/ripple_03.png": "4e88f682d8b3114a1e269e036511a48ccd119ffe0439a106d7fb8fa9f9824963"
+      }
+    },
+    {
+      "id": "ripple_04",
+      "size": [
+        94,
+        31
+      ],
+      "files": {
+        "贴图/ripple_04.png": "df7cbb83f83d57f65e05eb31ae316a2771a32184cce8099ee31dbf951213ed0f"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/charge_angle_arc.png",
+    "母版/flat_skipping_stone.png",
+    "母版/ripple_00.png",
+    "母版/ripple_01.png",
+    "母版/ripple_02.png",
+    "母版/ripple_03.png",
+    "母版/ripple_04.png",
+    "贴图/charge_angle_arc.png",
+    "贴图/flat_skipping_stone.png",
+    "贴图/ripple_00.png",
+    "贴图/ripple_01.png",
+    "贴图/ripple_02.png",
+    "贴图/ripple_03.png",
+    "贴图/ripple_04.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "扁石、蓄力角度弧和五帧金色水波，保留不同环径和半透明衰减。"
+  ]
+}

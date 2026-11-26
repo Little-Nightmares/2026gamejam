@@ -1,0 +1,66 @@
+{
+  "id": "chr_a03_anan",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 52,
+  "designFrame": [
+    80,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        337,
+        724
+      ]
+    },
+    {
+      "id": "apply_paste",
+      "crop": [
+        337,
+        0,
+        443,
+        724
+      ],
+      "bodyFraction": 0.44
+    },
+    {
+      "id": "turn_with_fish_lantern",
+      "crop": [
+        780,
+        0,
+        521,
+        724
+      ],
+      "bodyFraction": 0.42
+    },
+    {
+      "id": "run_after_light",
+      "crop": [
+        1301,
+        0,
+        514,
+        724
+      ],
+      "airbornePixels": 3,
+      "bodyFraction": 0.5
+    },
+    {
+      "id": "sniffle",
+      "crop": [
+        1815,
+        0,
+        357,
+        724
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "chr_player_traveler",
+  "components": [
+    {
+      "id": "traveler_idle",
+      "size": [
+        800,
+        576
+      ],
+      "files": {
+        "贴图/traveler_idle.png": "710a5639a1caf9f90c37ffa158915260c2be4a686fb4d3563b8717535439ab40"
+      }
+    },
+    {
+      "id": "traveler_start",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_start.png": "01f89f11b06cf7bdd9fd41ba7a1e6726f92f0091d558170b29c4b264496a9080"
+      }
+    },
+    {
+      "id": "traveler_walk",
+      "size": [
+        800,
+        768
+      ],
+      "files": {
+        "贴图/traveler_walk.png": "8cd860bbca40a073df6c2c9b85ea9224547405b4defce1dfe41e5a599f6ca5ff"
+      }
+    },
+    {
+      "id": "traveler_brake",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_brake.png": "5039cccabff6eb56834234fd641cab024c7c341df19028e1dabae6280cb97e35"
+      }
+    },
+    {
+      "id": "traveler_turn",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_turn.png": "0f27a54d622b03bd1342276baa4b2b36cfb7bf375581e263ba96136608de887c"
+      }
+    },
+    {
+      "id": "traveler_sprint_start",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_sprint_start.png": "7d66ed83ca692f988500b904324d5f9b19e41fabba3d1662dd2b25f0f1f0b859"
+      }
+    },
+    {
+      "id": "traveler_sprint",
+      "size": [
+        800,
+        960
+      ],
+      "files": {
+        "贴图/traveler_sprint.png": "aada98a652b31c863fdaf6a2962563614450091edbaa8a303b739f555c19d5c5"
+      }
+    },
+    {
+      "id": "traveler_sprint_stop",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_sprint_stop.png": "67b8fe3c1ad4d1580b21405410fc44864f094ffa2fcb75c2e7be81b64e483e65"
+      }
+    },
+    {
+      "id": "traveler_sprint_brake",
+      "size": [
+        800,
+        384
+      ],
+      "files": {
+        "贴图/traveler_sprint_brake.png": "3dbb2c64c196706f31833e8c7d551eb016bd5cdc14efaa8dd4d9f33b7a85210a"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "rig.json",
+    "母版/rig_atlas.png",
+    "母版/可编辑部件/bag.png",
+    "母版/可编辑部件/coat.png",
+    "母版/可编辑部件/head_front.png",
+    "母版/可编辑部件/head_side.png",
+    "母版/可编辑部件/scarf_collar.png",
+    "母版/可编辑部件/scarf_tail.png",
+    "母版/来源.md",
+    "母版/生成提示词.txt",
+    "母版/逐帧画布/traveler_brake.png",
+    "母版/逐帧画布/traveler_idle.png",
+    "母版/逐帧画布/traveler_sprint.png",
+    "母版/逐帧画布/traveler_sprint_brake.png",
+    "母版/逐帧画布/traveler_sprint_start.png",
+    "母版/逐帧画布/traveler_sprint_stop.png",
+    "母版/逐帧画布/traveler_start.png",
+    "母版/逐帧画布/traveler_turn.png",
+    "母版/逐帧画布/traveler_walk.png",
+    "贴图/traveler_brake.png",
+    "贴图/traveler_idle.png",
+    "贴图/traveler_sprint.png",
+    "贴图/traveler_sprint_brake.png",
+    "贴图/traveler_sprint_start.png",
+    "贴图/traveler_sprint_stop.png",
+    "贴图/traveler_start.png",
+    "贴图/traveler_turn.png",
+    "贴图/traveler_walk.png",
+    "预览/Codixel旅人动作.png"
+  ],
+  "validation": {
+    "pixel_preview": "检查九组姿态对照和河岸实机动作及光影录像",
+    "atlas_geometry": "九组 102 张游戏帧和 116 张母版的尺寸、硬边透明、脚底和逐帧提灯挂点通过",
+    "godot": "4.7.2 导入九张图集，已在同版主线测试副本加载、播放，并核对 2160×1080 和 2880×1440 实帧",
+    "input": "短按、长按、走停、走跑互转、疾跑刹停、疾跑反向、贴边以及松键回到待机通过",
+    "lighting": "灯下、背光及水面倒影测试完成。场景复用逐帧角色材质和动态提灯",
+    "exit": "渲染器退出时提示粒子着色器清理；对上述验收项无影响",
+    "scene": "在测试副本完成验收。正式玩家预设待接入"
+  },
+  "notes": [
+    "动作表逐行合计 116 张，保留在 4 倍画布。保留走路 20 帧和疾跑 24 帧，压缩待机和短过渡后以 102 帧发布。",
+    "预览目录本地留存两段 1080p 实机录像及一张 1440p 截图。"
+  ]
+}

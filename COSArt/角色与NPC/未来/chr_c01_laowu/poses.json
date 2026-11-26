@@ -1,0 +1,45 @@
+{
+  "id": "chr_c01_laowu",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "inspect_kitchen_screen",
+  "standingHeight": 67,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "inspect_kitchen_screen",
+      "crop": [
+        0,
+        0,
+        702,
+        724
+      ]
+    },
+    {
+      "id": "cook_flatbread",
+      "crop": [
+        702,
+        0,
+        712,
+        724
+      ],
+      "bodyFraction": 0.37
+    },
+    {
+      "id": "greet_with_tray",
+      "crop": [
+        1414,
+        0,
+        758,
+        724
+      ]
+    }
+  ]
+}

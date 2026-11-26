@@ -1,0 +1,75 @@
+{
+  "id": "chr_b03_acheng",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "c7cbc3428b50b9161b96c6e43be36a8106ab91fda98c5b89fd6d62693b11345d",
+        "贴图/idle_normal.png": "79e5c1f0ac7e05a341961f229eff3c751a4751150b5661c5ac7396ecf99b656f"
+      }
+    },
+    {
+      "id": "check_rope",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/check_rope.png": "15beea12f032384b798c1e9be00c8c600689a1d14e8328e8de136a18dc325080",
+        "贴图/check_rope_normal.png": "dcee2cda827be53e3cc7845ea6f963fa971c13e80acc33aa96843c8712176aaf"
+      }
+    },
+    {
+      "id": "record_load_tally",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/record_load_tally.png": "13e149022755ebc98493d7d64a7e25c64b5694c6841c2d579c419d9aabffea23",
+        "贴图/record_load_tally_normal.png": "f16bf50bbc557b47a2d71d07beac87235ead8c5b257f645fd298ecc46695ee17"
+      }
+    },
+    {
+      "id": "hold_helm",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/hold_helm.png": "f8055047add382ae6124ca442fcef2f1d53626c60a5d81d6bf9afe6672d65819",
+        "贴图/hold_helm_normal.png": "e9415f084f55504f9ce1ce7e59adad566b7532eafb3d65c8313618285d6a59b8"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/check_rope.png",
+    "贴图/check_rope_normal.png",
+    "贴图/hold_helm.png",
+    "贴图/hold_helm_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/record_load_tally.png",
+    "贴图/record_load_tally_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

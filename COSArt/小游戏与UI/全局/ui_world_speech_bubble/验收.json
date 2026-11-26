@@ -1,0 +1,44 @@
+{
+  "id": "ui_world_speech_bubble",
+  "components": [
+    {
+      "id": "speech_panel",
+      "size": [
+        72,
+        30
+      ],
+      "files": {
+        "贴图/speech_panel.png": "6b9a9510482b61dc653ad6d4cad4c5f5392895ee6f209d2dd2af61c14f0fb3a1"
+      }
+    },
+    {
+      "id": "speech_tail",
+      "size": [
+        13,
+        8
+      ],
+      "files": {
+        "贴图/speech_tail.png": "cc27642f7c4d626cb1ca40447518c675401ece1c36e7ba7643eb487ac01c03dd"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/speech_panel.png",
+    "母版/speech_tail.png",
+    "贴图/speech_panel.png",
+    "贴图/speech_tail.png",
+    "预览/Codixel像素.png",
+    "预览/界面排版示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "已核对九宫格、运行时中文排版和各交互视觉态",
+    "godot": "4.7.2 独立工程导入和尺寸检查通过",
+    "scene": "实际对话、楼层选择与尾声流程接入待联调"
+  },
+  "notes": [
+    "贴图与文本分离，指定边距、各态切换部件和游戏排版锚点。"
+  ]
+}

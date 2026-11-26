@@ -1,0 +1,75 @@
+{
+  "id": "chr_a06_axiu",
+  "components": [
+    {
+      "id": "flip_flatbread",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/flip_flatbread.png": "cc085861ee3b477b3902ecb6e8d91e9916d1e7fa09a3deb22c26f133ebbbfb4c",
+        "贴图/flip_flatbread_normal.png": "2e03309f7dc34836326d3bf604383fa6f454fc8f16fb4949b4eb3b58e5cd2cb4"
+      }
+    },
+    {
+      "id": "offer_basket",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/offer_basket.png": "388c2a16dbe5d39d4acbf7305bdb5829cc94696c3c724313e9b4e1785e59b1e4",
+        "贴图/offer_basket_normal.png": "1cf95aef0924df6b93c23c4adaa30df9316ee3ae4cc1e60d01f235ac82b592a9"
+      }
+    },
+    {
+      "id": "support_elder",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/support_elder.png": "8813435e7db2dac0e5eab709805b4dc31d307050a16a8cd019d85b89b6f3841a",
+        "贴图/support_elder_normal.png": "a0a1770b187896b58aab43eea2211346cf3903cd08df6f4390ff0dcae92c5032"
+      }
+    },
+    {
+      "id": "cook_at_brick_stove",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/cook_at_brick_stove.png": "51be497909f697cde696fd75192c7f7d0647674d558cdc8e43ea72f212ee000d",
+        "贴图/cook_at_brick_stove_normal.png": "86e6d843b125b823df300c32764552947a7eeacb937b932e91a20c26f94470a9"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/cook_at_brick_stove.png",
+    "贴图/cook_at_brick_stove_normal.png",
+    "贴图/flip_flatbread.png",
+    "贴图/flip_flatbread_normal.png",
+    "贴图/offer_basket.png",
+    "贴图/offer_basket_normal.png",
+    "贴图/support_elder.png",
+    "贴图/support_elder_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

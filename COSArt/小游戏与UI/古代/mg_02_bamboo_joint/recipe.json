@@ -1,0 +1,81 @@
+{
+  "id": "mg_02_bamboo_joint",
+  "components": [
+    {
+      "id": "workbench",
+      "source": "母版/workbench.png",
+      "canvas": [
+        133,
+        62
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "bamboo_strip_left",
+      "source": "母版/bamboo_strip_left.png",
+      "canvas": [
+        89,
+        39
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "bamboo_strip_right",
+      "source": "母版/bamboo_strip_right.png",
+      "canvas": [
+        89,
+        39
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "cord_turn_1",
+      "source": "母版/cord_turn_1.png",
+      "canvas": [
+        42,
+        24
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "cord_turn_2",
+      "source": "母版/cord_turn_2.png",
+      "canvas": [
+        42,
+        24
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "cord_turn_3",
+      "source": "母版/cord_turn_3.png",
+      "canvas": [
+        42,
+        24
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "leftPin": [
+      6,
+      31
+    ],
+    "rightPin": [
+      82,
+      31
+    ],
+    "jointAnchor": [
+      22,
+      12
+    ],
+    "windings": [
+      "cord_turn_1",
+      "cord_turn_2",
+      "cord_turn_3"
+    ],
+    "wrapCount": 3
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

@@ -1,0 +1,60 @@
+{
+  "id": "env_01_ancient_watchtower",
+  "components": [
+    {
+      "id": "watch_room",
+      "size": [
+        89,
+        57
+      ],
+      "files": {
+        "贴图/watch_room.png": "9fe119258a2406d988e0fbebf3995991f1d467cd9da623d2d4dff4387c57e1f3",
+        "贴图/watch_room_normal.png": "12d68f2b58a9dc53293adcaa87b78e41d91782c3a5a84ae443c384af339b08ca"
+      }
+    },
+    {
+      "id": "raised_terrace",
+      "size": [
+        185,
+        17
+      ],
+      "files": {
+        "贴图/raised_terrace.png": "3f7af915139f0f871303026fefdf82f2bcaf0b0e2fc079618a2ef05a143e3bea",
+        "贴图/raised_terrace_normal.png": "afcab2c733ff75505e2b9086b3829674087d2a1de3efeeb9252faabd089330b9"
+      }
+    },
+    {
+      "id": "ramp_approach",
+      "size": [
+        185,
+        21
+      ],
+      "files": {
+        "贴图/ramp_approach.png": "8a94e73a58ada1741ce372fd3a2134395a473b9a08945e9f2b22e8a1680f90a2",
+        "贴图/ramp_approach_normal.png": "6bd9707b9c1354c25a1ac316a7b2908800bf028a0a55ec278be17be29dde35e9"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/raised_terrace.png",
+    "贴图/raised_terrace_normal.png",
+    "贴图/ramp_approach.png",
+    "贴图/ramp_approach_normal.png",
+    "贴图/watch_room.png",
+    "贴图/watch_room_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "值房、青石高台和左低右高的连续缓坡独立出图。1.35 米高差对应白盒 Y364 至 Y310，保留门洞透明。"
+  ]
+}

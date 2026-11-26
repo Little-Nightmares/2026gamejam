@@ -1,0 +1,48 @@
+{
+  "id": "prop_02_paper_boat_prop",
+  "components": [
+    {
+      "id": "boat_blank",
+      "size": [
+        50,
+        29
+      ],
+      "files": {
+        "贴图/boat_blank.png": "ef4711a10eb15113ee2364845ebc9a8f6f593f65a0acf1fb530579360945822b",
+        "贴图/boat_blank_normal.png": "074effa9e8545f5dedc7e554dd918f817ddd752103e815c4ad33a846bbece3f3"
+      }
+    },
+    {
+      "id": "boat_lettered",
+      "size": [
+        50,
+        29
+      ],
+      "files": {
+        "贴图/boat_lettered.png": "41e890c3b0a96943f6921380d07679684f378d9907335c86d902a5e8d637ad84",
+        "贴图/boat_lettered_normal.png": "daafbb0abda5b493f7335897474e835adc7054beddb8c57d3d9fec7702808674"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/boat_blank_source.png",
+    "母版/boat_lettered.png",
+    "母版/生成提示词.txt",
+    "贴图/boat_blank.png",
+    "贴图/boat_blank_normal.png",
+    "贴图/boat_lettered.png",
+    "贴图/boat_lettered_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成等倍率目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待运行时文字、装配、跨时代复用和状态联调"
+  },
+  "notes": [
+    "两时代共用手写歪来字的纸船，包含无字制作底图。有字贴图的边界与底图完全一致。"
+  ]
+}

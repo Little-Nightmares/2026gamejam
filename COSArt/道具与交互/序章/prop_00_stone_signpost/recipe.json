@@ -1,0 +1,32 @@
+{
+  "id": "prop_00_stone_signpost",
+  "components": [
+    {
+      "id": "stele_world",
+      "source": "母版/stele.png",
+      "width": 11,
+      "colors": 16,
+      "normal": "box"
+    },
+    {
+      "id": "stele_inspect",
+      "source": "母版/stele.png",
+      "width": 36,
+      "colors": 20,
+      "normal": "box"
+    }
+  ],
+  "lettering": [
+    {
+      "id": "stele_inspect",
+      "text": "永昌水门",
+      "anchor": [
+        18,
+        16
+      ],
+      "size": 10,
+      "step": 12
+    }
+  ],
+  "previewScale": 5
+}

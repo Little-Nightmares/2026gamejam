@@ -1,0 +1,88 @@
+{
+  "id": "env_03_future_waterfront_1f",
+  "components": [
+    {
+      "id": "non_slip_river_walk",
+      "size": [
+        174,
+        8
+      ],
+      "files": {
+        "贴图/non_slip_river_walk.png": "2e0b13b9223b4eb2e458567446caf8eefbea37b7260800141675c830de7c0462",
+        "贴图/non_slip_river_walk_normal.png": "3c1537064ca1ce91d9e6af98ed2056102f7e08bf9bd1341928211953b7dd64a4"
+      }
+    },
+    {
+      "id": "windbreak_stone_wall",
+      "size": [
+        185,
+        16
+      ],
+      "files": {
+        "贴图/windbreak_stone_wall.png": "40a0534573dd63dd93fa9b93f2b097b83eeb5401d03242d76729b4ba60a34fbe",
+        "贴图/windbreak_stone_wall_normal.png": "9d69e27626de2aff13785ce6af97c811bef32a017c0a27a6e9c477554ae92c91"
+      }
+    },
+    {
+      "id": "trial_pool_rim",
+      "size": [
+        162,
+        10
+      ],
+      "files": {
+        "贴图/trial_pool_rim.png": "244168be0cf48d762e8f59a768c5725e7440790f0fefff405f1db630e16ca31b",
+        "贴图/trial_pool_rim_normal.png": "a76358c7b5938fe75d47db8688c60c047fbbecf6cfde958ed86c940d8a789044"
+      }
+    },
+    {
+      "id": "historic_watergate_ruin",
+      "size": [
+        81,
+        69
+      ],
+      "files": {
+        "贴图/historic_watergate_ruin.png": "568ae9da0720b8e99cc6af435ffefae38b7e200a4d63623b8cc95fc4657b2d98",
+        "贴图/historic_watergate_ruin_normal.png": "9de14936cd3c978021dcd67e20b6b649e06fd48e2073674011e3113bc17de02a"
+      }
+    },
+    {
+      "id": "historic_waterline_mark",
+      "size": [
+        18,
+        8
+      ],
+      "files": {
+        "贴图/historic_waterline_mark.png": "59ab3fe8e0ed0911450fd8e1ad45d1991d4000ab183aa5dc3eabf156022c2fcf",
+        "贴图/historic_waterline_mark_normal.png": "4defdd89e696363c6a6ca3597b2eb7829fa3cd716a9c3686e4e12f6d62a3db58"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/eroded_native.png",
+    "母版/layout.png",
+    "母版/ruin_native.png",
+    "母版/生成提示词.txt",
+    "贴图/historic_watergate_ruin.png",
+    "贴图/historic_watergate_ruin_normal.png",
+    "贴图/historic_waterline_mark.png",
+    "贴图/historic_waterline_mark_normal.png",
+    "贴图/non_slip_river_walk.png",
+    "贴图/non_slip_river_walk_normal.png",
+    "贴图/trial_pool_rim.png",
+    "贴图/trial_pool_rim_normal.png",
+    "贴图/windbreak_stone_wall.png",
+    "贴图/windbreak_stone_wall_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "防滑步道、背风石墙、透明的试航池口、同源水门遗址与风化水线分件。"
+  ]
+}

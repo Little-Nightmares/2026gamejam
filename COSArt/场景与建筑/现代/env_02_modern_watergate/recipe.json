@@ -1,0 +1,13 @@
+{
+  "id": "env_02_modern_watergate",
+  "previewColumns": 2,
+  "components": [
+    {"id":"ruin","source":"母版/ruin_native.png","nativePixelMaster":true,"normal":"box"},
+    {"id":"safety_rail","source":"母版/safety_rail_native.png","nativePixelMaster":true,"normal":"box"},
+    {"id":"heritage_plaque","source":"母版/heritage_plaque_native.png","nativePixelMaster":true,"normal":"box"},
+    {"id":"eroded_mark","source":"母版/eroded_native.png","nativePixelMaster":true,"normal":"box"}
+  ],
+  "anchorsPx":{"ruin":[0,0],"safety_rail":[7,56],"heritage_plaque":[64,53],"eroded_mark":[6,45]},
+  "plaque":{"text":"永昌堡古水门遗址","layer":"Godot 文保牌说明","carrier":"heritage_plaque"},
+  "sourceAsset":"env_01_ancient_watergate"
+}

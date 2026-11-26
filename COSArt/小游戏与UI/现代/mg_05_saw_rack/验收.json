@@ -1,0 +1,128 @@
+{
+  "id": "mg_05_saw_rack",
+  "components": [
+    {
+      "id": "hand_saw",
+      "size": [
+        89,
+        32
+      ],
+      "files": {
+        "贴图/hand_saw.png": "cb82ea998f2b57179a63237708b7e6775ae0a2a3afa3bc53a7c3415511a64dc8"
+      }
+    },
+    {
+      "id": "rack_uncut",
+      "size": [
+        76,
+        80
+      ],
+      "files": {
+        "贴图/rack_uncut.png": "f492db8c1b7a5ccb2eb63db710e5580edf6e616f570c8c848ab5050248b5df5e"
+      }
+    },
+    {
+      "id": "rack_cut",
+      "size": [
+        76,
+        80
+      ],
+      "files": {
+        "贴图/rack_cut.png": "ed17587408fddcf7b18164108db0666537f7650fcc3e9de55edff81bfa34ff22"
+      }
+    },
+    {
+      "id": "cut_face",
+      "size": [
+        52,
+        30
+      ],
+      "files": {
+        "贴图/cut_face.png": "e64650a2a08a5183e43dfe3ab74155514073da971d54dbea5faab616cc6b90ff"
+      }
+    },
+    {
+      "id": "sawdust_00",
+      "size": [
+        42,
+        34
+      ],
+      "files": {
+        "贴图/sawdust_00.png": "dd80f3acff33aebfdbc624ee3c738fb5fcb5e6330f90e821a392fdecdd76ecba"
+      }
+    },
+    {
+      "id": "sawdust_01",
+      "size": [
+        42,
+        34
+      ],
+      "files": {
+        "贴图/sawdust_01.png": "0f69b0d096b6188b66df622248601dda0af85db0fbac0e0072854264f73b5d5d"
+      }
+    },
+    {
+      "id": "sawdust_02",
+      "size": [
+        42,
+        34
+      ],
+      "files": {
+        "贴图/sawdust_02.png": "799f31edebb8ff5f1ad479cc6015f421c1ae8fe2e781e050d42d95722621f86f"
+      }
+    },
+    {
+      "id": "sawdust_03",
+      "size": [
+        42,
+        34
+      ],
+      "files": {
+        "贴图/sawdust_03.png": "fd541ced3f4ae6fdd77bf4ab9990374277026b920dfd6f41f352597d4c3edf0b"
+      }
+    },
+    {
+      "id": "sawdust_04",
+      "size": [
+        42,
+        34
+      ],
+      "files": {
+        "贴图/sawdust_04.png": "c8d104358299d9c9158212771378363e89177136fb65ce38cc39704c2f227df4"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/cut_face.png",
+    "母版/hand_saw_source.png",
+    "母版/rack_cut.png",
+    "母版/rack_uncut.png",
+    "母版/sawdust_00.png",
+    "母版/sawdust_01.png",
+    "母版/sawdust_02.png",
+    "母版/sawdust_03.png",
+    "母版/sawdust_04.png",
+    "母版/生成提示词.txt",
+    "贴图/cut_face.png",
+    "贴图/hand_saw.png",
+    "贴图/rack_cut.png",
+    "贴图/rack_uncut.png",
+    "贴图/sawdust_00.png",
+    "贴图/sawdust_01.png",
+    "贴图/sawdust_02.png",
+    "贴图/sawdust_03.png",
+    "贴图/sawdust_04.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "手锯、竹架宽与窄两态、切口特写和五帧木屑。"
+  ]
+}

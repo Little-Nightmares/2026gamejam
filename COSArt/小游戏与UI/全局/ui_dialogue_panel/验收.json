@@ -1,0 +1,68 @@
+{
+  "id": "ui_dialogue_panel",
+  "components": [
+    {
+      "id": "dialogue_panel",
+      "size": [
+        216,
+        63
+      ],
+      "files": {
+        "贴图/dialogue_panel.png": "b68a577be15437952faa5d44df9bf4bced37e02821ea8797a55d030ed080a7f5"
+      }
+    },
+    {
+      "id": "speaker_nameplate",
+      "size": [
+        68,
+        21
+      ],
+      "files": {
+        "贴图/speaker_nameplate.png": "9c0c8d1742a98fbf581da52e7010026f7387e8952f47b573b96b7bbad02bf829"
+      }
+    },
+    {
+      "id": "option_highlight",
+      "size": [
+        138,
+        18
+      ],
+      "files": {
+        "贴图/option_highlight.png": "c0361f2d69a3574dcbc02b31d8be162dd1d98bb62bf8718bdef2e3084f9623b0"
+      }
+    },
+    {
+      "id": "next_page",
+      "size": [
+        11,
+        8
+      ],
+      "files": {
+        "贴图/next_page.png": "a98b25a7dd2a12ea202da3ea891a3991255a49641807c7792ecba13ed2287092"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/dialogue_panel.png",
+    "母版/next_page.png",
+    "母版/option_highlight.png",
+    "母版/speaker_nameplate.png",
+    "贴图/dialogue_panel.png",
+    "贴图/next_page.png",
+    "贴图/option_highlight.png",
+    "贴图/speaker_nameplate.png",
+    "预览/Codixel像素.png",
+    "预览/界面排版示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "已核对九宫格、运行时中文排版和各交互视觉态",
+    "godot": "4.7.2 独立工程导入和尺寸检查通过",
+    "scene": "实际对话、楼层选择与尾声流程接入待联调"
+  },
+  "notes": [
+    "贴图与文本分离，指定边距、各态切换部件和游戏排版锚点。"
+  ]
+}

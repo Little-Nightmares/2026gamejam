@@ -1,0 +1,182 @@
+{
+  "id": "prop_03_smart_meal_wall",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "patchwork_table",
+      "source": "母版/patchwork_table_source.png",
+      "width": 139,
+      "colors": 28,
+      "canvas": [
+        144,
+        47
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "locker_frame",
+      "canvas": [
+        111,
+        87
+      ],
+      "normal": "box",
+      "nativePixelMaster": true,
+      "source": "母版/locker_frame.png"
+    },
+    {
+      "id": "locker_glass",
+      "canvas": [
+        111,
+        87
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/locker_glass.png"
+    },
+    {
+      "id": "locker_ready",
+      "canvas": [
+        16,
+        15
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/locker_ready.png"
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "2F",
+    "positionX": 260,
+    "collectionSeconds": 30,
+    "glassAlpha": [
+      46,
+      86
+    ],
+    "slots": [
+      {
+        "index": 1,
+        "rect": [
+          10,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 2,
+        "rect": [
+          34,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 3,
+        "rect": [
+          58,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 4,
+        "rect": [
+          83,
+          17,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 5,
+        "rect": [
+          10,
+          38,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 6,
+        "rect": [
+          34,
+          38,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 7,
+        "rect": [
+          58,
+          38,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 8,
+        "rect": [
+          83,
+          38,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 9,
+        "rect": [
+          10,
+          59,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 10,
+        "rect": [
+          34,
+          59,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 11,
+        "rect": [
+          58,
+          59,
+          16,
+          15
+        ]
+      },
+      {
+        "index": 12,
+        "rect": [
+          83,
+          59,
+          16,
+          15
+        ]
+      }
+    ],
+    "layerOrder": [
+      "locker_frame",
+      "meal_items",
+      "locker_glass",
+      "locker_ready"
+    ],
+    "alphaRanges": {
+      "locker_glass": [
+        46,
+        86
+      ]
+    }
+  }
+}

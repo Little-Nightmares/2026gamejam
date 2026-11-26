@@ -1,0 +1,95 @@
+{
+  "id": "prop_03_breaker_boxes",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "breaker_on",
+      "source": "母版/breaker_on_source.png",
+      "width": 36,
+      "colors": 21,
+      "canvas": [
+        48,
+        44
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "breaker_off",
+      "source": "母版/breaker_off_source.png",
+      "width": 36,
+      "colors": 21,
+      "canvas": [
+        48,
+        44
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "breaker_spark_00",
+      "canvas": [
+        48,
+        44
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/breaker_spark_00.png"
+    },
+    {
+      "id": "breaker_spark_01",
+      "canvas": [
+        48,
+        44
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/breaker_spark_01.png"
+    },
+    {
+      "id": "breaker_spark_02",
+      "canvas": [
+        48,
+        44
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/breaker_spark_02.png"
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "1F",
+    "positionX": 1840,
+    "groups": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "faultGroups": [
+      4,
+      5
+    ],
+    "sparkRate": 12,
+    "states": {
+      "normal": [
+        "breaker_on"
+      ],
+      "fault": [
+        "breaker_on",
+        "breaker_spark_00",
+        "breaker_spark_01",
+        "breaker_spark_02"
+      ],
+      "off": [
+        "breaker_off"
+      ]
+    }
+  }
+}

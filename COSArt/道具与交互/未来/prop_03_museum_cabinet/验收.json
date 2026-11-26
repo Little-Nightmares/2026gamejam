@@ -1,0 +1,89 @@
+{
+  "id": "prop_03_museum_cabinet",
+  "components": [
+    {
+      "id": "relic_plaque",
+      "size": [
+        112,
+        39
+      ],
+      "files": {
+        "贴图/relic_plaque.png": "689f44f2d3a902a0741e34db8d66ffc1b95fa4f705d7c9c0311b69021dd3f554",
+        "贴图/relic_plaque_normal.png": "a973cfdbdefec417767ea57b16263a11dc0948cf5510570fe0456657ba4c692e"
+      }
+    },
+    {
+      "id": "cabinet_frame",
+      "size": [
+        66,
+        98
+      ],
+      "files": {
+        "贴图/cabinet_frame.png": "9213211f599875f3032ec2967fba3ea3abb13ab9e91542889763a5628c8009b6",
+        "贴图/cabinet_frame_normal.png": "05da4699ade2180b59c9919c2fb558c662d6ec684878c07f3ff7d1256c2053fc"
+      }
+    },
+    {
+      "id": "cabinet_glass",
+      "size": [
+        66,
+        98
+      ],
+      "files": {
+        "贴图/cabinet_glass.png": "9301b3c18afa0a1125d83ea956e00e5a25129db5ac94096bae4f917fb0571991"
+      }
+    },
+    {
+      "id": "restored_fish_lantern",
+      "size": [
+        42,
+        25
+      ],
+      "files": {
+        "贴图/restored_fish_lantern.png": "03875c29891a50044c69a2b72eb516dd38d70c86de166621f3f7307b27e42584",
+        "贴图/restored_fish_lantern_normal.png": "13699e9e5d4c3a0ebc32ea1383e544f0047258f73ec9c4e982c7d9cc3aab89aa"
+      }
+    },
+    {
+      "id": "relic_plaque_emission",
+      "size": [
+        112,
+        39
+      ],
+      "files": {
+        "贴图/relic_plaque_emission.png": "8587ba240436a8a12a0d26e517bcf2ae77774cb3b901473c08bfbb8117f9376e"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/cabinet_frame.png",
+    "母版/cabinet_glass.png",
+    "母版/cabinet_pre_glass.png",
+    "母版/cabinet_source_source.png",
+    "母版/relic_plaque_emission.png",
+    "母版/relic_plaque_source.png",
+    "母版/restored_fish_lantern.png",
+    "母版/生成提示词.txt",
+    "贴图/cabinet_frame.png",
+    "贴图/cabinet_frame_normal.png",
+    "贴图/cabinet_glass.png",
+    "贴图/relic_plaque.png",
+    "贴图/relic_plaque_emission.png",
+    "贴图/relic_plaque_normal.png",
+    "贴图/restored_fish_lantern.png",
+    "贴图/restored_fish_lantern_normal.png",
+    "预览/Codixel像素.png",
+    "预览/展柜与发光铭牌装配.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "玻璃与展柜框无 Alpha 重叠。鱼灯复原件复用古代点亮贴图，发光铭牌保留运行时字样位置。"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "chr_b04_xiaolu",
+  "components": [
+    {
+      "id": "raise_camera",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "pack_camera",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "record_river_audio",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "raise_camera",
+      "pack_camera",
+      "record_river_audio"
+    ]
+  }
+}

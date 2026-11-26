@@ -1,0 +1,14 @@
+{
+  "id": "env_01_ancient_shops",
+  "previewColumns": 2,
+  "components": [
+    {"id": "frontage", "source": "母版/frontage_native.png", "nativePixelMaster": true, "normal": "facade", "normalOptions": {"roof_ratio": 0.22, "eave_px": 4}},
+    {"id": "alley_side", "source": "母版/alley_side_native.png", "nativePixelMaster": true, "normal": "facade"},
+    {"id": "alley_back_wall", "source": "母版/alley_back_wall_native.png", "nativePixelMaster": true, "normal": "box"},
+    {"id": "alley_rope", "source": "母版/alley_rope_native.png", "nativePixelMaster": true},
+    {"id": "quay_stone", "source": "母版/quay_stone_source.png", "width": 39, "colors": 20, "normal": "box"},
+    {"id": "shop_banner_0", "source": "母版/shop_banner_0_native.png", "nativePixelMaster": true, "normal": "box"},
+    {"id": "shop_banner_1", "source": "母版/shop_banner_1_native.png", "nativePixelMaster": true, "normal": "box"},
+    {"id": "shop_banner_2", "source": "母版/shop_banner_2_native.png", "nativePixelMaster": true, "normal": "box"}
+  ]
+}

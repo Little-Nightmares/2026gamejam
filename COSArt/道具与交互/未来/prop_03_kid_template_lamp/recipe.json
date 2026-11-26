@@ -1,0 +1,51 @@
+{
+  "id": "prop_03_kid_template_lamp",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "lamp_template",
+      "source": "母版/lamp_template_source.png",
+      "width": 39,
+      "colors": 24,
+      "canvas": [
+        45,
+        73
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "lamp_template_emission",
+      "canvas": [
+        45,
+        73
+      ],
+      "emitsOver": "lamp_template",
+      "nativePixelMaster": true,
+      "source": "母版/lamp_template_emission.png"
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "1F",
+    "positionX": 1840,
+    "origin": [
+      22,
+      73
+    ],
+    "stickerRect": [
+      9,
+      26,
+      27,
+      35
+    ],
+    "stickerDrawAfter": [
+      "lamp_template",
+      "lamp_template_emission"
+    ]
+  }
+}

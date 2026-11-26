@@ -1,0 +1,55 @@
+{
+  "id": "chr_a05_laozhou",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 65,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        427,
+        724
+      ]
+    },
+    {
+      "id": "pat_gunwale",
+      "crop": [
+        427,
+        0,
+        525,
+        724
+      ],
+      "bodyFraction": 0.37
+    },
+    {
+      "id": "brace_on_pole",
+      "crop": [
+        952,
+        0,
+        545,
+        724
+      ]
+    },
+    {
+      "id": "seated_punting",
+      "crop": [
+        1497,
+        0,
+        675,
+        724
+      ],
+      "bodyFraction": 0.34
+    }
+  ]
+}

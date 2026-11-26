@@ -1,0 +1,56 @@
+{
+  "id": "mg_06_sound_wave",
+  "components": [
+    {
+      "id": "wave_track",
+      "source": "母版/wave_track.png",
+      "canvas": [
+        112,
+        18
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "meter_green",
+      "source": "母版/meter_green.png",
+      "canvas": [
+        3,
+        10
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "meter_clipping",
+      "source": "母版/meter_clipping.png",
+      "canvas": [
+        3,
+        10
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "windguard_microphone",
+      "source": "母版/windguard_microphone.png",
+      "canvas": [
+        35,
+        35
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "sampleCount": 26,
+    "cellStride": 4,
+    "origin": [
+      4,
+      4
+    ],
+    "layout": "bottom",
+    "liveInputs": [
+      "amplitude",
+      "clipping"
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

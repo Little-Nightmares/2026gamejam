@@ -1,0 +1,34 @@
+{
+  "id": "env_02_modern_street_1f",
+  "components": [
+    {
+      "id": "old_ferry_market_street",
+      "size": [
+        186,
+        69
+      ],
+      "files": {
+        "贴图/old_ferry_market_street.png": "c459b754026e49a5851e49395a33bea26d252d45f17f06efb08782be4b0a080d",
+        "贴图/old_ferry_market_street_normal.png": "131afd0b9d01de497290a42b8fe71d52cb16bca86bdf0ae5d87b7f78e7159d81"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/old_ferry_market_street.png",
+    "贴图/old_ferry_market_street_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "186×69 游戏画布，保留原始立面比例。分别呈现旧船票窗、红砖市场和社区小屋。"
+  ]
+}

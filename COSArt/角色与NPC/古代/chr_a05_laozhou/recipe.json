@@ -1,0 +1,59 @@
+{
+  "id": "chr_a05_laozhou",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "pat_gunwale",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "brace_on_pole",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "seated_punting",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "pat_gunwale",
+      "brace_on_pole",
+      "seated_punting"
+    ]
+  }
+}

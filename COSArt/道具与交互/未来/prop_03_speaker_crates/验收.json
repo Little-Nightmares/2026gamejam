@@ -1,0 +1,76 @@
+{
+  "id": "prop_03_speaker_crates",
+  "components": [
+    {
+      "id": "speaker_front",
+      "size": [
+        43,
+        47
+      ],
+      "files": {
+        "贴图/speaker_front.png": "0f433560e54019547a260df6d85d63d782f92e7f3e5d0967f9d529fbe2d3681e",
+        "贴图/speaker_front_normal.png": "56a0dd2c554400b6df4993c300ffd74e49994d8e0d70311f9c3169608401d2bd"
+      }
+    },
+    {
+      "id": "speaker_side",
+      "size": [
+        43,
+        47
+      ],
+      "files": {
+        "贴图/speaker_side.png": "9cf5afc4e3493d4b189cfb627d9040f8697d82634861071524eca7490142b435",
+        "贴图/speaker_side_normal.png": "6d8c6969c2739aa23f27320bfcd4c612aa4e69a35559e1e6659d28b25e0918e9"
+      }
+    },
+    {
+      "id": "material_crates",
+      "size": [
+        47,
+        49
+      ],
+      "files": {
+        "贴图/material_crates.png": "96df9a461e558b51605bc2013eb97185c8b1bd1bce04bd26aee76707d2e74466",
+        "贴图/material_crates_normal.png": "56151bc529ddf27e41b43a77b9c087a25abcf85da5d80157623ddb0be4bb5e37"
+      }
+    },
+    {
+      "id": "bench",
+      "size": [
+        102,
+        60
+      ],
+      "files": {
+        "贴图/bench.png": "1aeee0e26063cab3de575ee1b1ed7b9b0edaa01935d9750dc16b874b69de8623",
+        "贴图/bench_normal.png": "bf3991acd0c429c8f87a61574c1bd10cb2c34b89cdfc7d9a832993456ec7a925"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/bench_source.png",
+    "母版/material_crates_source.png",
+    "母版/speaker_front_source.png",
+    "母版/speaker_side_source.png",
+    "母版/生成提示词.txt",
+    "贴图/bench.png",
+    "贴图/bench_normal.png",
+    "贴图/material_crates.png",
+    "贴图/material_crates_normal.png",
+    "贴图/speaker_front.png",
+    "贴图/speaker_front_normal.png",
+    "贴图/speaker_side.png",
+    "贴图/speaker_side_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "正侧视音箱共享旋转落脚原点，便于运行时朝向切换。物料箱和长椅可独立摆放。"
+  ]
+}

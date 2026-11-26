@@ -1,0 +1,75 @@
+{
+  "id": "prop_03_smart_meal_wall",
+  "components": [
+    {
+      "id": "patchwork_table",
+      "size": [
+        144,
+        47
+      ],
+      "files": {
+        "贴图/patchwork_table.png": "8ee70af7f9fe73bcd187db3eaf5ec582d4e1b446637351586a7634dfba3521c7",
+        "贴图/patchwork_table_normal.png": "7b0d766886e31a965e25c0ec84a07b66defa2393061b4a78b4b057c6eac31957"
+      }
+    },
+    {
+      "id": "locker_frame",
+      "size": [
+        111,
+        87
+      ],
+      "files": {
+        "贴图/locker_frame.png": "6fce120155af1199ac7a244934dafe25513c413fd5e2c7a4fface9f0611a28b9",
+        "贴图/locker_frame_normal.png": "bb5c64c83b8b0e4f5767f8c85dcef9fd9476951e02f9bb2085694a81f7065371"
+      }
+    },
+    {
+      "id": "locker_glass",
+      "size": [
+        111,
+        87
+      ],
+      "files": {
+        "贴图/locker_glass.png": "1b41c45eb9e9a29bec57ddae2db2ca9f367909db11fe62d8facd59b18bf97e32"
+      }
+    },
+    {
+      "id": "locker_ready",
+      "size": [
+        16,
+        15
+      ],
+      "files": {
+        "贴图/locker_ready.png": "44da2e691b5b82ef58164b3d55865ac39241078158c3d7ceedeb7180b1641795"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/locker_frame.png",
+    "母版/locker_glass.png",
+    "母版/locker_pre_glass.png",
+    "母版/locker_ready.png",
+    "母版/locker_source_source.png",
+    "母版/patchwork_table_source.png",
+    "母版/生成提示词.txt",
+    "贴图/locker_frame.png",
+    "贴图/locker_frame_normal.png",
+    "贴图/locker_glass.png",
+    "贴图/locker_ready.png",
+    "贴图/patchwork_table.png",
+    "贴图/patchwork_table_normal.png",
+    "预览/Codixel像素.png",
+    "预览/格口与待取餐状态.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "12 格分别确定可用区域，取餐完成的边框可叠加。30 秒为运行时计时，玻璃为独立半透明层。"
+  ]
+}

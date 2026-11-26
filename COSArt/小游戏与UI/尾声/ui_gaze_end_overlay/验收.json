@@ -1,0 +1,56 @@
+{
+  "id": "ui_gaze_end_overlay",
+  "components": [
+    {
+      "id": "gaze_prompt",
+      "size": [
+        88,
+        24
+      ],
+      "files": {
+        "贴图/gaze_prompt.png": "9a58682eb63a90b2b0c2b0e6fc2d6b61a0c9d31e851cd2d8bd5e17283bca6b10"
+      }
+    },
+    {
+      "id": "ending_button",
+      "size": [
+        115,
+        24
+      ],
+      "files": {
+        "贴图/ending_button.png": "8899a626661189155a6e4b397fccd76d60efdcd0c94bb2c71830a47a20d4c394"
+      }
+    },
+    {
+      "id": "ending_button_focused",
+      "size": [
+        115,
+        24
+      ],
+      "files": {
+        "贴图/ending_button_focused.png": "c55b072a6c388d9e3448941e6d0ef7c811ffe3a64a414e24a731610c0e3a9fbd"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/ending_button.png",
+    "母版/ending_button_focused.png",
+    "母版/gaze_prompt.png",
+    "贴图/ending_button.png",
+    "贴图/ending_button_focused.png",
+    "贴图/gaze_prompt.png",
+    "预览/Codixel像素.png",
+    "预览/界面排版示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "已核对九宫格、运行时中文排版和各交互视觉态",
+    "godot": "4.7.2 独立工程导入和尺寸检查通过",
+    "scene": "实际对话、楼层选择与尾声流程接入待联调"
+  },
+  "notes": [
+    "贴图与文本分离，指定边距、各态切换部件和游戏排版锚点。"
+  ]
+}

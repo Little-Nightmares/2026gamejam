@@ -1,0 +1,37 @@
+{
+  "id": "mg_12_shuttlecock",
+  "components": [
+    {
+      "id": "shuttlecock",
+      "source": "母版/shuttlecock.png",
+      "canvas": [
+        28,
+        36
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "combo_line",
+      "source": "母版/combo_line.png",
+      "canvas": [
+        72,
+        17
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "contactPoint": [
+      15,
+      33
+    ],
+    "comboText": "连击 ×{count}",
+    "comboColor": [
+      227,
+      208,
+      155
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

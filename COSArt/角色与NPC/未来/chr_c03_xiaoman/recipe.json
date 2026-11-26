@@ -1,0 +1,48 @@
+{
+  "id": "chr_c03_xiaoman",
+  "components": [
+    {
+      "id": "wrap_waterproof_tape",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "retrieve_wet_boat",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "revise_drawing",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "wrap_waterproof_tape",
+      "retrieve_wet_boat",
+      "revise_drawing"
+    ]
+  }
+}

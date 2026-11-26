@@ -1,0 +1,32 @@
+{
+  "id": "env_02_ferry_deck_fg",
+  "components": [
+    {
+      "id": "deck_foreground",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        26,
+        2170,
+        654
+      ],
+      "width": 238,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 170,
+      "alphaCoverage": 0.21,
+      "smoothPasses": 0,
+      "canvas": [
+        238,
+        69
+      ]
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "mapSpan": 780,
+    "map": "ferry_deck",
+    "deckY": 364,
+    "resolutionConversion": "238 native pixels span 780 design units"
+  }
+}

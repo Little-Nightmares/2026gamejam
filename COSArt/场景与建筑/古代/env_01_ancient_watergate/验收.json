@@ -1,0 +1,63 @@
+{
+  "id": "env_01_ancient_watergate",
+  "components": [
+    {
+      "id": "stone_facade",
+      "size": [
+        81,
+        69
+      ],
+      "files": {
+        "贴图/stone_facade.png": "2651b2dba0d51ca454ca4237121c6375096ea10ac7a190cacfedbac28d024f5e",
+        "贴图/stone_facade_normal.png": "c19e40a78e1f6879d6dea670814528b86745a657517572ec5b93bf11d6e9012c"
+      }
+    },
+    {
+      "id": "timber_leaf",
+      "size": [
+        37,
+        46
+      ],
+      "files": {
+        "贴图/timber_leaf.png": "ca0af30948a632a12ddf6a2740895c3148387b32a00c6e807830337a8bbd141d",
+        "贴图/timber_leaf_normal.png": "c634ff0621ebe8b2c27342709ab52b279d1033e678f19f1cbded46451fdf8310"
+      }
+    },
+    {
+      "id": "outer_fence",
+      "size": [
+        48,
+        12
+      ],
+      "files": {
+        "贴图/outer_fence.png": "be1ea32955529f6d898f951a99a100d5ae94109798bc662be4ac507e508ed2d7",
+        "贴图/outer_fence_normal.png": "cc8d4cad4f905b526addad6b5ceb817c52b539a534ebaf54121476bd04830e38"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/outer_fence_source.png",
+    "母版/stone_facade_native.png",
+    "母版/stone_facade_source.png",
+    "母版/timber_leaf_native.png",
+    "母版/timber_leaf_source.png",
+    "母版/生成提示词.txt",
+    "贴图/outer_fence.png",
+    "贴图/outer_fence_normal.png",
+    "贴图/stone_facade.png",
+    "贴图/stone_facade_normal.png",
+    "贴图/timber_leaf.png",
+    "贴图/timber_leaf_normal.png",
+    "预览/Codixel像素.png",
+    "预览/开关闸.png",
+    "预览/石拱风格.png"
+  ],
+  "validation": {
+    "godot": "4.7.2 独立工程导入并读取 6 张贴图",
+    "pixel_preview": "逐行检查关闸遮住整个开口，确认外栅镂空画面和接地位置",
+    "scene": "已确认的石拱试装曾通过整图检查，外栅与 V3.3 落闸联动待场景验收"
+  }
+}

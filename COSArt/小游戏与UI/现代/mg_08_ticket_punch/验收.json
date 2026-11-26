@@ -1,0 +1,93 @@
+{
+  "id": "mg_08_ticket_punch",
+  "components": [
+    {
+      "id": "ticket_ferry",
+      "size": [
+        80,
+        46
+      ],
+      "files": {
+        "贴图/ticket_ferry.png": "426917e319b503504c59285593b1dc97991d670ea9d4dabec83b19fb25483cd1"
+      }
+    },
+    {
+      "id": "ticket_monthly",
+      "size": [
+        56,
+        77
+      ],
+      "files": {
+        "贴图/ticket_monthly.png": "bc3948bc004ac7f0834fb9c5b7aa62e16a73f946c6770d62b941459dbc7c7f34"
+      }
+    },
+    {
+      "id": "card_bus",
+      "size": [
+        72,
+        44
+      ],
+      "files": {
+        "贴图/card_bus.png": "85b8575c561e28d36dabaf88842e5b307df961ffa1d8feb4a89fb485092c360f"
+      }
+    },
+    {
+      "id": "ticket_punch",
+      "size": [
+        70,
+        47
+      ],
+      "files": {
+        "贴图/ticket_punch.png": "4dc76aee6c49f8f08c3c11b0d06d5f046c34048b54c23257bf4eb77fbbbe34d2"
+      }
+    },
+    {
+      "id": "ticket_ferry_punched",
+      "size": [
+        80,
+        46
+      ],
+      "files": {
+        "贴图/ticket_ferry_punched.png": "66ac4a03323fb00b3804961d849420d2246a1f3e7e10231f59c96b0d842f7bcc"
+      }
+    },
+    {
+      "id": "ticket_monthly_punched",
+      "size": [
+        56,
+        77
+      ],
+      "files": {
+        "贴图/ticket_monthly_punched.png": "84576b7011f95c6c0e19e90d5d3c34721eb70ca3859553e9cf6dadc341e09977"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/card_bus_source.png",
+    "母版/ticket_ferry_punched.png",
+    "母版/ticket_ferry_source.png",
+    "母版/ticket_monthly_punched.png",
+    "母版/ticket_monthly_source.png",
+    "母版/ticket_punch_source.png",
+    "母版/生成提示词.txt",
+    "贴图/card_bus.png",
+    "贴图/ticket_ferry.png",
+    "贴图/ticket_ferry_punched.png",
+    "贴图/ticket_monthly.png",
+    "贴图/ticket_monthly_punched.png",
+    "贴图/ticket_punch.png",
+    "预览/Codixel像素.png",
+    "预览/票面与打孔示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "旧渡船票、旧月票、公交卡、金属票钳和两种打孔贴图，运行时字样位置已核对。"
+  ]
+}

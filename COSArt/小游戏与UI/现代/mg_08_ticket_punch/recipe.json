@@ -1,0 +1,129 @@
+{
+  "id": "mg_08_ticket_punch",
+  "components": [
+    {
+      "id": "ticket_ferry",
+      "source": "母版/ticket_ferry_source.png",
+      "width": 76,
+      "colors": 22,
+      "canvas": [
+        80,
+        46
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "ticket_monthly",
+      "source": "母版/ticket_monthly_source.png",
+      "width": 50,
+      "colors": 24,
+      "canvas": [
+        56,
+        77
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "card_bus",
+      "source": "母版/card_bus_source.png",
+      "width": 67,
+      "colors": 20,
+      "canvas": [
+        72,
+        44
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "ticket_punch",
+      "source": "母版/ticket_punch_source.png",
+      "width": 66,
+      "colors": 24,
+      "canvas": [
+        70,
+        47
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "ticket_ferry_punched",
+      "source": "母版/ticket_ferry_punched.png",
+      "canvas": [
+        80,
+        46
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ticket_monthly_punched",
+      "source": "母版/ticket_monthly_punched.png",
+      "canvas": [
+        56,
+        77
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "ticketTypes": [
+      "ticket_ferry",
+      "ticket_monthly",
+      "card_bus"
+    ],
+    "validTickets": [
+      "ticket_ferry",
+      "ticket_monthly"
+    ],
+    "labels": {
+      "ticket_ferry": {
+        "text": "渡船票",
+        "rect": [
+          9,
+          10,
+          60,
+          18
+        ]
+      },
+      "ticket_monthly": {
+        "text": "旧月票",
+        "rect": [
+          8,
+          21,
+          40,
+          18
+        ]
+      },
+      "card_bus": {
+        "text": "公交卡",
+        "rect": [
+          11,
+          10,
+          48,
+          18
+        ]
+      }
+    },
+    "punchPoint": [
+      66,
+      30
+    ],
+    "punchedState": [
+      "ticket_ferry_punched",
+      "ticket_monthly_punched"
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

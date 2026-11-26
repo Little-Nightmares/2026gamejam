@@ -1,0 +1,88 @@
+{
+  "id": "chr_a02_chenshun",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "d66e5ef1395d9960db32f2e2e23bbbf53a95a21d4bf6f672dae01c62c08e630a",
+        "贴图/idle_normal.png": "1b6de46063f5f3cb66fb9b3b147a33ddd28ce67e6707174f20a06fe85376a140"
+      }
+    },
+    {
+      "id": "carry_rice",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/carry_rice.png": "a044d76d874ddda77e1b09f9af4de512454848f090d167d8313c3dd2d7d7cb0c",
+        "贴图/carry_rice_normal.png": "f72f42ab9971749229bc0656142981788f58349ae3dc4ea5d86a5c249838699f"
+      }
+    },
+    {
+      "id": "argue",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/argue.png": "9832c86ca4ec6e9bd962d59164c68a441d2584e35cf406676d22a3718fa5ea1e",
+        "贴图/argue_normal.png": "fd7fff41843514695c742d0bc31fb6605c1138d3d8511518d7a30700c03b7a09"
+      }
+    },
+    {
+      "id": "punting_rescue",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/punting_rescue.png": "ec8623cbe9ca062563847b986207c457b26f571e2e607103d87c41c3b6451cad",
+        "贴图/punting_rescue_normal.png": "b627b139e53057bed063cc1fc24995bdf6a43af93dfcc0021b33a51c556eba96"
+      }
+    },
+    {
+      "id": "push_cart",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/push_cart.png": "629d07879898e362de2a8e315d902387b7eea2a22747b4b2cfc4f8c0d920d729",
+        "贴图/push_cart_normal.png": "6263ff72141f4709a3e4ee1359431a0ff8aa32538b20e6b51b1488dae85a8012"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/argue.png",
+    "贴图/argue_normal.png",
+    "贴图/carry_rice.png",
+    "贴图/carry_rice_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/punting_rescue.png",
+    "贴图/punting_rescue_normal.png",
+    "贴图/push_cart.png",
+    "贴图/push_cart_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

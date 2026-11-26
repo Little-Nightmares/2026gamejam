@@ -1,0 +1,62 @@
+{
+  "id": "chr_c03_xiaoman",
+  "components": [
+    {
+      "id": "wrap_waterproof_tape",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/wrap_waterproof_tape.png": "0f666c34aacda073a2746811a2576c6a664c2c367312530bbccb0e83e2dce56c",
+        "贴图/wrap_waterproof_tape_normal.png": "346d1d0ea9492461be27b7828b06d26054d601a9e0421a856463ddf0c54d3750"
+      }
+    },
+    {
+      "id": "retrieve_wet_boat",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/retrieve_wet_boat.png": "c4a4c69d75f6bce676e83773b7fc81abc8991248ebe2c0a339a20e8a475bf4ba",
+        "贴图/retrieve_wet_boat_normal.png": "9a7de20500e726952558a249ef9d62ba20da276da85b43fb5b20b6fce0c415b6"
+      }
+    },
+    {
+      "id": "revise_drawing",
+      "size": [
+        208,
+        192
+      ],
+      "files": {
+        "贴图/revise_drawing.png": "bf06aae92848cbffbe2aa305d38593b89cbdd520ac0aa265faee9fd06026cb96",
+        "贴图/revise_drawing_normal.png": "597bad3ef7a29b8ba95c9c57f7ddf2e8d94f377aa4f599eb561c3a4ef6082b45"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/retrieve_wet_boat.png",
+    "贴图/retrieve_wet_boat_normal.png",
+    "贴图/revise_drawing.png",
+    "贴图/revise_drawing_normal.png",
+    "贴图/wrap_waterproof_tape.png",
+    "贴图/wrap_waterproof_tape_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

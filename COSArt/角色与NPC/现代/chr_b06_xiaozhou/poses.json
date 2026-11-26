@@ -1,0 +1,63 @@
+{
+  "id": "chr_b06_xiaozhou",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 55,
+  "designFrame": [
+    80,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        367,
+        724
+      ]
+    },
+    {
+      "id": "run_and_jump",
+      "crop": [
+        367,
+        0,
+        509,
+        724
+      ],
+      "airbornePixels": 3
+    },
+    {
+      "id": "fold_paper_boat",
+      "crop": [
+        876,
+        0,
+        456,
+        724
+      ]
+    },
+    {
+      "id": "hide_paper_boat",
+      "crop": [
+        1332,
+        0,
+        394,
+        724
+      ]
+    },
+    {
+      "id": "wave_paper_boat",
+      "crop": [
+        1726,
+        0,
+        446,
+        724
+      ]
+    }
+  ]
+}

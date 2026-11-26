@@ -1,0 +1,74 @@
+{
+  "id": "env_03_future_elevators",
+  "components": [
+    {
+      "id": "shaft",
+      "size": [
+        24,
+        136
+      ],
+      "files": {
+        "贴图/shaft.png": "ad5d1e59162cd1deee9fd6eab957a69c84ea867fa38b67c1847e3d5507d0368f",
+        "贴图/shaft_normal.png": "c2aec4c3a1d7bc0b2ceaa7aae76c7296af4b93d6338e89e589e330848eb5918f"
+      }
+    },
+    {
+      "id": "shaft_glass",
+      "size": [
+        24,
+        136
+      ],
+      "files": {
+        "贴图/shaft_glass.png": "b90099604cdb5c64c58dd691a87018f1e2cd8ed711ff6b7e712d2bdef5f56149"
+      }
+    },
+    {
+      "id": "cabin",
+      "size": [
+        19,
+        30
+      ],
+      "files": {
+        "贴图/cabin.png": "ef16a4bfbb28015ce6b97111cee9189af2fd29605ffc483121f3f605ce679878",
+        "贴图/cabin_normal.png": "baac07d678fba9ff07764d8a293033bcf2a27360c98aff6496a449ea731ce220"
+      }
+    },
+    {
+      "id": "cabin_glass",
+      "size": [
+        19,
+        30
+      ],
+      "files": {
+        "贴图/cabin_glass.png": "6e1a2083be7a8c0f674a1543804a1213a39041f98cd46a962d549931d3a325c2"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/cabin_glass_native.png",
+    "母版/cabin_native.png",
+    "母版/layout.png",
+    "母版/shaft_glass_native.png",
+    "母版/shaft_native.png",
+    "母版/生成提示词.txt",
+    "贴图/cabin.png",
+    "贴图/cabin_glass.png",
+    "贴图/cabin_normal.png",
+    "贴图/shaft.png",
+    "贴图/shaft_glass.png",
+    "贴图/shaft_normal.png",
+    "预览/Codixel像素.png",
+    "预览/三站轿厢.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "东西双井共用独立井道、轿厢及玻璃，配方登记 x420 和 x1620。三站车底锚点分别为 130、83、40 像素，透明度验证通过。"
+  ]
+}

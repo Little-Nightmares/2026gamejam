@@ -1,0 +1,46 @@
+{
+  "id": "prop_03_kid_template_lamp",
+  "components": [
+    {
+      "id": "lamp_template",
+      "size": [
+        45,
+        73
+      ],
+      "files": {
+        "贴图/lamp_template.png": "ed91d5f2ef71942ae76bd0fac6a7cc9269efc94c5b4830347ed4744fd26907a9",
+        "贴图/lamp_template_normal.png": "b697645062369db6626a7d6b2a6cf7e05b88b85dcf9d63932c202d8feaba2cd3"
+      }
+    },
+    {
+      "id": "lamp_template_emission",
+      "size": [
+        45,
+        73
+      ],
+      "files": {
+        "贴图/lamp_template_emission.png": "07804df1f51a72122f88ce9d2d48671ad55d9dab31a59064f2cb1ed7e034f048"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/lamp_template_emission.png",
+    "母版/lamp_template_source.png",
+    "母版/生成提示词.txt",
+    "贴图/lamp_template.png",
+    "贴图/lamp_template_emission.png",
+    "贴图/lamp_template_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "打印灯架分为底图与发光罩，贴纸可在约定矩形内实时叠放。"
+  ]
+}

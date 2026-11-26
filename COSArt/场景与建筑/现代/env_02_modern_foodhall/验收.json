@@ -1,0 +1,62 @@
+{
+  "id": "env_02_modern_foodhall",
+  "components": [
+    {
+      "id": "ground_floor",
+      "size": [
+        186,
+        31
+      ],
+      "files": {
+        "贴图/ground_floor.png": "9cb45f1d6b36d2cdbfa87b0c63f3a1afb8dd09581637c039e8671e1788575d63",
+        "贴图/ground_floor_normal.png": "fa99094e6cb3e23d2138ff78e6af2c928ce09a7906f9c5e6b002b71408d98dcf"
+      }
+    },
+    {
+      "id": "upper_terrace",
+      "size": [
+        186,
+        31
+      ],
+      "files": {
+        "贴图/upper_terrace.png": "74b01be878727ddc4dd59e4b6da5f5cacb9b959a98ed194b94d1e82277ac1be8",
+        "贴图/upper_terrace_normal.png": "4f16ac01948d63c8260d4973313315bb1a263a6f3592808c1bf1f20a252ae71e"
+      }
+    },
+    {
+      "id": "floor_fascia",
+      "size": [
+        186,
+        22
+      ],
+      "files": {
+        "贴图/floor_fascia.png": "f432a1b2ceda01c75253239f6db017b8aba3aded2af68291f4a1c03c829abcbb",
+        "贴图/floor_fascia_normal.png": "a35a91f2fbbd6732497238ee9d207155891674a1987ffe574eb0a172d8dfb7f6"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/floor_fascia_native.png",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/floor_fascia.png",
+    "贴图/floor_fascia_normal.png",
+    "贴图/ground_floor.png",
+    "贴图/ground_floor_normal.png",
+    "贴图/upper_terrace.png",
+    "贴图/upper_terrace_normal.png",
+    "预览/Codixel像素.png",
+    "预览/楼层组装.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "1F 明档与入口缓坡、2F 露台和层间檐带分件。楼层基线相差 47 个原生像素。已合成检查重叠边及接缝。"
+  ]
+}

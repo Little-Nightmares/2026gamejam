@@ -1,0 +1,91 @@
+{
+  "id": "mg_03_mooring_rope",
+  "components": [
+    {
+      "id": "mooring_stake",
+      "size": [
+        31,
+        58
+      ],
+      "files": {
+        "贴图/mooring_stake.png": "67a0bf019100203faaaeb6de0da093412ff7df16b09c4e4e5220e3bbd3a4573b"
+      }
+    },
+    {
+      "id": "rope_slack",
+      "size": [
+        128,
+        37
+      ],
+      "files": {
+        "贴图/rope_slack.png": "3b93d27ea524609fbdb4327f61d0974456561aa188451ba5bd7e52edb051d36a"
+      }
+    },
+    {
+      "id": "rope_tight",
+      "size": [
+        128,
+        37
+      ],
+      "files": {
+        "贴图/rope_tight.png": "6a7b911643d2a48f16a0c26a16746a5a3035fa43cd4d629a2fd46efa6f06b981"
+      }
+    },
+    {
+      "id": "tension_track",
+      "size": [
+        106,
+        11
+      ],
+      "files": {
+        "贴图/tension_track.png": "269e5945933006467424f6cf81db1a1158c14f6bee0e9732d04eeeadb8fbce52"
+      }
+    },
+    {
+      "id": "tension_gentle_zone",
+      "size": [
+        25,
+        5
+      ],
+      "files": {
+        "贴图/tension_gentle_zone.png": "d05424f05637b38f510c0ff3f8ff4e3dad71e38b1848c4f56fb077427d8ffcec"
+      }
+    },
+    {
+      "id": "tension_marker",
+      "size": [
+        9,
+        8
+      ],
+      "files": {
+        "贴图/tension_marker.png": "7c79567f555187306a23f6ba87e246ed44fc2cf6054129501bfc28031aa78578"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/mooring_stake.png",
+    "母版/rope_slack.png",
+    "母版/rope_tight.png",
+    "母版/tension_gentle_zone.png",
+    "母版/tension_marker.png",
+    "母版/tension_track.png",
+    "贴图/mooring_stake.png",
+    "贴图/rope_slack.png",
+    "贴图/rope_tight.png",
+    "贴图/tension_gentle_zone.png",
+    "贴图/tension_marker.png",
+    "贴图/tension_track.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "木桩和湿麻绳松紧两态，提供独立的拉力条、柔和区间和游标。"
+  ]
+}

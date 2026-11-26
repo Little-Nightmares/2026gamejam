@@ -1,0 +1,48 @@
+{
+  "id": "chr_c01_laowu",
+  "components": [
+    {
+      "id": "inspect_kitchen_screen",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "cook_flatbread",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "greet_with_tray",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "inspect_kitchen_screen",
+      "cook_flatbread",
+      "greet_with_tray"
+    ]
+  }
+}

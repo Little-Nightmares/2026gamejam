@@ -1,0 +1,73 @@
+{
+  "id": "ui_gaze_end_overlay",
+  "components": [
+    {
+      "id": "gaze_prompt",
+      "source": "母版/gaze_prompt.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        88,
+        24
+      ]
+    },
+    {
+      "id": "ending_button",
+      "source": "母版/ending_button.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        115,
+        24
+      ]
+    },
+    {
+      "id": "ending_button_focused",
+      "source": "母版/ending_button_focused.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        115,
+        24
+      ]
+    }
+  ],
+  "placement": {
+    "ninePatch": {
+      "gaze_prompt": [
+        5,
+        4,
+        5,
+        4
+      ],
+      "ending_button": [
+        5,
+        4,
+        5,
+        4
+      ],
+      "ending_button_focused": [
+        5,
+        4,
+        5,
+        4
+      ]
+    },
+    "prompt": "驻足观看",
+    "buttons": [
+      "再待一会儿",
+      "结束旅程"
+    ],
+    "anchor": "bottom_center",
+    "textColor": [
+      235,
+      231,
+      211
+    ],
+    "focusedTextColor": [
+      245,
+      216,
+      162
+    ],
+    "buttonGap": 12
+  },
+  "previewColumns": 2,
+  "previewScale": 2
+}

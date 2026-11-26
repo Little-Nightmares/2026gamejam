@@ -1,0 +1,116 @@
+{
+  "id": "mg_11_fishing_kit",
+  "components": [
+    {
+      "id": "catch_reed_sandal",
+      "source": "母版/catch_reed_sandal_source.png",
+      "width": 32,
+      "colors": 22,
+      "canvas": [
+        38,
+        32
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "catch_crucian_carp",
+      "source": "母版/catch_crucian_carp_source.png",
+      "width": 43,
+      "colors": 24,
+      "canvas": [
+        48,
+        27
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "catch_grass_carp",
+      "source": "母版/catch_grass_carp_source.png",
+      "width": 45,
+      "colors": 24,
+      "canvas": [
+        50,
+        21
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "catch_river_shrimp",
+      "source": "母版/catch_river_shrimp_source.png",
+      "width": 40,
+      "colors": 21,
+      "canvas": [
+        46,
+        28
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 0,
+      "minimumIsland": 2
+    },
+    {
+      "id": "bamboo_fishing_rod",
+      "source": "母版/bamboo_fishing_rod.png",
+      "canvas": [
+        108,
+        60
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "red_white_bobber",
+      "source": "母版/red_white_bobber.png",
+      "canvas": [
+        12,
+        23
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "catch_bamboo_strip",
+      "source": "母版/catch_bamboo_strip.png",
+      "canvas": [
+        36,
+        19
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "catches": [
+      "catch_crucian_carp",
+      "catch_grass_carp",
+      "catch_river_shrimp",
+      "catch_reed_sandal",
+      "catch_bamboo_strip"
+    ],
+    "rodHandle": [
+      8,
+      54
+    ],
+    "lineSocket": [
+      103,
+      10
+    ],
+    "floatWaterline": [
+      6,
+      13
+    ],
+    "lineColor": [
+      181,
+      177,
+      153
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

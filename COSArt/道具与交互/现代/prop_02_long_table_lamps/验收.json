@@ -1,0 +1,112 @@
+{
+  "id": "prop_02_long_table_lamps",
+  "components": [
+    {
+      "id": "long_table",
+      "size": [
+        158,
+        54
+      ],
+      "files": {
+        "贴图/long_table.png": "330fb8cae38c14e696296a4836a4fc66718ab4e800b895bf8c6a55133dae1f1c",
+        "贴图/long_table_normal.png": "fb306f321c7e72050215f78160827fd7d4655bb2c4fe2ee9b952dfc5cc2ae54a"
+      }
+    },
+    {
+      "id": "lamp_01",
+      "size": [
+        23,
+        43
+      ],
+      "files": {
+        "贴图/lamp_01.png": "736e30acc885eeeeaee49f0a0695a081026e10cdb2cb229d1bbc3f07fba493e3",
+        "贴图/lamp_01_normal.png": "de76c507bf2534a7ee587c2376deb2bfeab2ed1eb8cf7a0b32868e102434743e"
+      }
+    },
+    {
+      "id": "lamp_02",
+      "size": [
+        29,
+        42
+      ],
+      "files": {
+        "贴图/lamp_02.png": "c25de0c68d5e2738962bdeb7eb4bdf95d8e1dd2164f6cb17e71cef9c1793bb82",
+        "贴图/lamp_02_normal.png": "2cc09ff5b60752d205608e3ef6d7a6909898a4a2d1c8dfe9b2926d9d31244376"
+      }
+    },
+    {
+      "id": "lamp_03",
+      "size": [
+        25,
+        40
+      ],
+      "files": {
+        "贴图/lamp_03.png": "9b0b3078d03407dfee85b92530bd89febc832495a76341020e6a033cf0025c3e",
+        "贴图/lamp_03_normal.png": "464361b73e2ce698c2390e322a8d418d7c4d905bff4e070925974b518e312b30"
+      }
+    },
+    {
+      "id": "lamp_01_emission",
+      "size": [
+        23,
+        43
+      ],
+      "files": {
+        "贴图/lamp_01_emission.png": "e93708167b874bcd0a1bce534b4fb0def74adef66f4597f755f9c546fb66dbf6"
+      }
+    },
+    {
+      "id": "lamp_02_emission",
+      "size": [
+        29,
+        42
+      ],
+      "files": {
+        "贴图/lamp_02_emission.png": "b6d6fb766b6ce8d501cf0210db8ccffde585c3047ae60e44efe379f0bc8401de"
+      }
+    },
+    {
+      "id": "lamp_03_emission",
+      "size": [
+        25,
+        40
+      ],
+      "files": {
+        "贴图/lamp_03_emission.png": "b4cc55f0e285e9eb968628b1cd523594aa3f4999ac15256277b05cabc8b96e6f"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/lamp_01_emission.png",
+    "母版/lamp_01_source.png",
+    "母版/lamp_02_emission.png",
+    "母版/lamp_02_source.png",
+    "母版/lamp_03_emission.png",
+    "母版/lamp_03_source.png",
+    "母版/long_table_source.png",
+    "母版/生成提示词.txt",
+    "贴图/lamp_01.png",
+    "贴图/lamp_01_emission.png",
+    "贴图/lamp_01_normal.png",
+    "贴图/lamp_02.png",
+    "贴图/lamp_02_emission.png",
+    "贴图/lamp_02_normal.png",
+    "贴图/lamp_03.png",
+    "贴图/lamp_03_emission.png",
+    "贴图/lamp_03_normal.png",
+    "贴图/long_table.png",
+    "贴图/long_table_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成等倍率目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待运行时文字、装配、跨时代复用和状态联调"
+  },
+  "notes": [
+    "长桌和三盏外观不同的灯分件交付，每盏灯有自己的发光遮罩和桌面安装点。"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "chr_a06_axiu",
+  "components": [
+    {
+      "id": "flip_flatbread",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "offer_basket",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "support_elder",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "cook_at_brick_stove",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "flip_flatbread",
+      "offer_basket",
+      "support_elder",
+      "cook_at_brick_stove"
+    ]
+  }
+}

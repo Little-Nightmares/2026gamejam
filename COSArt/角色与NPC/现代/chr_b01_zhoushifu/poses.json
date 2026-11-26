@@ -1,0 +1,45 @@
+{
+  "id": "chr_b01_zhoushifu",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "read_appointment_slip",
+  "standingHeight": 65,
+  "designFrame": [
+    112,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "dismantle_lantern_ribs",
+      "crop": [
+        0,
+        0,
+        686,
+        724
+      ]
+    },
+    {
+      "id": "teach_lantern_foot",
+      "crop": [
+        686,
+        0,
+        941,
+        724
+      ],
+      "bodyFraction": 0.35
+    },
+    {
+      "id": "read_appointment_slip",
+      "crop": [
+        1627,
+        0,
+        545,
+        724
+      ]
+    }
+  ]
+}

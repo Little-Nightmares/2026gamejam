@@ -1,0 +1,34 @@
+{
+  "id": "env_02_ferry_deck_fg",
+  "components": [
+    {
+      "id": "deck_foreground",
+      "size": [
+        238,
+        69
+      ],
+      "files": {
+        "贴图/deck_foreground.png": "de217d5bee7ceb10eded52479e0515ba57cf6d00acd11474e4d8b84206a176da",
+        "贴图/deck_foreground_normal.png": "e52f9d887832662fd80e10b2d6578e595a80b7792bad578b11dcf289bd0438f0"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/deck_foreground.png",
+    "贴图/deck_foreground_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "驾驶舱门、木长凳、船尾栏杆及仪表预留组成连续前景。238 个原生像素覆盖 780 白盒设计单位。"
+  ]
+}

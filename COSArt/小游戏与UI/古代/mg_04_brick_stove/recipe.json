@@ -1,0 +1,124 @@
+{
+  "id": "mg_04_brick_stove",
+  "components": [
+    {
+      "id": "brick_stove",
+      "source": "母版/brick_stove_source.png",
+      "width": 99,
+      "colors": 26,
+      "canvas": [
+        104,
+        92
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "wet_wood",
+      "source": "母版/wet_wood_source.png",
+      "width": 54,
+      "colors": 22,
+      "canvas": [
+        58,
+        40
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "stove_flame_00",
+      "source": "母版/stove_flame_00.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "stove_flame_01",
+      "source": "母版/stove_flame_01.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "stove_flame_02",
+      "source": "母版/stove_flame_02.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "stove_flame_03",
+      "source": "母版/stove_flame_03.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "stove_flame_04",
+      "source": "母版/stove_flame_04.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "stove_flame_05",
+      "source": "母版/stove_flame_05.png",
+      "canvas": [
+        37,
+        41
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "stoveFirebox": [
+      32,
+      52,
+      39,
+      33
+    ],
+    "logsCenter": [
+      52,
+      75
+    ],
+    "flameAnchor": [
+      18,
+      40
+    ],
+    "fireOrder": [
+      "stove_flame_00",
+      "stove_flame_01",
+      "stove_flame_02",
+      "stove_flame_03",
+      "stove_flame_04",
+      "stove_flame_05"
+    ],
+    "dampFrames": [
+      0,
+      1,
+      2
+    ],
+    "warmFrames": [
+      3,
+      4,
+      5
+    ],
+    "fps": 9
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

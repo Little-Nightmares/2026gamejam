@@ -1,0 +1,82 @@
+{
+  "id": "chr_a02_chenshun",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 68,
+  "designFrame": [
+    104,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        300,
+        724
+      ]
+    },
+    {
+      "id": "carry_rice",
+      "crop": [
+        350,
+        0,
+        337,
+        724
+      ],
+      "bodyFraction": 0.56
+    },
+    {
+      "id": "argue",
+      "crop": [
+        720,
+        0,
+        425,
+        724
+      ],
+      "bodyFraction": 0.38,
+      "ignore": [
+        [
+          1065,
+          300,
+          120,
+          424
+        ]
+      ]
+    },
+    {
+      "id": "punting_rescue",
+      "crop": [
+        1070,
+        0,
+        500,
+        724
+      ],
+      "bodyFraction": 0.5,
+      "ignore": [
+        [
+          1060,
+          0,
+          86,
+          310
+        ]
+      ]
+    },
+    {
+      "id": "push_cart",
+      "crop": [
+        1565,
+        0,
+        607,
+        724
+      ],
+      "bodyFraction": 0.29
+    }
+  ]
+}

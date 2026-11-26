@@ -1,0 +1,227 @@
+{
+  "id": "env_03_future_lantern_monument",
+  "components": [
+    {
+      "id": "module_01_fish",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        155,
+        652,
+        470
+      ],
+      "width": 79,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 187,
+      "alphaCoverage": 0.23,
+      "smoothPasses": 0,
+      "minimumIsland": 3
+    },
+    {
+      "id": "module_02_wave",
+      "source": "母版/layout.png",
+      "crop": [
+        653,
+        350,
+        520,
+        275
+      ],
+      "width": 63,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 187,
+      "alphaCoverage": 0.23,
+      "smoothPasses": 0,
+      "minimumIsland": 3
+    },
+    {
+      "id": "module_03_diamond",
+      "source": "母版/layout.png",
+      "crop": [
+        1175,
+        233,
+        303,
+        392
+      ],
+      "width": 34,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 187,
+      "alphaCoverage": 0.23,
+      "smoothPasses": 0,
+      "minimumIsland": 3
+    },
+    {
+      "id": "module_04_rib",
+      "source": "母版/layout.png",
+      "crop": [
+        1482,
+        66,
+        249,
+        559
+      ],
+      "width": 30,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 188,
+      "alphaCoverage": 0.22,
+      "smoothPasses": 0,
+      "minimumIsland": 3
+    },
+    {
+      "id": "module_05_tail",
+      "source": "母版/layout.png",
+      "crop": [
+        1734,
+        370,
+        435,
+        255
+      ],
+      "width": 52,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 187,
+      "alphaCoverage": 0.23,
+      "smoothPasses": 0,
+      "minimumIsland": 3
+    },
+    {
+      "id": "module_01_fish_emission",
+      "source": "母版/module_01_fish_emission_native.png",
+      "nativePixelMaster": true,
+      "normal": null,
+      "emitsOver": "module_01_fish"
+    },
+    {
+      "id": "module_02_wave_emission",
+      "source": "母版/module_02_wave_emission_native.png",
+      "nativePixelMaster": true,
+      "normal": null,
+      "emitsOver": "module_02_wave"
+    },
+    {
+      "id": "module_03_diamond_emission",
+      "source": "母版/module_03_diamond_emission_native.png",
+      "nativePixelMaster": true,
+      "normal": null,
+      "emitsOver": "module_03_diamond"
+    },
+    {
+      "id": "module_04_rib_emission",
+      "source": "母版/module_04_rib_emission_native.png",
+      "nativePixelMaster": true,
+      "normal": null,
+      "emitsOver": "module_04_rib"
+    },
+    {
+      "id": "module_05_tail_emission",
+      "source": "母版/module_05_tail_emission_native.png",
+      "nativePixelMaster": true,
+      "normal": null,
+      "emitsOver": "module_05_tail"
+    },
+    {
+      "id": "empty_slot",
+      "source": "母版/empty_slot_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    },
+    {
+      "id": "spark_01",
+      "source": "母版/spark_01_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    },
+    {
+      "id": "spark_02",
+      "source": "母版/spark_02_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    },
+    {
+      "id": "spark_03",
+      "source": "母版/spark_03_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    }
+  ],
+  "previewColumns": 3,
+  "previewScale": 3,
+  "placement": {
+    "location": "未来河湾水面",
+    "perModuleStates": [
+      "off",
+      "lit",
+      "removed"
+    ],
+    "powerFault": "spark overlay for modules 04 and 05",
+    "statesByModule": {
+      "module_01_fish": {
+        "off": [
+          "module_01_fish"
+        ],
+        "lit": [
+          "module_01_fish",
+          "module_01_fish_emission"
+        ],
+        "removed": [
+          "empty_slot"
+        ]
+      },
+      "module_02_wave": {
+        "off": [
+          "module_02_wave"
+        ],
+        "lit": [
+          "module_02_wave",
+          "module_02_wave_emission"
+        ],
+        "removed": [
+          "empty_slot"
+        ]
+      },
+      "module_03_diamond": {
+        "off": [
+          "module_03_diamond"
+        ],
+        "lit": [
+          "module_03_diamond",
+          "module_03_diamond_emission"
+        ],
+        "removed": [
+          "empty_slot"
+        ]
+      },
+      "module_04_rib": {
+        "off": [
+          "module_04_rib"
+        ],
+        "lit": [
+          "module_04_rib",
+          "module_04_rib_emission"
+        ],
+        "removed": [
+          "empty_slot"
+        ]
+      },
+      "module_05_tail": {
+        "off": [
+          "module_05_tail"
+        ],
+        "lit": [
+          "module_05_tail",
+          "module_05_tail_emission"
+        ],
+        "removed": [
+          "empty_slot"
+        ]
+      }
+    },
+    "faultFrames": [
+      "spark_01",
+      "spark_02",
+      "spark_03"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "chr_b06_xiaozhou",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "091424cfc6d29f1f4c29f4e7c3ec76eaa36a42c8fcc7e29245cc43163042afd1",
+        "贴图/idle_normal.png": "8d5e9d61cf4d5ae195fb81a04eebcea1cbf904b83da3ad6c1181d6746f15ded4"
+      }
+    },
+    {
+      "id": "run_and_jump",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/run_and_jump.png": "c9d5aa51add945c86793da76dc81778375c1d751b4944535d315e4cfb9d3781d",
+        "贴图/run_and_jump_normal.png": "fbb699842f2ea82da60d507230d2c8aebbcf815dbc7363da461be83416b981ec"
+      }
+    },
+    {
+      "id": "fold_paper_boat",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/fold_paper_boat.png": "f99a941db35e1ad8b10d4ff134abfcf055d58a21a3a889cc5852177c2d5613fa",
+        "贴图/fold_paper_boat_normal.png": "c9b1e47af33a380600bfb5fc1cf705247d153632e4af324d07aa625fb8391f82"
+      }
+    },
+    {
+      "id": "hide_paper_boat",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/hide_paper_boat.png": "ecb19ad05e45709ac1e4529bde17bff0fb3d3e0085ce5b9b68e809d334af2a72",
+        "贴图/hide_paper_boat_normal.png": "2182825bc60aaf54ec988db02b07f46e9a5825577fbfe7b3b229e34d4772c7e6"
+      }
+    },
+    {
+      "id": "wave_paper_boat",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/wave_paper_boat.png": "fd2dc2b4e890d975f93a806ad377f3e6ce59121db5a023e5fe7e7f93c40c7ebb",
+        "贴图/wave_paper_boat_normal.png": "81dbf67ad3e2c3afb936e95130efc9b4c6e6a4f41f90530bc2c1cff239179d81"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/fold_paper_boat.png",
+    "贴图/fold_paper_boat_normal.png",
+    "贴图/hide_paper_boat.png",
+    "贴图/hide_paper_boat_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/run_and_jump.png",
+    "贴图/run_and_jump_normal.png",
+    "贴图/wave_paper_boat.png",
+    "贴图/wave_paper_boat_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

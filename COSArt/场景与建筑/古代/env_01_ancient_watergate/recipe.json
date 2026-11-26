@@ -1,0 +1,54 @@
+{
+  "id": "env_01_ancient_watergate",
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "stone_facade",
+      "source": "母版/stone_facade_native.png",
+      "nativePixelMaster": true,
+      "normal": "facade",
+      "normalOptions": {
+        "roof_ratio": 0.3,
+        "eave_px": 4
+      }
+    },
+    {
+      "id": "timber_leaf",
+      "source": "母版/timber_leaf_native.png",
+      "nativePixelMaster": true,
+      "normal": "box"
+    },
+    {
+      "id": "outer_fence",
+      "source": "母版/outer_fence_source.png",
+      "width": 48,
+      "colors": 18,
+      "alphaCoverage": 0.32,
+      "smoothPasses": 0,
+      "normal": "box"
+    }
+  ],
+  "states": {
+    "open": [
+      "stone_facade"
+    ],
+    "closed": [
+      "timber_leaf",
+      "stone_facade"
+    ]
+  },
+  "anchorsPx": {
+    "stone_facade": [
+      0,
+      0
+    ],
+    "timber_leaf": [
+      22,
+      23
+    ],
+    "outer_fence": [
+      16,
+      57
+    ]
+  }
+}

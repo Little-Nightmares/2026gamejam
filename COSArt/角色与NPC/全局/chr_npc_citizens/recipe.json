@@ -1,0 +1,808 @@
+{
+  "id": "chr_npc_citizens",
+  "components": [
+    {
+      "id": "ancient_market_neighbour_idle",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_river_porter_idle",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_canal_guard_idle",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_market_neighbour_move",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_river_porter_move",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_canal_guard_move",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_wheelchair_elder_idle",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_waiting_patient_idle",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_commuter_idle",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_schoolchild_idle",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_wheelchair_elder_move",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_waiting_patient_move",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_commuter_move",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "modern_schoolchild_move",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_district_delegate_idle",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_night_maintainer_idle",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_lantern_child_idle",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_district_delegate_move",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_night_maintainer_move",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "future_lantern_child_move",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "ancient_market_neighbour_idle_dye_02",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_market_neighbour_idle"
+    },
+    {
+      "id": "ancient_market_neighbour_idle_dye_03",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_market_neighbour_idle"
+    },
+    {
+      "id": "ancient_river_porter_idle_dye_02",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_river_porter_idle"
+    },
+    {
+      "id": "ancient_river_porter_idle_dye_03",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_river_porter_idle"
+    },
+    {
+      "id": "ancient_canal_guard_idle_dye_02",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_canal_guard_idle"
+    },
+    {
+      "id": "ancient_canal_guard_idle_dye_03",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_canal_guard_idle"
+    },
+    {
+      "id": "ancient_market_neighbour_move_dye_02",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_market_neighbour_move"
+    },
+    {
+      "id": "ancient_market_neighbour_move_dye_03",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_market_neighbour_move"
+    },
+    {
+      "id": "ancient_river_porter_move_dye_02",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_river_porter_move"
+    },
+    {
+      "id": "ancient_river_porter_move_dye_03",
+      "source": "母版/ancient_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_river_porter_move"
+    },
+    {
+      "id": "ancient_canal_guard_move_dye_02",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "ancient_canal_guard_move"
+    },
+    {
+      "id": "ancient_canal_guard_move_dye_03",
+      "source": "母版/ancient_guard_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "ancient_canal_guard_move"
+    },
+    {
+      "id": "modern_wheelchair_elder_idle_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_wheelchair_elder_idle"
+    },
+    {
+      "id": "modern_wheelchair_elder_idle_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_wheelchair_elder_idle"
+    },
+    {
+      "id": "modern_waiting_patient_idle_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_waiting_patient_idle"
+    },
+    {
+      "id": "modern_waiting_patient_idle_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_waiting_patient_idle"
+    },
+    {
+      "id": "modern_commuter_idle_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_commuter_idle"
+    },
+    {
+      "id": "modern_commuter_idle_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_commuter_idle"
+    },
+    {
+      "id": "modern_schoolchild_idle_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_schoolchild_idle"
+    },
+    {
+      "id": "modern_schoolchild_idle_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_schoolchild_idle"
+    },
+    {
+      "id": "modern_wheelchair_elder_move_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_wheelchair_elder_move"
+    },
+    {
+      "id": "modern_wheelchair_elder_move_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_wheelchair_elder_move"
+    },
+    {
+      "id": "modern_waiting_patient_move_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_waiting_patient_move"
+    },
+    {
+      "id": "modern_waiting_patient_move_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_waiting_patient_move"
+    },
+    {
+      "id": "modern_commuter_move_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_commuter_move"
+    },
+    {
+      "id": "modern_commuter_move_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_commuter_move"
+    },
+    {
+      "id": "modern_schoolchild_move_dye_02",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "modern_schoolchild_move"
+    },
+    {
+      "id": "modern_schoolchild_move_dye_03",
+      "source": "母版/modern_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "modern_schoolchild_move"
+    },
+    {
+      "id": "future_district_delegate_idle_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_district_delegate_idle"
+    },
+    {
+      "id": "future_district_delegate_idle_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_district_delegate_idle"
+    },
+    {
+      "id": "future_night_maintainer_idle_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_night_maintainer_idle"
+    },
+    {
+      "id": "future_night_maintainer_idle_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_night_maintainer_idle"
+    },
+    {
+      "id": "future_lantern_child_idle_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_lantern_child_idle"
+    },
+    {
+      "id": "future_lantern_child_idle_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_lantern_child_idle"
+    },
+    {
+      "id": "future_district_delegate_move_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_district_delegate_move"
+    },
+    {
+      "id": "future_district_delegate_move_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_district_delegate_move"
+    },
+    {
+      "id": "future_night_maintainer_move_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_night_maintainer_move"
+    },
+    {
+      "id": "future_night_maintainer_move_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_night_maintainer_move"
+    },
+    {
+      "id": "future_lantern_child_move_dye_02",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 2,
+      "paletteBase": "future_lantern_child_move"
+    },
+    {
+      "id": "future_lantern_child_move_dye_03",
+      "source": "母版/future_crowd_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168,
+      "paletteVariant": 3,
+      "paletteBase": "future_lantern_child_move"
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "ancient_market_neighbour_idle",
+      "ancient_river_porter_idle",
+      "ancient_canal_guard_idle",
+      "ancient_market_neighbour_move",
+      "ancient_river_porter_move",
+      "ancient_canal_guard_move",
+      "modern_wheelchair_elder_idle",
+      "modern_waiting_patient_idle",
+      "modern_commuter_idle",
+      "modern_schoolchild_idle",
+      "modern_wheelchair_elder_move",
+      "modern_waiting_patient_move",
+      "modern_commuter_move",
+      "modern_schoolchild_move",
+      "future_district_delegate_idle",
+      "future_night_maintainer_idle",
+      "future_lantern_child_idle",
+      "future_district_delegate_move",
+      "future_night_maintainer_move",
+      "future_lantern_child_move",
+      "ancient_market_neighbour_idle_dye_02",
+      "ancient_market_neighbour_idle_dye_03",
+      "ancient_river_porter_idle_dye_02",
+      "ancient_river_porter_idle_dye_03",
+      "ancient_canal_guard_idle_dye_02",
+      "ancient_canal_guard_idle_dye_03",
+      "ancient_market_neighbour_move_dye_02",
+      "ancient_market_neighbour_move_dye_03",
+      "ancient_river_porter_move_dye_02",
+      "ancient_river_porter_move_dye_03",
+      "ancient_canal_guard_move_dye_02",
+      "ancient_canal_guard_move_dye_03",
+      "modern_wheelchair_elder_idle_dye_02",
+      "modern_wheelchair_elder_idle_dye_03",
+      "modern_waiting_patient_idle_dye_02",
+      "modern_waiting_patient_idle_dye_03",
+      "modern_commuter_idle_dye_02",
+      "modern_commuter_idle_dye_03",
+      "modern_schoolchild_idle_dye_02",
+      "modern_schoolchild_idle_dye_03",
+      "modern_wheelchair_elder_move_dye_02",
+      "modern_wheelchair_elder_move_dye_03",
+      "modern_waiting_patient_move_dye_02",
+      "modern_waiting_patient_move_dye_03",
+      "modern_commuter_move_dye_02",
+      "modern_commuter_move_dye_03",
+      "modern_schoolchild_move_dye_02",
+      "modern_schoolchild_move_dye_03",
+      "future_district_delegate_idle_dye_02",
+      "future_district_delegate_idle_dye_03",
+      "future_night_maintainer_idle_dye_02",
+      "future_night_maintainer_idle_dye_03",
+      "future_lantern_child_idle_dye_02",
+      "future_lantern_child_idle_dye_03",
+      "future_district_delegate_move_dye_02",
+      "future_district_delegate_move_dye_03",
+      "future_night_maintainer_move_dye_02",
+      "future_night_maintainer_move_dye_03",
+      "future_lantern_child_move_dye_02",
+      "future_lantern_child_move_dye_03"
+    ],
+    "citizenTypes": {
+      "ancient": {
+        "market_neighbour": {
+          "idle": "ancient_market_neighbour_idle",
+          "move": "ancient_market_neighbour_move"
+        },
+        "river_porter": {
+          "idle": "ancient_river_porter_idle",
+          "move": "ancient_river_porter_move"
+        },
+        "canal_guard": {
+          "idle": "ancient_canal_guard_idle",
+          "move": "ancient_canal_guard_move"
+        }
+      },
+      "modern": {
+        "wheelchair_elder": {
+          "idle": "modern_wheelchair_elder_idle",
+          "move": "modern_wheelchair_elder_move"
+        },
+        "waiting_patient": {
+          "idle": "modern_waiting_patient_idle",
+          "move": "modern_waiting_patient_move"
+        },
+        "commuter": {
+          "idle": "modern_commuter_idle",
+          "move": "modern_commuter_move"
+        },
+        "schoolchild": {
+          "idle": "modern_schoolchild_idle",
+          "move": "modern_schoolchild_move"
+        }
+      },
+      "future": {
+        "district_delegate": {
+          "idle": "future_district_delegate_idle",
+          "move": "future_district_delegate_move"
+        },
+        "night_maintainer": {
+          "idle": "future_night_maintainer_idle",
+          "move": "future_night_maintainer_move"
+        },
+        "lantern_child": {
+          "idle": "future_lantern_child_idle",
+          "move": "future_lantern_child_move"
+        }
+      }
+    },
+    "paletteSets": [
+      "base",
+      "slate",
+      "warm_tobacco"
+    ]
+  }
+}

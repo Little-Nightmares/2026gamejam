@@ -1,0 +1,45 @@
+{
+  "id": "chr_b04_xiaolu",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "raise_camera",
+  "standingHeight": 67,
+  "designFrame": [
+    80,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "raise_camera",
+      "crop": [
+        0,
+        0,
+        706,
+        724
+      ]
+    },
+    {
+      "id": "pack_camera",
+      "crop": [
+        706,
+        0,
+        685,
+        724
+      ]
+    },
+    {
+      "id": "record_river_audio",
+      "crop": [
+        1391,
+        0,
+        781,
+        724
+      ],
+      "bodyFraction": 0.39
+    }
+  ]
+}

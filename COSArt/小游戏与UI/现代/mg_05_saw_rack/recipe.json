@@ -1,0 +1,109 @@
+{
+  "id": "mg_05_saw_rack",
+  "components": [
+    {
+      "id": "hand_saw",
+      "source": "母版/hand_saw_source.png",
+      "width": 83,
+      "colors": 25,
+      "canvas": [
+        89,
+        32
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "rack_uncut",
+      "source": "母版/rack_uncut.png",
+      "canvas": [
+        76,
+        80
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "rack_cut",
+      "source": "母版/rack_cut.png",
+      "canvas": [
+        76,
+        80
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "cut_face",
+      "source": "母版/cut_face.png",
+      "canvas": [
+        52,
+        30
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "sawdust_00",
+      "source": "母版/sawdust_00.png",
+      "canvas": [
+        42,
+        34
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "sawdust_01",
+      "source": "母版/sawdust_01.png",
+      "canvas": [
+        42,
+        34
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "sawdust_02",
+      "source": "母版/sawdust_02.png",
+      "canvas": [
+        42,
+        34
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "sawdust_03",
+      "source": "母版/sawdust_03.png",
+      "canvas": [
+        42,
+        34
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "sawdust_04",
+      "source": "母版/sawdust_04.png",
+      "canvas": [
+        42,
+        34
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "sawContact": [
+      34,
+      25
+    ],
+    "cutLineX": 55,
+    "cutFocusX": 30,
+    "sawdustOrder": [
+      "sawdust_00",
+      "sawdust_01",
+      "sawdust_02",
+      "sawdust_03",
+      "sawdust_04"
+    ],
+    "sawdustFPS": 11
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

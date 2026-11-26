@@ -1,0 +1,93 @@
+{
+  "id": "mg_10_lamp_stickers",
+  "components": [
+    {
+      "id": "sticker_cat",
+      "size": [
+        38,
+        40
+      ],
+      "files": {
+        "贴图/sticker_cat.png": "7d755c590c8bafccad57ccca8580efa5e5cfaf62584f84c1d9d792da95921d01"
+      }
+    },
+    {
+      "id": "sticker_river",
+      "size": [
+        40,
+        35
+      ],
+      "files": {
+        "贴图/sticker_river.png": "261230364a78afe1868aca26938b38cd6cc286c3052533a97170dee6997ea300"
+      }
+    },
+    {
+      "id": "sticker_fish",
+      "size": [
+        39,
+        32
+      ],
+      "files": {
+        "贴图/sticker_fish.png": "eb7e9ac763d7921916841db0c4d5ad53d559a8007625eac92fb5254b3cb1f77e"
+      }
+    },
+    {
+      "id": "sticker_star",
+      "size": [
+        38,
+        38
+      ],
+      "files": {
+        "贴图/sticker_star.png": "ac94fbf45bc40d6757a3428322cb257c263edcb522f4522bcc311e50edf7aa43"
+      }
+    },
+    {
+      "id": "sticker_reeds",
+      "size": [
+        38,
+        39
+      ],
+      "files": {
+        "贴图/sticker_reeds.png": "269cd573e1d35141875b72944afc50ac9330096d56f58f298df1339dac9f19e9"
+      }
+    },
+    {
+      "id": "sticker_moon",
+      "size": [
+        38,
+        40
+      ],
+      "files": {
+        "贴图/sticker_moon.png": "f3e3dfed0103e478f1eda39bc4325811d4cc90ba48e2836df3dfa88ac69c19b6"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/sticker_cat_source.png",
+    "母版/sticker_fish_source.png",
+    "母版/sticker_moon_source.png",
+    "母版/sticker_reeds_source.png",
+    "母版/sticker_river_source.png",
+    "母版/sticker_star_source.png",
+    "母版/生成提示词.txt",
+    "贴图/sticker_cat.png",
+    "贴图/sticker_fish.png",
+    "贴图/sticker_moon.png",
+    "贴图/sticker_reeds.png",
+    "贴图/sticker_river.png",
+    "贴图/sticker_star.png",
+    "预览/Codixel像素.png",
+    "预览/贴纸与模板灯架示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "猫、河水、鱼、星星、芦苇、月亮六张贴纸，核过在同一标准灯架内组合。"
+  ]
+}

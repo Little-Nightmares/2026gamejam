@@ -1,0 +1,115 @@
+{
+  "id": "mg_16_rc_light_boat",
+  "components": [
+    {
+      "id": "rc_lamp_boat",
+      "size": [
+        101,
+        43
+      ],
+      "files": {
+        "贴图/rc_lamp_boat.png": "c1261fb8175699ef3d70e9cb90c5ea13c4d3990aed636add30c30d0f0655afeb"
+      }
+    },
+    {
+      "id": "boat_window_emission",
+      "size": [
+        101,
+        43
+      ],
+      "files": {
+        "贴图/boat_window_emission.png": "c3edd47cdb2b266b6f710b92259b7f44c26431b698c9043518e8c401c02481a6"
+      }
+    },
+    {
+      "id": "water_light_gate",
+      "size": [
+        95,
+        38
+      ],
+      "files": {
+        "贴图/water_light_gate.png": "282298d6dbffb3bc0d6805be4d697148508fdbb483796a0eec7b49f518939cc0"
+      }
+    },
+    {
+      "id": "gold_wake_00",
+      "size": [
+        68,
+        37
+      ],
+      "files": {
+        "贴图/gold_wake_00.png": "89cb2ffa0ec30e3284009f9f7cc15adf661f91322d2991241c07cee1cc572ce9"
+      }
+    },
+    {
+      "id": "gold_wake_01",
+      "size": [
+        68,
+        37
+      ],
+      "files": {
+        "贴图/gold_wake_01.png": "a2c5ba54b62df141ed71b3f216eea63bdcc449dcafd18c5a12074bae449e2f07"
+      }
+    },
+    {
+      "id": "gold_wake_02",
+      "size": [
+        68,
+        37
+      ],
+      "files": {
+        "贴图/gold_wake_02.png": "a121c02b8cf7888621334af4a93fce0544930c3527224ce7a58bdd7ce8d00976"
+      }
+    },
+    {
+      "id": "gold_wake_03",
+      "size": [
+        68,
+        37
+      ],
+      "files": {
+        "贴图/gold_wake_03.png": "2e2e4c49cfb3a98105a295a94230178204f1236151e7a4149ff31d807dc71c7f"
+      }
+    },
+    {
+      "id": "gold_wake_04",
+      "size": [
+        68,
+        37
+      ],
+      "files": {
+        "贴图/gold_wake_04.png": "8553c2cc6c78cdbb488e7625298af0be46ae6493bd8ba8649fc2ae9c927ccf44"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/boat_window_emission.png",
+    "母版/gold_wake_00.png",
+    "母版/gold_wake_01.png",
+    "母版/gold_wake_02.png",
+    "母版/gold_wake_03.png",
+    "母版/gold_wake_04.png",
+    "母版/rc_lamp_boat.png",
+    "母版/water_light_gate.png",
+    "贴图/boat_window_emission.png",
+    "贴图/gold_wake_00.png",
+    "贴图/gold_wake_01.png",
+    "贴图/gold_wake_02.png",
+    "贴图/gold_wake_03.png",
+    "贴图/gold_wake_04.png",
+    "贴图/rc_lamp_boat.png",
+    "贴图/water_light_gate.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "小灯船、窗光、水面光环和五帧金色尾迹，每组均有定位锚点。"
+  ]
+}

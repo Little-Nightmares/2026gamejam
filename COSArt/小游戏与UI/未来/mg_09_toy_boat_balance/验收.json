@@ -1,0 +1,67 @@
+{
+  "id": "mg_09_toy_boat_balance",
+  "components": [
+    {
+      "id": "small_lamp_boat_top",
+      "size": [
+        111,
+        62
+      ],
+      "files": {
+        "贴图/small_lamp_boat_top.png": "0d0f2b15406acf045ba60993bdb31bbb2b64d139f8291cb1e195a793e44e8849"
+      }
+    },
+    {
+      "id": "battery_01",
+      "size": [
+        18,
+        19
+      ],
+      "files": {
+        "贴图/battery_01.png": "110c481c7658bfe1ab8ac34c9dab4c814418c502edad6d1e781ff6f3e1068315"
+      }
+    },
+    {
+      "id": "battery_02",
+      "size": [
+        18,
+        19
+      ],
+      "files": {
+        "贴图/battery_02.png": "8403565fd9488b715f09c56dd1d034dc148cc7ca69f75aec78a510735df6bb5b"
+      }
+    },
+    {
+      "id": "waterproof_tape",
+      "size": [
+        21,
+        15
+      ],
+      "files": {
+        "贴图/waterproof_tape.png": "83e3d9a024ab2d9a4a1fd42f7d2e60d0aa44c30a3f793abd18fda4323814fa59"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/battery_01.png",
+    "母版/battery_02.png",
+    "母版/small_lamp_boat_top.png",
+    "母版/waterproof_tape.png",
+    "贴图/battery_01.png",
+    "贴图/battery_02.png",
+    "贴图/small_lamp_boat_top.png",
+    "贴图/waterproof_tape.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "俯视灯船、两个电池和防水带，三个配重落点相互独立。"
+  ]
+}

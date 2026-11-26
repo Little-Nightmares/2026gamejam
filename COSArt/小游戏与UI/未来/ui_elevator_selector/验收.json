@@ -1,0 +1,68 @@
+{
+  "id": "ui_elevator_selector",
+  "components": [
+    {
+      "id": "elevator_panel",
+      "size": [
+        92,
+        101
+      ],
+      "files": {
+        "贴图/elevator_panel.png": "7d693c898ff795bdaad3e3f9b85de67b4b82618713d0c69147a6e8b6ca3cd33f"
+      }
+    },
+    {
+      "id": "floor_button",
+      "size": [
+        70,
+        19
+      ],
+      "files": {
+        "贴图/floor_button.png": "8f2489bdbe523128c84bd411935ecd62aaa5bd8fa52b2a85163a2001e2280d82"
+      }
+    },
+    {
+      "id": "floor_button_focused",
+      "size": [
+        70,
+        19
+      ],
+      "files": {
+        "贴图/floor_button_focused.png": "91164791f868c74656dfe046bf41d45e372a92fff4bfbb072fa05d30f9f59d38"
+      }
+    },
+    {
+      "id": "floor_current_marker",
+      "size": [
+        9,
+        9
+      ],
+      "files": {
+        "贴图/floor_current_marker.png": "e0a71851c767ad81fdf7753db9c0aebbbed1f484da46438a4508d69f73e678de"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/elevator_panel.png",
+    "母版/floor_button.png",
+    "母版/floor_button_focused.png",
+    "母版/floor_current_marker.png",
+    "贴图/elevator_panel.png",
+    "贴图/floor_button.png",
+    "贴图/floor_button_focused.png",
+    "贴图/floor_current_marker.png",
+    "预览/Codixel像素.png",
+    "预览/界面排版示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "已核对九宫格、运行时中文排版和各交互视觉态",
+    "godot": "4.7.2 独立工程导入和尺寸检查通过",
+    "scene": "实际对话、楼层选择与尾声流程接入待联调"
+  },
+  "notes": [
+    "贴图与文本分离，指定边距、各态切换部件和游戏排版锚点。"
+  ]
+}

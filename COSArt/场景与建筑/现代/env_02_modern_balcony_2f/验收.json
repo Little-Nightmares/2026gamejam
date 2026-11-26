@@ -1,0 +1,60 @@
+{
+  "id": "env_02_modern_balcony_2f",
+  "components": [
+    {
+      "id": "upper_wall",
+      "size": [
+        109,
+        17
+      ],
+      "files": {
+        "贴图/upper_wall.png": "2b51ed344ce4e27beb4a9b6c4aae4cd7e3294316c6d40c1a0cec931966724287",
+        "贴图/upper_wall_normal.png": "741020fb5ba3542e1365da3f04297e7769cb67a5b1a42bf53197b86278674697"
+      }
+    },
+    {
+      "id": "balcony_railing",
+      "size": [
+        99,
+        13
+      ],
+      "files": {
+        "贴图/balcony_railing.png": "9a8dfa91e1d85a9ad61fc534b538bec8e419fce35f98d7e52522120567ff42bf",
+        "贴图/balcony_railing_normal.png": "44caceb3d54fb3350f3fa88c0a78e18095dc5da8358cb93e5ed641396db966ae"
+      }
+    },
+    {
+      "id": "external_stair",
+      "size": [
+        104,
+        28
+      ],
+      "files": {
+        "贴图/external_stair.png": "28cb945d75e93af125782b698d8dc4ea7bb2698595d9fe772cbeea3d66b4988e",
+        "贴图/external_stair_normal.png": "f141218218e9c667f33f6be831bbd4bb3f14688f59917e9ba7efa633c69a7b3c"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/balcony_railing.png",
+    "贴图/balcony_railing_normal.png",
+    "贴图/external_stair.png",
+    "贴图/external_stair_normal.png",
+    "贴图/upper_wall.png",
+    "贴图/upper_wall_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "墙面、独立前景护栏、镂空外梯三件。外梯为单跑组件，场景侧可重复接中间平台。"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "env_01_ancient_watchtower",
+  "components": [
+    {
+      "id": "watch_room",
+      "source": "母版/layout.png",
+      "crop": [
+        345,
+        0,
+        845,
+        545
+      ],
+      "width": 91,
+      "colors": 24,
+      "normal": "facade"
+    },
+    {
+      "id": "raised_terrace",
+      "source": "母版/layout.png",
+      "crop": [
+        75,
+        585,
+        1385,
+        177
+      ],
+      "width": 185,
+      "colors": 24,
+      "normal": "box"
+    },
+    {
+      "id": "ramp_approach",
+      "source": "母版/layout.png",
+      "crop": [
+        47,
+        795,
+        1455,
+        225
+      ],
+      "width": 185,
+      "colors": 24,
+      "normal": "box"
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "mapX": 1760,
+    "deckY": 310,
+    "routeY": 364,
+    "unitsPerMetre": 40,
+    "attachWatchRoomTo": "raised_terrace"
+  }
+}

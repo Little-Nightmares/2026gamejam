@@ -1,0 +1,88 @@
+{
+  "id": "chr_animal_dog_bird",
+  "components": [
+    {
+      "id": "dog_idle",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/dog_idle.png": "8253c6cf2ce945e5d34bb9df4378fafaee8254bd33173d45c2cc43b10e24546f",
+        "贴图/dog_idle_normal.png": "4bde4382844f0c3bcdcb11adbe537aa850a5caace6f2b3c9ad64edb3eadebf8d"
+      }
+    },
+    {
+      "id": "dog_tail_up",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/dog_tail_up.png": "a559549dc27e8710720e0e6953680b4727dd7d3c0f4f3630bb4492b512f2724a",
+        "贴图/dog_tail_up_normal.png": "b0a69ed86765e7e672a499339dbf8c82f674ab8f13413591d3af0bc2eff8f8fb"
+      }
+    },
+    {
+      "id": "dog_eat_flatbread",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/dog_eat_flatbread.png": "6fc483402f62381dac137a641fa96b89d5561321f88bec68e1369b49cfcf42ab",
+        "贴图/dog_eat_flatbread_normal.png": "c6419990185a71eab6916f84f6e09d5a5acdc53468a36a9f6e7470e420086ba3"
+      }
+    },
+    {
+      "id": "bird_wings_up",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/bird_wings_up.png": "746b2bf490eadb7b3f2bc5103bbedb716267061e621a4c24b7661c07a358ee66",
+        "贴图/bird_wings_up_normal.png": "24a2a3c96676bc750108a8e248429c3c0e828c7a05c650bd91482b7c07d32d0a"
+      }
+    },
+    {
+      "id": "bird_wings_down",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/bird_wings_down.png": "868a074c1c96332911fc0565c175c9255b96145ac8021df861f75d9f6d04030f",
+        "贴图/bird_wings_down_normal.png": "01374babf448af6193ff9da3f0181d3890c03f66f953ca0b63d7c4b410c07444"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/bird_wings_down.png",
+    "贴图/bird_wings_down_normal.png",
+    "贴图/bird_wings_up.png",
+    "贴图/bird_wings_up_normal.png",
+    "贴图/dog_eat_flatbread.png",
+    "贴图/dog_eat_flatbread_normal.png",
+    "贴图/dog_idle.png",
+    "贴图/dog_idle_normal.png",
+    "贴图/dog_tail_up.png",
+    "贴图/dog_tail_up_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

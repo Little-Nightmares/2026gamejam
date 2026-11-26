@@ -1,0 +1,98 @@
+{
+  "id": "prop_03_light_poles",
+  "components": [
+    {
+      "id": "light_pole_01",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_01.png": "180e80f4d0c28754408933905a42d7645072e8e31300f064fbb2f3ab7ac1aa44",
+        "贴图/light_pole_01_normal.png": "56f6356de678e06f14b5aa8d2cf88869742b9ab48103cfd5b8489e6e6c0cf3d9"
+      }
+    },
+    {
+      "id": "light_pole_02",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_02.png": "97cce90c07c8c289b698db64528a593ead29356b90956df1941eb769dacdb0a1",
+        "贴图/light_pole_02_normal.png": "7601c10b29036099e551a17ae0d153e4a847cd8da0418ad96d5559f60d09bf10"
+      }
+    },
+    {
+      "id": "light_pole_03",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_03.png": "227b745ee3093d59251fb19514c06cbdc7c7670eb61309a7f69ad55794a25029",
+        "贴图/light_pole_03_normal.png": "113148349938884a2f6c717a4a69231ee98d724ed91098012be77fdfa970927c"
+      }
+    },
+    {
+      "id": "light_pole_01_emission",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_01_emission.png": "1781d72e47468b9620e20b98715199bbe49c4a67d56d8dabd7fbab52628a623c"
+      }
+    },
+    {
+      "id": "light_pole_02_emission",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_02_emission.png": "f7dd991c0df3e58f287f9963c733765c690811fe339a9e0df68c6a1ddc222426"
+      }
+    },
+    {
+      "id": "light_pole_03_emission",
+      "size": [
+        24,
+        91
+      ],
+      "files": {
+        "贴图/light_pole_03_emission.png": "fb5ed5d370f43daa66426d04b53cd79eee41217bbdfa91bcc4258e089b14c456"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/light_pole_01_emission.png",
+    "母版/light_pole_01_source.png",
+    "母版/light_pole_02_emission.png",
+    "母版/light_pole_02_source.png",
+    "母版/light_pole_03_emission.png",
+    "母版/light_pole_03_source.png",
+    "母版/生成提示词.txt",
+    "贴图/light_pole_01.png",
+    "贴图/light_pole_01_emission.png",
+    "贴图/light_pole_01_normal.png",
+    "贴图/light_pole_02.png",
+    "贴图/light_pole_02_emission.png",
+    "贴图/light_pole_02_normal.png",
+    "贴图/light_pole_03.png",
+    "贴图/light_pole_03_emission.png",
+    "贴图/light_pole_03_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "三个分段灯柱各自具备同画布发光遮罩，亮度参数从 0 到 1。"
+  ]
+}

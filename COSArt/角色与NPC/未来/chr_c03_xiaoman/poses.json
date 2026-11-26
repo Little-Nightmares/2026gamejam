@@ -1,0 +1,45 @@
+{
+  "id": "chr_c03_xiaoman",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "wrap_waterproof_tape",
+  "standingHeight": 48,
+  "designFrame": [
+    104,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "wrap_waterproof_tape",
+      "crop": [
+        0,
+        0,
+        623,
+        727
+      ]
+    },
+    {
+      "id": "retrieve_wet_boat",
+      "crop": [
+        623,
+        0,
+        736,
+        727
+      ]
+    },
+    {
+      "id": "revise_drawing",
+      "crop": [
+        1359,
+        0,
+        805,
+        727
+      ],
+      "bodyFraction": 0.37
+    }
+  ]
+}

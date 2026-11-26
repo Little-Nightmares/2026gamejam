@@ -1,0 +1,65 @@
+{
+  "id": "env_00_prologue_road",
+  "components": [
+    {
+      "id": "stone_road",
+      "source": "母版/prologue_road_atlas.png",
+      "crop": [
+        0,
+        0,
+        1536,
+        149
+      ],
+      "width": 99,
+      "colors": 24,
+      "normal": "box",
+      "layer": "步道石沿"
+    },
+    {
+      "id": "old_willow",
+      "source": "母版/prologue_road_atlas.png",
+      "crop": [
+        0,
+        149,
+        1536,
+        445
+      ],
+      "width": 112,
+      "colors": 24,
+      "normal": "dome",
+      "layer": "中景"
+    },
+    {
+      "id": "reed_bank",
+      "source": "母版/prologue_road_atlas.png",
+      "crop": [
+        0,
+        594,
+        1536,
+        211
+      ],
+      "width": 102,
+      "colors": 20,
+      "normal": "dome",
+      "layer": "前景",
+      "alphaCoverage": 0.15,
+      "alphaThreshold": 74,
+      "smoothPasses": 0
+    },
+    {
+      "id": "distant_watergate",
+      "source": "母版/prologue_road_atlas.png",
+      "crop": [
+        0,
+        805,
+        1536,
+        219
+      ],
+      "width": 236,
+      "colors": 24,
+      "normal": "facade",
+      "layer": "远景"
+    }
+  ],
+  "previewColumns": 1
+}

@@ -1,0 +1,66 @@
+{
+  "id": "chr_animal_dog_bird",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "dog_idle",
+  "standingHeight": 29,
+  "designFrame": [
+    80,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "dog_idle",
+      "crop": [
+        0,
+        0,
+        516,
+        724
+      ]
+    },
+    {
+      "id": "dog_tail_up",
+      "crop": [
+        516,
+        0,
+        474,
+        724
+      ]
+    },
+    {
+      "id": "dog_eat_flatbread",
+      "crop": [
+        990,
+        0,
+        516,
+        724
+      ]
+    },
+    {
+      "id": "bird_wings_up",
+      "crop": [
+        1506,
+        0,
+        347,
+        724
+      ],
+      "targetHeight": 13,
+      "airbornePixels": 32
+    },
+    {
+      "id": "bird_wings_down",
+      "crop": [
+        1853,
+        0,
+        319,
+        724
+      ],
+      "targetHeight": 10,
+      "airbornePixels": 32
+    }
+  ]
+}

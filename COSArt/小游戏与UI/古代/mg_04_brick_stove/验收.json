@@ -1,0 +1,116 @@
+{
+  "id": "mg_04_brick_stove",
+  "components": [
+    {
+      "id": "brick_stove",
+      "size": [
+        104,
+        92
+      ],
+      "files": {
+        "贴图/brick_stove.png": "07d82bf9c3c27174b782d6a2d2cd80436a96cc5266cb929f6f0ff33ada99e9cc"
+      }
+    },
+    {
+      "id": "wet_wood",
+      "size": [
+        58,
+        40
+      ],
+      "files": {
+        "贴图/wet_wood.png": "496fa4d114673cb45648a97bd53164f0a9e2465286481a5c93bec5f1d283ef3e"
+      }
+    },
+    {
+      "id": "stove_flame_00",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_00.png": "028e70837af4867cabc35d6232aa3cdfeaef30ce6dc99f8dd9f09e4bfe349556"
+      }
+    },
+    {
+      "id": "stove_flame_01",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_01.png": "bc91e7ef8becb46949b3c01abee3d6e0308b67c4da2f8800fad3daf849311bb3"
+      }
+    },
+    {
+      "id": "stove_flame_02",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_02.png": "27894244a8f50249ea903e4f67e07e1802d7892e22039e41906cb70c07511a97"
+      }
+    },
+    {
+      "id": "stove_flame_03",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_03.png": "8f64d21560b994a73bcd9a381aca4175289a5e3a4c4ec175ec40e0ac66a935da"
+      }
+    },
+    {
+      "id": "stove_flame_04",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_04.png": "7f0a9f84280020bf851b4a94f2c71f76a3351defc374cf76f55097abff4fd75a"
+      }
+    },
+    {
+      "id": "stove_flame_05",
+      "size": [
+        37,
+        41
+      ],
+      "files": {
+        "贴图/stove_flame_05.png": "f99cd8f45efc9863abdf7028fb0a5eecd444a07215c6178b15c6040dbf974b77"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/brick_stove_source.png",
+    "母版/stove_flame_00.png",
+    "母版/stove_flame_01.png",
+    "母版/stove_flame_02.png",
+    "母版/stove_flame_03.png",
+    "母版/stove_flame_04.png",
+    "母版/stove_flame_05.png",
+    "母版/wet_wood_source.png",
+    "母版/生成提示词.txt",
+    "贴图/brick_stove.png",
+    "贴图/stove_flame_00.png",
+    "贴图/stove_flame_01.png",
+    "贴图/stove_flame_02.png",
+    "贴图/stove_flame_03.png",
+    "贴图/stove_flame_04.png",
+    "贴图/stove_flame_05.png",
+    "贴图/wet_wood.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "砖灶与湿柴拆分，六帧按暗红及暖黄分别组织。"
+  ]
+}

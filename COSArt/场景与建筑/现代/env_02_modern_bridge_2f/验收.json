@@ -1,0 +1,60 @@
+{
+  "id": "env_02_modern_bridge_2f",
+  "components": [
+    {
+      "id": "viewing_platform",
+      "size": [
+        81,
+        8
+      ],
+      "files": {
+        "贴图/viewing_platform.png": "2b0b528a68254770c142755ff71152417182f17b16888b9c5139c15774f518d9",
+        "贴图/viewing_platform_normal.png": "46e133ede245753c5e7da296f27623af1f7ea7b367ce358e753ee975b622c9d2"
+      }
+    },
+    {
+      "id": "accessible_ramp",
+      "size": [
+        187,
+        31
+      ],
+      "files": {
+        "贴图/accessible_ramp.png": "2f0973c3c0363533ebec77285d9ef4cb4c10db23d8383a42eba3e8644a5b4713",
+        "贴图/accessible_ramp_normal.png": "81397454605c71c063745102f40a28448d9aa873c172eeab962b79e63103782a"
+      }
+    },
+    {
+      "id": "distant_bridge_span",
+      "size": [
+        225,
+        31
+      ],
+      "files": {
+        "贴图/distant_bridge_span.png": "257525125e98ab9226eeb7d65ed7bf9587add89b14a8f56665f1d449b621c831",
+        "贴图/distant_bridge_span_normal.png": "d4d48a61151a42f3a202325f3f49a768efbbb8ea9f2e1af16afc55cf5bf23061"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/accessible_ramp.png",
+    "贴图/accessible_ramp_normal.png",
+    "贴图/distant_bridge_span.png",
+    "贴图/distant_bridge_span_normal.png",
+    "贴图/viewing_platform.png",
+    "贴图/viewing_platform_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "2F 观景平台、无台阶缓坡及有三墩的后景桥跨分开，保留栏杆间透明。"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "prop_01_water_mark",
+  "previewScale": 5,
+  "components": [
+    {"id":"freshly_cut","source":"母版/fresh_native.png","nativePixelMaster":true,"normal":"box"},
+    {"id":"centuries_eroded","source":"母版/eroded_native.png","nativePixelMaster":true,"normal":"box"}
+  ],
+  "anchorsPx":{"freshly_cut":[0,3],"centuries_eroded":[0,3]},
+  "variantsByEra":{"古代":"freshly_cut","现代":"centuries_eroded","未来":"centuries_eroded"}
+}

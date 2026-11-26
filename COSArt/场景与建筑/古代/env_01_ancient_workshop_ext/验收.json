@@ -1,0 +1,47 @@
+{
+  "id": "env_01_ancient_workshop_ext",
+  "components": [
+    {
+      "id": "intact",
+      "size": [
+        90,
+        53
+      ],
+      "files": {
+        "贴图/intact.png": "231cd8100fa4fba79ef3764b50315fd15c2d51f461ec3d55962bc1715b51e35b",
+        "贴图/intact_normal.png": "9e49418bc5c6c742815903b6728e116982545aec1f9a6429b1031232fc16d4de"
+      }
+    },
+    {
+      "id": "damaged",
+      "size": [
+        90,
+        53
+      ],
+      "files": {
+        "贴图/damaged.png": "7622bfd5499765e7d3795d239a752929bf3109615fc2c7af7fec0558b6f9e554",
+        "贴图/damaged_normal.png": "2981d6ed1edfd4d7bb1885c999283d76de309ca3aa8eda1b9b77bc195719a575"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "贴图/intact.png",
+    "贴图/intact_normal.png",
+    "贴图/damaged.png",
+    "贴图/damaged_normal.png",
+    "母版/workshop_ext_atlas.png",
+    "母版/生成提示词.txt",
+    "recipe.json",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视检查",
+    "godot": "4.7.2 独立工程导入并读取尺寸通过",
+    "scene": "等待相应地图中的布景与状态联调"
+  },
+  "notes": [
+    "战前、战后使用同一 90×53 画布和色板。战损仅修改右侧檐角矩形，两态门、窗、柱脚共用基线。"
+  ]
+}

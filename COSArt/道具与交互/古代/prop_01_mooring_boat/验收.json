@@ -1,0 +1,62 @@
+{
+  "id": "prop_01_mooring_boat",
+  "components": [
+    {
+      "id": "boat_intact",
+      "size": [
+        132,
+        45
+      ],
+      "files": {
+        "贴图/boat_intact.png": "e0c9f74ad339cdc6aa277e01cd1646ce4753757cf3d75f670fdc3554d112bcf2",
+        "贴图/boat_intact_normal.png": "1e4dd65beab4800f3089d594bfeb13c40e75c397f0e89972bd63a3612e4a45ff"
+      }
+    },
+    {
+      "id": "boat_half_sunk",
+      "size": [
+        132,
+        45
+      ],
+      "files": {
+        "贴图/boat_half_sunk.png": "b70684151466fa6ff109648609effbfe60e98c146ce411c45c77ba97510dd20b",
+        "贴图/boat_half_sunk_normal.png": "0076979ea3417bdc68bca8334bdd2bd03919cc57d0f78153e6c39052e7517637"
+      }
+    },
+    {
+      "id": "wreck_plank",
+      "size": [
+        33,
+        14
+      ],
+      "files": {
+        "贴图/wreck_plank.png": "e02ffb872bc020d871c94c39ab545392e7261a76b057dc5e6f03347b7dd9f723",
+        "贴图/wreck_plank_normal.png": "0c17dda74416a2042a90cdb0499334a8f53fe7059deaca1d0f3463c1ee15fb15"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/boat_half_sunk_source.png",
+    "母版/boat_intact_source.png",
+    "母版/wreck_plank_source.png",
+    "母版/生成提示词.txt",
+    "贴图/boat_half_sunk.png",
+    "贴图/boat_half_sunk_normal.png",
+    "贴图/boat_intact.png",
+    "贴图/boat_intact_normal.png",
+    "贴图/wreck_plank.png",
+    "贴图/wreck_plank_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "以近邻放大对照检视所有状态和拆件",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "剧情状态、装配点与场景中的水面遮挡待联调"
+  },
+  "notes": [
+    "完好与撞裂半沉图共用 132×45 画布和水面锚点，保留分离碎板。"
+  ]
+}

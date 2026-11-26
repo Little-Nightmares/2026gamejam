@@ -1,0 +1,195 @@
+{
+  "id": "env_03_future_lantern_monument",
+  "components": [
+    {
+      "id": "module_01_fish",
+      "size": [
+        79,
+        50
+      ],
+      "files": {
+        "贴图/module_01_fish.png": "06b993e6099f26a35049c7591b9fdd3589aced39410c38ed625908ab66466d32",
+        "贴图/module_01_fish_normal.png": "f686433ba77cd133213bc449d1d80357163511d7fe99e8e242f80edd35c8f042"
+      }
+    },
+    {
+      "id": "module_02_wave",
+      "size": [
+        63,
+        27
+      ],
+      "files": {
+        "贴图/module_02_wave.png": "2c91083216a0feb6026e644673b44b01b4cd3f6de24edbbd3c41f36375ac7b35",
+        "贴图/module_02_wave_normal.png": "b49039cfa6a2c0a72287d4490d976f91e945a125653981a00479f39fbc49b94e"
+      }
+    },
+    {
+      "id": "module_03_diamond",
+      "size": [
+        34,
+        42
+      ],
+      "files": {
+        "贴图/module_03_diamond.png": "ae413ef9c77828128c92d3775a96a61288b7e691d830b3c555daf4ff9b01bf17",
+        "贴图/module_03_diamond_normal.png": "77004f8a6783f67b6ac37b891b6d071ff9de842166932d94462425a9874b2aed"
+      }
+    },
+    {
+      "id": "module_04_rib",
+      "size": [
+        30,
+        70
+      ],
+      "files": {
+        "贴图/module_04_rib.png": "5af86dbe4b9a433024b60f7c1a2806ded1de86d4cf972d2e35e261df2f06f7df",
+        "贴图/module_04_rib_normal.png": "52544525d356d2f291910c4cd1895e27a90c27481cfe1acfbe10ec397cf8c6b8"
+      }
+    },
+    {
+      "id": "module_05_tail",
+      "size": [
+        52,
+        27
+      ],
+      "files": {
+        "贴图/module_05_tail.png": "52571cf45e2fd411b9f199ffb6b05483a3cb5fd3ef7684f161a6cb51479c1d72",
+        "贴图/module_05_tail_normal.png": "cf204aa622441d3ce51f42eaa7a43f2498017d8e890debd65c44a40247f6e214"
+      }
+    },
+    {
+      "id": "module_01_fish_emission",
+      "size": [
+        79,
+        50
+      ],
+      "files": {
+        "贴图/module_01_fish_emission.png": "40f52e8854787d386c1bd86479d4e5f0e992e7469044bb4597f25fcad0230272"
+      }
+    },
+    {
+      "id": "module_02_wave_emission",
+      "size": [
+        63,
+        27
+      ],
+      "files": {
+        "贴图/module_02_wave_emission.png": "f0484db09c95970c14f1275afdc83962094df41ac5fe285b74da987bc69cb9f8"
+      }
+    },
+    {
+      "id": "module_03_diamond_emission",
+      "size": [
+        34,
+        42
+      ],
+      "files": {
+        "贴图/module_03_diamond_emission.png": "369a71b464d313a698ff06da38e9fa4ad52e6612722d8d822b02bfcfe8f67c46"
+      }
+    },
+    {
+      "id": "module_04_rib_emission",
+      "size": [
+        30,
+        70
+      ],
+      "files": {
+        "贴图/module_04_rib_emission.png": "2d87f51976a684a83a88418221a592099729c6b560cc8134ba2e87b8e55f83b2"
+      }
+    },
+    {
+      "id": "module_05_tail_emission",
+      "size": [
+        52,
+        27
+      ],
+      "files": {
+        "贴图/module_05_tail_emission.png": "951a57edb0686511fed92d8bd6a477e691681d05183a1dddb3f37ba97f507ff1"
+      }
+    },
+    {
+      "id": "empty_slot",
+      "size": [
+        19,
+        6
+      ],
+      "files": {
+        "贴图/empty_slot.png": "79c1dabe59195d09cd053adec71f926dc516ea0024e8d66e588dea7c686565d0"
+      }
+    },
+    {
+      "id": "spark_01",
+      "size": [
+        14,
+        11
+      ],
+      "files": {
+        "贴图/spark_01.png": "7f1d248006b5c29332d637a70e7ae074f94abe608b794304fce216cb15598e65"
+      }
+    },
+    {
+      "id": "spark_02",
+      "size": [
+        14,
+        11
+      ],
+      "files": {
+        "贴图/spark_02.png": "49f2a031ce50bc73c6e7ffad101a28639f54d66acd8ef78d77ce68573a23f4c5"
+      }
+    },
+    {
+      "id": "spark_03",
+      "size": [
+        14,
+        11
+      ],
+      "files": {
+        "贴图/spark_03.png": "1d23627719a8ab6a192332e134f78332713122a476a90c8152512cb5836a5b19"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/empty_slot_native.png",
+    "母版/layout.png",
+    "母版/module_01_fish_emission_native.png",
+    "母版/module_02_wave_emission_native.png",
+    "母版/module_03_diamond_emission_native.png",
+    "母版/module_04_rib_emission_native.png",
+    "母版/module_05_tail_emission_native.png",
+    "母版/spark_01_native.png",
+    "母版/spark_02_native.png",
+    "母版/spark_03_native.png",
+    "母版/生成提示词.txt",
+    "贴图/empty_slot.png",
+    "贴图/module_01_fish.png",
+    "贴图/module_01_fish_emission.png",
+    "贴图/module_01_fish_normal.png",
+    "贴图/module_02_wave.png",
+    "贴图/module_02_wave_emission.png",
+    "贴图/module_02_wave_normal.png",
+    "贴图/module_03_diamond.png",
+    "贴图/module_03_diamond_emission.png",
+    "贴图/module_03_diamond_normal.png",
+    "贴图/module_04_rib.png",
+    "贴图/module_04_rib_emission.png",
+    "贴图/module_04_rib_normal.png",
+    "贴图/module_05_tail.png",
+    "贴图/module_05_tail_emission.png",
+    "贴图/module_05_tail_normal.png",
+    "贴图/spark_01.png",
+    "贴图/spark_02.png",
+    "贴图/spark_03.png",
+    "预览/Codixel像素.png",
+    "预览/点亮与故障状态.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "五组模块分别交付框架、法线及同尺寸发光遮罩。遮罩 Alpha 限在框架之内。配方定义关、亮、拆空，另交付三帧电火花。"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "mg_07_paper_boat_folds",
+  "components": [
+    {
+      "id": "fold_base",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_base.png": "3568d230761913540a54fe68a8248876a0e26040cf6b6514420bfc94832c791e"
+      }
+    },
+    {
+      "id": "fold_up",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_up.png": "27e3c1425fdf283b2433225a8c0818dd880aa025cdf4b3bfc9cfb1d5c20268ba"
+      }
+    },
+    {
+      "id": "fold_right",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_right.png": "e9a0fe3856ded542fe73d0f0e8f3f7cb11828ac93f5bc967b67fd37effeacc90"
+      }
+    },
+    {
+      "id": "fold_down",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_down.png": "e38214ef2be53b34e21ae14d4051f4cd8cab3d6976dcd727121ad231eae7edfb"
+      }
+    },
+    {
+      "id": "fold_left",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_left.png": "f582137ce38363a5e0c45ad975f6e8a051a3282753dc78f1d3398fb95c46de97"
+      }
+    },
+    {
+      "id": "fold_crooked",
+      "size": [
+        94,
+        78
+      ],
+      "files": {
+        "贴图/fold_crooked.png": "e4e5eacdb3c9ce6d07276f043be1bb3f5f6b61432da4ab04beff30da35e983c9"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/fold_base.png",
+    "母版/fold_crooked.png",
+    "母版/fold_down.png",
+    "母版/fold_left.png",
+    "母版/fold_right.png",
+    "母版/fold_up.png",
+    "贴图/fold_base.png",
+    "贴图/fold_crooked.png",
+    "贴图/fold_down.png",
+    "贴图/fold_left.png",
+    "贴图/fold_right.png",
+    "贴图/fold_up.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "方纸、四步折痕、歪角和纸船镇纸关联，保留四方向顺序。"
+  ]
+}

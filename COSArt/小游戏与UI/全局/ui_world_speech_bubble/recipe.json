@@ -1,0 +1,58 @@
+{
+  "id": "ui_world_speech_bubble",
+  "components": [
+    {
+      "id": "speech_panel",
+      "source": "母版/speech_panel.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        72,
+        30
+      ]
+    },
+    {
+      "id": "speech_tail",
+      "source": "母版/speech_tail.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        13,
+        8
+      ]
+    }
+  ],
+  "placement": {
+    "ninePatch": {
+      "speech_panel": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "minSize": [
+      64,
+      22
+    ],
+    "maxWidth": 172,
+    "textPadding": [
+      9,
+      6,
+      9,
+      6
+    ],
+    "chineseLines": [
+      1,
+      2
+    ],
+    "lineHeight": 15,
+    "tailSocket": "bottom",
+    "textColor": [
+      230,
+      225,
+      201
+    ],
+    "pointerPassthrough": true
+  },
+  "previewColumns": 2,
+  "previewScale": 2
+}

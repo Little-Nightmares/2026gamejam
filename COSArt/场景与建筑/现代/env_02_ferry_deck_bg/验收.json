@@ -1,0 +1,55 @@
+{
+  "id": "env_02_ferry_deck_bg",
+  "components": [
+    {
+      "id": "far_shore_lights",
+      "size": [
+        240,
+        12
+      ],
+      "files": {
+        "贴图/far_shore_lights.png": "6c0f6ff6dce62d7ec5bc5e1fd03e9edf58ad4a824cee75abf3f321e32b1cb60f"
+      }
+    },
+    {
+      "id": "river_gold_glints",
+      "size": [
+        240,
+        10
+      ],
+      "files": {
+        "贴图/river_gold_glints.png": "027927b55d83057a913547502c8284dce0b7468ce312c51a4ff323c644eebf0c"
+      }
+    },
+    {
+      "id": "concrete_bridge_lights",
+      "size": [
+        240,
+        11
+      ],
+      "files": {
+        "贴图/concrete_bridge_lights.png": "83a86bfc8be3c39ffbf8f9898e1e3c61610ff8d13cb2587ca40de00a905afaaa"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/concrete_bridge_lights.png",
+    "贴图/far_shore_lights.png",
+    "贴图/river_gold_glints.png",
+    "预览/Codixel像素.png",
+    "预览/横向循环.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "远岸、碎金水面、带灯桥墩各一层。已比较首尾列 RGBA，并检查两段并排循环预览。无附打法线。"
+  ]
+}

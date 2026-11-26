@@ -1,0 +1,59 @@
+{
+  "id": "chr_b03_acheng",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "check_rope",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "record_load_tally",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "hold_helm",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "check_rope",
+      "record_load_tally",
+      "hold_helm"
+    ]
+  }
+}

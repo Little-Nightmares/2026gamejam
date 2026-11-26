@@ -1,0 +1,152 @@
+{
+  "id": "mg_01_pancake_griddle",
+  "components": [
+    {
+      "id": "griddle_close",
+      "size": [
+        110,
+        96
+      ],
+      "files": {
+        "贴图/griddle_close.png": "e969bb14443d8644be682095592e79f5ffd0f3698cdfc338e945f5707e70d6e2"
+      }
+    },
+    {
+      "id": "pancake_raw",
+      "size": [
+        54,
+        54
+      ],
+      "files": {
+        "贴图/pancake_raw.png": "a3f4dc21496ef3a74a0661a805f9d0032ee77dd4ac5c1864a922082f3f03be64"
+      }
+    },
+    {
+      "id": "pancake_golden",
+      "size": [
+        54,
+        54
+      ],
+      "files": {
+        "贴图/pancake_golden.png": "6b3bee2236d8998732bbf686608c51c201a9ca4d9908e054815379ea96f8bf7e"
+      }
+    },
+    {
+      "id": "pancake_scorched",
+      "size": [
+        54,
+        54
+      ],
+      "files": {
+        "贴图/pancake_scorched.png": "dfa17a4df225e118266562d8dd371f5adf393d7647094631f9a0a36b126d66ee"
+      }
+    },
+    {
+      "id": "iron_spatula",
+      "size": [
+        66,
+        69
+      ],
+      "files": {
+        "贴图/iron_spatula.png": "dd3290755a10c2c2882c8e6188c91b81d63ee63856fdcff99acc12495bd18759"
+      }
+    },
+    {
+      "id": "steam_00",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_00.png": "8e67cc8dc24a600972789311f686f991bb2adb908abd00b3739c8c75b8b86330"
+      }
+    },
+    {
+      "id": "steam_01",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_01.png": "88a9ae37bcc86f64a95402cc7ab82b83315ce117e6f1e4921df69d26c1cd40be"
+      }
+    },
+    {
+      "id": "steam_02",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_02.png": "86aaaaa004572be83585ee5adc8b31fcd68c0ca9ceccd5837fb1d922100a0844"
+      }
+    },
+    {
+      "id": "steam_03",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_03.png": "1b4898829e24a84cd28ee0e1c77743418983a9c540ba4b1d270cd7b94ba09a39"
+      }
+    },
+    {
+      "id": "steam_04",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_04.png": "4d496f38790d9c8aa3aa939227fa2294f64a2a79bcf1e21461bbe87d91af6c94"
+      }
+    },
+    {
+      "id": "steam_05",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_05.png": "73c705f138429b90bd2ca22c310599562b9df29c2821aee3b26f1a6d76d3337b"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/griddle_close_source.png",
+    "母版/iron_spatula_source.png",
+    "母版/pancake_golden_source.png",
+    "母版/pancake_raw_source.png",
+    "母版/pancake_scorched_source.png",
+    "母版/steam_00.png",
+    "母版/steam_01.png",
+    "母版/steam_02.png",
+    "母版/steam_03.png",
+    "母版/steam_04.png",
+    "母版/steam_05.png",
+    "母版/生成提示词.txt",
+    "贴图/griddle_close.png",
+    "贴图/iron_spatula.png",
+    "贴图/pancake_golden.png",
+    "贴图/pancake_raw.png",
+    "贴图/pancake_scorched.png",
+    "贴图/steam_00.png",
+    "贴图/steam_01.png",
+    "贴图/steam_02.png",
+    "贴图/steam_03.png",
+    "贴图/steam_04.png",
+    "贴图/steam_05.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "特写铁板、铁铲、麦饼三态与六帧热气。古代与未来共享同配方。"
+  ]
+}

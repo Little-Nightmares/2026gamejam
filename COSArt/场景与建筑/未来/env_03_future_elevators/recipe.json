@@ -1,0 +1,66 @@
+{
+  "id": "env_03_future_elevators",
+  "components": [
+    {
+      "id": "shaft",
+      "source": "母版/shaft_native.png",
+      "nativePixelMaster": true,
+      "normal": "box"
+    },
+    {
+      "id": "shaft_glass",
+      "source": "母版/shaft_glass_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    },
+    {
+      "id": "cabin",
+      "source": "母版/cabin_native.png",
+      "nativePixelMaster": true,
+      "normal": "box"
+    },
+    {
+      "id": "cabin_glass",
+      "source": "母版/cabin_glass_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    }
+  ],
+  "previewScale": 4,
+  "placement": {
+    "positionsX": [
+      420,
+      1620
+    ],
+    "stopsY": {
+      "1F": 364,
+      "2F": 210,
+      "3F": 70
+    },
+    "cabinSeparate": true,
+    "shaftStopPixels": {
+      "1F": 130,
+      "2F": 83,
+      "3F": 40
+    },
+    "cabinFootAnchor": [
+      9,
+      30
+    ],
+    "cabinLeft": 2,
+    "shafts": [
+      "west",
+      "east"
+    ],
+    "alphaRanges": {
+      "shaft_glass": [
+        37,
+        37
+      ],
+      "cabin_glass": [
+        48,
+        77
+      ]
+    }
+  }
+}

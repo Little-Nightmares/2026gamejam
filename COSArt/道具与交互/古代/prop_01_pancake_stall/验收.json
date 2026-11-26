@@ -1,0 +1,120 @@
+{
+  "id": "prop_01_pancake_stall",
+  "components": [
+    {
+      "id": "stall_counter",
+      "size": [
+        90,
+        59
+      ],
+      "files": {
+        "贴图/stall_counter.png": "1c0f8da9f2c63ef9c1abb15d25aadd375df902b563f4cc6603b86cb165ec8da2",
+        "贴图/stall_counter_normal.png": "e13a5759fc82432198c7119f4a710024475f2f2d9eda5de6dbb05db6278af948"
+      }
+    },
+    {
+      "id": "iron_griddle",
+      "size": [
+        38,
+        24
+      ],
+      "files": {
+        "贴图/iron_griddle.png": "909815a01a2abb0a35dbb6886d85c835a1331176037d9ba9bcc64e9003b480f0",
+        "贴图/iron_griddle_normal.png": "c3ab393e291edbca6f27660e34460eb76af055c9d96da1316c260fe8c0c0054f"
+      }
+    },
+    {
+      "id": "steam_00",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_00.png": "8e67cc8dc24a600972789311f686f991bb2adb908abd00b3739c8c75b8b86330"
+      }
+    },
+    {
+      "id": "steam_01",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_01.png": "88a9ae37bcc86f64a95402cc7ab82b83315ce117e6f1e4921df69d26c1cd40be"
+      }
+    },
+    {
+      "id": "steam_02",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_02.png": "86aaaaa004572be83585ee5adc8b31fcd68c0ca9ceccd5837fb1d922100a0844"
+      }
+    },
+    {
+      "id": "steam_03",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_03.png": "1b4898829e24a84cd28ee0e1c77743418983a9c540ba4b1d270cd7b94ba09a39"
+      }
+    },
+    {
+      "id": "steam_04",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_04.png": "4d496f38790d9c8aa3aa939227fa2294f64a2a79bcf1e21461bbe87d91af6c94"
+      }
+    },
+    {
+      "id": "steam_05",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/steam_05.png": "73c705f138429b90bd2ca22c310599562b9df29c2821aee3b26f1a6d76d3337b"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/iron_griddle_source.png",
+    "母版/stall_counter_source.png",
+    "母版/steam_00.png",
+    "母版/steam_01.png",
+    "母版/steam_02.png",
+    "母版/steam_03.png",
+    "母版/steam_04.png",
+    "母版/steam_05.png",
+    "母版/生成提示词.txt",
+    "贴图/iron_griddle.png",
+    "贴图/iron_griddle_normal.png",
+    "贴图/stall_counter.png",
+    "贴图/stall_counter_normal.png",
+    "贴图/steam_00.png",
+    "贴图/steam_01.png",
+    "贴图/steam_02.png",
+    "贴图/steam_03.png",
+    "贴图/steam_04.png",
+    "贴图/steam_05.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "以近邻放大对照检视所有状态和拆件",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "剧情状态、装配点与场景中的水面遮挡待联调"
+  },
+  "notes": [
+    "摊车台面、铸铁板和六帧热气分离，记录相对安装点和帧序。"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "chr_b02_linlan",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 65,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        431,
+        724
+      ]
+    },
+    {
+      "id": "phone_call",
+      "crop": [
+        431,
+        0,
+        417,
+        724
+      ]
+    },
+    {
+      "id": "rub_reddened_eyes",
+      "crop": [
+        848,
+        0,
+        436,
+        724
+      ]
+    },
+    {
+      "id": "remove_yellow_vest",
+      "crop": [
+        1284,
+        0,
+        363,
+        724
+      ]
+    },
+    {
+      "id": "roll_suitcase",
+      "crop": [
+        1647,
+        0,
+        525,
+        724
+      ],
+      "bodyFraction": 0.66
+    }
+  ]
+}

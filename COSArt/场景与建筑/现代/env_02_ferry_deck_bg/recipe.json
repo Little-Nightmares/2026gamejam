@@ -1,0 +1,175 @@
+{
+  "id": "env_02_ferry_deck_bg",
+  "components": [
+    {
+      "id": "far_shore_lights",
+      "source": "母版/layout.png",
+      "crop": [
+        3,
+        66,
+        2166,
+        147
+      ],
+      "width": 240,
+      "colors": 24,
+      "normal": null,
+      "loopX": 6,
+      "alphaThreshold": 151
+    },
+    {
+      "id": "river_gold_glints",
+      "source": "母版/layout.png",
+      "crop": [
+        3,
+        325,
+        2166,
+        127
+      ],
+      "width": 240,
+      "colors": 24,
+      "normal": null,
+      "loopX": 6,
+      "alphaThreshold": 151,
+      "details": [
+        {
+          "area": [
+            20,
+            4,
+            5,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            43,
+            7,
+            4,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            54,
+            3,
+            7,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            89,
+            5,
+            5,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            118,
+            2,
+            5,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            144,
+            6,
+            5,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            171,
+            8,
+            4,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            209,
+            4,
+            6,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        },
+        {
+          "area": [
+            218,
+            6,
+            7,
+            1
+          ],
+          "rgb": [
+            157,
+            122,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concrete_bridge_lights",
+      "source": "母版/layout.png",
+      "crop": [
+        3,
+        542,
+        2166,
+        145
+      ],
+      "width": 240,
+      "colors": 24,
+      "normal": null,
+      "loopX": 6,
+      "alphaThreshold": 155
+    }
+  ],
+  "previewColumns": 1,
+  "parallax": {
+    "far_shore_lights": 0.23,
+    "river_gold_glints": 0.36,
+    "concrete_bridge_lights": 0.5
+  }
+}

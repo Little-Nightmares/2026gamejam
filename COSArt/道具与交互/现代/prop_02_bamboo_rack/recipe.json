@@ -1,0 +1,64 @@
+{
+  "id": "prop_02_bamboo_rack",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "rack_wide",
+      "source": "母版/rack_wide_source.png",
+      "width": 70,
+      "colors": 27,
+      "canvas": [
+        76,
+        80
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "gas_burner",
+      "source": "母版/gas_burner_source.png",
+      "width": 43,
+      "colors": 24,
+      "canvas": [
+        47,
+        37
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "rack_short",
+      "canvas": [
+        76,
+        80
+      ],
+      "normal": "box",
+      "source": "母版/rack_short.png",
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "map": "modern",
+    "positionX": 820,
+    "states": {
+      "rack_wide": "rack_wide",
+      "rack_short": "rack_short"
+    },
+    "cutWidthPx": 4,
+    "rackSharedFootCenter": [
+      38,
+      80
+    ],
+    "burnerOrigin": [
+      23,
+      37
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "mg_16_rc_light_boat",
+  "components": [
+    {
+      "id": "rc_lamp_boat",
+      "source": "母版/rc_lamp_boat.png",
+      "canvas": [
+        101,
+        43
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "boat_window_emission",
+      "source": "母版/boat_window_emission.png",
+      "canvas": [
+        101,
+        43
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "water_light_gate",
+      "source": "母版/water_light_gate.png",
+      "canvas": [
+        95,
+        38
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "gold_wake_00",
+      "source": "母版/gold_wake_00.png",
+      "canvas": [
+        68,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "gold_wake_01",
+      "source": "母版/gold_wake_01.png",
+      "canvas": [
+        68,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "gold_wake_02",
+      "source": "母版/gold_wake_02.png",
+      "canvas": [
+        68,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "gold_wake_03",
+      "source": "母版/gold_wake_03.png",
+      "canvas": [
+        68,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "gold_wake_04",
+      "source": "母版/gold_wake_04.png",
+      "canvas": [
+        68,
+        37
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "boatOrigin": [
+      50,
+      34
+    ],
+    "wakeMount": [
+      11,
+      32
+    ],
+    "gateOrigin": [
+      47,
+      19
+    ],
+    "wakeOrder": [
+      "gold_wake_00",
+      "gold_wake_01",
+      "gold_wake_02",
+      "gold_wake_03",
+      "gold_wake_04"
+    ],
+    "wakeFPS": 14
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

@@ -1,0 +1,56 @@
+{
+  "id": "chr_b05_zhouapo",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "serve_flatbreads",
+  "standingHeight": 65,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "flip_flatbread",
+      "crop": [
+        0,
+        0,
+        544,
+        724
+      ],
+      "bodyFraction": 0.36
+    },
+    {
+      "id": "check_new_cooker",
+      "crop": [
+        544,
+        0,
+        586,
+        724
+      ],
+      "bodyFraction": 0.36
+    },
+    {
+      "id": "serve_flatbreads",
+      "crop": [
+        1130,
+        0,
+        463,
+        724
+      ]
+    },
+    {
+      "id": "sign_contract",
+      "crop": [
+        1593,
+        0,
+        579,
+        724
+      ],
+      "bodyFraction": 0.37
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "env_01_workshop_int",
+  "components": [
+    {
+      "id": "intact",
+      "size": [
+        90,
+        68
+      ],
+      "files": {
+        "贴图/intact.png": "871a01c4c69073f5d5a3d1202a726b3c4aedd01e98b9b38bb7987ae2e07bec0e",
+        "贴图/intact_normal.png": "3c179e8fec8942f874ff4219ebd8705974af837553501737349773d3ed65218b"
+      }
+    },
+    {
+      "id": "damaged",
+      "size": [
+        90,
+        68
+      ],
+      "files": {
+        "贴图/damaged.png": "1e439dc4e214e26702fdd826ef856bf71efde9f956a4dd8c897e0a3226c6dd11",
+        "贴图/damaged_normal.png": "3a5810940be0e0e273c7fda3ce1bd145a1957966363522857182ac0ce6ca2933"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "贴图/intact.png",
+    "贴图/intact_normal.png",
+    "贴图/damaged.png",
+    "贴图/damaged_normal.png",
+    "母版/workshop_damaged.png",
+    "母版/workshop_intact.png",
+    "母版/生成提示词.txt",
+    "recipe.json",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视检查",
+    "godot": "4.7.2 独立工程导入并读取尺寸通过",
+    "scene": "等待相应地图中的布景与状态联调"
+  },
+  "notes": [
+    "战前、熏黑态使用同一 90×68 画布和色板。战后仅替换右上角像素，保持窗棂、台案和脚底基线对齐。"
+  ]
+}

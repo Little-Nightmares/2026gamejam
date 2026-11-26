@@ -1,0 +1,72 @@
+{
+  "id": "env_03_future_skybridge_3f",
+  "components": [
+    {
+      "id": "skybridge_mullions",
+      "size": [
+        238,
+        19
+      ],
+      "files": {
+        "贴图/skybridge_mullions.png": "51ccb02643a3edb4542acf5ad73109c1ede14b40f1d2f764d3cd278a6bfcb9bf",
+        "贴图/skybridge_mullions_normal.png": "093a1908407881738a1ddf4af260ee62bd34bed27fa01ba3ce28ee1e52e1e991"
+      }
+    },
+    {
+      "id": "skybridge_glass",
+      "size": [
+        238,
+        19
+      ],
+      "files": {
+        "贴图/skybridge_glass.png": "2334af70cac5c6c6b2cda9907e22ce499a530cae07d6642d5c05eede17acc0e5"
+      }
+    },
+    {
+      "id": "quiet_mover_corridor",
+      "size": [
+        218,
+        15
+      ],
+      "files": {
+        "贴图/quiet_mover_corridor.png": "b35974a1ab8aa2401f40bb71cc579615b1e5e54a3331cc3d721f7c02692d6398",
+        "贴图/quiet_mover_corridor_normal.png": "ece84aa3ab11a6c0e29f110d5425815d2f9d2032647e863dc0cdb4e47aedadb7"
+      }
+    },
+    {
+      "id": "city_skyline",
+      "size": [
+        232,
+        13
+      ],
+      "files": {
+        "贴图/city_skyline.png": "9e2c851b5bb9916f97de42417ca6952ba76485622c1ef02ee5abd12ad6c6050c",
+        "贴图/city_skyline_normal.png": "b167b90025711ac8c0ede6799f30beb35ae10477269008c490ded1d1df83ac13"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/skybridge_glass_native.png",
+    "母版/生成提示词.txt",
+    "贴图/city_skyline.png",
+    "贴图/city_skyline_normal.png",
+    "贴图/quiet_mover_corridor.png",
+    "贴图/quiet_mover_corridor_normal.png",
+    "贴图/skybridge_glass.png",
+    "贴图/skybridge_mullions.png",
+    "贴图/skybridge_mullions_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "3F 天桥框、半透明玻璃、无声代步廊与远景天际线分层。玻璃非零 Alpha 为 49–72。"
+  ]
+}

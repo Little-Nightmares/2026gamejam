@@ -1,0 +1,43 @@
+{
+  "id": "mg_12_shuttlecock",
+  "components": [
+    {
+      "id": "shuttlecock",
+      "size": [
+        28,
+        36
+      ],
+      "files": {
+        "贴图/shuttlecock.png": "ebaa7fc3acc1e9440a760e16d095d527668c0476bac13f15edf4a9a2dfbd4e8e"
+      }
+    },
+    {
+      "id": "combo_line",
+      "size": [
+        72,
+        17
+      ],
+      "files": {
+        "贴图/combo_line.png": "38f54983562eda23ca2a937558b151f7ed25cf4562f08b2f5047d913c7fac0cf"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/combo_line.png",
+    "母版/shuttlecock.png",
+    "贴图/combo_line.png",
+    "贴图/shuttlecock.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "铜钱和鸡毛毽子，提供连击文字底条、脚接触点和动态计数字样。"
+  ]
+}

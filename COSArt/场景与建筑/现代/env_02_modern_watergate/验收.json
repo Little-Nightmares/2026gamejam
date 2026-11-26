@@ -1,0 +1,75 @@
+{
+  "id": "env_02_modern_watergate",
+  "components": [
+    {
+      "id": "ruin",
+      "size": [
+        81,
+        69
+      ],
+      "files": {
+        "贴图/ruin.png": "568ae9da0720b8e99cc6af435ffefae38b7e200a4d63623b8cc95fc4657b2d98",
+        "贴图/ruin_normal.png": "9de14936cd3c978021dcd67e20b6b649e06fd48e2073674011e3113bc17de02a"
+      }
+    },
+    {
+      "id": "safety_rail",
+      "size": [
+        66,
+        13
+      ],
+      "files": {
+        "贴图/safety_rail.png": "22f99fe7b4ce137ed94c48ffa0d1021a18e82cf6826648c5d7b19c879a591db2",
+        "贴图/safety_rail_normal.png": "e0c5439a3bf3c831118307fd10edf3ec8adea930fd4c73e3f7d03b615d985245"
+      }
+    },
+    {
+      "id": "heritage_plaque",
+      "size": [
+        17,
+        16
+      ],
+      "files": {
+        "贴图/heritage_plaque.png": "1eed284e65ac803f5507c91beea0cfbe9cb91f4470d2264f66fa0b4793ed0621",
+        "贴图/heritage_plaque_normal.png": "535b4f6f4bffeb93581bad05d23a469f4b7724b06f87937a4dc81fa5c833d8f1"
+      }
+    },
+    {
+      "id": "eroded_mark",
+      "size": [
+        18,
+        8
+      ],
+      "files": {
+        "贴图/eroded_mark.png": "59ab3fe8e0ed0911450fd8e1ad45d1991d4000ab183aa5dc3eabf156022c2fcf",
+        "贴图/eroded_mark_normal.png": "4defdd89e696363c6a6ca3597b2eb7829fa3cd716a9c3686e4e12f6d62a3db58"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/eroded_native.png",
+    "母版/heritage_plaque_native.png",
+    "母版/ruin_native.png",
+    "母版/safety_rail_native.png",
+    "贴图/eroded_mark.png",
+    "贴图/eroded_mark_normal.png",
+    "贴图/heritage_plaque.png",
+    "贴图/heritage_plaque_normal.png",
+    "贴图/ruin.png",
+    "贴图/ruin_normal.png",
+    "贴图/safety_rail.png",
+    "贴图/safety_rail_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "现代遗址保留古代拱口轮廓。金属护栏、文保牌与圆蚀水线分别独立，牌面正文走游戏文字层。"
+  ]
+}

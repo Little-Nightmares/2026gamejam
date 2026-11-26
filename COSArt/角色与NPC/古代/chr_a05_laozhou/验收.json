@@ -1,0 +1,75 @@
+{
+  "id": "chr_a05_laozhou",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "06e1da3ea60fb97d48295fb98e6759fa93fbc3a1bd1c45614675aa05925e4b00",
+        "贴图/idle_normal.png": "1d22924656f8ad26d7fd3b9e543e496ba66d5db713cbb90212e4de941554725b"
+      }
+    },
+    {
+      "id": "pat_gunwale",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/pat_gunwale.png": "ec4c0150e73db533c64fca9f8d02cfc2e58d30d8bc467777e813362b28aaa140",
+        "贴图/pat_gunwale_normal.png": "3307afce7cc33c032050ff1435788c61b2abe75b918eeb04adbb716b82dc018d"
+      }
+    },
+    {
+      "id": "brace_on_pole",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/brace_on_pole.png": "cd18de023ff6b837c032c3c06d7586ae300cba223d0a1e9e2afcbb304d27b495",
+        "贴图/brace_on_pole_normal.png": "b42811afde4844e68ec7dc7a9e8c193ab2b3e0a7f95907fb2fbf8b59cde13842"
+      }
+    },
+    {
+      "id": "seated_punting",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/seated_punting.png": "375066ae08eafae8c8d7e95e1816afcb697b4c99f5c9a118005a8994f5ca6d1f",
+        "贴图/seated_punting_normal.png": "77feb9de97da996bdcbca373382471b2e20bdf820f0a6b3e8d8324d05f160703"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/brace_on_pole.png",
+    "贴图/brace_on_pole_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/pat_gunwale.png",
+    "贴图/pat_gunwale_normal.png",
+    "贴图/seated_punting.png",
+    "贴图/seated_punting_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

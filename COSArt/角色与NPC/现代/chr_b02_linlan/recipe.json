@@ -1,0 +1,70 @@
+{
+  "id": "chr_b02_linlan",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "phone_call",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "rub_reddened_eyes",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "remove_yellow_vest",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "roll_suitcase",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        192,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "phone_call",
+      "rub_reddened_eyes",
+      "remove_yellow_vest",
+      "roll_suitcase"
+    ]
+  }
+}

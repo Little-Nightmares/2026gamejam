@@ -1,0 +1,133 @@
+{
+  "id": "env_01_ancient_workshop_ext",
+  "components": [
+    {
+      "id": "intact",
+      "source": "母版/workshop_ext_atlas.png",
+      "crop": [
+        54,
+        61,
+        980,
+        572
+      ],
+      "width": 90,
+      "colors": 24,
+      "normal": "facade",
+      "preserveFrame": true,
+      "details": [
+        {
+          "area": [
+            58,
+            27,
+            12,
+            12
+          ],
+          "rgb": [
+            214,
+            199,
+            179
+          ]
+        },
+        {
+          "area": [
+            61,
+            27,
+            1,
+            12
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        },
+        {
+          "area": [
+            64,
+            27,
+            1,
+            12
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        },
+        {
+          "area": [
+            67,
+            27,
+            1,
+            12
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        },
+        {
+          "area": [
+            58,
+            29,
+            12,
+            1
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        },
+        {
+          "area": [
+            58,
+            34,
+            12,
+            1
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        },
+        {
+          "area": [
+            58,
+            37,
+            12,
+            1
+          ],
+          "rgb": [
+            107,
+            79,
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "damaged",
+      "source": "母版/workshop_ext_atlas.png",
+      "crop": [
+        54,
+        785,
+        980,
+        572
+      ],
+      "width": 90,
+      "colors": 24,
+      "normal": "facade",
+      "preserveFrame": true,
+      "base": "intact",
+      "patch": [
+        75,
+        10,
+        15,
+        17
+      ]
+    }
+  ]
+}

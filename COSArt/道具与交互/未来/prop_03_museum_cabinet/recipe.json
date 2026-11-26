@@ -1,0 +1,99 @@
+{
+  "id": "prop_03_museum_cabinet",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "relic_plaque",
+      "source": "母版/relic_plaque_source.png",
+      "width": 106,
+      "colors": 25,
+      "canvas": [
+        112,
+        39
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "cabinet_frame",
+      "canvas": [
+        66,
+        98
+      ],
+      "normal": "box",
+      "nativePixelMaster": true,
+      "source": "母版/cabinet_frame.png"
+    },
+    {
+      "id": "cabinet_glass",
+      "canvas": [
+        66,
+        98
+      ],
+      "nativePixelMaster": true,
+      "source": "母版/cabinet_glass.png"
+    },
+    {
+      "id": "restored_fish_lantern",
+      "canvas": [
+        42,
+        25
+      ],
+      "normal": "dome",
+      "nativePixelMaster": true,
+      "source": "母版/restored_fish_lantern.png"
+    },
+    {
+      "id": "relic_plaque_emission",
+      "canvas": [
+        112,
+        39
+      ],
+      "emitsOver": "relic_plaque",
+      "nativePixelMaster": true,
+      "source": "母版/relic_plaque_emission.png"
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "1F",
+    "positionX": 1520,
+    "displayItemAt": [
+      33,
+      65
+    ],
+    "plaqueText": {
+      "rect": [
+        29,
+        10,
+        55,
+        16
+      ],
+      "sample": "永昌水门遗址",
+      "color": [
+        219,
+        204,
+        169
+      ]
+    },
+    "glassAlpha": [
+      44,
+      75
+    ],
+    "layers": [
+      "cabinet_frame",
+      "restored_fish_lantern",
+      "cabinet_glass"
+    ],
+    "alphaRanges": {
+      "cabinet_glass": [
+        44,
+        75
+      ]
+    }
+  }
+}

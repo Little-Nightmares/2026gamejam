@@ -1,0 +1,91 @@
+{
+  "id": "mg_02_bamboo_joint",
+  "components": [
+    {
+      "id": "workbench",
+      "size": [
+        133,
+        62
+      ],
+      "files": {
+        "贴图/workbench.png": "8a0ec34a442ec4b14058d30e1e4009865e6e68c9f380f98cd8418492fc72ae32"
+      }
+    },
+    {
+      "id": "bamboo_strip_left",
+      "size": [
+        89,
+        39
+      ],
+      "files": {
+        "贴图/bamboo_strip_left.png": "81e333de9902688c6d4abdad36355a059f94c4ffc37240a55b530e782dd82374"
+      }
+    },
+    {
+      "id": "bamboo_strip_right",
+      "size": [
+        89,
+        39
+      ],
+      "files": {
+        "贴图/bamboo_strip_right.png": "48ff0b32afe694ce05549263d4badb852c5756febdfaa5830ba91625476a616e"
+      }
+    },
+    {
+      "id": "cord_turn_1",
+      "size": [
+        42,
+        24
+      ],
+      "files": {
+        "贴图/cord_turn_1.png": "934f48f6787df387f4845d6e2c6062743adb3b8435d0ff8301f14c9040d9fd22"
+      }
+    },
+    {
+      "id": "cord_turn_2",
+      "size": [
+        42,
+        24
+      ],
+      "files": {
+        "贴图/cord_turn_2.png": "955328cb7bc53fa934a296eb3739e9aa9af8d7a9539e8644dc236c54d21db4ba"
+      }
+    },
+    {
+      "id": "cord_turn_3",
+      "size": [
+        42,
+        24
+      ],
+      "files": {
+        "贴图/cord_turn_3.png": "85e84264c220595ce1d41ea59397d26e12ca6236de3fdf7d826df22035af8509"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/bamboo_strip_left.png",
+    "母版/bamboo_strip_right.png",
+    "母版/cord_turn_1.png",
+    "母版/cord_turn_2.png",
+    "母版/cord_turn_3.png",
+    "母版/workbench.png",
+    "贴图/bamboo_strip_left.png",
+    "贴图/bamboo_strip_right.png",
+    "贴图/cord_turn_1.png",
+    "贴图/cord_turn_2.png",
+    "贴图/cord_turn_3.png",
+    "贴图/workbench.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "两支青竹篾、木案板与可数的三圈缠线，固定端和接合点录入配方。"
+  ]
+}

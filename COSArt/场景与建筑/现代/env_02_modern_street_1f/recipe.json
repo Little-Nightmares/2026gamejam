@@ -1,0 +1,32 @@
+{
+  "id": "env_02_modern_street_1f",
+  "components": [
+    {
+      "id": "old_ferry_market_street",
+      "source": "母版/layout.png",
+      "crop": [
+        0,
+        68,
+        2058,
+        670
+      ],
+      "width": 186,
+      "colors": 24,
+      "normal": "facade",
+      "canvas": [
+        186,
+        69
+      ],
+      "normalOptions": {
+        "roof_ratio": 0.18,
+        "eave_px": 3
+      }
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "level": "1F",
+    "walkY": 364,
+    "canvasAlignment": "bottom-center"
+  }
+}

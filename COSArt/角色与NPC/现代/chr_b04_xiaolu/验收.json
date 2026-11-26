@@ -1,0 +1,62 @@
+{
+  "id": "chr_b04_xiaolu",
+  "components": [
+    {
+      "id": "raise_camera",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/raise_camera.png": "24d36e6f441e64740dd46fac36f6865cee1964b877702f38ce63fc9b257a0f70",
+        "贴图/raise_camera_normal.png": "5bb4764bed9b2f3d62a0ec842dad34e0c237f1b371ba41b62baed2e06f372775"
+      }
+    },
+    {
+      "id": "pack_camera",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/pack_camera.png": "f07b6ee424bdb01743a9b204edc5dd741a0b212e2447ee4b4109db05e3bae702",
+        "贴图/pack_camera_normal.png": "766be056bbcfd5676235dbebf3d138b96ee4210520b1c6f15677a158d19ba986"
+      }
+    },
+    {
+      "id": "record_river_audio",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/record_river_audio.png": "22df7e5ee0863eda4a707762c7bb7aac3b4ffab7849ea0a2ad64af10d5c47eba",
+        "贴图/record_river_audio_normal.png": "52bb5e6f251965427378cca5469f948ce2353c099c465760f0f1e8b2e7de08e7"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/pack_camera.png",
+    "贴图/pack_camera_normal.png",
+    "贴图/raise_camera.png",
+    "贴图/raise_camera_normal.png",
+    "贴图/record_river_audio.png",
+    "贴图/record_river_audio_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

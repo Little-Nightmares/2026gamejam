@@ -1,0 +1,132 @@
+{
+  "id": "prop_02_long_table_lamps",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "long_table",
+      "source": "母版/long_table_source.png",
+      "width": 154,
+      "colors": 27,
+      "canvas": [
+        158,
+        54
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "lamp_01",
+      "source": "母版/lamp_01_source.png",
+      "width": 19,
+      "colors": 25,
+      "canvas": [
+        23,
+        43
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "lamp_02",
+      "source": "母版/lamp_02_source.png",
+      "width": 25,
+      "colors": 25,
+      "canvas": [
+        29,
+        42
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "lamp_03",
+      "source": "母版/lamp_03_source.png",
+      "width": 21,
+      "colors": 25,
+      "canvas": [
+        25,
+        40
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "lamp_01_emission",
+      "canvas": [
+        23,
+        43
+      ],
+      "emitsOver": "lamp_01",
+      "source": "母版/lamp_01_emission.png",
+      "nativePixelMaster": true
+    },
+    {
+      "id": "lamp_02_emission",
+      "canvas": [
+        29,
+        42
+      ],
+      "emitsOver": "lamp_02",
+      "source": "母版/lamp_02_emission.png",
+      "nativePixelMaster": true
+    },
+    {
+      "id": "lamp_03_emission",
+      "canvas": [
+        25,
+        40
+      ],
+      "emitsOver": "lamp_03",
+      "source": "母版/lamp_03_emission.png",
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "map": "modern",
+    "positionX": 1360,
+    "origin": [
+      79,
+      54
+    ],
+    "lampSlots": [
+      {
+        "tableMount": [
+          35,
+          8
+        ],
+        "lamp": "lamp_01",
+        "glow": "lamp_01_emission"
+      },
+      {
+        "tableMount": [
+          79,
+          8
+        ],
+        "lamp": "lamp_02",
+        "glow": "lamp_02_emission"
+      },
+      {
+        "tableMount": [
+          123,
+          8
+        ],
+        "lamp": "lamp_03",
+        "glow": "lamp_03_emission"
+      }
+    ],
+    "independentLampSwitches": true
+  }
+}

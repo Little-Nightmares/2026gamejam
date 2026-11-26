@@ -1,0 +1,98 @@
+{
+  "id": "ui_elevator_selector",
+  "components": [
+    {
+      "id": "elevator_panel",
+      "source": "母版/elevator_panel.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        92,
+        101
+      ]
+    },
+    {
+      "id": "floor_button",
+      "source": "母版/floor_button.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        70,
+        19
+      ]
+    },
+    {
+      "id": "floor_button_focused",
+      "source": "母版/floor_button_focused.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        70,
+        19
+      ]
+    },
+    {
+      "id": "floor_current_marker",
+      "source": "母版/floor_current_marker.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        9,
+        9
+      ]
+    }
+  ],
+  "placement": {
+    "ninePatch": {
+      "elevator_panel": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "floor_button": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "floor_button_focused": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "floorLabels": [
+      "1F",
+      "2F",
+      "3F"
+    ],
+    "buttonRows": [
+      [
+        11,
+        13
+      ],
+      [
+        11,
+        41
+      ],
+      [
+        11,
+        69
+      ]
+    ],
+    "textColor": [
+      215,
+      231,
+      217
+    ],
+    "focusTextColor": [
+      239,
+      244,
+      221
+    ],
+    "currentMarkerOffset": [
+      56,
+      5
+    ]
+  },
+  "previewColumns": 2,
+  "previewScale": 2
+}

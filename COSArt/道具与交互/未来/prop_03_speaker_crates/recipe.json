@@ -1,0 +1,81 @@
+{
+  "id": "prop_03_speaker_crates",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "speaker_front",
+      "source": "母版/speaker_front_source.png",
+      "width": 36,
+      "colors": 23,
+      "canvas": [
+        43,
+        47
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "speaker_side",
+      "source": "母版/speaker_side_source.png",
+      "width": 26,
+      "colors": 23,
+      "canvas": [
+        43,
+        47
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "material_crates",
+      "source": "母版/material_crates_source.png",
+      "width": 43,
+      "colors": 23,
+      "canvas": [
+        47,
+        49
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "bench",
+      "source": "母版/bench_source.png",
+      "width": 98,
+      "colors": 26,
+      "canvas": [
+        102,
+        60
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "1F",
+    "positionX": 600,
+    "speakerOrigin": [
+      21,
+      47
+    ],
+    "speakerViews": [
+      "speaker_front",
+      "speaker_side"
+    ],
+    "speakerMirror": true
+  }
+}

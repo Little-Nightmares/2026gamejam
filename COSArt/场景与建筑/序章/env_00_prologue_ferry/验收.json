@@ -1,0 +1,48 @@
+{
+  "id": "env_00_prologue_ferry",
+  "components": [
+    {
+      "id": "landing_steps",
+      "size": [
+        98,
+        22
+      ],
+      "files": {
+        "贴图/landing_steps.png": "244b28ca74566015dbb6d62e69f1407610d29966a8a7f3f4e653ff34116f018c",
+        "贴图/landing_steps_normal.png": "b75592f4868c0690a00b18aa12b978859dc0d46e40e8c2f53a9b4a962a5dbb5f"
+      }
+    },
+    {
+      "id": "covered_ferry",
+      "size": [
+        90,
+        24
+      ],
+      "files": {
+        "贴图/covered_ferry.png": "6e1c706d4301f371219e26299722613adbcf81bc1de6e2499d7e4b8d1a868085",
+        "贴图/covered_ferry_normal.png": "d07c309d89cb29ea0fb7629cfd410bf3c2b7f84a4a06815a13cd0a688b741433"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "贴图/landing_steps.png",
+    "贴图/landing_steps_normal.png",
+    "贴图/covered_ferry.png",
+    "贴图/covered_ferry_normal.png",
+    "母版/prologue_ferry_atlas.png",
+    "母版/生成提示词.txt",
+    "recipe.json",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视检查",
+    "godot": "4.7.2 独立工程导入并读取尺寸通过",
+    "scene": "等待相应地图中的布景与状态联调"
+  },
+  "notes": [
+    "石阶和船体可独立摆放，船头灯由引擎实时布光。",
+    "船棚支杆、灯杆和透空棚洞逐项目视核对。"
+  ]
+}

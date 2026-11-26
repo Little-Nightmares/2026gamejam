@@ -1,0 +1,810 @@
+{
+  "id": "chr_npc_citizens",
+  "components": [
+    {
+      "id": "ancient_market_neighbour_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_idle.png": "bf71c55fed8407edcc20f00866180b28d23c3761bf2d086739daa85e20882822",
+        "贴图/ancient_market_neighbour_idle_normal.png": "c4ff384c996dd5fff55d5333d39df1c8d262d3b1601c2d5235627e8019d4412f"
+      }
+    },
+    {
+      "id": "ancient_river_porter_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_idle.png": "b698881025eb1664a82ba9491105176bcb1dd944d91992124b8019ac3b59689b",
+        "贴图/ancient_river_porter_idle_normal.png": "0e29304bb1b62ac575d477a177e92244b73c9e0e2e9f8f06c15cb04bb7db60b0"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_idle.png": "dc89392c1acbe268c4b0d8379ba370eceabfd05ddde06b3c306442920a54aed6",
+        "贴图/ancient_canal_guard_idle_normal.png": "c1c327158c5c139bb168cffee1edb049bafbaf6b4b31442d01ba8bb0e6cd9eb0"
+      }
+    },
+    {
+      "id": "ancient_market_neighbour_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_move.png": "2fe37433d5099c32e1dd44f52d36efa2cc87f87b4ba8fc8b4d57d0842f3b4149",
+        "贴图/ancient_market_neighbour_move_normal.png": "8c260c2ab10826adb97feb7c49543aa8758e0f48bd0f4c0d58dcdfc520d2369f"
+      }
+    },
+    {
+      "id": "ancient_river_porter_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_move.png": "9f3f58083d5487ad7e0f3446d4a0bf41ce7e6c12d2080fb3b9fc7589b46eb667",
+        "贴图/ancient_river_porter_move_normal.png": "a93668e574dba02e46ce6a54533dfb7d543bfd85d71f3669ab54188e29f3ac24"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_move.png": "26f02f89584b364d7a4814fbfc4db3055c3fe1ca1bf08f68b91b49e6bd902c71",
+        "贴图/ancient_canal_guard_move_normal.png": "2fc61076d36c3ca1e46e55a7a60e55e3b27953f9d6945686ea159e1d356fc3e7"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_idle.png": "c04730b67c3b22c62819f2ed01b53e00e86f517a0de987628b95e45b0ffcb159",
+        "贴图/modern_wheelchair_elder_idle_normal.png": "b160491cd5f0289df830ac3b6d4582eb1e6ffb06fdc416d2c300c085972ec30b"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_idle.png": "688807dfe76580f6b3c4128ad934cb0d1d390cf67166a204b2009cf972798f15",
+        "贴图/modern_waiting_patient_idle_normal.png": "f339f4c019fd5fd8f75c980faa799f97cd74952aacd4bc50446673b2fe77488a"
+      }
+    },
+    {
+      "id": "modern_commuter_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_idle.png": "d4931fef5fd4a298cede481920ba09d0190e4882c09443c7e31beb2ce7dba80c",
+        "贴图/modern_commuter_idle_normal.png": "8d6c9e3178683d920bf49134c73c10c5acae036b83c39d2aa6e6553a6e0cd189"
+      }
+    },
+    {
+      "id": "modern_schoolchild_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_idle.png": "7b45891d5a263c4626e401ae12c0cb160cfc2430ae6290ee98b10270440d8f97",
+        "贴图/modern_schoolchild_idle_normal.png": "d721d29ada72874b2140795ff40faecc64b895fb6916018782356be7e42ab9d9"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_move.png": "1fc23b0da5d4513f2fdaccf9b9f94ae79c43fbcfa69c27c0c2aa3d64637e8001",
+        "贴图/modern_wheelchair_elder_move_normal.png": "0c27a2589f4d437cbdd3b0c25fd38dff08285ed4c35177dc89ee012b0da9f9cc"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_move.png": "5f3380c4196a1cb8074a81548db8eb5e28c317c0bed06a2ec17bbea29e59d0e5",
+        "贴图/modern_waiting_patient_move_normal.png": "e17cd3d2904f247162a7a1b85c2d60a4f99d1cab7b5b0ff14078e0e17a6a18a6"
+      }
+    },
+    {
+      "id": "modern_commuter_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_move.png": "632852775cec0f5ee7a0c1303ed961c5c8120efacb9799eb51f603335a184113",
+        "贴图/modern_commuter_move_normal.png": "265b1eec3518dfdf0a98015e1db10e69b29be5b98b834e588332934b15859c21"
+      }
+    },
+    {
+      "id": "modern_schoolchild_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_move.png": "1ce1a1f87756a92347023a716802140e426659d1041a992c776f16cb296369c9",
+        "贴图/modern_schoolchild_move_normal.png": "bc7128107c991d767cf970dee8e56162ff59de445027b6af896813076115a764"
+      }
+    },
+    {
+      "id": "future_district_delegate_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_idle.png": "de0f763af497831949f825f0127f60da64413a06c35a34e12b9c46e92549c934",
+        "贴图/future_district_delegate_idle_normal.png": "c524ee86ad89e9775709dcc8ddb7b77da5f58bd42fd7d2cc7448c72600222195"
+      }
+    },
+    {
+      "id": "future_night_maintainer_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_idle.png": "927d66424a02ec9361e91883f3c83e9dcd46c4a27a1b230d40f12a3360a3707a",
+        "贴图/future_night_maintainer_idle_normal.png": "c49b2d0904e118ac1dc8ff776d3bd37ce88fc9ef03977a311f930109ad089a4a"
+      }
+    },
+    {
+      "id": "future_lantern_child_idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_idle.png": "c4561263b2f903222817778c938bab4e02b1cc70848cc70a0253d49953dcefdc",
+        "贴图/future_lantern_child_idle_normal.png": "acb1dc957eb5e8c74f149c87c878b0034beaf0dfe1a65bfb03e83c8570350bda"
+      }
+    },
+    {
+      "id": "future_district_delegate_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_move.png": "20226e6ebae6b2e21ace9478e77371cdabe3db22be6b660f42d27ddf41d2fb9b",
+        "贴图/future_district_delegate_move_normal.png": "bfd39cc5767e4637659e7798c2ab0de59b931d09ac3e949b45566df416aad4b0"
+      }
+    },
+    {
+      "id": "future_night_maintainer_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_move.png": "cf3cf6f9895e3211b6b113296c0c2b8153564f87fbb140c5418a3b35e3429bc3",
+        "贴图/future_night_maintainer_move_normal.png": "2e1f32c0d19018efc247a4da163502672bec449e6e315ae34fb5c785bd362bc6"
+      }
+    },
+    {
+      "id": "future_lantern_child_move",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_move.png": "1d43ad1e73d057b114633f7a7fe7fda4d143167af6dbcd68b4673348985a3594",
+        "贴图/future_lantern_child_move_normal.png": "1a4f7f0bdc433489ab71aab3ab7e0d8b87bdd0b8b5efc348f81beec1129f62c1"
+      }
+    },
+    {
+      "id": "ancient_market_neighbour_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_idle_dye_02.png": "c6fe91c4e20d272fbb025664aca392ac831d3314af1bd2eb57ffbd83927e4377",
+        "贴图/ancient_market_neighbour_idle_dye_02_normal.png": "01dacfc1e49e18e758e22bd65dcd7e6554c19a1424b2be94e42799c0415c4059"
+      }
+    },
+    {
+      "id": "ancient_market_neighbour_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_idle_dye_03.png": "27600b95cf84a365e9fc5b674c1cf994ae549eb442499669e0b5d33d0065821b",
+        "贴图/ancient_market_neighbour_idle_dye_03_normal.png": "79951066aa54396ac080e4f492da6438d6cb664128343fdea8f0201531bb6859"
+      }
+    },
+    {
+      "id": "ancient_river_porter_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_idle_dye_02.png": "b02c1463f152ed17a08f370907befd020c33ed37028df9a5973008449c989668",
+        "贴图/ancient_river_porter_idle_dye_02_normal.png": "937a60853f0218102b25ae80bdf3b56f53e90c0f092743b6eb640be3080f31ae"
+      }
+    },
+    {
+      "id": "ancient_river_porter_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_idle_dye_03.png": "b26ac10f78e2417b9cc221e77d1ebc4f1c1a7217f931d0b7d3b851a341beb05a",
+        "贴图/ancient_river_porter_idle_dye_03_normal.png": "61b60207aa6485739177eeba85e7192feaa5385688e2b184f7c82893c361e012"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_idle_dye_02.png": "74c8617cadfdf94befb0cb8fc9da052127ad8543556080e3bd0df1032edf483e",
+        "贴图/ancient_canal_guard_idle_dye_02_normal.png": "3146d2857c7638b28a9394015f09988ab967bedd35a9d4cfe102de0852ae0305"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_idle_dye_03.png": "63b19fd570c799375c328916bf0f61dba05e42df1b0f0a4788f4afdb52399ad6",
+        "贴图/ancient_canal_guard_idle_dye_03_normal.png": "9f3cb54ae2602786c29cf4009c9052939bddc96350f0cf9a76c8dcc784db3d1a"
+      }
+    },
+    {
+      "id": "ancient_market_neighbour_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_move_dye_02.png": "f908054879e69ec2df4d23718a10ed39f4e5c81137441a63051a4ac12af91ce2",
+        "贴图/ancient_market_neighbour_move_dye_02_normal.png": "9559ef14fba380e471617cf66367c11fd6dac5a16035359aefba6b19a7a1e0db"
+      }
+    },
+    {
+      "id": "ancient_market_neighbour_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_market_neighbour_move_dye_03.png": "9b12f8742859163bf35a6249950fda4920308b62cf897eb929233ea19c8770e5",
+        "贴图/ancient_market_neighbour_move_dye_03_normal.png": "e084fcb33bb27a439cfc10e24ce2c046a85ee688d52d3d6b4cea98338be80e91"
+      }
+    },
+    {
+      "id": "ancient_river_porter_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_move_dye_02.png": "c08a8b1246c94ab6713ca71495284ca9882e329719c40810f2eb5d4f84ec0b24",
+        "贴图/ancient_river_porter_move_dye_02_normal.png": "0f69e864cc86c81739173ae97155eabc529c14722112f355313ca8a86af59946"
+      }
+    },
+    {
+      "id": "ancient_river_porter_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_river_porter_move_dye_03.png": "68317a4089318986bfd6f727de8fb2907c4e2a2fe43c7916ec7dd55acf38dcd0",
+        "贴图/ancient_river_porter_move_dye_03_normal.png": "a316b06b9aaac062b5c61b4576469dcbd9bf45ac46930f8404dcf477afe59a39"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_move_dye_02.png": "a9b9a3e084e6b86e2ff6adabd9d2f0d264edf9c51976c656cb13121a93509e4b",
+        "贴图/ancient_canal_guard_move_dye_02_normal.png": "87351228c779e404bbee1c9653c0897ab3d973981db0322029a74abcede21b76"
+      }
+    },
+    {
+      "id": "ancient_canal_guard_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/ancient_canal_guard_move_dye_03.png": "34eb760cacfad32efbbd67682f3e7e4aee1b3a128f6ec7aad3eed1a41f5b8318",
+        "贴图/ancient_canal_guard_move_dye_03_normal.png": "1af4a512c893847a7aff015d8b6944fc9d8bcee0dbdaf424a4dcfc8e48883cd3"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_idle_dye_02.png": "98ea99105a65f7d01877d559045dd978976140abc3d0bd1bab2ef561318c009f",
+        "贴图/modern_wheelchair_elder_idle_dye_02_normal.png": "17671bc5de8096f4fcc564aa8c7eb371c8ee788b6a4956dc00451c25af78077f"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_idle_dye_03.png": "a587e9bf7cc67cba9c4225d86f417337aed9cdef0616e43db39dc9e076c7be20",
+        "贴图/modern_wheelchair_elder_idle_dye_03_normal.png": "439e0843dc0b72f4aa5c33d07cebe9266da2d0915bd5dbe393a55ac45f9a647d"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_idle_dye_02.png": "295cbd00bb2e8533e38f1c3d024ee7b698fdfbea6df8a07ff20efe87a727f04f",
+        "贴图/modern_waiting_patient_idle_dye_02_normal.png": "3dd99a483fbb33f32bb7442ffa2e22edd78bca7e464c56453b64997ba5eccf86"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_idle_dye_03.png": "f6cbe95a67bfa07063be6789b39e839fdf0c19d96810b8b1422cc4afb2dea930",
+        "贴图/modern_waiting_patient_idle_dye_03_normal.png": "95d51d1a5197b4f6eaec197969e0d336964ebe014b05b0f08e60f30af1c64c71"
+      }
+    },
+    {
+      "id": "modern_commuter_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_idle_dye_02.png": "22e984d36152feb16733c576a78db27be847f2511eb58b5499d60d8597b9caf7",
+        "贴图/modern_commuter_idle_dye_02_normal.png": "ff5819bc41f0e76a580226f458d49d03caa5d69675026dad4f713a0e078d3524"
+      }
+    },
+    {
+      "id": "modern_commuter_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_idle_dye_03.png": "b142ca12fca13df554819966d273aac5d73c710f9b577ceefa342c4990780b38",
+        "贴图/modern_commuter_idle_dye_03_normal.png": "85fa6d3fe9f1944a38446b232ffd54c6fdc1951689001c6edc4d3260abca736b"
+      }
+    },
+    {
+      "id": "modern_schoolchild_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_idle_dye_02.png": "80a7737125cdb3600a4685be80342a0baac12b470d4814a1c6f1cce6e254ea5f",
+        "贴图/modern_schoolchild_idle_dye_02_normal.png": "030e28e195ad1858404385596f79a1a5e3c29cd4a75a5880a02fefd3d2867329"
+      }
+    },
+    {
+      "id": "modern_schoolchild_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_idle_dye_03.png": "afbd5d2a16c90f794ec621984ccb85aa547045be588d34ceae9fa244b2ea7b1c",
+        "贴图/modern_schoolchild_idle_dye_03_normal.png": "598236b08f5fbe1ebf0e708d788a54ab648d6700125dcab01549ccbb0f1f1e5a"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_move_dye_02.png": "b341675c4741a5e96508d87ae7ef78ef8b3c9cb52ce46e794e6f87d8a1f2cdef",
+        "贴图/modern_wheelchair_elder_move_dye_02_normal.png": "62277f87c9249f22f91d1e4e39f11a361eebc02bc54e5d3f1c7e66c20c5e2d76"
+      }
+    },
+    {
+      "id": "modern_wheelchair_elder_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_wheelchair_elder_move_dye_03.png": "379fce75bbe5c7c267b63c26e381cb2bcb4b8092acb56d22fe1ac75fd2bfd38f",
+        "贴图/modern_wheelchair_elder_move_dye_03_normal.png": "3923d217aa00c137ea1347edd841ff8b25833697f9b0e16e0d01d1a890075b91"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_move_dye_02.png": "f329052824f2b53bfe0c361519641c8ceaba82796ccb0e3e24e7ab9352012145",
+        "贴图/modern_waiting_patient_move_dye_02_normal.png": "3226ba61c642f9f32d979b5804cbb1dc662c089dfbb813d786e729ea98a89980"
+      }
+    },
+    {
+      "id": "modern_waiting_patient_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_waiting_patient_move_dye_03.png": "86adb8c903176ef4c732228407a19f1291a7aefc77a1b124a0e12d321e29318f",
+        "贴图/modern_waiting_patient_move_dye_03_normal.png": "517347e593e042bcd3df62e1e974b2dca70ffad7a630e52e7dc642b273bf6f91"
+      }
+    },
+    {
+      "id": "modern_commuter_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_move_dye_02.png": "be04fd1635c971c91668b95722df220909e9d7c013ed67e99e6cdfd550aa7419",
+        "贴图/modern_commuter_move_dye_02_normal.png": "405236cfc68d38b574baf1dd7edd9177e53c3ad0de2ed5ee3f440a127873ef5e"
+      }
+    },
+    {
+      "id": "modern_commuter_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_commuter_move_dye_03.png": "952a0da0f5521995b2aac7d1a40f7c4a6f3e44bfe3c8cdb6ece56e18864e7103",
+        "贴图/modern_commuter_move_dye_03_normal.png": "5b3477e749670280adda3fd8c87787ba9473c790cece89e7cedab1b53b74f648"
+      }
+    },
+    {
+      "id": "modern_schoolchild_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_move_dye_02.png": "b0d765fc61902420a37e83110d6e9af12d051bc0b6ba4d7d531512ed5792fc7e",
+        "贴图/modern_schoolchild_move_dye_02_normal.png": "99745360a8928cc253aca174e294c419cfe67bc911dda94199e41ce721e3cb64"
+      }
+    },
+    {
+      "id": "modern_schoolchild_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/modern_schoolchild_move_dye_03.png": "4d6c44d19d62a92cfe73c51a50a5fd79f6b565115b53fa06d7c117dac5094505",
+        "贴图/modern_schoolchild_move_dye_03_normal.png": "507baa62ccdb42592a8592654c754a59cf7df5793ffae5a78236efc610b4bf42"
+      }
+    },
+    {
+      "id": "future_district_delegate_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_idle_dye_02.png": "3fe34f8195b637fed950d2351b1c8e7e5dcc129c280790ed38b6b464bbb9fec1",
+        "贴图/future_district_delegate_idle_dye_02_normal.png": "cf700294ba7276f3d54de4da64a01102cb6e1481ea6e9e41e7f60611915f1297"
+      }
+    },
+    {
+      "id": "future_district_delegate_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_idle_dye_03.png": "9a1c00c4b542dfd5067ec0413328b607e50e377c7e5eb511c89ca69349b7b652",
+        "贴图/future_district_delegate_idle_dye_03_normal.png": "34bc1e874f7b5e4425ba5d7c2f200d5b600dba1d52e949166e3cfb3e8cd5f192"
+      }
+    },
+    {
+      "id": "future_night_maintainer_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_idle_dye_02.png": "b57d9f15c8d8e94680b828d7050d5d2f1c0dd9a061be04b1e4fc43374a3a8bc0",
+        "贴图/future_night_maintainer_idle_dye_02_normal.png": "22b04638d17e8f74bfc5d3ad8f3e3d81b70d99251810deb33e1ab6934f356b12"
+      }
+    },
+    {
+      "id": "future_night_maintainer_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_idle_dye_03.png": "8a5d488acf0887cb5c00127df2edd1a2aef6b4f1618521413b3e036dd7f40795",
+        "贴图/future_night_maintainer_idle_dye_03_normal.png": "617b5d60fe903ee68d4a1fb146d8b7a9f5153d5e109d369b95ef8fcee972a328"
+      }
+    },
+    {
+      "id": "future_lantern_child_idle_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_idle_dye_02.png": "07648dd23b87d0d2bcd48cbfd60e303984dc14f6e9626e19024cb2d0b10e65df",
+        "贴图/future_lantern_child_idle_dye_02_normal.png": "1710ec79d83403264a8812d0033219f81900fdb220fde37959c4053ec5af2bcc"
+      }
+    },
+    {
+      "id": "future_lantern_child_idle_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_idle_dye_03.png": "1387b7ed12412d14a6e0e0b0cd067a0b7b60e5dfe08ce5dd729fb8737658bc55",
+        "贴图/future_lantern_child_idle_dye_03_normal.png": "c9e2bf52a8a422472b97dc84db74c2810f439f77fa752e03eac2d727b716b9de"
+      }
+    },
+    {
+      "id": "future_district_delegate_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_move_dye_02.png": "db930632a05b1fabccca0a0d4958d612d9c68197f730622be53873f8b9c00f7c",
+        "贴图/future_district_delegate_move_dye_02_normal.png": "7b42975cb4fda533e6cfa055733feae6f7afd50b98b086f02688ecfec7d6a9f8"
+      }
+    },
+    {
+      "id": "future_district_delegate_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_district_delegate_move_dye_03.png": "0e19bcc7036a72c45c717157be5b9e478a143d3ef882a6a27095e7fa9a692b58",
+        "贴图/future_district_delegate_move_dye_03_normal.png": "0bfe047d23839c5a48b95a2a30bc88f7421961c99d40f11586417601a58f0a63"
+      }
+    },
+    {
+      "id": "future_night_maintainer_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_move_dye_02.png": "5b971f2be13f4086b63079bbd0b270ab397738553baa2a81660d0a650ba1a763",
+        "贴图/future_night_maintainer_move_dye_02_normal.png": "69ede826548414a5561ab287817f9ebe21c1eee069caf97c6e31c7fdf0d1c716"
+      }
+    },
+    {
+      "id": "future_night_maintainer_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_night_maintainer_move_dye_03.png": "24ef71af8b606dc471795d975a3301dfc27b47330b227481fed4441196301941",
+        "贴图/future_night_maintainer_move_dye_03_normal.png": "be6ac3558b8965f2f18e14b9a6ee441684b513e7c3a8388e5c0e55f988eab58e"
+      }
+    },
+    {
+      "id": "future_lantern_child_move_dye_02",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_move_dye_02.png": "5c6100b1b52e7cbeb8f698623ffc860b1ec4d2c0b2f88a2caf079b4199291555",
+        "贴图/future_lantern_child_move_dye_02_normal.png": "4d3548eb1242bb4b79e93b397fa0efe496027a80de366cbc3fbed1c3fa186487"
+      }
+    },
+    {
+      "id": "future_lantern_child_move_dye_03",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/future_lantern_child_move_dye_03.png": "e6b926cfec6a2b02b7a9f47633b056d6bc2083789b70c466804bf9ad74cf8cbc",
+        "贴图/future_lantern_child_move_dye_03_normal.png": "05b7a36aa820853252b2444941fb3b559a326d5be2987ebd33e3c5593ccb857e"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/ancient_crowd_atlas.png",
+    "母版/ancient_guard_atlas.png",
+    "母版/ancient_生成提示词.txt",
+    "母版/future_crowd_atlas.png",
+    "母版/future_生成提示词.txt",
+    "母版/modern_crowd_atlas.png",
+    "母版/modern_生成提示词.txt",
+    "母版/守军生成提示词.txt",
+    "贴图/ancient_canal_guard_idle.png",
+    "贴图/ancient_canal_guard_idle_dye_02.png",
+    "贴图/ancient_canal_guard_idle_dye_02_normal.png",
+    "贴图/ancient_canal_guard_idle_dye_03.png",
+    "贴图/ancient_canal_guard_idle_dye_03_normal.png",
+    "贴图/ancient_canal_guard_idle_normal.png",
+    "贴图/ancient_canal_guard_move.png",
+    "贴图/ancient_canal_guard_move_dye_02.png",
+    "贴图/ancient_canal_guard_move_dye_02_normal.png",
+    "贴图/ancient_canal_guard_move_dye_03.png",
+    "贴图/ancient_canal_guard_move_dye_03_normal.png",
+    "贴图/ancient_canal_guard_move_normal.png",
+    "贴图/ancient_market_neighbour_idle.png",
+    "贴图/ancient_market_neighbour_idle_dye_02.png",
+    "贴图/ancient_market_neighbour_idle_dye_02_normal.png",
+    "贴图/ancient_market_neighbour_idle_dye_03.png",
+    "贴图/ancient_market_neighbour_idle_dye_03_normal.png",
+    "贴图/ancient_market_neighbour_idle_normal.png",
+    "贴图/ancient_market_neighbour_move.png",
+    "贴图/ancient_market_neighbour_move_dye_02.png",
+    "贴图/ancient_market_neighbour_move_dye_02_normal.png",
+    "贴图/ancient_market_neighbour_move_dye_03.png",
+    "贴图/ancient_market_neighbour_move_dye_03_normal.png",
+    "贴图/ancient_market_neighbour_move_normal.png",
+    "贴图/ancient_river_porter_idle.png",
+    "贴图/ancient_river_porter_idle_dye_02.png",
+    "贴图/ancient_river_porter_idle_dye_02_normal.png",
+    "贴图/ancient_river_porter_idle_dye_03.png",
+    "贴图/ancient_river_porter_idle_dye_03_normal.png",
+    "贴图/ancient_river_porter_idle_normal.png",
+    "贴图/ancient_river_porter_move.png",
+    "贴图/ancient_river_porter_move_dye_02.png",
+    "贴图/ancient_river_porter_move_dye_02_normal.png",
+    "贴图/ancient_river_porter_move_dye_03.png",
+    "贴图/ancient_river_porter_move_dye_03_normal.png",
+    "贴图/ancient_river_porter_move_normal.png",
+    "贴图/future_district_delegate_idle.png",
+    "贴图/future_district_delegate_idle_dye_02.png",
+    "贴图/future_district_delegate_idle_dye_02_normal.png",
+    "贴图/future_district_delegate_idle_dye_03.png",
+    "贴图/future_district_delegate_idle_dye_03_normal.png",
+    "贴图/future_district_delegate_idle_normal.png",
+    "贴图/future_district_delegate_move.png",
+    "贴图/future_district_delegate_move_dye_02.png",
+    "贴图/future_district_delegate_move_dye_02_normal.png",
+    "贴图/future_district_delegate_move_dye_03.png",
+    "贴图/future_district_delegate_move_dye_03_normal.png",
+    "贴图/future_district_delegate_move_normal.png",
+    "贴图/future_lantern_child_idle.png",
+    "贴图/future_lantern_child_idle_dye_02.png",
+    "贴图/future_lantern_child_idle_dye_02_normal.png",
+    "贴图/future_lantern_child_idle_dye_03.png",
+    "贴图/future_lantern_child_idle_dye_03_normal.png",
+    "贴图/future_lantern_child_idle_normal.png",
+    "贴图/future_lantern_child_move.png",
+    "贴图/future_lantern_child_move_dye_02.png",
+    "贴图/future_lantern_child_move_dye_02_normal.png",
+    "贴图/future_lantern_child_move_dye_03.png",
+    "贴图/future_lantern_child_move_dye_03_normal.png",
+    "贴图/future_lantern_child_move_normal.png",
+    "贴图/future_night_maintainer_idle.png",
+    "贴图/future_night_maintainer_idle_dye_02.png",
+    "贴图/future_night_maintainer_idle_dye_02_normal.png",
+    "贴图/future_night_maintainer_idle_dye_03.png",
+    "贴图/future_night_maintainer_idle_dye_03_normal.png",
+    "贴图/future_night_maintainer_idle_normal.png",
+    "贴图/future_night_maintainer_move.png",
+    "贴图/future_night_maintainer_move_dye_02.png",
+    "贴图/future_night_maintainer_move_dye_02_normal.png",
+    "贴图/future_night_maintainer_move_dye_03.png",
+    "贴图/future_night_maintainer_move_dye_03_normal.png",
+    "贴图/future_night_maintainer_move_normal.png",
+    "贴图/modern_commuter_idle.png",
+    "贴图/modern_commuter_idle_dye_02.png",
+    "贴图/modern_commuter_idle_dye_02_normal.png",
+    "贴图/modern_commuter_idle_dye_03.png",
+    "贴图/modern_commuter_idle_dye_03_normal.png",
+    "贴图/modern_commuter_idle_normal.png",
+    "贴图/modern_commuter_move.png",
+    "贴图/modern_commuter_move_dye_02.png",
+    "贴图/modern_commuter_move_dye_02_normal.png",
+    "贴图/modern_commuter_move_dye_03.png",
+    "贴图/modern_commuter_move_dye_03_normal.png",
+    "贴图/modern_commuter_move_normal.png",
+    "贴图/modern_schoolchild_idle.png",
+    "贴图/modern_schoolchild_idle_dye_02.png",
+    "贴图/modern_schoolchild_idle_dye_02_normal.png",
+    "贴图/modern_schoolchild_idle_dye_03.png",
+    "贴图/modern_schoolchild_idle_dye_03_normal.png",
+    "贴图/modern_schoolchild_idle_normal.png",
+    "贴图/modern_schoolchild_move.png",
+    "贴图/modern_schoolchild_move_dye_02.png",
+    "贴图/modern_schoolchild_move_dye_02_normal.png",
+    "贴图/modern_schoolchild_move_dye_03.png",
+    "贴图/modern_schoolchild_move_dye_03_normal.png",
+    "贴图/modern_schoolchild_move_normal.png",
+    "贴图/modern_waiting_patient_idle.png",
+    "贴图/modern_waiting_patient_idle_dye_02.png",
+    "贴图/modern_waiting_patient_idle_dye_02_normal.png",
+    "贴图/modern_waiting_patient_idle_dye_03.png",
+    "贴图/modern_waiting_patient_idle_dye_03_normal.png",
+    "贴图/modern_waiting_patient_idle_normal.png",
+    "贴图/modern_waiting_patient_move.png",
+    "贴图/modern_waiting_patient_move_dye_02.png",
+    "贴图/modern_waiting_patient_move_dye_02_normal.png",
+    "贴图/modern_waiting_patient_move_dye_03.png",
+    "贴图/modern_waiting_patient_move_dye_03_normal.png",
+    "贴图/modern_waiting_patient_move_normal.png",
+    "贴图/modern_wheelchair_elder_idle.png",
+    "贴图/modern_wheelchair_elder_idle_dye_02.png",
+    "贴图/modern_wheelchair_elder_idle_dye_02_normal.png",
+    "贴图/modern_wheelchair_elder_idle_dye_03.png",
+    "贴图/modern_wheelchair_elder_idle_dye_03_normal.png",
+    "贴图/modern_wheelchair_elder_idle_normal.png",
+    "贴图/modern_wheelchair_elder_move.png",
+    "贴图/modern_wheelchair_elder_move_dye_02.png",
+    "贴图/modern_wheelchair_elder_move_dye_02_normal.png",
+    "贴图/modern_wheelchair_elder_move_dye_03.png",
+    "贴图/modern_wheelchair_elder_move_dye_03_normal.png",
+    "贴图/modern_wheelchair_elder_move_normal.png",
+    "预览/Codixel角色姿态.png",
+    "预览/群演姿态与换色.png"
+  ],
+  "validation": {
+    "pixel_preview": "检查三时代的姿态对照和换色，古代守军复查过独立重绘",
+    "pose_geometry": "10 位角色具备待机与移动姿态，各三色，换色后的轮廓与原版完全一致",
+    "godot": "4.7.2 独立工程导入 120 张贴图与法线，尺寸通过",
+    "scene": "相应地图中的角色部署、触发与遮挡待联调"
+  },
+  "notes": [
+    "保留十种群演角色的两种姿态，分别提供原色、冷灰衣色、棕褐衣色。轮椅角色保留轮面贴地锚点。"
+  ]
+}

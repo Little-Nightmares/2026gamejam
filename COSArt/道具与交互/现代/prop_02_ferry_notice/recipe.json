@@ -1,0 +1,79 @@
+{
+  "id": "prop_02_ferry_notice",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "ferry_notice_board",
+      "source": "母版/ferry_notice_board_source.png",
+      "width": 73,
+      "colors": 26,
+      "canvas": [
+        78,
+        81
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "ferry_capacity_display",
+      "source": "母版/ferry_capacity_display_source.png",
+      "width": 52,
+      "colors": 24,
+      "canvas": [
+        56,
+        31
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    }
+  ],
+  "placement": {
+    "map": "modern",
+    "positionX": 220,
+    "labels": {
+      "notice_title": {
+        "texture": "ferry_notice_board",
+        "sample": "停运通知",
+        "rect": [
+          8,
+          21,
+          62,
+          18
+        ],
+        "color": [
+          88,
+          42,
+          38
+        ]
+      },
+      "live_capacity": {
+        "texture": "ferry_capacity_display",
+        "sample": "67 / 40",
+        "format": "%d / %d",
+        "rect": [
+          8,
+          7,
+          40,
+          12
+        ],
+        "color": [
+          174,
+          220,
+          208
+        ],
+        "overCapacityColor": [
+          255,
+          197,
+          132
+        ]
+      }
+    }
+  }
+}

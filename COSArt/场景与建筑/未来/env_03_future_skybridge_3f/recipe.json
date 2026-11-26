@@ -1,0 +1,72 @@
+{
+  "id": "env_03_future_skybridge_3f",
+  "components": [
+    {
+      "id": "skybridge_mullions",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        56,
+        2168,
+        213
+      ],
+      "width": 238,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 181,
+      "alphaCoverage": 0.22,
+      "smoothPasses": 0,
+      "minimumIsland": 5
+    },
+    {
+      "id": "skybridge_glass",
+      "source": "母版/skybridge_glass_native.png",
+      "nativePixelMaster": true,
+      "normal": null
+    },
+    {
+      "id": "quiet_mover_corridor",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        304,
+        2168,
+        219
+      ],
+      "width": 218,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.2,
+      "smoothPasses": 0,
+      "minimumIsland": 5
+    },
+    {
+      "id": "city_skyline",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        532,
+        2168,
+        172
+      ],
+      "width": 240,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 186,
+      "minimumIsland": 5
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "level": "3F",
+    "walkY": 70,
+    "glass": "independent translucent overlay",
+    "alphaRanges": {
+      "skybridge_glass": [
+        49,
+        72
+      ]
+    }
+  }
+}

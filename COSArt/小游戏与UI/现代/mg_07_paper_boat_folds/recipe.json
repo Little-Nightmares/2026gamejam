@@ -1,0 +1,79 @@
+{
+  "id": "mg_07_paper_boat_folds",
+  "components": [
+    {
+      "id": "fold_base",
+      "source": "母版/fold_base.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "fold_up",
+      "source": "母版/fold_up.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "fold_right",
+      "source": "母版/fold_right.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "fold_down",
+      "source": "母版/fold_down.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "fold_left",
+      "source": "母版/fold_left.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "fold_crooked",
+      "source": "母版/fold_crooked.png",
+      "canvas": [
+        94,
+        78
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "steps": [
+      "fold_up",
+      "fold_right",
+      "fold_down",
+      "fold_left"
+    ],
+    "inputOrder": [
+      "up",
+      "right",
+      "down",
+      "left"
+    ],
+    "initial": "fold_base",
+    "crooked": "fold_crooked",
+    "persistentFlag": "crooked_corner",
+    "keepsakeAsset": "prop_02_paper_boat_prop"
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

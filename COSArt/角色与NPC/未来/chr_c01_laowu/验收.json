@@ -1,0 +1,62 @@
+{
+  "id": "chr_c01_laowu",
+  "components": [
+    {
+      "id": "inspect_kitchen_screen",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/inspect_kitchen_screen.png": "7d277d0ba5c2dbf2c4a13c45a1323f2aa9042972cfca2d9713b9d74232625d02",
+        "贴图/inspect_kitchen_screen_normal.png": "2efdc921ff4329dfc64ace3e53b7189e216d194052989e2faa1e5c0ade1ff522"
+      }
+    },
+    {
+      "id": "cook_flatbread",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/cook_flatbread.png": "351551ff40b5beb4db6dc9d455fba000937161160a41af87306279c2d97f0232",
+        "贴图/cook_flatbread_normal.png": "af440b5b8d66fcc3fc47cda906f38199a6573e639ff2da1eae591bc141d02bc3"
+      }
+    },
+    {
+      "id": "greet_with_tray",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/greet_with_tray.png": "63b0df9da05f2b35929c94bec3e854ad3d571971229edb21c6df00c2b10b460e",
+        "贴图/greet_with_tray_normal.png": "1a16969ce2fbca170fc9f42a3249b0f7574b59fa5f402b3ba6225346d795616d"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/cook_flatbread.png",
+    "贴图/cook_flatbread_normal.png",
+    "贴图/greet_with_tray.png",
+    "贴图/greet_with_tray_normal.png",
+    "贴图/inspect_kitchen_screen.png",
+    "贴图/inspect_kitchen_screen_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

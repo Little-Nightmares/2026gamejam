@@ -1,0 +1,88 @@
+{
+  "id": "chr_b02_linlan",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "fa9dcbd12d102e9fbab2d8dbe1dad2b6092e06151006d19029758dcee2071a92",
+        "贴图/idle_normal.png": "3803fb08e29bcfc9d3444b96246be1bdac4ea33ccf880ab91618a39e343e105d"
+      }
+    },
+    {
+      "id": "phone_call",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/phone_call.png": "2b7af3b7d09fa1436fc67e53e8c885eb174f9c9c72583b6c9eb2a555506552f7",
+        "贴图/phone_call_normal.png": "ffe19ab2648291d164714d8ffc96e1440de590714eaf89bb5e818de65bf30200"
+      }
+    },
+    {
+      "id": "rub_reddened_eyes",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/rub_reddened_eyes.png": "d65e1edcf035f4979f871001e83cbfe75e73fc69f6e17d93275270f4fd8fec62",
+        "贴图/rub_reddened_eyes_normal.png": "cb8d766dec479e9e4ba8a50662fdc691d2c446554321c1f2638ecb1ef41e6d78"
+      }
+    },
+    {
+      "id": "remove_yellow_vest",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/remove_yellow_vest.png": "91a01fc59fa2ae05bc44e749cb95257a80bc0588dc7425486990305aafbd8f49",
+        "贴图/remove_yellow_vest_normal.png": "dac0c64d303d277ae09a7d2a102224c3df6e654db67b7d0e75ac05e8b87e73dc"
+      }
+    },
+    {
+      "id": "roll_suitcase",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/roll_suitcase.png": "96bcbf165efdd7c7eea3dcd9b19051b53b5d0311279c84bb02498773c076fca5",
+        "贴图/roll_suitcase_normal.png": "16114a24685edde5a7963c5ead42bb31a30d2f04b1ea3a57016788b2baa5f5e9"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/phone_call.png",
+    "贴图/phone_call_normal.png",
+    "贴图/remove_yellow_vest.png",
+    "贴图/remove_yellow_vest_normal.png",
+    "贴图/roll_suitcase.png",
+    "贴图/roll_suitcase_normal.png",
+    "贴图/rub_reddened_eyes.png",
+    "贴图/rub_reddened_eyes_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

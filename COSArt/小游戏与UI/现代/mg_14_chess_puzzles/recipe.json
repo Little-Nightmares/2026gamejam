@@ -1,0 +1,248 @@
+{
+  "id": "mg_14_chess_puzzles",
+  "components": [
+    {
+      "id": "board_grain",
+      "source": "母版/board_grain.png",
+      "canvas": [
+        158,
+        178
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_blank",
+      "source": "母版/piece_red_blank.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_blank",
+      "source": "母版/piece_black_blank.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "board_xiangqi",
+      "source": "母版/board_xiangqi.png",
+      "canvas": [
+        158,
+        178
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_king",
+      "source": "母版/piece_red_king.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_guard",
+      "source": "母版/piece_red_guard.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_elephant",
+      "source": "母版/piece_red_elephant.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_horse",
+      "source": "母版/piece_red_horse.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_chariot",
+      "source": "母版/piece_red_chariot.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_cannon",
+      "source": "母版/piece_red_cannon.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_red_pawn",
+      "source": "母版/piece_red_pawn.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_king",
+      "source": "母版/piece_black_king.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_guard",
+      "source": "母版/piece_black_guard.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_elephant",
+      "source": "母版/piece_black_elephant.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_horse",
+      "source": "母版/piece_black_horse.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_chariot",
+      "source": "母版/piece_black_chariot.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_cannon",
+      "source": "母版/piece_black_cannon.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "piece_black_pawn",
+      "source": "母版/piece_black_pawn.png",
+      "canvas": [
+        17,
+        17
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "columns": 9,
+    "rows": 10,
+    "gridOrigin": [
+      15,
+      17
+    ],
+    "gridSpacing": 16,
+    "pieceOrigin": [
+      8,
+      8
+    ],
+    "pieceScale": 1,
+    "riverLabels": [
+      {
+        "label": "楚河",
+        "position": [
+          48,
+          89
+        ]
+      },
+      {
+        "label": "漢界",
+        "position": [
+          111,
+          89
+        ]
+      }
+    ],
+    "glyphs": {
+      "red": {
+        "king": "帥",
+        "guard": "仕",
+        "elephant": "相",
+        "horse": "馬",
+        "chariot": "車",
+        "cannon": "炮",
+        "pawn": "兵"
+      },
+      "black": {
+        "king": "將",
+        "guard": "士",
+        "elephant": "象",
+        "horse": "馬",
+        "chariot": "車",
+        "cannon": "砲",
+        "pawn": "卒"
+      }
+    },
+    "pieceColors": {
+      "red": [
+        125,
+        49,
+        38
+      ],
+      "black": [
+        48,
+        39,
+        37
+      ]
+    },
+    "board": "board_xiangqi",
+    "pieceOrder": [
+      "piece_red_king",
+      "piece_red_guard",
+      "piece_red_elephant",
+      "piece_red_horse",
+      "piece_red_chariot",
+      "piece_red_cannon",
+      "piece_red_pawn",
+      "piece_black_king",
+      "piece_black_guard",
+      "piece_black_elephant",
+      "piece_black_horse",
+      "piece_black_chariot",
+      "piece_black_cannon",
+      "piece_black_pawn"
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

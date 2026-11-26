@@ -1,0 +1,70 @@
+{
+  "id": "chr_a03_anan",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "apply_paste",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "turn_with_fish_lantern",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "run_after_light",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 162
+    },
+    {
+      "id": "sniffle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "apply_paste",
+      "turn_with_fish_lantern",
+      "run_after_light",
+      "sniffle"
+    ]
+  }
+}

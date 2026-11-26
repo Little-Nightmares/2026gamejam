@@ -1,0 +1,104 @@
+{
+  "id": "mg_11_fishing_kit",
+  "components": [
+    {
+      "id": "catch_reed_sandal",
+      "size": [
+        38,
+        32
+      ],
+      "files": {
+        "贴图/catch_reed_sandal.png": "6f3021c5537e2666e8c63dc9e55fda60804ddb97fb19e506f0169b1d7bee76c5"
+      }
+    },
+    {
+      "id": "catch_crucian_carp",
+      "size": [
+        48,
+        27
+      ],
+      "files": {
+        "贴图/catch_crucian_carp.png": "2dbb3a77e19ff29e832ffbfa1a4b1b17cb145fbd4aed348308445c7edefd367e"
+      }
+    },
+    {
+      "id": "catch_grass_carp",
+      "size": [
+        50,
+        21
+      ],
+      "files": {
+        "贴图/catch_grass_carp.png": "9b31e3c06a318ffdf5f67a443911d2c1447e8c5f3f64c7482534ff9a0ba5687b"
+      }
+    },
+    {
+      "id": "catch_river_shrimp",
+      "size": [
+        46,
+        28
+      ],
+      "files": {
+        "贴图/catch_river_shrimp.png": "53aa79d134a65f4f428cfe885a4b38fae435fb2e09729ccced3c6fada8cf6fbc"
+      }
+    },
+    {
+      "id": "bamboo_fishing_rod",
+      "size": [
+        108,
+        60
+      ],
+      "files": {
+        "贴图/bamboo_fishing_rod.png": "a9142b07641d828282101b1bf730e7a476f3872a6e7ab9548a4369074f3ba1da"
+      }
+    },
+    {
+      "id": "red_white_bobber",
+      "size": [
+        12,
+        23
+      ],
+      "files": {
+        "贴图/red_white_bobber.png": "d4dacf93bd7351c052be805ae1fe17be5a8e1a38a5f22aaee28275f26686ef7a"
+      }
+    },
+    {
+      "id": "catch_bamboo_strip",
+      "size": [
+        36,
+        19
+      ],
+      "files": {
+        "贴图/catch_bamboo_strip.png": "2969fe4f113957af34a58f46ab1b2533eec57c6ff97fd53caa062c4fe7f04173"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/bamboo_fishing_rod.png",
+    "母版/catch_bamboo_strip.png",
+    "母版/catch_crucian_carp_source.png",
+    "母版/catch_grass_carp_source.png",
+    "母版/catch_reed_sandal_source.png",
+    "母版/catch_river_shrimp_source.png",
+    "母版/red_white_bobber.png",
+    "母版/生成提示词.txt",
+    "贴图/bamboo_fishing_rod.png",
+    "贴图/catch_bamboo_strip.png",
+    "贴图/catch_crucian_carp.png",
+    "贴图/catch_grass_carp.png",
+    "贴图/catch_reed_sandal.png",
+    "贴图/catch_river_shrimp.png",
+    "贴图/red_white_bobber.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "竹竿、红白浮漂与五种可辨认钓获，竿端和浮漂水线各有锚点。"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "env_00_prologue_road",
+  "components": [
+    {
+      "id": "stone_road",
+      "size": [
+        99,
+        8
+      ],
+      "files": {
+        "贴图/stone_road.png": "b9004314b028b458a4265234835f5909514e411ce4be1914f828cc6796d63680",
+        "贴图/stone_road_normal.png": "6f5fab75e363518b7e6776b00b6eb4a9dbc352f6038955747388a17275ab0e73"
+      }
+    },
+    {
+      "id": "old_willow",
+      "size": [
+        99,
+        62
+      ],
+      "files": {
+        "贴图/old_willow.png": "637307c328ea37c70613b275cd6f35ecf56bed00646c452414e9d6c9ad50b1fc",
+        "贴图/old_willow_normal.png": "aa77317cdae7413b691a0332bdbddb9b19529c058a5b9f267309d0071adaeff4"
+      }
+    },
+    {
+      "id": "reed_bank",
+      "size": [
+        101,
+        15
+      ],
+      "files": {
+        "贴图/reed_bank.png": "67032fa9939d6532502ca4f59873e9b8e128038c62bbbf6797f90f7e8dc57a08",
+        "贴图/reed_bank_normal.png": "01b4166cd06e38076417039e4dba584efe8d344d0a49c8755bd7e193e17f532e"
+      }
+    },
+    {
+      "id": "distant_watergate",
+      "size": [
+        234,
+        31
+      ],
+      "files": {
+        "贴图/distant_watergate.png": "cf4c89a5534aed456debeb662b870c03b79b74057eae8c8f7d9e13e53089cdec",
+        "贴图/distant_watergate_normal.png": "7a4d6ac724ca9d54474e98278a82967ae61fddef019658a064b2b7ac916cee89"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "贴图/stone_road.png",
+    "贴图/stone_road_normal.png",
+    "贴图/old_willow.png",
+    "贴图/old_willow_normal.png",
+    "贴图/reed_bank.png",
+    "贴图/reed_bank_normal.png",
+    "贴图/distant_watergate.png",
+    "贴图/distant_watergate_normal.png",
+    "母版/prologue_road_atlas.png",
+    "母版/生成提示词.txt",
+    "recipe.json",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视检查",
+    "godot": "4.7.2 独立工程导入并读取尺寸通过",
+    "scene": "等待相应地图中的布景与状态联调"
+  },
+  "notes": [
+    "序章官道按 960 设计单位跨度装配。青石沿可分段摆放。老柳中景、芦苇前景、远水门分别供视差排布。",
+    "芦苇单像素梗与叶间空隙按结构保留。"
+  ]
+}

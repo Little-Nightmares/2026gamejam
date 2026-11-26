@@ -1,0 +1,48 @@
+{
+  "id": "prop_02_paper_boat_prop",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "boat_blank",
+      "source": "母版/boat_blank_source.png",
+      "width": 46,
+      "colors": 24,
+      "canvas": [
+        50,
+        29
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.46,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "boat_lettered",
+      "canvas": [
+        50,
+        29
+      ],
+      "normal": "box",
+      "source": "母版/boat_lettered.png",
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "maps": [
+      "modern",
+      "future"
+    ],
+    "use": [
+      "invitation",
+      "desk_paperweight"
+    ],
+    "sharedTexture": "boat_lettered",
+    "origin": [
+      25,
+      29
+    ],
+    "handWrittenText": "来"
+  }
+}

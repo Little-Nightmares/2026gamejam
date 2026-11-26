@@ -1,0 +1,84 @@
+{
+  "id": "prop_03_breaker_boxes",
+  "components": [
+    {
+      "id": "breaker_on",
+      "size": [
+        48,
+        44
+      ],
+      "files": {
+        "贴图/breaker_on.png": "f112a8b841eb3ad667a4ec8f423ec967514a0008c47cc9c59c7e40ed4241460e",
+        "贴图/breaker_on_normal.png": "ca13d4a1c755c0fd69a2a974b5d1296b4c8dc579049e888036dae7c8e3fb87bb"
+      }
+    },
+    {
+      "id": "breaker_off",
+      "size": [
+        48,
+        44
+      ],
+      "files": {
+        "贴图/breaker_off.png": "71533d7b59b72ca1449b2cbe558acb8312db19e7611bd2d59df35460995d2fb4",
+        "贴图/breaker_off_normal.png": "27d73b87dcecc91bb2e848b7d64505590078ce722e5186e067ec28f80fc53c38"
+      }
+    },
+    {
+      "id": "breaker_spark_00",
+      "size": [
+        48,
+        44
+      ],
+      "files": {
+        "贴图/breaker_spark_00.png": "b2ef64f734b0ed4d9bf30c97b9b106f4469189bab0ef5e74272c1ecbb78e763e"
+      }
+    },
+    {
+      "id": "breaker_spark_01",
+      "size": [
+        48,
+        44
+      ],
+      "files": {
+        "贴图/breaker_spark_01.png": "8008f82a775bdbf48302277dd366027bc7970bd1a0dbc0226a6bc3ca2e3d37dd"
+      }
+    },
+    {
+      "id": "breaker_spark_02",
+      "size": [
+        48,
+        44
+      ],
+      "files": {
+        "贴图/breaker_spark_02.png": "cf3b56f2adfe513222e00961a386246220578b764925dc188edb5413d01bf833"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/breaker_off_source.png",
+    "母版/breaker_on_source.png",
+    "母版/breaker_spark_00.png",
+    "母版/breaker_spark_01.png",
+    "母版/breaker_spark_02.png",
+    "母版/生成提示词.txt",
+    "贴图/breaker_off.png",
+    "贴图/breaker_off_normal.png",
+    "贴图/breaker_on.png",
+    "贴图/breaker_on_normal.png",
+    "贴图/breaker_spark_00.png",
+    "贴图/breaker_spark_01.png",
+    "贴图/breaker_spark_02.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成拆件、状态及抽样组合的目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待楼层安装、运行时倒计时、灯光、故障和贴纸联调"
+  },
+  "notes": [
+    "五组共用正常与拉闸两态。仅第 4、5 组叠加三帧电弧，保留画布外沿空间。"
+  ]
+}

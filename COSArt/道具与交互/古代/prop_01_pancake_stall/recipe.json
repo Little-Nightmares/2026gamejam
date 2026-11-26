@@ -1,0 +1,128 @@
+{
+  "id": "prop_01_pancake_stall",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "stall_counter",
+      "source": "母版/stall_counter_source.png",
+      "width": 86,
+      "colors": 25,
+      "canvas": [
+        90,
+        59
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "iron_griddle",
+      "source": "母版/iron_griddle_source.png",
+      "width": 34,
+      "colors": 23,
+      "canvas": [
+        38,
+        24
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "steam_00",
+      "source": "母版/steam_00.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "steam_01",
+      "source": "母版/steam_01.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "steam_02",
+      "source": "母版/steam_02.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "steam_03",
+      "source": "母版/steam_03.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "steam_04",
+      "source": "母版/steam_04.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "steam_05",
+      "source": "母版/steam_05.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        38,
+        32
+      ]
+    }
+  ],
+  "placement": {
+    "scene": "ancient",
+    "positionX": 420,
+    "origins": {
+      "stall_counter": [
+        45,
+        59
+      ],
+      "iron_griddle": [
+        19,
+        24
+      ],
+      "steam": [
+        19,
+        31
+      ]
+    },
+    "mounts": {
+      "iron_griddle_on_counter": [
+        63,
+        22
+      ],
+      "steam_on_griddle": [
+        19,
+        11
+      ]
+    },
+    "steamFPS": 8,
+    "steamOrder": [
+      "steam_00",
+      "steam_01",
+      "steam_02",
+      "steam_03",
+      "steam_04",
+      "steam_05"
+    ]
+  }
+}

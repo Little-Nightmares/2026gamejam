@@ -1,0 +1,236 @@
+{
+  "id": "mg_14_chess_puzzles",
+  "components": [
+    {
+      "id": "board_grain",
+      "size": [
+        158,
+        178
+      ],
+      "files": {
+        "贴图/board_grain.png": "1fb2b5ef320b5caec28131cb83fdd6c44503edc768203159b86d7cd2c09a2497"
+      }
+    },
+    {
+      "id": "piece_red_blank",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_blank.png": "0585a49f468a2cd6e04c760c10fbf528eb5bd3c87f9dbae761b87066db626b6f"
+      }
+    },
+    {
+      "id": "piece_black_blank",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_blank.png": "4d7ebc41caa47f5ad3291bfa5d011f6a083f9b8fe7d301cde56a0daed76adc92"
+      }
+    },
+    {
+      "id": "board_xiangqi",
+      "size": [
+        158,
+        178
+      ],
+      "files": {
+        "贴图/board_xiangqi.png": "1d06abac111e0ae0777f8b989904081746507f6c296a4a76b8c65abbf364699e"
+      }
+    },
+    {
+      "id": "piece_red_king",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_king.png": "bbebff48f5cd47a2ab588c815609b5472e2fc1c83d760c4016b05ff9e30bbc03"
+      }
+    },
+    {
+      "id": "piece_red_guard",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_guard.png": "ebbae23d032f573f82085a7a77ed971c41e16d2293e4fa3a0b1192dc9798c528"
+      }
+    },
+    {
+      "id": "piece_red_elephant",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_elephant.png": "9fa3382007ab937fcfc4129ba527b0e920f33ecf96155df1d732adc756fc1afa"
+      }
+    },
+    {
+      "id": "piece_red_horse",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_horse.png": "cfead1c40872b620d77aa5f561a0c3426238491c91b0c9b781fe1661a423b6f8"
+      }
+    },
+    {
+      "id": "piece_red_chariot",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_chariot.png": "fe26106029460a5f4a4ac5d5797d93fe4463c2ac147f9dcc6c96f9ab83b1fc2b"
+      }
+    },
+    {
+      "id": "piece_red_cannon",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_cannon.png": "1461760f587b556ca0db7a0d3334de2d963a684f51fb64550205ef3eb796284b"
+      }
+    },
+    {
+      "id": "piece_red_pawn",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_red_pawn.png": "1710f669a1dbf3ff4e06e3d7449d871779441cb9f91b3a565e025223ac5ab7ca"
+      }
+    },
+    {
+      "id": "piece_black_king",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_king.png": "815a9677f76ca6fb14b725c99e7fde094ff89106605469cec174ea06fd3abe70"
+      }
+    },
+    {
+      "id": "piece_black_guard",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_guard.png": "977a5b1c6eee1439f54852ba12b380fcc32f2b49805e8e3472beda10c54359cb"
+      }
+    },
+    {
+      "id": "piece_black_elephant",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_elephant.png": "f020ca6ab6bcb02564bad225f6931d7394ae3e860078d2422a0b01d207e11035"
+      }
+    },
+    {
+      "id": "piece_black_horse",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_horse.png": "ebfee3cc938da4c96eb8def07bd588bc9466a2bba61c25f8233ba27b2199dcdf"
+      }
+    },
+    {
+      "id": "piece_black_chariot",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_chariot.png": "ba4aa7d42b8b455e5873f6acea8eadc45a454e6a18327d7f32ad83b5d579b8b2"
+      }
+    },
+    {
+      "id": "piece_black_cannon",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_cannon.png": "8a0cabca6d0c1975b306c6e52cfccca4f8e631bf8e60386705714dfcf6bd9a47"
+      }
+    },
+    {
+      "id": "piece_black_pawn",
+      "size": [
+        17,
+        17
+      ],
+      "files": {
+        "贴图/piece_black_pawn.png": "6868150f2578adaa7085efca351a422745aa4fbbf10ad1d04209e52884f9e8a3"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/board_grain.png",
+    "母版/board_xiangqi.png",
+    "母版/piece_black_blank.png",
+    "母版/piece_black_cannon.png",
+    "母版/piece_black_chariot.png",
+    "母版/piece_black_elephant.png",
+    "母版/piece_black_guard.png",
+    "母版/piece_black_horse.png",
+    "母版/piece_black_king.png",
+    "母版/piece_black_pawn.png",
+    "母版/piece_red_blank.png",
+    "母版/piece_red_cannon.png",
+    "母版/piece_red_chariot.png",
+    "母版/piece_red_elephant.png",
+    "母版/piece_red_guard.png",
+    "母版/piece_red_horse.png",
+    "母版/piece_red_king.png",
+    "母版/piece_red_pawn.png",
+    "贴图/board_grain.png",
+    "贴图/board_xiangqi.png",
+    "贴图/piece_black_blank.png",
+    "贴图/piece_black_cannon.png",
+    "贴图/piece_black_chariot.png",
+    "贴图/piece_black_elephant.png",
+    "贴图/piece_black_guard.png",
+    "贴图/piece_black_horse.png",
+    "贴图/piece_black_king.png",
+    "贴图/piece_black_pawn.png",
+    "贴图/piece_red_blank.png",
+    "贴图/piece_red_cannon.png",
+    "贴图/piece_red_chariot.png",
+    "贴图/piece_red_elephant.png",
+    "贴图/piece_red_guard.png",
+    "贴图/piece_red_horse.png",
+    "贴图/piece_red_king.png",
+    "贴图/piece_red_pawn.png",
+    "预览/Codixel像素.png",
+    "预览/棋盘棋子组合.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "九列十行的棋盘、楚河漢界和红黑各七个带字棋子，按交叉点对齐。"
+  ]
+}

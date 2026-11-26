@@ -1,0 +1,62 @@
+{
+  "id": "chr_b01_zhoushifu",
+  "components": [
+    {
+      "id": "dismantle_lantern_ribs",
+      "size": [
+        224,
+        192
+      ],
+      "files": {
+        "贴图/dismantle_lantern_ribs.png": "c54de95518104257affcef2ef3fc10a193de86958d4e40dd55ed6179741fe306",
+        "贴图/dismantle_lantern_ribs_normal.png": "953e7afe01ae77adbdddf1c7494cb43746fc9380d670d72d0d2683ac191eccb3"
+      }
+    },
+    {
+      "id": "teach_lantern_foot",
+      "size": [
+        224,
+        192
+      ],
+      "files": {
+        "贴图/teach_lantern_foot.png": "c89a7de0e3107fe16ce067c82de3fb1a8562f7a23db985ea1b4205a8abe8e439",
+        "贴图/teach_lantern_foot_normal.png": "c311727d9336cb2a91f4ed784f3a0670e422618a425ecd1221faf53348d01ea5"
+      }
+    },
+    {
+      "id": "read_appointment_slip",
+      "size": [
+        224,
+        192
+      ],
+      "files": {
+        "贴图/read_appointment_slip.png": "98281c6b0ea65848c543034af5de7b851251913c0014d01ce9cb4a84ae4aa4b8",
+        "贴图/read_appointment_slip_normal.png": "91f0d193a0f798aff185745f1abf8513efdda11418d1ddf974922c980c3decb7"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/dismantle_lantern_ribs.png",
+    "贴图/dismantle_lantern_ribs_normal.png",
+    "贴图/read_appointment_slip.png",
+    "贴图/read_appointment_slip_normal.png",
+    "贴图/teach_lantern_foot.png",
+    "贴图/teach_lantern_foot_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

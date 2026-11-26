@@ -1,0 +1,88 @@
+{
+  "id": "prop_01_fish_lantern",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "fish_unfinished",
+      "source": "母版/fish_unfinished_source.png",
+      "width": 38,
+      "colors": 25,
+      "canvas": [
+        42,
+        25
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.25,
+      "smoothPasses": 0,
+      "minimumIsland": 2
+    },
+    {
+      "id": "fish_lit",
+      "source": "母版/fish_lit_source.png",
+      "width": 38,
+      "colors": 25,
+      "canvas": [
+        42,
+        25
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "fish_charred",
+      "source": "母版/fish_charred_source.png",
+      "width": 38,
+      "colors": 23,
+      "canvas": [
+        42,
+        25
+      ],
+      "normal": "dome",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.25,
+      "smoothPasses": 0,
+      "minimumIsland": 2
+    },
+    {
+      "id": "fish_lit_emission",
+      "source": "母版/fish_lit_emission.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        42,
+        25
+      ],
+      "emitsOver": "fish_lit"
+    }
+  ],
+  "placement": {
+    "scenes": [
+      "workshop",
+      "ancient"
+    ],
+    "origin": [
+      21,
+      13
+    ],
+    "hanger": [
+      20,
+      5
+    ],
+    "states": {
+      "unfinished": [
+        "fish_unfinished"
+      ],
+      "lit": [
+        "fish_lit",
+        "fish_lit_emission"
+      ],
+      "charred": [
+        "fish_charred"
+      ]
+    }
+  }
+}

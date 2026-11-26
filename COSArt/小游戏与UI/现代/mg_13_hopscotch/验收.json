@@ -1,0 +1,43 @@
+{
+  "id": "mg_13_hopscotch",
+  "components": [
+    {
+      "id": "hopscotch_chalk",
+      "size": [
+        122,
+        130
+      ],
+      "files": {
+        "贴图/hopscotch_chalk.png": "9451d796256c719640f2b23a93f405884d56a532427031d4a4ce71267a8da14c"
+      }
+    },
+    {
+      "id": "throw_tile",
+      "size": [
+        23,
+        17
+      ],
+      "files": {
+        "贴图/throw_tile.png": "33ba59a8f7f1b29cf496f1751de4b6becffaf31fbd737cefc60f4c4439e7527d"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/hopscotch_chalk.png",
+    "母版/throw_tile.png",
+    "贴图/hopscotch_chalk.png",
+    "贴图/throw_tile.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "八格粉笔贴花与独立瓦片，记录每格边界和数字位置。"
+  ]
+}

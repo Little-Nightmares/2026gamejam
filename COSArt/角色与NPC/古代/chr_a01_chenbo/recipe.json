@@ -1,0 +1,59 @@
+{
+  "id": "chr_a01_chenbo",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "repair_bamboo",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "talk",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "farewell",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "repair_bamboo",
+      "talk",
+      "farewell"
+    ]
+  }
+}

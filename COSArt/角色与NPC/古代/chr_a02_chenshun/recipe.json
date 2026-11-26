@@ -1,0 +1,70 @@
+{
+  "id": "chr_a02_chenshun",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "carry_rice",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "argue",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "punting_rescue",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "push_cart",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        208,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "carry_rice",
+      "argue",
+      "punting_rescue",
+      "push_cart"
+    ]
+  }
+}

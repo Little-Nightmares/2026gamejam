@@ -1,0 +1,128 @@
+{
+  "id": "chr_player_traveler",
+  "source": "母版/rig_atlas.png",
+  "parts": [
+    {
+      "id": "head_side",
+      "crop": [
+        100,
+        71,
+        350,
+        360
+      ],
+      "width": 26,
+      "colors": 26
+    },
+    {
+      "id": "head_front",
+      "crop": [
+        590,
+        63,
+        330,
+        367
+      ],
+      "width": 27,
+      "colors": 24
+    },
+    {
+      "id": "coat",
+      "crop": [
+        1086,
+        21,
+        353,
+        510
+      ],
+      "width": 33,
+      "colors": 24
+    },
+    {
+      "id": "scarf_collar",
+      "crop": [
+        138,
+        568,
+        305,
+        175
+      ],
+      "width": 27,
+      "colors": 14
+    },
+    {
+      "id": "scarf_tail",
+      "crop": [
+        103,
+        706,
+        220,
+        275
+      ],
+      "width": 15,
+      "colors": 14
+    },
+    {
+      "id": "bag",
+      "crop": [
+        638,
+        748,
+        241,
+        226
+      ],
+      "width": 17,
+      "colors": 14
+    }
+  ],
+  "clips": {
+    "idle": {
+      "game": 14,
+      "master": 16,
+      "fps": 10,
+      "loop": true
+    },
+    "start": {
+      "game": 8,
+      "master": 10,
+      "fps": 34.78260869565217,
+      "loop": false
+    },
+    "walk": {
+      "game": 20,
+      "master": 20,
+      "fps": 28.571428571428573,
+      "loop": true
+    },
+    "brake": {
+      "game": 7,
+      "master": 8,
+      "fps": 63.63636363636363,
+      "loop": false
+    },
+    "turn": {
+      "game": 8,
+      "master": 10,
+      "fps": 66.66666666666667,
+      "loop": false
+    },
+    "sprint_start": {
+      "game": 8,
+      "master": 10,
+      "fps": 57.14285714285714,
+      "loop": false
+    },
+    "sprint": {
+      "game": 24,
+      "master": 24,
+      "fps": 38.095238095238095,
+      "loop": true
+    },
+    "sprint_stop": {
+      "game": 6,
+      "master": 8,
+      "fps": 60.0,
+      "loop": false
+    },
+    "sprint_brake": {
+      "game": 7,
+      "master": 10,
+      "fps": 49.99999999999999,
+      "loop": false
+    }
+  }
+}

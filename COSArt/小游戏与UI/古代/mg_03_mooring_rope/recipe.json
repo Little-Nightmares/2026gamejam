@@ -1,0 +1,72 @@
+{
+  "id": "mg_03_mooring_rope",
+  "components": [
+    {
+      "id": "mooring_stake",
+      "source": "母版/mooring_stake.png",
+      "canvas": [
+        31,
+        58
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "rope_slack",
+      "source": "母版/rope_slack.png",
+      "canvas": [
+        128,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "rope_tight",
+      "source": "母版/rope_tight.png",
+      "canvas": [
+        128,
+        37
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "tension_track",
+      "source": "母版/tension_track.png",
+      "canvas": [
+        106,
+        11
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "tension_gentle_zone",
+      "source": "母版/tension_gentle_zone.png",
+      "canvas": [
+        25,
+        5
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "tension_marker",
+      "source": "母版/tension_marker.png",
+      "canvas": [
+        9,
+        8
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "ropeLeftPin": [
+      5,
+      14
+    ],
+    "gentleZone": {
+      "x": 40,
+      "width": 25
+    },
+    "tensionTrackWidth": 106
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

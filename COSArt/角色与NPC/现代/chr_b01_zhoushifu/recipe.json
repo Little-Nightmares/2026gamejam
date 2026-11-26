@@ -1,0 +1,48 @@
+{
+  "id": "chr_b01_zhoushifu",
+  "components": [
+    {
+      "id": "dismantle_lantern_ribs",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        224,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "teach_lantern_foot",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        224,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "read_appointment_slip",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        224,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "dismantle_lantern_ribs",
+      "teach_lantern_foot",
+      "read_appointment_slip"
+    ]
+  }
+}

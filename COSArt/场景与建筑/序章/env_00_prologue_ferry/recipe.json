@@ -1,0 +1,36 @@
+{
+  "id": "env_00_prologue_ferry",
+  "components": [
+    {
+      "id": "landing_steps",
+      "source": "母版/prologue_ferry_atlas.png",
+      "crop": [
+        0,
+        0,
+        1536,
+        512
+      ],
+      "width": 98,
+      "colors": 20,
+      "normal": "box",
+      "layer": "渡口中景"
+    },
+    {
+      "id": "covered_ferry",
+      "source": "母版/prologue_ferry_atlas.png",
+      "crop": [
+        0,
+        512,
+        1536,
+        512
+      ],
+      "width": 90,
+      "colors": 24,
+      "normal": "dome",
+      "layer": "可移船体",
+      "alphaThreshold": 74,
+      "alphaCoverage": 0.15,
+      "smoothPasses": 0
+    }
+  ]
+}

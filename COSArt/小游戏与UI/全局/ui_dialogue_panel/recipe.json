@@ -1,0 +1,94 @@
+{
+  "id": "ui_dialogue_panel",
+  "components": [
+    {
+      "id": "dialogue_panel",
+      "source": "母版/dialogue_panel.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        216,
+        63
+      ]
+    },
+    {
+      "id": "speaker_nameplate",
+      "source": "母版/speaker_nameplate.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        68,
+        21
+      ]
+    },
+    {
+      "id": "option_highlight",
+      "source": "母版/option_highlight.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        138,
+        18
+      ]
+    },
+    {
+      "id": "next_page",
+      "source": "母版/next_page.png",
+      "nativePixelMaster": true,
+      "canvas": [
+        11,
+        8
+      ]
+    }
+  ],
+  "placement": {
+    "ninePatch": {
+      "dialogue_panel": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "speaker_nameplate": [
+        5,
+        4,
+        5,
+        4
+      ],
+      "option_highlight": [
+        5,
+        4,
+        5,
+        4
+      ]
+    },
+    "anchor": "bottom",
+    "textPadding": [
+      13,
+      10,
+      13,
+      12
+    ],
+    "namePadding": [
+      9,
+      4,
+      9,
+      4
+    ],
+    "marginBottom": 22,
+    "bodyText": [
+      233,
+      228,
+      207
+    ],
+    "speakerText": [
+      246,
+      219,
+      165
+    ],
+    "selectedText": [
+      238,
+      240,
+      218
+    ]
+  },
+  "previewColumns": 2,
+  "previewScale": 2
+}

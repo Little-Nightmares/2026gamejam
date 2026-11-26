@@ -1,0 +1,88 @@
+{
+  "id": "chr_c04_zhouzhou",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "9b0afbf475a172d73bd22048431a6c723f0061720551c594258e1554455ff143",
+        "贴图/idle_normal.png": "cbd96a39f44fe888f9b2ae9e1db44e7c13fb63bcaa792242ec3ae24b7be36857"
+      }
+    },
+    {
+      "id": "inspect_console",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/inspect_console.png": "dd8f99a9d6584bcf1fbd2727c8baa1207c9444591549c7d519fcf37581f07d8f",
+        "贴图/inspect_console_normal.png": "2983500ed3e7b870567da3b1e0994f9238d7c5ab511c689b7b9b936e8052cd04"
+      }
+    },
+    {
+      "id": "cut_power",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/cut_power.png": "a511c83e9d0a9e997eb6b3dc477ed6aa8dd27e77dabd13f514ea1d2d10810773",
+        "贴图/cut_power_normal.png": "ffb8d5aa5ecb3c747292d292c5d7d16a49ad6f5f75a916d39ad97974ab44fd6e"
+      }
+    },
+    {
+      "id": "talk_at_rail",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/talk_at_rail.png": "c18e8a3fadbea557f5226a37aeb5bcbd9e60272cc70c39ba595d0908b45a3434",
+        "贴图/talk_at_rail_normal.png": "dc7568e88232b2459551327fe16349cdb6645c22b19e34353981aefcde251d4a"
+      }
+    },
+    {
+      "id": "pass_terminal",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/pass_terminal.png": "e15a669793de1870631e766ab2c7323c01d98cb8ea90a65a8818aa16248f629c",
+        "贴图/pass_terminal_normal.png": "4af4fb000a50460b25b6b3889020754db982df61407885d5603c248987930044"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/cut_power.png",
+    "贴图/cut_power_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/inspect_console.png",
+    "贴图/inspect_console_normal.png",
+    "贴图/pass_terminal.png",
+    "贴图/pass_terminal_normal.png",
+    "贴图/talk_at_rail.png",
+    "贴图/talk_at_rail_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

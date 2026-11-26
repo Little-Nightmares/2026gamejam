@@ -1,0 +1,34 @@
+{
+  "id": "env_03_future_street_2f",
+  "components": [
+    {
+      "id": "old_wu_and_public_services",
+      "size": [
+        186,
+        69
+      ],
+      "files": {
+        "贴图/old_wu_and_public_services.png": "2a4528195875b52ee87fee3ddd20ade741f7b24f737e7afb939b43215b2895e9",
+        "贴图/old_wu_and_public_services_normal.png": "d18a836212086ebcb1dffc7137299024e90f18f92e1502682b81bdaa54fd65ff"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/layout.png",
+    "母版/生成提示词.txt",
+    "贴图/old_wu_and_public_services.png",
+    "贴图/old_wu_and_public_services_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "186×69 游戏画布，左侧服务商铺、中间老吴餐馆和拼色长桌、右侧公共调试台。"
+  ]
+}

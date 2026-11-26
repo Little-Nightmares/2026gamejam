@@ -1,0 +1,70 @@
+{
+  "id": "chr_animal_dog_bird",
+  "components": [
+    {
+      "id": "dog_idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "dog_tail_up",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "dog_eat_flatbread",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "bird_wings_up",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 104
+    },
+    {
+      "id": "bird_wings_down",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 104
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "dog_idle",
+      "dog_tail_up",
+      "dog_eat_flatbread",
+      "bird_wings_up",
+      "bird_wings_down"
+    ]
+  }
+}

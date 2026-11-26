@@ -1,0 +1,60 @@
+{
+  "id": "env_02_modern_balcony_2f",
+  "components": [
+    {
+      "id": "upper_wall",
+      "source": "母版/layout.png",
+      "crop": [
+        65,
+        10,
+        1400,
+        227
+      ],
+      "width": 111,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 174
+    },
+    {
+      "id": "balcony_railing",
+      "source": "母版/layout.png",
+      "crop": [
+        80,
+        426,
+        1380,
+        206
+      ],
+      "width": 99,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 198,
+      "alphaCoverage": 0.18,
+      "smoothPasses": 0
+    },
+    {
+      "id": "external_stair",
+      "source": "母版/layout.png",
+      "crop": [
+        115,
+        643,
+        1317,
+        380
+      ],
+      "width": 104,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 200,
+      "alphaCoverage": 0.18,
+      "smoothPasses": 0
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "mapX": 1080,
+    "floorY": 210,
+    "approachY": 364,
+    "frontLayer": "balcony_railing",
+    "rearLayer": "upper_wall",
+    "stairs": "外梯为独立单跑模块，按白盒高差重复并设置中间休息平台，护栏独立置于前景。"
+  }
+}

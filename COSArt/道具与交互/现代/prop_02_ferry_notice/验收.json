@@ -1,0 +1,49 @@
+{
+  "id": "prop_02_ferry_notice",
+  "components": [
+    {
+      "id": "ferry_notice_board",
+      "size": [
+        78,
+        81
+      ],
+      "files": {
+        "贴图/ferry_notice_board.png": "721d8c7fdb03c0ec13782a3469f5be5d8d065e13aba8cdc1b394357ffe600581",
+        "贴图/ferry_notice_board_normal.png": "4340b38fa439bb010b71163820636216619139fe8f647e61e4a4b84c308b431a"
+      }
+    },
+    {
+      "id": "ferry_capacity_display",
+      "size": [
+        56,
+        31
+      ],
+      "files": {
+        "贴图/ferry_capacity_display.png": "a38bbffe1f30d7445060f46f6079d3bebd5793a33e9a440aa906942a91ea4639",
+        "贴图/ferry_capacity_display_normal.png": "6db3ee1bb3932272d18da25c9461f1f4fd1f31a38f95f54e5bee0c127eaed929"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/ferry_capacity_display_source.png",
+    "母版/ferry_notice_board_source.png",
+    "母版/生成提示词.txt",
+    "贴图/ferry_capacity_display.png",
+    "贴图/ferry_capacity_display_normal.png",
+    "贴图/ferry_notice_board.png",
+    "贴图/ferry_notice_board_normal.png",
+    "预览/Codixel像素.png",
+    "预览/运行时文字示意.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成等倍率目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待运行时文字、装配、跨时代复用和状态联调"
+  },
+  "notes": [
+    "告示与人数屏共享渡口安装点，分别提供动态文本框、固定告示和超员配色。预览显示停运通知和 67 / 40。"
+  ]
+}

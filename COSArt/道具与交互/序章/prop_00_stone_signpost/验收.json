@@ -1,0 +1,48 @@
+{
+  "id": "prop_00_stone_signpost",
+  "components": [
+    {
+      "id": "stele_world",
+      "size": [
+        10,
+        25
+      ],
+      "files": {
+        "贴图/stele_world.png": "392a577ff8e275abcde29291517ffd44fb98bb8d87b3e095c8466d592b822b8d",
+        "贴图/stele_world_normal.png": "18175188d9f377a9490c8ced76fd38efdccbebf669bcf1f9cc2125be3df26fcb"
+      }
+    },
+    {
+      "id": "stele_inspect",
+      "size": [
+        36,
+        81
+      ],
+      "files": {
+        "贴图/stele_inspect.png": "19e4998eb7e8cedd0682aaed06a76e04e0ef9d136a5b1d26689cf0a66e80ac2e",
+        "贴图/stele_inspect_normal.png": "9110f79784c2302a3b6724ce284a3b056564207dcaa3bc351c79804689b23631"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "贴图/stele_world.png",
+    "贴图/stele_world_normal.png",
+    "贴图/stele_inspect.png",
+    "贴图/stele_inspect_normal.png",
+    "母版/stele.png",
+    "母版/生成提示词.txt",
+    "recipe.json",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视检查",
+    "godot": "4.7.2 独立工程导入并读取尺寸通过",
+    "scene": "等待相应地图中的布景与状态联调"
+  },
+  "notes": [
+    "世界图 10×25，近看图 36×81。近看石面按用户清单刻「永昌水门」。",
+    "精确文字由字体栅格化再做像素内嵌。先烙字再烘法线。"
+  ]
+}

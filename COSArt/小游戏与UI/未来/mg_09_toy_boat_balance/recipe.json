@@ -1,0 +1,64 @@
+{
+  "id": "mg_09_toy_boat_balance",
+  "components": [
+    {
+      "id": "small_lamp_boat_top",
+      "source": "母版/small_lamp_boat_top.png",
+      "canvas": [
+        111,
+        62
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "battery_01",
+      "source": "母版/battery_01.png",
+      "canvas": [
+        18,
+        19
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "battery_02",
+      "source": "母版/battery_02.png",
+      "canvas": [
+        18,
+        19
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "waterproof_tape",
+      "source": "母版/waterproof_tape.png",
+      "canvas": [
+        21,
+        15
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "slotCenters": [
+      [
+        30,
+        31
+      ],
+      [
+        49,
+        31
+      ],
+      [
+        68,
+        31
+      ]
+    ],
+    "portableParts": [
+      "battery_01",
+      "battery_02",
+      "waterproof_tape"
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

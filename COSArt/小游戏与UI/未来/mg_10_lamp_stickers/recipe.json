@@ -1,0 +1,110 @@
+{
+  "id": "mg_10_lamp_stickers",
+  "components": [
+    {
+      "id": "sticker_cat",
+      "source": "母版/sticker_cat_source.png",
+      "width": 29,
+      "colors": 21,
+      "canvas": [
+        38,
+        40
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    },
+    {
+      "id": "sticker_river",
+      "source": "母版/sticker_river_source.png",
+      "width": 35,
+      "colors": 21,
+      "canvas": [
+        40,
+        35
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    },
+    {
+      "id": "sticker_fish",
+      "source": "母版/sticker_fish_source.png",
+      "width": 33,
+      "colors": 21,
+      "canvas": [
+        39,
+        32
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    },
+    {
+      "id": "sticker_star",
+      "source": "母版/sticker_star_source.png",
+      "width": 31,
+      "colors": 20,
+      "canvas": [
+        38,
+        38
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    },
+    {
+      "id": "sticker_reeds",
+      "source": "母版/sticker_reeds_source.png",
+      "width": 30,
+      "colors": 20,
+      "canvas": [
+        38,
+        39
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    },
+    {
+      "id": "sticker_moon",
+      "source": "母版/sticker_moon_source.png",
+      "width": 30,
+      "colors": 20,
+      "canvas": [
+        38,
+        40
+      ],
+      "alphaThreshold": 184,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 5
+    }
+  ],
+  "placement": {
+    "stickers": [
+      "sticker_cat",
+      "sticker_river",
+      "sticker_fish",
+      "sticker_star",
+      "sticker_reeds",
+      "sticker_moon"
+    ],
+    "targetAsset": "prop_03_kid_template_lamp",
+    "targetRect": [
+      9,
+      26,
+      27,
+      35
+    ],
+    "fit": "contain",
+    "filter": "nearest"
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

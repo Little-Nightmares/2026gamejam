@@ -1,0 +1,88 @@
+{
+  "id": "chr_a03_anan",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "4382710bdcd78d0ff9aeba5ee261d9ee7f4e9275b297ea63aeab6af2b09b9b8d",
+        "贴图/idle_normal.png": "f51f7e6008240a493ba1d2bfbe35a29639d475b74f0cfc0b09b2a6f5750be85d"
+      }
+    },
+    {
+      "id": "apply_paste",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/apply_paste.png": "7306397588e79ddb5b115a5d603a69413b1ab8489b8043709d07b6c557b2eff0",
+        "贴图/apply_paste_normal.png": "e813deec47d95035ad78720d68a2b747d4781b157c4a9c5785820889a328f156"
+      }
+    },
+    {
+      "id": "turn_with_fish_lantern",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/turn_with_fish_lantern.png": "20605cb872894f888807bbc1c2a68117ab2a7fd1415d5a7824575746482892ae",
+        "贴图/turn_with_fish_lantern_normal.png": "168d3e06012f2c0d177a97c8a1bbb78952a35df3252d59b693cf24531b4ad99a"
+      }
+    },
+    {
+      "id": "run_after_light",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/run_after_light.png": "bb1321d8b20e54c059b261ae1c59b7f7063baf58efe44fb50bffcbf4d6187457",
+        "贴图/run_after_light_normal.png": "06733afd8db0edbd9f6141aebfa8ef1c597ada5cc1567e874f04d59a5b77476a"
+      }
+    },
+    {
+      "id": "sniffle",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/sniffle.png": "be54e9a5fcedb8570d178119c749e8a2512a9a5821b2bc13d8655e228f167cd6",
+        "贴图/sniffle_normal.png": "80446dc2d77728aad9f6676f4474ebcebbd6695b6ea85c618caf93232099c813"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/apply_paste.png",
+    "贴图/apply_paste_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/run_after_light.png",
+    "贴图/run_after_light_normal.png",
+    "贴图/sniffle.png",
+    "贴图/sniffle_normal.png",
+    "贴图/turn_with_fish_lantern.png",
+    "贴图/turn_with_fish_lantern_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

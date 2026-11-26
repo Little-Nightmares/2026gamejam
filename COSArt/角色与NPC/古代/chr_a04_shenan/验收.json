@@ -1,0 +1,75 @@
+{
+  "id": "chr_a04_shenan",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "ba790fe405517ad334b6fcfa45cce8c3d84b41ab039cfc69f67e293cf9fca9c7",
+        "贴图/idle_normal.png": "613dcfbf342f92d857887d7f9ed922aaf0f6ad44ea0bb3dbad1135be42d7b97d"
+      }
+    },
+    {
+      "id": "patrol_with_tally",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/patrol_with_tally.png": "d59d49917595ef5a33bb64c26ef6330eae870138a7b1e391abe196b596fa93ae",
+        "贴图/patrol_with_tally_normal.png": "ebc80b4b0a0bcacb5e8881cc3542cd6266cd450c7fd750a5cb68d1a57a1d4a63"
+      }
+    },
+    {
+      "id": "signal_gate_lowering",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/signal_gate_lowering.png": "ce3d06be2e6375acb3cab02c26fd8e2eb946a8f218120d3683fb985738a93d63",
+        "贴图/signal_gate_lowering_normal.png": "16131f5e88bd8b40350a832b7a7aee2c8529f2c0c420842305ad1de66fca0ae0"
+      }
+    },
+    {
+      "id": "chisel_waterline",
+      "size": [
+        176,
+        192
+      ],
+      "files": {
+        "贴图/chisel_waterline.png": "225d46f16525f75ed57de08a6c84fd9f6fdb96667e89c214f819a0a9278cec75",
+        "贴图/chisel_waterline_normal.png": "f91235d6ca98d8a58ac9f9ac71c1397b3eac06bd2f34b3116c96cdc848c5fb8f"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/chisel_waterline.png",
+    "贴图/chisel_waterline_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/patrol_with_tally.png",
+    "贴图/patrol_with_tally_normal.png",
+    "贴图/signal_gate_lowering.png",
+    "贴图/signal_gate_lowering_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

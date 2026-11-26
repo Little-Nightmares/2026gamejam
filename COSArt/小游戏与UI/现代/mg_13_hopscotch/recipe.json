@@ -1,0 +1,238 @@
+{
+  "id": "mg_13_hopscotch",
+  "components": [
+    {
+      "id": "hopscotch_chalk",
+      "source": "母版/hopscotch_chalk.png",
+      "canvas": [
+        122,
+        130
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "throw_tile",
+      "source": "母版/throw_tile.png",
+      "canvas": [
+        23,
+        17
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "tileOrigin": [
+      12,
+      10
+    ],
+    "cells": [
+      {
+        "index": 1,
+        "corners": [
+          [
+            47,
+            99
+          ],
+          [
+            75,
+            99
+          ],
+          [
+            78,
+            121
+          ],
+          [
+            44,
+            121
+          ]
+        ],
+        "textCenter": [
+          63,
+          110
+        ]
+      },
+      {
+        "index": 2,
+        "corners": [
+          [
+            48,
+            81
+          ],
+          [
+            74,
+            81
+          ],
+          [
+            75,
+            99
+          ],
+          [
+            47,
+            99
+          ]
+        ],
+        "textCenter": [
+          62,
+          90
+        ]
+      },
+      {
+        "index": 3,
+        "corners": [
+          [
+            38,
+            64
+          ],
+          [
+            61,
+            64
+          ],
+          [
+            61,
+            81
+          ],
+          [
+            35,
+            81
+          ]
+        ],
+        "textCenter": [
+          50,
+          73
+        ]
+      },
+      {
+        "index": 4,
+        "corners": [
+          [
+            61,
+            64
+          ],
+          [
+            84,
+            64
+          ],
+          [
+            87,
+            81
+          ],
+          [
+            61,
+            81
+          ]
+        ],
+        "textCenter": [
+          74,
+          73
+        ]
+      },
+      {
+        "index": 5,
+        "corners": [
+          [
+            49,
+            48
+          ],
+          [
+            73,
+            48
+          ],
+          [
+            74,
+            64
+          ],
+          [
+            48,
+            64
+          ]
+        ],
+        "textCenter": [
+          62,
+          56
+        ]
+      },
+      {
+        "index": 6,
+        "corners": [
+          [
+            41,
+            33
+          ],
+          [
+            61,
+            33
+          ],
+          [
+            61,
+            48
+          ],
+          [
+            39,
+            48
+          ]
+        ],
+        "textCenter": [
+          51,
+          41
+        ]
+      },
+      {
+        "index": 7,
+        "corners": [
+          [
+            61,
+            33
+          ],
+          [
+            81,
+            33
+          ],
+          [
+            83,
+            48
+          ],
+          [
+            61,
+            48
+          ]
+        ],
+        "textCenter": [
+          72,
+          41
+        ]
+      },
+      {
+        "index": 8,
+        "corners": [
+          [
+            51,
+            17
+          ],
+          [
+            71,
+            17
+          ],
+          [
+            73,
+            33
+          ],
+          [
+            49,
+            33
+          ]
+        ],
+        "textCenter": [
+          62,
+          25
+        ]
+      }
+    ],
+    "chalkText": [
+      217,
+      215,
+      193
+    ]
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

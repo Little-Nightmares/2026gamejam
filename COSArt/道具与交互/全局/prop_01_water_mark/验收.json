@@ -1,0 +1,47 @@
+{
+  "id": "prop_01_water_mark",
+  "components": [
+    {
+      "id": "freshly_cut",
+      "size": [
+        18,
+        8
+      ],
+      "files": {
+        "贴图/freshly_cut.png": "288e35f8009b71f98812a4d358b25c554833234ebf2520b4de706ac001cf4739",
+        "贴图/freshly_cut_normal.png": "9bcd27c5a6edc99a7a53bfdde85a4e2b823a3b7834d87e6516609d68c8d2a71b"
+      }
+    },
+    {
+      "id": "centuries_eroded",
+      "size": [
+        18,
+        8
+      ],
+      "files": {
+        "贴图/centuries_eroded.png": "59ab3fe8e0ed0911450fd8e1ad45d1991d4000ab183aa5dc3eabf156022c2fcf",
+        "贴图/centuries_eroded_normal.png": "4defdd89e696363c6a6ca3597b2eb7829fa3cd716a9c3686e4e12f6d62a3db58"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/eroded_native.png",
+    "母版/fresh_native.png",
+    "贴图/centuries_eroded.png",
+    "贴图/centuries_eroded_normal.png",
+    "贴图/freshly_cut.png",
+    "贴图/freshly_cut_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "已目视核对与检查配方要求的图层和状态",
+    "godot": "4.7.2 独立工程导入并核对纹理尺寸",
+    "scene": "待 V3.3 白盒中的场景、楼层和玩法联调"
+  },
+  "notes": [
+    "新凿、四百年磨圆两态均为 18×8，登记古、今、未来的复用关系。"
+  ]
+}

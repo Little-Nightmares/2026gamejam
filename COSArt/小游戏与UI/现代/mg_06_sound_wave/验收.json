@@ -1,0 +1,67 @@
+{
+  "id": "mg_06_sound_wave",
+  "components": [
+    {
+      "id": "wave_track",
+      "size": [
+        112,
+        18
+      ],
+      "files": {
+        "贴图/wave_track.png": "d4cb1bde487699086836d4a7e24962ec99a0ae6959a02c6fdb024153bc98f684"
+      }
+    },
+    {
+      "id": "meter_green",
+      "size": [
+        3,
+        10
+      ],
+      "files": {
+        "贴图/meter_green.png": "8228b7c35217152481905f8f208b9c697636b8077e8eaa9a26a2472c660a1aa2"
+      }
+    },
+    {
+      "id": "meter_clipping",
+      "size": [
+        3,
+        10
+      ],
+      "files": {
+        "贴图/meter_clipping.png": "248cd5c90c4134c84432c4b7a5af0d1f188cc97f8409f08f43d1136008b506e3"
+      }
+    },
+    {
+      "id": "windguard_microphone",
+      "size": [
+        35,
+        35
+      ],
+      "files": {
+        "贴图/windguard_microphone.png": "63d541e131cb5f49a4bfc10b8288312ccb6e873bde46861d49ddfe3c24593305"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/meter_clipping.png",
+    "母版/meter_green.png",
+    "母版/wave_track.png",
+    "母版/windguard_microphone.png",
+    "贴图/meter_clipping.png",
+    "贴图/meter_green.png",
+    "贴图/wave_track.png",
+    "贴图/windguard_microphone.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "按等倍率和关键组合检视状态与像素边缘",
+    "godot": "4.7.2 全量测试工程导入和尺寸核验通过",
+    "scene": "实际玩法控制和结算联调待做"
+  },
+  "notes": [
+    "波形底条、防风麦和绿、红两种声峰单元，程序可按实时采样伸缩。"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "chr_a04_shenan",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 68,
+  "designFrame": [
+    88,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        479,
+        724
+      ]
+    },
+    {
+      "id": "patrol_with_tally",
+      "crop": [
+        479,
+        0,
+        519,
+        724
+      ]
+    },
+    {
+      "id": "signal_gate_lowering",
+      "crop": [
+        998,
+        0,
+        591,
+        724
+      ],
+      "bodyFraction": 0.34
+    },
+    {
+      "id": "chisel_waterline",
+      "crop": [
+        1589,
+        0,
+        583,
+        724
+      ],
+      "bodyFraction": 0.39
+    }
+  ]
+}

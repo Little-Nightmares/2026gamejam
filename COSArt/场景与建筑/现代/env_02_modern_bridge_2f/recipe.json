@@ -1,0 +1,65 @@
+{
+  "id": "env_02_modern_bridge_2f",
+  "components": [
+    {
+      "id": "viewing_platform",
+      "source": "母版/layout.png",
+      "crop": [
+        25,
+        25,
+        1725,
+        213
+      ],
+      "width": 81,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 175,
+      "alphaCoverage": 0.21,
+      "smoothPasses": 0
+    },
+    {
+      "id": "accessible_ramp",
+      "source": "母版/layout.png",
+      "crop": [
+        26,
+        246,
+        1730,
+        331
+      ],
+      "width": 187,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 175,
+      "alphaCoverage": 0.21,
+      "smoothPasses": 0
+    },
+    {
+      "id": "distant_bridge_span",
+      "source": "母版/layout.png",
+      "crop": [
+        19,
+        587,
+        1741,
+        278
+      ],
+      "width": 225,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 166,
+      "alphaCoverage": 0.24,
+      "smoothPasses": 1
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "level": "2F",
+    "spanMap": [
+      1760,
+      2020
+    ],
+    "walkY": 210,
+    "approachY": 364,
+    "platformLayer": "middle",
+    "bridgeLayer": "far"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "chr_c02_zhengbo",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "raise_feedback_form",
+  "standingHeight": 65,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "raise_feedback_form",
+      "crop": [
+        0,
+        0,
+        705,
+        724
+      ]
+    },
+    {
+      "id": "sit_on_bench",
+      "crop": [
+        705,
+        0,
+        641,
+        724
+      ],
+      "bodyFraction": 0.5
+    },
+    {
+      "id": "eat_pastry",
+      "crop": [
+        1346,
+        0,
+        826,
+        724
+      ],
+      "bodyFraction": 0.47
+    }
+  ]
+}

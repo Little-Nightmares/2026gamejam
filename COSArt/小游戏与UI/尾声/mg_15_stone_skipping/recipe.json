@@ -1,0 +1,88 @@
+{
+  "id": "mg_15_stone_skipping",
+  "components": [
+    {
+      "id": "flat_skipping_stone",
+      "source": "母版/flat_skipping_stone.png",
+      "canvas": [
+        25,
+        14
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "charge_angle_arc",
+      "source": "母版/charge_angle_arc.png",
+      "canvas": [
+        81,
+        40
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ripple_00",
+      "source": "母版/ripple_00.png",
+      "canvas": [
+        94,
+        31
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ripple_01",
+      "source": "母版/ripple_01.png",
+      "canvas": [
+        94,
+        31
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ripple_02",
+      "source": "母版/ripple_02.png",
+      "canvas": [
+        94,
+        31
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ripple_03",
+      "source": "母版/ripple_03.png",
+      "canvas": [
+        94,
+        31
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "ripple_04",
+      "source": "母版/ripple_04.png",
+      "canvas": [
+        94,
+        31
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "arcOrigin": [
+      7,
+      30
+    ],
+    "rippleOrigin": [
+      46,
+      15
+    ],
+    "rippleOrder": [
+      "ripple_00",
+      "ripple_01",
+      "ripple_02",
+      "ripple_03",
+      "ripple_04"
+    ],
+    "fps": 12
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

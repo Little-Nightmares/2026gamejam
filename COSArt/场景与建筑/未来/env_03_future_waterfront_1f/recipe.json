@@ -1,0 +1,69 @@
+{
+  "id": "env_03_future_waterfront_1f",
+  "components": [
+    {
+      "id": "non_slip_river_walk",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        46,
+        2168,
+        139
+      ],
+      "width": 174,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 177
+    },
+    {
+      "id": "windbreak_stone_wall",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        240,
+        2168,
+        232
+      ],
+      "width": 185,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 180
+    },
+    {
+      "id": "trial_pool_rim",
+      "source": "母版/layout.png",
+      "crop": [
+        1,
+        540,
+        2168,
+        173
+      ],
+      "width": 162,
+      "colors": 24,
+      "normal": "box",
+      "alphaThreshold": 177,
+      "alphaCoverage": 0.3,
+      "smoothPasses": 1
+    },
+    {
+      "id": "historic_watergate_ruin",
+      "source": "母版/ruin_native.png",
+      "nativePixelMaster": true,
+      "normal": "box"
+    },
+    {
+      "id": "historic_waterline_mark",
+      "source": "母版/eroded_native.png",
+      "nativePixelMaster": true,
+      "normal": "box"
+    }
+  ],
+  "previewColumns": 1,
+  "placement": {
+    "level": "1F",
+    "walkY": 364,
+    "waterY": 376,
+    "poolCenter": "real alpha opening, Godot water plane behind",
+    "heritageOriginal": "env_02_modern_watergate"
+  }
+}

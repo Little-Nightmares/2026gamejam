@@ -1,0 +1,59 @@
+{
+  "id": "chr_a04_shenan",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "patrol_with_tally",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "signal_gate_lowering",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "chisel_waterline",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        176,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "patrol_with_tally",
+      "signal_gate_lowering",
+      "chisel_waterline"
+    ]
+  }
+}

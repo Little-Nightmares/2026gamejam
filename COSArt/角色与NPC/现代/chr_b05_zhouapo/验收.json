@@ -1,0 +1,75 @@
+{
+  "id": "chr_b05_zhouapo",
+  "components": [
+    {
+      "id": "flip_flatbread",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/flip_flatbread.png": "0f8dba7d252524c77c4cfd9ba474ea5c14c06fce2593116064d85239fec2928b",
+        "贴图/flip_flatbread_normal.png": "21e65b8592395021cf4d587aa04843205ac8c2cf676dd28c1ef032610b6b49fd"
+      }
+    },
+    {
+      "id": "check_new_cooker",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/check_new_cooker.png": "bd708537b494af1b992182256c48d0fd11491f740581f95a4704ccdf0aed138f",
+        "贴图/check_new_cooker_normal.png": "e5eecdcd75af4b605bc1d4c98cf0a73b31c95b22d1624e6e5021d75c95d1bace"
+      }
+    },
+    {
+      "id": "serve_flatbreads",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/serve_flatbreads.png": "6fe72d5c46c12d93fbc7d883c28ee5dd896df6cde915512b4bc25309610783ce",
+        "贴图/serve_flatbreads_normal.png": "d9c1eb9c900ff9375cc86c1424950016c7f840ddb71cee5afecb296b86fc6966"
+      }
+    },
+    {
+      "id": "sign_contract",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/sign_contract.png": "ce66093a05479cffa45391728b4a7a3b721ce66d8697475cfbcc573ee4e07c03",
+        "贴图/sign_contract_normal.png": "08368d0baf93bfbd4d0642c2ab3abdd2ca108dd6cd64dcb258aafa04047e62d6"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/check_new_cooker.png",
+    "贴图/check_new_cooker_normal.png",
+    "贴图/flip_flatbread.png",
+    "贴图/flip_flatbread_normal.png",
+    "贴图/serve_flatbreads.png",
+    "贴图/serve_flatbreads_normal.png",
+    "贴图/sign_contract.png",
+    "贴图/sign_contract_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "chr_c02_zhengbo",
+  "components": [
+    {
+      "id": "raise_feedback_form",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/raise_feedback_form.png": "0d3749f048bbabb49291078dc63af1097f5149229855598f9dedeaa4f881eead",
+        "贴图/raise_feedback_form_normal.png": "c02473400af2fb0b9afc87b6bfc2cab38680d7736ed6e9c3be9643c20f064f39"
+      }
+    },
+    {
+      "id": "sit_on_bench",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/sit_on_bench.png": "c090f9f6a9df9c8485e937eb48301cb53b9f0584220185af1d6efed47c87c635",
+        "贴图/sit_on_bench_normal.png": "a317b53be6d3abe061fc52a81b3efd05201612c8677e8fc815321181e1d807a1"
+      }
+    },
+    {
+      "id": "eat_pastry",
+      "size": [
+        192,
+        192
+      ],
+      "files": {
+        "贴图/eat_pastry.png": "d9d0098c2225220d16d975b4ed380d950ef1e4e39c2bff5067c5fec4d97f2ff5",
+        "贴图/eat_pastry_normal.png": "282482b003eb847a2248b62d58d718fc5a82fb9f0f406078c99ca0286bf2f9b0"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/eat_pastry.png",
+    "贴图/eat_pastry_normal.png",
+    "贴图/raise_feedback_form.png",
+    "贴图/raise_feedback_form_normal.png",
+    "贴图/sit_on_bench.png",
+    "贴图/sit_on_bench_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

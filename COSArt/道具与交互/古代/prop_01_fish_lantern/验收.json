@@ -1,0 +1,74 @@
+{
+  "id": "prop_01_fish_lantern",
+  "components": [
+    {
+      "id": "fish_unfinished",
+      "size": [
+        42,
+        25
+      ],
+      "files": {
+        "贴图/fish_unfinished.png": "faa5490e5831e10888ecbda526b42c649fb347b9df78f8a3b75c9e6d2188657d",
+        "贴图/fish_unfinished_normal.png": "c554baf9b4ee088a72b280836b93a06d2e2217c8e525b5e7b73dea39dc5d5e59"
+      }
+    },
+    {
+      "id": "fish_lit",
+      "size": [
+        42,
+        25
+      ],
+      "files": {
+        "贴图/fish_lit.png": "03875c29891a50044c69a2b72eb516dd38d70c86de166621f3f7307b27e42584",
+        "贴图/fish_lit_normal.png": "13699e9e5d4c3a0ebc32ea1383e544f0047258f73ec9c4e982c7d9cc3aab89aa"
+      }
+    },
+    {
+      "id": "fish_charred",
+      "size": [
+        42,
+        25
+      ],
+      "files": {
+        "贴图/fish_charred.png": "f6812f775ff6c0f029beadf6e2b5cdbdf644542f9819d9fd333629b39dd40154",
+        "贴图/fish_charred_normal.png": "a99ae88223e6fcb0e9cb4ca2296223710713a57a396200547130203e661255cd"
+      }
+    },
+    {
+      "id": "fish_lit_emission",
+      "size": [
+        42,
+        25
+      ],
+      "files": {
+        "贴图/fish_lit_emission.png": "8b597a1d0e637f9d120686c9a1fa4893a118c1f3af3ac63ec29e35842fc8c1d7"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/fish_charred_source.png",
+    "母版/fish_lit_emission.png",
+    "母版/fish_lit_source.png",
+    "母版/fish_unfinished_source.png",
+    "母版/生成提示词.txt",
+    "贴图/fish_charred.png",
+    "贴图/fish_charred_normal.png",
+    "贴图/fish_lit.png",
+    "贴图/fish_lit_emission.png",
+    "贴图/fish_lit_normal.png",
+    "贴图/fish_unfinished.png",
+    "贴图/fish_unfinished_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "以近邻放大对照检视所有状态和拆件",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "剧情状态、装配点与场景中的水面遮挡待联调"
+  },
+  "notes": [
+    "三个同画布状态已复查，保留歪尾骨架和焦纸破口。全景发光由独立遮罩交给运行时。"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "mg_01_pancake_griddle",
+  "components": [
+    {
+      "id": "griddle_close",
+      "source": "母版/griddle_close_source.png",
+      "width": 103,
+      "colors": 25,
+      "canvas": [
+        110,
+        96
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "pancake_raw",
+      "source": "母版/pancake_raw_source.png",
+      "width": 48,
+      "colors": 23,
+      "canvas": [
+        54,
+        54
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "pancake_golden",
+      "source": "母版/pancake_golden_source.png",
+      "width": 48,
+      "colors": 24,
+      "canvas": [
+        54,
+        54
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "pancake_scorched",
+      "source": "母版/pancake_scorched_source.png",
+      "width": 48,
+      "colors": 24,
+      "canvas": [
+        54,
+        54
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "iron_spatula",
+      "source": "母版/iron_spatula_source.png",
+      "width": 61,
+      "colors": 24,
+      "canvas": [
+        66,
+        69
+      ],
+      "alphaThreshold": 173,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "steam_00",
+      "source": "母版/steam_00.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "steam_01",
+      "source": "母版/steam_01.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "steam_02",
+      "source": "母版/steam_02.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "steam_03",
+      "source": "母版/steam_03.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "steam_04",
+      "source": "母版/steam_04.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    },
+    {
+      "id": "steam_05",
+      "source": "母版/steam_05.png",
+      "canvas": [
+        38,
+        32
+      ],
+      "nativePixelMaster": true
+    }
+  ],
+  "placement": {
+    "minigames": [
+      "pancake_flip",
+      "future_pancake_flip"
+    ],
+    "states": [
+      "pancake_raw",
+      "pancake_golden",
+      "pancake_scorched"
+    ],
+    "griddleFoodCenter": [
+      55,
+      50
+    ],
+    "doughAnchor": [
+      27,
+      27
+    ],
+    "spatulaHandle": [
+      6,
+      61
+    ],
+    "steamOrder": [
+      "steam_00",
+      "steam_01",
+      "steam_02",
+      "steam_03",
+      "steam_04",
+      "steam_05"
+    ],
+    "steamCenter": [
+      55,
+      40
+    ],
+    "steamFPS": 8
+  },
+  "previewScale": 3,
+  "previewColumns": 3
+}

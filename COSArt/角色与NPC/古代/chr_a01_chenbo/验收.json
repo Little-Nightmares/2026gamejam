@@ -1,0 +1,75 @@
+{
+  "id": "chr_a01_chenbo",
+  "components": [
+    {
+      "id": "idle",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/idle.png": "e7f439c0bf474628b063837525896b5f56cd7d912307ddbb3c8ae4330f373fea",
+        "贴图/idle_normal.png": "4d698bb76a14f83c9506822a8846066994c1bb1a8dce38b2fcf05857735640f6"
+      }
+    },
+    {
+      "id": "repair_bamboo",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/repair_bamboo.png": "a77338d622c68bb615a4ec22b9c1ea713ac0e271fb292989cac9dad2195939ae",
+        "贴图/repair_bamboo_normal.png": "8b1d17c426ec17db12c14c6779600d78c3b3290f4852934a89d1cef7a0b038ab"
+      }
+    },
+    {
+      "id": "talk",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/talk.png": "100a919dd9bb790d1b7869d6e8303347a34fb03833fc30e74deecef2f2d9dd5f",
+        "贴图/talk_normal.png": "2f90f249401390aeeaf81d9cce5b8982d44811b3fbcdeeb51175c7e81dfc6cc0"
+      }
+    },
+    {
+      "id": "farewell",
+      "size": [
+        160,
+        192
+      ],
+      "files": {
+        "贴图/farewell.png": "296d810ebbf51059505437c4a30447a6a9bdbf3401b2548d9e96ba1b380c449b",
+        "贴图/farewell_normal.png": "ba0a726a63c5dbffda4c34fe85ff3e9114bb45496517064dbe2df32cabec8dbe"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "poses.json",
+    "recipe.json",
+    "母版/pose_atlas.png",
+    "母版/生成提示词.txt",
+    "贴图/farewell.png",
+    "贴图/farewell_normal.png",
+    "贴图/idle.png",
+    "贴图/idle_normal.png",
+    "贴图/repair_bamboo.png",
+    "贴图/repair_bamboo_normal.png",
+    "贴图/talk.png",
+    "贴图/talk_normal.png",
+    "预览/Codixel角色姿态.png"
+  ],
+  "validation": {
+    "pixel_preview": "逐姿态目视检查轮廓、道具与实际像素",
+    "pose_geometry": "透明硬边、统一脚底线、姿态顺序与文件尺寸通过",
+    "godot": "4.7.2 独立工程导入贴图和法线并核对尺寸",
+    "scene": "相应叙事事件的姿态切换和前景遮挡待联调"
+  },
+  "notes": [
+    "包含工作簿指定的具名关键姿态、制作母版、同尺寸法线和姿态对照图。"
+  ]
+}

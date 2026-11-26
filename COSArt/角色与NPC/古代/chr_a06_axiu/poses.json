@@ -1,0 +1,56 @@
+{
+  "id": "chr_a06_axiu",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "flip_flatbread",
+  "standingHeight": 65,
+  "designFrame": [
+    104,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "flip_flatbread",
+      "crop": [
+        0,
+        0,
+        528,
+        724
+      ],
+      "bodyFraction": 0.46
+    },
+    {
+      "id": "offer_basket",
+      "crop": [
+        528,
+        0,
+        416,
+        724
+      ]
+    },
+    {
+      "id": "support_elder",
+      "crop": [
+        944,
+        0,
+        626,
+        724
+      ],
+      "bodyFraction": 0.32
+    },
+    {
+      "id": "cook_at_brick_stove",
+      "crop": [
+        1570,
+        0,
+        602,
+        724
+      ],
+      "bodyFraction": 0.36
+    }
+  ]
+}

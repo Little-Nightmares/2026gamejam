@@ -1,0 +1,62 @@
+{
+  "id": "prop_02_bamboo_rack",
+  "components": [
+    {
+      "id": "rack_wide",
+      "size": [
+        76,
+        80
+      ],
+      "files": {
+        "贴图/rack_wide.png": "f492db8c1b7a5ccb2eb63db710e5580edf6e616f570c8c848ab5050248b5df5e",
+        "贴图/rack_wide_normal.png": "79172fe2c6391b1bf0be4f26868cb873075e699ba7494a383ecea7a24eb9af73"
+      }
+    },
+    {
+      "id": "gas_burner",
+      "size": [
+        47,
+        37
+      ],
+      "files": {
+        "贴图/gas_burner.png": "542f7280d3e93f53eb3a9b3d6243cc6082f27c146c3370bedabf352f1cc72cae",
+        "贴图/gas_burner_normal.png": "5cb42a64aaddbcdaf0b18f935a8af0244e0164b49509e2dd9adf86e55126adef"
+      }
+    },
+    {
+      "id": "rack_short",
+      "size": [
+        76,
+        80
+      ],
+      "files": {
+        "贴图/rack_short.png": "ed17587408fddcf7b18164108db0666537f7650fcc3e9de55edff81bfa34ff22",
+        "贴图/rack_short_normal.png": "1997aa56831659a04c7dd9bcc374419cee8f84c9f81bf615df0248d119124e97"
+      }
+    }
+  ],
+  "status": "贴图与导入通过",
+  "date": "2026-11-26",
+  "files": [
+    "recipe.json",
+    "母版/gas_burner_source.png",
+    "母版/rack_short.png",
+    "母版/rack_wide_source.png",
+    "母版/生成提示词.txt",
+    "贴图/gas_burner.png",
+    "贴图/gas_burner_normal.png",
+    "贴图/rack_short.png",
+    "贴图/rack_short_normal.png",
+    "贴图/rack_wide.png",
+    "贴图/rack_wide_normal.png",
+    "预览/Codixel像素.png"
+  ],
+  "validation": {
+    "pixel_preview": "完成等倍率目视检查",
+    "godot": "4.7.2 独立 Godot 工程导入和尺寸检查通过",
+    "scene": "等待运行时文字、装配、跨时代复用和状态联调"
+  },
+  "notes": [
+    "缩短版与旧版同画布共用落地锚点，宽度实减 4 像素。燃气灶独立装配。"
+  ]
+}

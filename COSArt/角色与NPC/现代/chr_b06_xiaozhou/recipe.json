@@ -1,0 +1,70 @@
+{
+  "id": "chr_b06_xiaozhou",
+  "components": [
+    {
+      "id": "idle",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "run_and_jump",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 162
+    },
+    {
+      "id": "fold_paper_boat",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "hide_paper_boat",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    },
+    {
+      "id": "wave_paper_boat",
+      "source": "母版/pose_atlas.png",
+      "canvas": [
+        160,
+        192
+      ],
+      "normal": "character",
+      "footContactY": 168
+    }
+  ],
+  "placement": {
+    "sourceDensity": 2,
+    "footAnchorPx": [
+      80,
+      168
+    ],
+    "defaultFacing": "right",
+    "poseOrder": [
+      "idle",
+      "run_and_jump",
+      "fold_paper_boat",
+      "hide_paper_boat",
+      "wave_paper_boat"
+    ]
+  }
+}

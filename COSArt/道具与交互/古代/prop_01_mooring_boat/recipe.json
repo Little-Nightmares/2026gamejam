@@ -1,0 +1,73 @@
+{
+  "id": "prop_01_mooring_boat",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "boat_intact",
+      "source": "母版/boat_intact_source.png",
+      "width": 128,
+      "colors": 27,
+      "canvas": [
+        132,
+        45
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "boat_half_sunk",
+      "source": "母版/boat_half_sunk_source.png",
+      "width": 125,
+      "colors": 27,
+      "canvas": [
+        132,
+        45
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    },
+    {
+      "id": "wreck_plank",
+      "source": "母版/wreck_plank_source.png",
+      "width": 29,
+      "colors": 18,
+      "canvas": [
+        33,
+        14
+      ],
+      "normal": "box",
+      "alphaThreshold": 172,
+      "alphaCoverage": 0.4,
+      "smoothPasses": 1,
+      "minimumIsland": 2
+    }
+  ],
+  "placement": {
+    "scene": "ancient",
+    "positionX": [
+      180,
+      1540
+    ],
+    "waterline": [
+      66,
+      40
+    ],
+    "states": {
+      "intact": [
+        "boat_intact"
+      ],
+      "collision_half_submerged": [
+        "boat_half_sunk",
+        "wreck_plank"
+      ]
+    },
+    "mirrorAfterPlacement": true
+  }
+}

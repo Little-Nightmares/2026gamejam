@@ -1,0 +1,105 @@
+{
+  "id": "prop_03_light_poles",
+  "previewScale": 3,
+  "previewColumns": 3,
+  "components": [
+    {
+      "id": "light_pole_01",
+      "source": "母版/light_pole_01_source.png",
+      "width": 17,
+      "colors": 21,
+      "canvas": [
+        24,
+        91
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "light_pole_02",
+      "source": "母版/light_pole_02_source.png",
+      "width": 19,
+      "colors": 21,
+      "canvas": [
+        24,
+        91
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "light_pole_03",
+      "source": "母版/light_pole_03_source.png",
+      "width": 20,
+      "colors": 21,
+      "canvas": [
+        24,
+        91
+      ],
+      "normal": "box",
+      "alphaThreshold": 174,
+      "alphaCoverage": 0.42,
+      "smoothPasses": 1,
+      "minimumIsland": 3
+    },
+    {
+      "id": "light_pole_01_emission",
+      "canvas": [
+        24,
+        91
+      ],
+      "emitsOver": "light_pole_01",
+      "nativePixelMaster": true,
+      "source": "母版/light_pole_01_emission.png"
+    },
+    {
+      "id": "light_pole_02_emission",
+      "canvas": [
+        24,
+        91
+      ],
+      "emitsOver": "light_pole_02",
+      "nativePixelMaster": true,
+      "source": "母版/light_pole_02_emission.png"
+    },
+    {
+      "id": "light_pole_03_emission",
+      "canvas": [
+        24,
+        91
+      ],
+      "emitsOver": "light_pole_03",
+      "nativePixelMaster": true,
+      "source": "母版/light_pole_03_emission.png"
+    }
+  ],
+  "placement": {
+    "map": "future",
+    "floor": "2F",
+    "positionX": 920,
+    "poleOrigin": [
+      12,
+      91
+    ],
+    "brightnessRange": [
+      0,
+      1
+    ],
+    "poles": [
+      "light_pole_01",
+      "light_pole_02",
+      "light_pole_03"
+    ],
+    "emissionPerPole": [
+      "light_pole_01_emission",
+      "light_pole_02_emission",
+      "light_pole_03_emission"
+    ]
+  }
+}

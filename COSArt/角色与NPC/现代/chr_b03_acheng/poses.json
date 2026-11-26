@@ -1,0 +1,55 @@
+{
+  "id": "chr_b03_acheng",
+  "source": "母版/pose_atlas.png",
+  "standingReference": "idle",
+  "standingHeight": 67,
+  "designFrame": [
+    96,
+    96
+  ],
+  "footAnchorDesign": [
+    40,
+    84
+  ],
+  "alphaThreshold": 171,
+  "poses": [
+    {
+      "id": "idle",
+      "crop": [
+        0,
+        0,
+        461,
+        724
+      ]
+    },
+    {
+      "id": "check_rope",
+      "crop": [
+        461,
+        0,
+        645,
+        724
+      ],
+      "bodyFraction": 0.34
+    },
+    {
+      "id": "record_load_tally",
+      "crop": [
+        1106,
+        0,
+        466,
+        724
+      ]
+    },
+    {
+      "id": "hold_helm",
+      "crop": [
+        1572,
+        0,
+        600,
+        724
+      ],
+      "bodyFraction": 0.38
+    }
+  ]
+}

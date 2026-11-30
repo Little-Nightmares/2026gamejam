@@ -1,0 +1,3260 @@
+{
+  "assets": [
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_weeping_willow_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同姿态垂柳（前景半遮挡枝条、中景主干大柳、远景柔化柳丛）。",
+      "width": 600,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_weeping_willow_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同姿态垂柳（前景半遮挡枝条、中景主干大柳、远景柔化柳丛）。第 2 款。",
+      "width": 600,
+      "height": 527
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_weeping_willow_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同姿态垂柳（前景半遮挡枝条、中景主干大柳、远景柔化柳丛）。第 3 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_banyan_camphor_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "温州乡土古榕树/大香樟（厚重气根与茂密树冠）。",
+      "width": 747,
+      "height": 448
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_banyan_camphor_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "温州乡土古榕树/大香樟（厚重气根与茂密树冠）。第 2 款。",
+      "width": 600,
+      "height": 497
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_bamboo_grove_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临水翠竹丛（高细款 + 矮密款）。",
+      "width": 193,
+      "height": 440
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_bamboo_grove_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临水翠竹丛（高细款 + 矮密款）。第 2 款。",
+      "width": 440,
+      "height": 319
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_reeds_cattail_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款河岸芦苇、香蒲与水葱丛（放岸边破除直线感）。",
+      "width": 216,
+      "height": 165
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_reeds_cattail_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款河岸芦苇、香蒲与水葱丛（放岸边破除直线感）。第 2 款。",
+      "width": 216,
+      "height": 196
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_reeds_cattail_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款河岸芦苇、香蒲与水葱丛（放岸边破除直线感）。第 3 款。",
+      "width": 188,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_shrub_flower_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "街角灌木、三角梅/凌霄花攀墙藤蔓。",
+      "width": 216,
+      "height": 68
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_shrub_flower_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "街角灌木、三角梅/凌霄花攀墙藤蔓。第 2 款。",
+      "width": 216,
+      "height": 105
+    },
+    {
+      "path": "art/cosart/pack_street_common/foliage/com_foliage_shrub_flower_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "街角灌木、三角梅/凌霄花攀墙藤蔓。第 3 款。",
+      "width": 216,
+      "height": 146
+    },
+    {
+      "path": "art/cosart/pack_street_common/water_edge/com_water_stone_embankment_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "不同风化程度的青石驳岸石块与水草边缘。",
+      "width": 440,
+      "height": 80
+    },
+    {
+      "path": "art/cosart/pack_street_common/water_edge/com_water_stone_embankment_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "不同风化程度的青石驳岸石块与水草边缘。第 2 款。",
+      "width": 440,
+      "height": 80
+    },
+    {
+      "path": "art/cosart/pack_street_common/water_edge/com_water_stone_embankment_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "不同风化程度的青石驳岸石块与水草边缘。第 3 款。",
+      "width": 440,
+      "height": 77
+    },
+    {
+      "path": "art/cosart/pack_street_common/water_edge/com_water_lily_pads_lotus_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "水面浮萍、睡莲叶与水花波纹片。",
+      "width": 216,
+      "height": 33
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_distant_hills_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "瓯越远山层峦剪影（三层渐远雾感）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_distant_hills_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "瓯越远山层峦剪影（三层渐远雾感）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_distant_hills_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "瓯越远山层峦剪影（三层渐远雾感）。第 3 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_cloud_wisps_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "水墨/暮色/夜空流云片。",
+      "width": 440,
+      "height": 65
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_cloud_wisps_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "水墨/暮色/夜空流云片。第 2 款。",
+      "width": 440,
+      "height": 52
+    },
+    {
+      "path": "art/cosart/pack_street_common/sky_far/com_sky_cloud_wisps_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "水墨/暮色/夜空流云片。第 3 款。",
+      "width": 440,
+      "height": 57
+    },
+    {
+      "path": "art/cosart/pack_street_common/lighting/com_light_glow_halo_v01.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "暖黄光晕，透明度渐变，摆景时可按需使用加法混合。",
+      "width": 82,
+      "height": 82
+    },
+    {
+      "path": "art/cosart/pack_street_common/lighting/com_light_glow_halo_v02.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "柔青光晕，透明度渐变，摆景时可按需使用加法混合。",
+      "width": 82,
+      "height": 82
+    },
+    {
+      "path": "art/cosart/pack_street_common/lighting/com_light_glow_halo_v03.png",
+      "era": "common",
+      "scenes": [
+        "road",
+        "ancient",
+        "workshop",
+        "alley",
+        "dock",
+        "modern",
+        "ferry_deck",
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "朱砂光晕，透明度渐变，摆景时可按需使用加法混合。",
+      "width": 82,
+      "height": 82
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_road_distant_fort_wall_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "road"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "远景城墙与敌楼剪影（低饱和水墨青灰，无缝拼接）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_road_milepost_pavilion_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "road"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "官道歇脚凉亭（四柱青瓦木亭）。",
+      "width": 440,
+      "height": 257
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_road_stone_culvert_bridge_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "road"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "官道小石拱涵桥。",
+      "width": 440,
+      "height": 80
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_teahouse_2f_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二层临水木构茶楼（带雕花栏杆、挑檐、二楼窗格）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_street_grocery_shop_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "明清米粮/杂货铺立面（可拆卸排门板、柜台）。",
+      "width": 440,
+      "height": 171
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_street_apothecaries_shop_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老药铺立面（黑底金字匾额、药柜隐约可见）。",
+      "width": 440,
+      "height": 171
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_street_cloth_dyer_house_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "染坊立面（高挑木晒布架 + 垂挂靛蓝粗布）。",
+      "width": 440,
+      "height": 202
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_residential_house_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同宽度的瓯越白墙黛瓦民居（高低错落马头墙）。",
+      "width": 573,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_street_stone_arch_bridge_side_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "中景单孔青石拱桥立面（带石狮望柱）。",
+      "width": 440,
+      "height": 182
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_gatehouse_battlement_ext_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "水门两侧延伸城墙段（斑驳条石、排水石槽、箭垛）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_alley_high_gable_wall_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "alley"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "后巷高耸封火马头墙（带雨水冲刷痕、石库门框）。",
+      "width": 563,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_alley_covered_corridor_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "alley"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "骑楼过街过道/过街楼拱门。",
+      "width": 440,
+      "height": 160
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_workshop_courtyard_screen_wall_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "workshop"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "陈家院落照壁墙（青砖瓦顶、水墨影壁）。",
+      "width": 440,
+      "height": 248
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_workshop_open_shed_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "workshop"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "院内竹木敞棚（用来晾晒鱼灯骨架）。",
+      "width": 440,
+      "height": 202
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_dock_stone_steps_tier_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临水三级青石洗衣/上下船埠头台阶。",
+      "width": 440,
+      "height": 122
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_dock_wooden_jetty_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老旧木桩伸水小栈桥。",
+      "width": 440,
+      "height": 158
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_dock_cargo_warehouse_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "dock"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "码头砖木货栈（厚重木大门、吊货滑轮梁）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_water_wupeng_boat_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款乌篷船（停泊空船、载竹筐货船、挂船头灯笼夜航船）。",
+      "width": 440,
+      "height": 108
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_water_fishing_raft_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "竹筏（带竹篙与鱼篓）。",
+      "width": 440,
+      "height": 92
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_pancake_cart_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "传统砖灶麦饼摊车（带油纸伞顶）。",
+      "width": 210,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_noodle_stall_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "河边挑担面摊/馄饨摊（带热气陶锅与长条凳）。",
+      "width": 216,
+      "height": 108
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_lantern_rack_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "挂满未上色/已上色鱼灯与圆灯笼的竹晒架。",
+      "width": 216,
+      "height": 75
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_fabric_drying_frame_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "后巷晾衣/晾布高竹架。",
+      "width": 216,
+      "height": 86
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_wood_handcart_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "独轮/双轮木推车（装米袋或竹捆）。",
+      "width": 216,
+      "height": 105
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_stone_well_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "街角青石井台（带木辘轳与麻绳水桶）。",
+      "width": 198,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_fire_water_vat_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "门前防火太平大水缸（青苔陶缸，可放莲叶）。",
+      "width": 216,
+      "height": 182
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_shop_banner_pole_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "四款酒旗/茶幡/鱼灯幌子/布庄竖招。",
+      "width": 96,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_stone_lantern_pillar_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "路边青石灯柱/木架防风灯笼杆。",
+      "width": 71,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_bamboo_fence_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "院落篱笆与竹编护栏（可拼接）。",
+      "width": 216,
+      "height": 108
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_stone_railing_seg_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临河青石矮栏杆段（完整款 + 残缺青苔款）。",
+      "width": 216,
+      "height": 53
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_workshop_bench_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "作坊刨木/扎竹长木案（放竹篾与浆糊碗）。",
+      "width": 216,
+      "height": 73
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_bamboo_bundle_stack_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "倚墙堆放的新鲜毛竹捆与柴垛。",
+      "width": 216,
+      "height": 129
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_dock_mooring_bollard_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石系船桩（缠粗麻绳）。",
+      "width": 216,
+      "height": 148
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_shrine_niche_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "巷口小小土地/水神石龛（带香炉）。",
+      "width": 171,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_tea_table_set_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临河八仙桌 + 两条长凳 + 粗陶茶壶碗。",
+      "width": 112,
+      "height": 41
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_ceramic_jars_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "腌菜坛、酱油缸、酒坛组合（大中小三组）。",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_bamboo_baskets_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "装鱼/装菜/装竹篾的各式竹筐与笸箩。",
+      "width": 112,
+      "height": 55
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_fish_net_hang_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "晾在栏杆上的渔网与鱼叉。",
+      "width": 112,
+      "height": 46
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_wooden_buckets_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "杉木提水桶 + 扁担。",
+      "width": 112,
+      "height": 68
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_oil_paper_umbrella_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "倚墙半开的桐油纸伞。",
+      "width": 109,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_stone_roller_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "墙角石磨盘/石磙。",
+      "width": 112,
+      "height": 71
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_potted_bonsai_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "窗台/门墩青陶盆栽（石菖蒲、老梅桩）。",
+      "width": 112,
+      "height": 76
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_broom_dustpan_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "竹扫帚与竹簸箕。",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "檐下悬灯（红纸灯、白纱灯、鱼形灯、六角宫灯）。",
+      "width": 47,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wooden_plaque_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "空心/题字风格老木匾额。",
+      "width": 88,
+      "height": 40
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wall_moss_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石墙根青苔、水渍、剥落白灰补丁。",
+      "width": 88,
+      "height": 17
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_water_mark_plaque_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "嵌墙水位石碑/刻痕特写贴花。",
+      "width": 38,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_window_lattice_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "可叠放在墙面的雕花木窗（微开/暖光透出）。",
+      "width": 59,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_stone_door_drum_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "门口抱鼓石/门墩。",
+      "width": 88,
+      "height": 58
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_fallen_willow_leaves_v01.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石路面散落柳叶与湿水洼贴花。",
+      "width": 88,
+      "height": 21
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_street_old_apartment_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款 80–90 年代马赛克瓷砖/水刷石居民楼（1F 卷帘门商铺 + 2F 凸窗防盗网阳台）。",
+      "width": 512,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_street_ferry_terminal_booth_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "旧渡码头售票亭与铁皮遮雨候船棚（带「永昌渡口」锈字牌）。",
+      "width": 440,
+      "height": 133
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_street_foodhall_glass_facade_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "现代「新食集」改造立面（老砖墙嵌套黑框落地玻璃 + 暖光吊灯）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_street_market_canopy_row_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老市集连排蓝绿波浪彩钢瓦/帆布雨棚。",
+      "width": 440,
+      "height": 99
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_street_heritage_wall_glass_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "古水门文保区玻璃护栏与青石文物保护碑亭。",
+      "width": 440,
+      "height": 141
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_street_community_center_2f_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "社区便民服务中心二楼立面（蓝底白字牌、推拉铝合金窗）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_bridge_steel_pedestrian_seg_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二楼过街人行天桥主梁与栏杆段（可拼接）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_bridge_staircase_side_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "连接 1F 与 2F 的水泥/钢构室外楼梯立面。",
+      "width": 440,
+      "height": 228
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_balcony_corridor_seg_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二楼外挂开放式走廊栏杆段（带水管与电线）。",
+      "width": 440,
+      "height": 123
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_far_city_skyline_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "远景温州现代住宅楼群、塔吊、跨江斜拉桥剪影（分近中远三层）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_ferry_wheelhouse_ext_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "渡船驾驶舱外壳（绿白油漆剥落、雨刮器、顶部探照灯与雷达架）。",
+      "width": 600,
+      "height": 559
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_ferry_deck_railing_seg_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "渡船甲板白漆铁栏杆与防滑花纹钢板边沿。",
+      "width": 440,
+      "height": 122
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_ferry_cabin_wall_windows_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "客舱侧面圆角铝合金舷窗与救生衣柜。",
+      "width": 440,
+      "height": 175
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ferry_schedule_board_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "蓝白铁皮「停运告示 / 末班船时刻表」立牌。",
+      "width": 216,
+      "height": 198
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_heritage_sign_stand_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "不锈钢/黑石「永昌堡古水门文物保护单位」解说牌。",
+      "width": 216,
+      "height": 211
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_street_lamp_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "现代双头/单头河岸路灯（暖黄钠灯款 + 复古仿古改造款）。",
+      "width": 123,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_utility_pole_wires_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "水泥电线杆（带变压器箱、杂乱弱电线束与路灯臂）。",
+      "width": 150,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_newsstand_kiosk_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老城绿皮报刊亭/烟酒小卖部窗台。",
+      "width": 216,
+      "height": 135
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_market_stall_veg_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老市集蔬菜/海鲜泡沫箱摊位（带电子秤与手写纸板价签）。",
+      "width": 216,
+      "height": 158
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_pancake_modern_stall_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "周阿婆现代不锈钢/红砖麦饼炉摊位（带红色灯箱）。",
+      "width": 216,
+      "height": 165
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_folding_long_table_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "可推到河边的折叠长桌 + 红白条纹塑料桌布。",
+      "width": 216,
+      "height": 67
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ebike_parked_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款停在街边的电动自行车/老式二八大杠/三轮货运车。",
+      "width": 216,
+      "height": 178
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_shared_bikes_row_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "一排停放的共享单车（蓝/黄配色，克制饱和度）。",
+      "width": 216,
+      "height": 43
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_bus_stop_shelter_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老城公交/渡口接驳站牌候车亭。",
+      "width": 216,
+      "height": 109
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_community_notice_board_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "玻璃罩社区宣传栏（贴满红纸通知与老照片）。",
+      "width": 216,
+      "height": 159
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_vending_machine_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "河岸饮料自动售货机（微发光）。",
+      "width": 115,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_dumpster_green_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老街绿色分类垃圾桶与环卫三轮车。",
+      "width": 216,
+      "height": 98
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ferry_wooden_bench_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "渡船甲板木条铁架候船长凳。",
+      "width": 216,
+      "height": 84
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ferry_tire_fender_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "船舷/码头悬挂的黑色废旧橡胶轮胎防撞垫。",
+      "width": 162,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_plastic_stools_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "叠放的红/蓝塑料圆凳与小方凳。",
+      "width": 61,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_ac_outdoor_unit_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "生锈的空调外机（带滴水塑料管与铁支架）。",
+      "width": 112,
+      "height": 103
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_foam_boxes_crates_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "堆叠的白色海鲜泡沫箱与蓝红塑料周转筐。",
+      "width": 112,
+      "height": 67
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_potted_plants_balcony_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "泡沫箱种葱、塑料桶绿萝、红陶盆月季（放二楼阳台与窗台）。",
+      "width": 112,
+      "height": 89
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_laundry_line_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二楼防盗网伸出的晾衣竿（挂 T 恤、床单、毛巾）。",
+      "width": 112,
+      "height": 35
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_gas_cylinder_stove_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "岸边简易煤气罐灶台与大铝锅。",
+      "width": 112,
+      "height": 68
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_portable_lamp_stand_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "临时架设的工地/夜市三脚架暖光灯。",
+      "width": 49,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_traffic_cones_barrier_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "红白反光雪糕筒与「码头维护」铁马护栏。",
+      "width": 112,
+      "height": 43
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_fire_hydrant_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "红色铸铁消防栓。",
+      "width": 70,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_lifebuoy_orange_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern",
+        "ferry_deck"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "橙白条纹渡船救生圈（挂架款 + 绳索）。",
+      "width": 98,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_folding_chair_fishing_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "河边折叠钓鱼椅 + 鱼护桶。",
+      "width": 112,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_cardboard_stack_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "捆扎好的废纸箱与快递袋。",
+      "width": 112,
+      "height": 79
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_shop_lightbox_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款竖/横小店灯箱（理发旋转灯、修鞋、五金、瓯菜馆）。",
+      "width": 37,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_electric_meter_box_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "外墙电表箱、弱电箱与缠绕黑电缆。",
+      "width": 88,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_street_number_plate_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "蓝底白字门牌号与消防提示牌。",
+      "width": 88,
+      "height": 31
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_poster_flyers_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "电线杆/墙面小广告、手写招租纸、褪色横幅。",
+      "width": 88,
+      "height": 70
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_manhole_drain_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "路面铸铁井盖与雨水篦子。",
+      "width": 88,
+      "height": 16
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_string_bulbs_warm_v01.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "横跨老市集与长桌的暖黄串灯（可平铺）。",
+      "width": 88,
+      "height": 19
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_1f_museum_pavilion_facade_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "古水门鱼灯展馆（老石墙与超白曲面玻璃幕墙共生）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_1f_waterfront_stepped_deck_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "阶梯式生态亲水木塑/石材看台与试航湾浅池边缘。",
+      "width": 440,
+      "height": 126
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_1f_elevator_shaft_glass_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "贯通 1F–3F 的全景观光垂直电梯井（竹木格栅 + 柔青导光条）。",
+      "width": 512,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_2f_wu_pancake_hub_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "老吴未来麦饼铺（传统明火视窗 + 极简智能取餐保温格墙）。",
+      "width": 440,
+      "height": 425
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_2f_community_co_living_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "二层共享社区立面（再生竹木百叶、弧形大窗、室内暖光书架）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_2f_accessible_ramp_corridor_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "无障碍缓坡连廊（透明防风玻璃 + 暖木扶手）。",
+      "width": 440,
+      "height": 94
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_2f_console_deck_canopy_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "公共灯景调试台轻量化膜结构/木构挑檐。",
+      "width": 440,
+      "height": 256
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_3f_skybridge_truss_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三层空中生态连廊主体段（轻型弧形木钢桁架 + 两侧种植槽）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_3f_rooftop_greenhouse_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "屋顶玻璃温室花房与社区菜园棚。",
+      "width": 440,
+      "height": 249
+    },
+    {
+      "path": "art/cosart/pack_street_future/l_structures/fut_3f_wind_solar_canopy_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "集成光伏半透玻璃遮阳棚与微风发电叶柱。",
+      "width": 440,
+      "height": 185
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_far_eco_city_skyline_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "未来温润生态水城远景天际线（立体绿化塔楼、弧形跨河大桥、漂浮鱼灯阵远影）。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_smart_meal_wall_ext_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "智能恒温取餐格与共享餐具回收站。",
+      "width": 216,
+      "height": 156
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_public_console_desk_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "周舟公共灯景调试台（弧形人机交互屏 + 实体推子面板）。",
+      "width": 216,
+      "height": 135
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_museum_display_case_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "恒温低反光鱼灯文物独立展柜（带全息标牌）。",
+      "width": 146,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_smart_light_pole_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "三款可调光智慧生态路灯（带环境监测微屏与仿鱼灯柔光罩）。",
+      "width": 50,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_breaker_cabinet_row_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "1–5 号灯组户外防水智能配电接线箱与主闸柜（带状态灯位）。",
+      "width": 216,
+      "height": 89
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_planter_bench_curved_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "一体化曲面水磨石长椅 + 嵌入式雨水花园种植池。",
+      "width": 216,
+      "height": 53
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_vertical_garden_wall_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "模块化外墙垂直绿植墙（蕨类、常春藤、自动滴灌管）。",
+      "width": 127,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_micro_mobility_dock_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "未来感紧凑轮椅/电动代步车无线充电停靠桩。",
+      "width": 216,
+      "height": 167
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_rc_boat_launch_dock_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "试航湾低矮浮桥与遥控光船发船台。",
+      "width": 216,
+      "height": 35
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_wayfinding_totem_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "极简亚克力/金属双语生态水文导视立柱（显示实时水位线）。",
+      "width": 47,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_shared_long_table_eco_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "未来社区再生木拼接长桌 + 嵌入式无线充电/暖光桌灯。",
+      "width": 216,
+      "height": 55
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_water_mist_arch_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "滨水降温微雾拱门/艺术光影装置。",
+      "width": 216,
+      "height": 208
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_delivery_bot_parked_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "圆润可爱型社区低速物流/清扫小机器人（停靠充电中）。",
+      "width": 216,
+      "height": 119
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_modular_crates_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "可堆叠的浅灰/青白模块化活动物料箱（带提手）。",
+      "width": 88,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_directional_speaker_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "可转向的户外定向声学音箱（带支架）。",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_ergonomic_chairs_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "轻量化再生木/网布社区可移动靠背椅。",
+      "width": 84,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_hydroponic_pot_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "小型水培植物箱与阳台生态花钵。",
+      "width": 112,
+      "height": 72
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_smart_recycle_bin_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "极简三分类感应回收桶。",
+      "width": 112,
+      "height": 98
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_rc_light_boats_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "水面/岸边停放的儿童自制微型遥控光船。",
+      "width": 112,
+      "height": 48
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_maintenance_toolkit_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "夜班维护员便携工具箱与平板电脑。",
+      "width": 112,
+      "height": 65
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_water_drinking_fountain_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "滨水直饮水台（兼顾儿童与轮椅高度）。",
+      "width": 112,
+      "height": 101
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_holo_fish_sign_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "半透明柔和青/暖白霓虹鱼灯导视贴花。",
+      "width": 88,
+      "height": 48
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_water_level_led_strip_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "嵌入老石墙的柔光历史水位刻度灯带。",
+      "width": 88,
+      "height": 19
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_floor_tactile_guide_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "地面发光盲道/无障碍导引条。",
+      "width": 88,
+      "height": 16
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_moss_concrete_seam_v01.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "清水混凝土接缝、柔光脚灯与生态透水砖细节。",
+      "width": 88,
+      "height": 18
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_road_distant_fort_wall_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "road"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "远景城墙与敌楼剪影（低饱和水墨青灰，无缝拼接）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_teahouse_2f_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "二层临水木构茶楼（带雕花栏杆、挑檐、二楼窗格）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_street_grocery_shop_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "明清米粮/杂货铺立面（可拆卸排门板、柜台）。第 2 款。",
+      "width": 425,
+      "height": 440
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_residential_house_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同宽度的瓯越白墙黛瓦民居（高低错落马头墙）。第 2 款。",
+      "width": 536,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_street_residential_house_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款不同宽度的瓯越白墙黛瓦民居（高低错落马头墙）。第 3 款。",
+      "width": 600,
+      "height": 508
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xl_buildings/anc_alley_high_gable_wall_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "alley"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "后巷高耸封火马头墙（带雨水冲刷痕、石库门框）。第 2 款。",
+      "width": 512,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_water_wupeng_boat_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款乌篷船（停泊空船、载竹筐货船、挂船头灯笼夜航船）。第 2 款。",
+      "width": 440,
+      "height": 104
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/l_structures/anc_water_wupeng_boat_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "三款乌篷船（停泊空船、载竹筐货船、挂船头灯笼夜航船）。第 3 款。",
+      "width": 440,
+      "height": 137
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_pancake_cart_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "传统砖灶麦饼摊车（带油纸伞顶）。第 2 款。",
+      "width": 153,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_noodle_stall_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "河边挑担面摊/馄饨摊（带热气陶锅与长条凳）。第 2 款。",
+      "width": 216,
+      "height": 144
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_lantern_rack_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "挂满未上色/已上色鱼灯与圆灯笼的竹晒架。第 2 款。",
+      "width": 216,
+      "height": 199
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_shop_banner_pole_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "四款酒旗/茶幡/鱼灯幌子/布庄竖招。第 2 款。",
+      "width": 88,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_shop_banner_pole_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款酒旗/茶幡/鱼灯幌子/布庄竖招。第 3 款。",
+      "width": 119,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_shop_banner_pole_v04.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款酒旗/茶幡/鱼灯幌子/布庄竖招。第 4 款。",
+      "width": 108,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_stone_lantern_pillar_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "路边青石灯柱/木架防风灯笼杆。第 2 款。",
+      "width": 51,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_bamboo_fence_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "院落篱笆与竹编护栏（可拼接）。第 2 款。",
+      "width": 216,
+      "height": 87
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_stone_railing_seg_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "临河青石矮栏杆段（完整款 + 残缺青苔款）。第 2 款。",
+      "width": 216,
+      "height": 75
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/m_props/anc_prop_dock_mooring_bollard_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "dock"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石系船桩（缠粗麻绳）。第 2 款。",
+      "width": 153,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_ceramic_jars_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "腌菜坛、酱油缸、酒坛组合（大中小三组）。第 2 款。",
+      "width": 56,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_ceramic_jars_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "腌菜坛、酱油缸、酒坛组合（大中小三组）。第 3 款。",
+      "width": 112,
+      "height": 74
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_bamboo_baskets_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "装鱼/装菜/装竹篾的各式竹筐与笸箩。第 2 款。",
+      "width": 112,
+      "height": 35
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_bamboo_baskets_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "装鱼/装菜/装竹篾的各式竹筐与笸箩。第 3 款。",
+      "width": 112,
+      "height": 29
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/s_clutter/anc_clutter_potted_bonsai_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "窗台/门墩青陶盆栽（石菖蒲、老梅桩）。第 2 款。",
+      "width": 89,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "檐下悬灯（红纸灯、白纱灯、鱼形灯、六角宫灯）。第 2 款。",
+      "width": 38,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "檐下悬灯（红纸灯、白纱灯、鱼形灯、六角宫灯）。第 3 款。",
+      "width": 88,
+      "height": 57
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v04.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "檐下悬灯（红纸灯、白纱灯、鱼形灯、六角宫灯）。第 4 款。",
+      "width": 49,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wooden_plaque_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "空心/题字风格老木匾额。第 2 款。",
+      "width": 88,
+      "height": 47
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wooden_plaque_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "workshop",
+        "alley"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "空心/题字风格老木匾额。第 3 款。",
+      "width": 88,
+      "height": 33
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wall_moss_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石墙根青苔、水渍、剥落白灰补丁。第 2 款。",
+      "width": 24,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_wall_moss_v03.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "青石墙根青苔、水渍、剥落白灰补丁。第 3 款。",
+      "width": 88,
+      "height": 45
+    },
+    {
+      "path": "art/cosart/pack_street_ancient/xs_decals/anc_decal_window_lattice_v02.png",
+      "era": "ancient",
+      "scenes": [
+        "ancient",
+        "alley",
+        "dock"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "可叠放在墙面的雕花木窗（微开/暖光透出）。第 2 款。",
+      "width": 76,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_street_old_apartment_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款 80–90 年代马赛克瓷砖/水刷石居民楼（1F 卷帘门商铺 + 2F 凸窗防盗网阳台）。第 2 款。",
+      "width": 547,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_street_old_apartment_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款 80–90 年代马赛克瓷砖/水刷石居民楼（1F 卷帘门商铺 + 2F 凸窗防盗网阳台）。第 3 款。",
+      "width": 588,
+      "height": 640
+    },
+    {
+      "path": "art/cosart/pack_street_modern/l_structures/mod_balcony_corridor_seg_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "L",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二楼外挂开放式走廊栏杆段（带水管与电线）。第 2 款。",
+      "width": 440,
+      "height": 100
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_far_city_skyline_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "远景温州现代住宅楼群、塔吊、跨江斜拉桥剪影（分近中远三层）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xl_buildings/mod_far_city_skyline_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "远景温州现代住宅楼群、塔吊、跨江斜拉桥剪影（分近中远三层）。第 3 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_street_lamp_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "现代双头/单头河岸路灯（暖黄钠灯款 + 复古仿古改造款）。第 2 款。",
+      "width": 67,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_market_stall_veg_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老市集蔬菜/海鲜泡沫箱摊位（带电子秤与手写纸板价签）。第 2 款。",
+      "width": 216,
+      "height": 137
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_market_stall_veg_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "老市集蔬菜/海鲜泡沫箱摊位（带电子秤与手写纸板价签）。第 3 款。",
+      "width": 216,
+      "height": 153
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_pancake_modern_stall_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "周阿婆现代不锈钢/红砖麦饼炉摊位（带红色灯箱）。第 2 款。",
+      "width": 216,
+      "height": 72
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_pancake_modern_stall_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "周阿婆现代不锈钢/红砖麦饼炉摊位（带红色灯箱）。第 3 款。",
+      "width": 216,
+      "height": 128
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ebike_parked_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款停在街边的电动自行车/老式二八大杠/三轮货运车。第 2 款。",
+      "width": 216,
+      "height": 132
+    },
+    {
+      "path": "art/cosart/pack_street_modern/m_props/mod_prop_ebike_parked_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三款停在街边的电动自行车/老式二八大杠/三轮货运车。第 3 款。",
+      "width": 216,
+      "height": 130
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_plastic_stools_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "叠放的红/蓝塑料圆凳与小方凳。第 2 款。",
+      "width": 76,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_ac_outdoor_unit_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "生锈的空调外机（带滴水塑料管与铁支架）。第 2 款。",
+      "width": 83,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_potted_plants_balcony_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "泡沫箱种葱、塑料桶绿萝、红陶盆月季（放二楼阳台与窗台）。第 2 款。",
+      "width": 94,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_potted_plants_balcony_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "泡沫箱种葱、塑料桶绿萝、红陶盆月季（放二楼阳台与窗台）。第 3 款。",
+      "width": 86,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_laundry_line_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "二楼防盗网伸出的晾衣竿（挂 T 恤、床单、毛巾）。第 2 款。",
+      "width": 112,
+      "height": 58
+    },
+    {
+      "path": "art/cosart/pack_street_modern/s_clutter/mod_clutter_gas_cylinder_stove_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "岸边简易煤气罐灶台与大铝锅。第 2 款。",
+      "width": 74,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_shop_lightbox_v02.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款竖/横小店灯箱（理发旋转灯、修鞋、五金、瓯菜馆）。第 2 款。",
+      "width": 52,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_shop_lightbox_v03.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款竖/横小店灯箱（理发旋转灯、修鞋、五金、瓯菜馆）。第 3 款。",
+      "width": 88,
+      "height": 29
+    },
+    {
+      "path": "art/cosart/pack_street_modern/xs_decals/mod_decal_shop_lightbox_v04.png",
+      "era": "modern",
+      "scenes": [
+        "modern"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "四款竖/横小店灯箱（理发旋转灯、修鞋、五金、瓯菜馆）。第 4 款。",
+      "width": 32,
+      "height": 88
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_2f_community_co_living_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "二层共享社区立面（再生竹木百叶、弧形大窗、室内暖光书架）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_3f_skybridge_truss_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "三层空中生态连廊主体段（轻型弧形木钢桁架 + 两侧种植槽）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_far_eco_city_skyline_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "未来温润生态水城远景天际线（立体绿化塔楼、弧形跨河大桥、漂浮鱼灯阵远影）。第 2 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/xl_buildings/fut_far_eco_city_skyline_v03.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XL",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "未来温润生态水城远景天际线（立体绿化塔楼、弧形跨河大桥、漂浮鱼灯阵远影）。第 3 款。",
+      "width": 768,
+      "height": 384
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_museum_display_case_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "恒温低反光鱼灯文物独立展柜（带全息标牌）。第 2 款。",
+      "width": 216,
+      "height": 121
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_smart_light_pole_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "三款可调光智慧生态路灯（带环境监测微屏与仿鱼灯柔光罩）。第 2 款。",
+      "width": 85,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_smart_light_pole_v03.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "三款可调光智慧生态路灯（带环境监测微屏与仿鱼灯柔光罩）。第 3 款。",
+      "width": 178,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_planter_bench_curved_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "一体化曲面水磨石长椅 + 嵌入式雨水花园种植池。第 2 款。",
+      "width": 216,
+      "height": 83
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_planter_bench_curved_v03.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "一体化曲面水磨石长椅 + 嵌入式雨水花园种植池。第 3 款。",
+      "width": 216,
+      "height": 72
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_vertical_garden_wall_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "模块化外墙垂直绿植墙（蕨类、常春藤、自动滴灌管）。第 2 款。",
+      "width": 87,
+      "height": 216
+    },
+    {
+      "path": "art/cosart/pack_street_future/m_props/fut_prop_shared_long_table_eco_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "M",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "未来社区再生木拼接长桌 + 嵌入式无线充电/暖光桌灯。第 2 款。",
+      "width": 216,
+      "height": 63
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_modular_crates_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "可堆叠的浅灰/青白模块化活动物料箱（带提手）。第 2 款。",
+      "width": 112,
+      "height": 50
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_ergonomic_chairs_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "轻量化再生木/网布社区可移动靠背椅。第 2 款。",
+      "width": 70,
+      "height": 112
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_hydroponic_pot_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": false,
+      "notes": "小型水培植物箱与阳台生态花钵。第 2 款。",
+      "width": 112,
+      "height": 95
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_rc_light_boats_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "水面/岸边停放的儿童自制微型遥控光船。第 2 款。",
+      "width": 112,
+      "height": 42
+    },
+    {
+      "path": "art/cosart/pack_street_future/s_clutter/fut_clutter_rc_light_boats_v03.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "S",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "水面/岸边停放的儿童自制微型遥控光船。第 3 款。",
+      "width": 112,
+      "height": 26
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_holo_fish_sign_v02.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "半透明柔和青/暖白霓虹鱼灯导视贴花。第 2 款。",
+      "width": 88,
+      "height": 39
+    },
+    {
+      "path": "art/cosart/pack_street_future/xs_decals/fut_decal_holo_fish_sign_v03.png",
+      "era": "future",
+      "scenes": [
+        "future"
+      ],
+      "tier": "XS",
+      "anchor_bottom_px": 4,
+      "has_emissive_parts": true,
+      "notes": "半透明柔和青/暖白霓虹鱼灯导视贴花。第 3 款。",
+      "width": 88,
+      "height": 41
+    }
+  ],
+  "batches": {
+    "A": {
+      "passed": 26,
+      "expected": 26
+    },
+    "B": {
+      "passed": 50,
+      "expected": 50
+    },
+    "C": {
+      "passed": 47,
+      "expected": 47
+    },
+    "D": {
+      "passed": 36,
+      "expected": 36
+    },
+    "E": {
+      "passed": 70,
+      "expected": 70
+    }
+  }
+}

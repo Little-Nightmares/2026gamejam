@@ -13,6 +13,7 @@ uniform float lamp_core = 0.0;
 uniform float warm_emissive_strength = 1.35;
 uniform float normal_strength = 0.38;
 uniform float auto_bump = 0.0;
+uniform float flip_normal_x = 0.0;
 uniform float pom_depth = 0.0;
 uniform float rim_strength = 0.0;
 uniform float carving_strength = 0.0;
@@ -20,6 +21,8 @@ uniform float sway_amount = 0.0;
 uniform float visual_time = 0.0;
 uniform float gray = 0.0;
 uniform float roughness = 0.85;
+uniform vec4 depth_haze_color : source_color = vec4(0.16, 0.24, 0.34, 1.0);
+uniform float depth_haze_amount = 0.0;
 
 varying float tree_phase;
 
@@ -62,7 +65,8 @@ void fragment() {
 	vec2 texel = 1.0 / tex_size;
 	vec2 uv_min = uv_rect.xy;
 	vec2 uv_max = uv_rect.xy + uv_rect.zw;
-	vec2 at = uv_min + UV * uv_rect.zw;
+	vec2 base_uv = vec2(mix(UV.x, 1.0 - UV.x, flip_normal_x), UV.y);
+	vec2 at = uv_min + base_uv * uv_rect.zw;
 
 	// Pixel-snapped Parallax Occlusion Mapping (POM) gives recessed doorways, window grilles,
 	// and timber/stone courses true view-dependent depth during camera movement.
@@ -100,39 +104,75 @@ void fragment() {
 	if (rim_strength > 0.001) {
 		float nb_a = texture(painting, clamp(at + vec2(texel.x * 1.5, -texel.y * 1.5), vec2(0.0), vec2(1.0))).a;
 		float edge = clamp(art.a - nb_a, 0.0, 1.0);
-		base_col = mix(base_col, rim_color.rgb, edge * rim_strength);
+		float fresnel = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.4);
+		base_col = mix(base_col, rim_color.rgb, clamp(edge * rim_strength + fresnel * rim_strength * 0.55, 0.0, 0.65));
+	}
+
+	// Subtle Ground Contact AO anchors buildings and props cleanly onto the street surface.
+	float contact_ao = mix(0.68, 1.0, smoothstep(0.0, 0.10, 1.0 - UV.y));
+	base_col *= mix(1.0, contact_ao, 1.0 - gray);
+
+	// Z-depth atmospheric aerial perspective (separates L2 hero street from L3/L4/L5 background layers).
+	if (depth_haze_amount > 0.001 && gray < 0.5) {
+		base_col = mix(base_col, depth_haze_color.rgb, clamp(depth_haze_amount, 0.0, 0.72));
 	}
 
 	ALBEDO = mix(base_col, vec3(0.337), gray);
 
 	float upward_catch = 0.0;
+	float edge_bevel = 0.0;
 	if (normal_strength > 0.001) {
 		vec3 nm = texture(relief_map, at).rgb;
 		if (auto_bump > 0.001) {
-			float l_l = luma_of(texture(painting, clamp(at - vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
-			float l_r = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
-			float l_u = luma_of(texture(painting, clamp(at - vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
-			float l_d = luma_of(texture(painting, clamp(at + vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
-			vec3 micro = vec3((l_l - l_r) * 1.4, (l_u - l_d) * 1.4, 0.0) * auto_bump * 0.28;
+			float tl = luma_of(texture(painting, clamp(at + vec2(-texel.x, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float tc = luma_of(texture(painting, clamp(at + vec2(0.0, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float tr = luma_of(texture(painting, clamp(at + vec2(texel.x, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float ml = luma_of(texture(painting, clamp(at + vec2(-texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+			float mr = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+			float bl = luma_of(texture(painting, clamp(at + vec2(-texel.x, texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float bc = luma_of(texture(painting, clamp(at + vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float br = luma_of(texture(painting, clamp(at + vec2(texel.x, texel.y), vec2(0.0), vec2(1.0))).rgb);
+			float gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br;
+			float gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
+			// Godot QuadMesh UV.y goes downward -> upward slope needs +gy (G < 0.5)
+			vec3 micro = vec3(-gx, gy, 0.0) * auto_bump * 0.36;
 			vec3 base_n = nm * 2.0 - vec3(1.0);
 			nm = normalize(base_n + micro) * 0.5 + vec3(0.5);
 		}
+		if (flip_normal_x > 0.5) {
+			nm.r = 1.0 - nm.r;
+		}
 		NORMAL_MAP = nm;
 		NORMAL_MAP_DEPTH = normal_strength * (1.0 - gray);
-		// Upward-facing roof tiles and damp stone ledges catch crisp grazing moonlight.
-		upward_catch = smoothstep(0.46, 0.24, nm.g) * (1.0 - gray);
+		upward_catch = smoothstep(0.48, 0.20, nm.g) * (1.0 - gray);
+		edge_bevel = clamp(length(nm.rg * 2.0 - vec2(1.0)) * 1.4, 0.0, 1.0) * (1.0 - gray);
 	} else if (auto_bump > 0.001) {
-		float l_l = luma_of(texture(painting, clamp(at - vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
-		float l_r = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
-		float l_u = luma_of(texture(painting, clamp(at - vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
-		float l_d = luma_of(texture(painting, clamp(at + vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
-		vec3 n = normalize(vec3((l_l - l_r) * 2.8, (l_u - l_d) * 2.8, 1.0));
-		NORMAL_MAP = n * 0.5 + vec3(0.5);
+		float tl = luma_of(texture(painting, clamp(at + vec2(-texel.x, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float tc = luma_of(texture(painting, clamp(at + vec2(0.0, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float tr = luma_of(texture(painting, clamp(at + vec2(texel.x, -texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float ml = luma_of(texture(painting, clamp(at + vec2(-texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+		float mr = luma_of(texture(painting, clamp(at + vec2(texel.x, 0.0), vec2(0.0), vec2(1.0))).rgb);
+		float bl = luma_of(texture(painting, clamp(at + vec2(-texel.x, texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float bc = luma_of(texture(painting, clamp(at + vec2(0.0, texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float br = luma_of(texture(painting, clamp(at + vec2(texel.x, texel.y), vec2(0.0), vec2(1.0))).rgb);
+		float gx = -tl + tr - 2.0 * ml + 2.0 * mr - bl + br;
+		float gy = -tl - 2.0 * tc - tr + bl + 2.0 * bc + br;
+		vec3 n = normalize(vec3(-gx * 1.35, gy * 1.35, 1.0));
+		if (flip_normal_x > 0.5) {
+			n.x = -n.x;
+		}
+		vec3 nm = n * 0.5 + vec3(0.5);
+		NORMAL_MAP = nm;
 		NORMAL_MAP_DEPTH = auto_bump * (1.0 - gray);
+		upward_catch = smoothstep(0.48, 0.22, nm.g) * (1.0 - gray);
+		edge_bevel = clamp(length(n.xy) * 1.3, 0.0, 1.0) * (1.0 - gray);
 	}
 
-	ROUGHNESS = clamp(roughness - upward_catch * 0.22, 0.32, 0.96);
-	SPECULAR = mix(0.28, 0.56, upward_catch);
+	// Material-aware roughness: cool slate/stone/metal/tiles catch sharper specular than warm plaster/wood
+	float cool_mat = smoothstep(-0.04, 0.08, art.b - art.r);
+	float gloss_catch = max(upward_catch, edge_bevel * 0.65);
+	ROUGHNESS = clamp(roughness - gloss_catch * 0.30 - cool_mat * 0.12, 0.28, 0.94);
+	SPECULAR = mix(0.30, 0.72, max(gloss_catch, cool_mat * 0.5));
 	float art_luma = luma_of(art.rgb);
 	float paper = smoothstep(0.065, 0.26, art_luma);
 	// Auto-detect painted warm glowing windows/lanterns so they cross HDR > 1.0 for physical Soft Bloom.

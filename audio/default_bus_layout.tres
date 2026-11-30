@@ -1,4 +1,4 @@
-[gd_resource type="AudioBusLayout" load_steps=7 format=3]
+[gd_resource type="AudioBusLayout" format=3 uid="uid://81grqv65ubt5"]
 
 [sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_master"]
 resource_name = "HardLimiter"
@@ -19,20 +19,17 @@ resource_name = "Reverb"
 room_size = 0.55
 damping = 0.6
 spread = 0.85
-dry = 1.0
 wet = 0.14
 
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_ambience"]
 resource_name = "LowPassFilter"
 cutoff_hz = 16000.0
-resonance = 0.5
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_sfx"]
 resource_name = "Reverb"
 room_size = 0.35
 damping = 0.65
 spread = 0.7
-dry = 1.0
 wet = 0.08
 
 [resource]
@@ -66,3 +63,9 @@ bus/3/volume_db = 0.0
 bus/3/send = &"Master"
 bus/3/effect/0/effect = SubResource("AudioEffectReverb_sfx")
 bus/3/effect/0/enabled = true
+bus/4/name = &"UI"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"

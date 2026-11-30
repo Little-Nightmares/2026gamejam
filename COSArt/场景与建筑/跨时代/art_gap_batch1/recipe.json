@@ -1,0 +1,154 @@
+{
+  "id": "art_gap_batch1",
+  "components": [
+    {
+      "stem": "ancient_teahouse_2f",
+      "width": 192,
+      "source_size": [
+        750,
+        373
+      ]
+    },
+    {
+      "stem": "ancient_rice_warehouse",
+      "width": 180,
+      "source_size": [
+        660,
+        372
+      ]
+    },
+    {
+      "stem": "ancient_stone_arch_bridge",
+      "width": 160,
+      "source_size": [
+        744,
+        268
+      ]
+    },
+    {
+      "stem": "ancient_alley_returns",
+      "width": 168,
+      "source_size": [
+        650,
+        287
+      ]
+    },
+    {
+      "stem": "ancient_willow_curtain_fg",
+      "width": 140,
+      "source_size": [
+        712,
+        283
+      ]
+    },
+    {
+      "stem": "ancient_awning_boat_bow",
+      "width": 160,
+      "source_size": [
+        652,
+        274
+      ]
+    },
+    {
+      "stem": "modern_residential_blocks_a",
+      "width": 360,
+      "source_size": [
+        583,
+        443
+      ]
+    },
+    {
+      "stem": "modern_residential_blocks_b",
+      "width": 340,
+      "source_size": [
+        626,
+        435
+      ]
+    },
+    {
+      "stem": "modern_community_center",
+      "width": 192,
+      "source_size": [
+        604,
+        257
+      ]
+    },
+    {
+      "stem": "modern_arcade_shops",
+      "width": 192,
+      "source_size": [
+        639,
+        267
+      ]
+    },
+    {
+      "stem": "modern_viaduct_pier_fg",
+      "width": 96,
+      "source_size": [
+        570,
+        361
+      ]
+    },
+    {
+      "stem": "modern_street_tree_camphor",
+      "width": 150,
+      "source_size": [
+        621,
+        413
+      ]
+    },
+    {
+      "stem": "future_lantern_workshop_2f",
+      "width": 192,
+      "source_size": [
+        741,
+        255
+      ]
+    },
+    {
+      "stem": "future_control_hub_2f",
+      "width": 192,
+      "source_size": [
+        738,
+        219
+      ]
+    },
+    {
+      "stem": "future_eco_towers_b",
+      "width": 360,
+      "source_size": [
+        741,
+        320
+      ]
+    },
+    {
+      "stem": "future_deck_girder_pixel",
+      "width": 192,
+      "source_size": [
+        737,
+        269
+      ]
+    },
+    {
+      "stem": "future_glass_balustrade_fg",
+      "width": 160,
+      "source_size": [
+        714,
+        245
+      ]
+    },
+    {
+      "stem": "future_eco_planter_tree",
+      "width": 130,
+      "source_size": [
+        582,
+        310
+      ]
+    }
+  ],
+  "rebuild": [
+    "node tools/cosart/build_art_gap_batch1.cjs <codixel-core>",
+    "python tools/cosart/export_art_gap_batch1.py",
+    "python tools/cosart/sync_assets.py"
+  ]
+}

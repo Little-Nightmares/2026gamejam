@@ -1,0 +1,178 @@
+[
+  {
+    "stem": "ancient_giant_willow_hero",
+    "size": [
+      192,
+      208
+    ],
+    "kind": "tree",
+    "content": [
+      152,
+      175
+    ],
+    "offset": [
+      20,
+      31
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 20,
+      "right": 20,
+      "top": 21
+    }
+  },
+  {
+    "stem": "ancient_fg_willow_frame",
+    "size": [
+      160,
+      240
+    ],
+    "kind": "tree",
+    "content": [
+      122,
+      216
+    ],
+    "offset": [
+      16,
+      24
+    ],
+    "foreground": true,
+    "requiredMargins": {
+      "left": 16,
+      "right": 16,
+      "top": 24
+    }
+  },
+  {
+    "stem": "modern_giant_plane_tree",
+    "size": [
+      192,
+      200
+    ],
+    "kind": "tree",
+    "content": [
+      152,
+      160
+    ],
+    "offset": [
+      20,
+      38
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 20,
+      "right": 20,
+      "top": 20
+    }
+  },
+  {
+    "stem": "future_vertical_eco_tree_canopy",
+    "size": [
+      160,
+      216
+    ],
+    "kind": "tree",
+    "content": [
+      128,
+      182
+    ],
+    "offset": [
+      16,
+      32
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 16,
+      "right": 16,
+      "top": 22
+    }
+  },
+  {
+    "stem": "ancient_hero_ferry_boat",
+    "size": [
+      224,
+      84
+    ],
+    "kind": "boat",
+    "content": [
+      188,
+      57
+    ],
+    "offset": [
+      18,
+      25
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 18,
+      "right": 18,
+      "top": 9
+    }
+  },
+  {
+    "stem": "ancient_rescue_lantern_boat",
+    "size": [
+      192,
+      76
+    ],
+    "kind": "boat",
+    "content": [
+      160,
+      59
+    ],
+    "offset": [
+      16,
+      15
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 16,
+      "right": 16,
+      "top": 8
+    }
+  },
+  {
+    "stem": "modern_ferry_exterior_hull",
+    "size": [
+      264,
+      104
+    ],
+    "kind": "boat",
+    "content": [
+      220,
+      78
+    ],
+    "offset": [
+      22,
+      24
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 22,
+      "right": 22,
+      "top": 11
+    }
+  },
+  {
+    "stem": "future_eco_lantern_boat",
+    "size": [
+      160,
+      68
+    ],
+    "kind": "boat",
+    "content": [
+      134,
+      35
+    ],
+    "offset": [
+      13,
+      31
+    ],
+    "foreground": false,
+    "requiredMargins": {
+      "left": 13,
+      "right": 13,
+      "top": 7
+    }
+  }
+]

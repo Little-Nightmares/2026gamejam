@@ -47,6 +47,8 @@ mono_crash.*.json
 !.env.example
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 /.agents/
 /.codex/
 /.gemini/

@@ -1,0 +1,215 @@
+{
+  "id": "art_gap_batch3",
+  "revision": "v2",
+  "components": [
+    {
+      "id": "ancient_giant_willow_hero",
+      "source": "母版/ancient_giant_willow_hero.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "tree",
+      "size": [
+        192,
+        208
+      ],
+      "contentSize": [
+        152,
+        175
+      ],
+      "contentOffset": [
+        20,
+        31
+      ],
+      "requiredMargins": {
+        "left": 20,
+        "right": 20,
+        "top": 21
+      },
+      "foreground": false
+    },
+    {
+      "id": "ancient_fg_willow_frame",
+      "source": "母版/ancient_fg_willow_frame.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "tree",
+      "size": [
+        160,
+        240
+      ],
+      "contentSize": [
+        122,
+        216
+      ],
+      "contentOffset": [
+        16,
+        24
+      ],
+      "requiredMargins": {
+        "left": 16,
+        "right": 16,
+        "top": 24
+      },
+      "foreground": true
+    },
+    {
+      "id": "modern_giant_plane_tree",
+      "source": "母版/modern_giant_plane_tree.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "tree",
+      "size": [
+        192,
+        200
+      ],
+      "contentSize": [
+        152,
+        160
+      ],
+      "contentOffset": [
+        20,
+        38
+      ],
+      "requiredMargins": {
+        "left": 20,
+        "right": 20,
+        "top": 20
+      },
+      "foreground": false
+    },
+    {
+      "id": "future_vertical_eco_tree_canopy",
+      "source": "母版/future_vertical_eco_tree_canopy.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "tree",
+      "size": [
+        160,
+        216
+      ],
+      "contentSize": [
+        128,
+        182
+      ],
+      "contentOffset": [
+        16,
+        32
+      ],
+      "requiredMargins": {
+        "left": 16,
+        "right": 16,
+        "top": 22
+      },
+      "foreground": false,
+      "emissionSource": "发光母版/future_vertical_eco_tree_canopy_emission.png"
+    },
+    {
+      "id": "ancient_hero_ferry_boat",
+      "source": "母版/ancient_hero_ferry_boat.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "boat",
+      "size": [
+        224,
+        84
+      ],
+      "contentSize": [
+        188,
+        57
+      ],
+      "contentOffset": [
+        18,
+        25
+      ],
+      "requiredMargins": {
+        "left": 18,
+        "right": 18,
+        "top": 9
+      },
+      "foreground": false,
+      "emissionSource": "发光母版/ancient_hero_ferry_boat_emission.png"
+    },
+    {
+      "id": "ancient_rescue_lantern_boat",
+      "source": "母版/ancient_rescue_lantern_boat.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "boat",
+      "size": [
+        192,
+        76
+      ],
+      "contentSize": [
+        160,
+        59
+      ],
+      "contentOffset": [
+        16,
+        15
+      ],
+      "requiredMargins": {
+        "left": 16,
+        "right": 16,
+        "top": 8
+      },
+      "foreground": false,
+      "emissionSource": "发光母版/ancient_rescue_lantern_boat_emission.png"
+    },
+    {
+      "id": "modern_ferry_exterior_hull",
+      "source": "母版/modern_ferry_exterior_hull.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "boat",
+      "size": [
+        264,
+        104
+      ],
+      "contentSize": [
+        220,
+        78
+      ],
+      "contentOffset": [
+        22,
+        24
+      ],
+      "requiredMargins": {
+        "left": 22,
+        "right": 22,
+        "top": 11
+      },
+      "foreground": false,
+      "emissionSource": "发光母版/modern_ferry_exterior_hull_emission.png"
+    },
+    {
+      "id": "future_eco_lantern_boat",
+      "source": "母版/future_eco_lantern_boat.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "boat",
+      "size": [
+        160,
+        68
+      ],
+      "contentSize": [
+        134,
+        35
+      ],
+      "contentOffset": [
+        13,
+        31
+      ],
+      "requiredMargins": {
+        "left": 13,
+        "right": 13,
+        "top": 7
+      },
+      "foreground": false,
+      "emissionSource": "发光母版/future_eco_lantern_boat_emission.png"
+    }
+  ],
+  "rebuild": "python tools/cosart/export_art_gap_batches.py --batch 3",
+  "sync": "python tools/cosart/sync_assets.py",
+  "palette": "Approved v2 native pixel masters, maximum 24 visible RGB colors.",
+  "normalConvention": "OpenGL tangent space, G < 0.5 upward, G > 0.5 downward"
+}

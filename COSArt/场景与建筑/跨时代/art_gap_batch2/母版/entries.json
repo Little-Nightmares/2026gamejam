@@ -1,0 +1,107 @@
+[
+  {
+    "stem": "ancient_fish_drying_rack",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_loaded_wheelbarrow",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_tea_pennant",
+    "width": 66,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_lion_mooring",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_firewood_water_jar",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_charcoal_casserole",
+    "width": 69,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_bus_stop",
+    "width": 31,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_double_sodium_lamp",
+    "width": 66,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_freezer_cart",
+    "width": 66,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_meter_cabinet",
+    "width": 67,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_bollards_chain",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "modern_barber_lightbox",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_eco_bench",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_meal_delivery_cart",
+    "width": 61,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_recycling_kiosk",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_water_quality_buoy",
+    "width": 60,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_shared_micro_pod",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "future_glass_windbreak",
+    "width": 76,
+    "kind": "prop"
+  },
+  {
+    "stem": "ancient_far_mountains",
+    "width": 480,
+    "kind": "far"
+  },
+  {
+    "stem": "modern_far_mountains",
+    "width": 480,
+    "kind": "far"
+  },
+  {
+    "stem": "future_far_mountains",
+    "width": 480,
+    "kind": "far"
+  }
+]

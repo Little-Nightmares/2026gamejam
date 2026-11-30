@@ -1,0 +1,136 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_shell.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/ui/ink_title_bg.gdshader" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/title_art.gd" id="3"]
+[ext_resource type="Texture2D" path="res://art/cosart/env_00_prologue_road/distant_watergate.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="TitleBgMat"]
+shader = ExtResource("2")
+shader_parameter/watergate_tex = ExtResource("4")
+
+[sub_resource type="StyleBoxEmpty" id="ZeroBox"]
+
+[node name="AncientGame" type="Node"]
+script = ExtResource("1")
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="Root" type="Control" parent="MenuLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="TitleBackdrop" type="Control" parent="MenuLayer/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="InkCanvas" type="ColorRect" parent="MenuLayer/Root/TitleBackdrop"]
+material = SubResource("TitleBgMat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="TitleArt" type="Control" parent="MenuLayer/Root/TitleBackdrop"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="PauseScrim" type="ColorRect" parent="MenuLayer/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.015, 0.024, 0.032, 0.66)
+
+[node name="Center" type="CenterContainer" parent="MenuLayer/Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="MenuLayer/Root/Center"]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("ZeroBox")
+
+[node name="InkBackdrop" type="ColorRect" parent="MenuLayer/Root/Center/Panel"]
+show_behind_parent = true
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Pad" type="MarginContainer" parent="MenuLayer/Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 44
+
+[node name="Column" type="VBoxContainer" parent="MenuLayer/Root/Center/Panel/Pad"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Subtitle" type="Label" parent="MenuLayer/Root/Center/Panel/Pad/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "古代篇 · 水门夜"
+
+[node name="Title" type="Label" parent="MenuLayer/Root/Center/Panel/Pad/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "永 昌 刻 痕"
+
+[node name="Divider" type="ColorRect" parent="MenuLayer/Root/Center/Panel/Pad/Column"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.86, 0.72, 0.48, 0.45)
+
+[node name="Note" type="Label" parent="MenuLayer/Root/Center/Panel/Pad/Column"]
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="Body" type="VBoxContainer" parent="MenuLayer/Root/Center/Panel/Pad/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CornerHint" type="Label" parent="MenuLayer/Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -30.0
+offset_right = -22.0
+offset_bottom = -14.0
+horizontal_alignment = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "↑↓ 选择 · Enter 确认"
+
+[node name="TitleTransitionVeil" type="ColorRect" parent="MenuLayer/Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+z_index = 40

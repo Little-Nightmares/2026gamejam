@@ -33,6 +33,8 @@ void fragment() {
 	vec2 cell_id = floor(position_world.xz * vec2(12.5, 11.0));
 	float z_from_edge = max(position_world.z - quay_edge, 0.0);
 	float row_idx = floor(z_from_edge * 11.0);
+	float shore_shadow = 1.0 - smoothstep(0.0, 3.0, row_idx + 0.35);
+	float shore_glints = smoothstep(0.8, 4.0, row_idx + 0.35);
 	float depth_t = clamp(z_from_edge / 6.5, 0.0, 1.0);
 
 	// 2D organic wave field: alternating calm mirror patches and lively ripple patches.
@@ -63,7 +65,7 @@ void fragment() {
 
 	float edge_fade = smoothstep(0.001, 0.035, min(at.x, 1.0 - at.x));
 	float ref_strength = mix(0.76, 0.34, depth_t) * edge_fade * sky_sheen;
-	vec3 water = mix(water_base, reflected * 0.92, ref_strength);
+	vec3 water = mix(water_base, reflected * 0.92, ref_strength) * (1.0 - shore_shadow * 0.47);
 
 	// Upgraded two-tier Codixel broken-gold glints (碎金波光):
 	// Tier 1: medium golden horizontal ripple bars dancing under lanterns, windows, and boat lamps.
@@ -74,21 +76,23 @@ void fragment() {
 
 	float luma = dot(bright_src, vec3(0.299, 0.587, 0.114));
 	float warmth = max(bright_src.r - bright_src.b, 0.0);
-	float warm_zone = smoothstep(0.14, 0.52, luma * 0.85 + warmth * 0.85);
-	float warm_glint = step(mix(0.62, 0.34, warm_zone), glint_n * 0.58 + crest_n * 0.42) * warm_zone * sky_sheen;
-	vec3 warm_bar_col = mix(bright_src, vec3(1.12, 0.76, 0.30), 0.62) * 0.72 * (1.0 - depth_t * 0.38);
+	float source_luma = dot(reflected, vec3(0.299, 0.587, 0.114));
+	float warm_zone = smoothstep(0.16, 0.54, luma * 0.88 + warmth * 0.85)
+		* smoothstep(0.04, 0.18, source_luma);
+	float warm_glint = step(mix(0.64, 0.38, warm_zone), glint_n * 0.58 + crest_n * 0.42) * warm_zone * sky_sheen * shore_glints;
+	vec3 warm_bar_col = mix(bright_src, vec3(1.14, 0.78, 0.30), 0.58) * 0.68 * (1.0 - depth_t * 0.36);
 	water += warm_bar_col * warm_glint * (vec3(1.06) - min(water, vec3(0.95)));
 
 	// Tier 2: crisp 1-2px HDR liquid-gold sparks on wave crests inside warm light columns (kisses HDR Soft Bloom!).
 	float fine_id = floor(cell_id.x / 2.0);
 	float spark_n = noise(vec2(fine_id * 1.15 - visual_time * 1.35, row_idx * 1.45 + visual_time * 0.92));
-	float micro_spark = step(mix(0.84, 0.66, warm_zone), spark_n * 0.65 + crest_n * 0.35) * smoothstep(0.25, 0.75, warm_zone) * sky_sheen;
-	vec3 gold_spark_col = vec3(1.48, 1.02, 0.42) * (1.0 - depth_t * 0.42);
-	water += gold_spark_col * micro_spark * 0.72;
+	float micro_spark = step(mix(0.82, 0.62, warm_zone), spark_n * 0.65 + crest_n * 0.35) * smoothstep(0.22, 0.72, warm_zone) * sky_sheen * shore_glints;
+	vec3 gold_spark_col = vec3(1.50, 1.04, 0.42) * (1.0 - depth_t * 0.40);
+	water += gold_spark_col * micro_spark * 0.64;
 
-	// Sparse cool moonlit pixel glints across dark water crests.
-	float cool_glint = step(0.81, glint_n * 0.55 + crest_n * 0.45) * (1.0 - warm_zone * 0.75) * sky_sheen;
-	water += vec3(0.13, 0.20, 0.26) * cool_glint * mix(0.90, 0.38, depth_t);
+	// Lively pixel wave-crest glints across open water (avoiding the near-shore AO band).
+	float cool_glint = step(0.79, glint_n * 0.55 + crest_n * 0.45) * (1.0 - warm_zone * 0.72) * sky_sheen * shore_glints;
+	water += vec3(0.11, 0.17, 0.23) * cool_glint * mix(0.88, 0.38, depth_t);
 
 	// Split-Time Water Mirror: faint warm golden cross-era lantern echoes when gazing.
 	if (memory_echo > 0.01) {
@@ -99,13 +103,6 @@ void fragment() {
 		vec3 echo_col = vec3(1.10, 0.74, 0.30) * lantern_col * echo_band * mix(0.16, 0.44, echo_spark) * memory_echo;
 		water += echo_col * (vec3(1.05) - min(water, vec3(0.92)));
 	}
-
-	// Quantized pixel shoreline undercut and broken bright water-edge rim.
-	float undercut = 1.0 - step(1.0, row_idx);
-	water *= mix(1.0, 0.58, undercut);
-	float rim_row = step(1.0, row_idx) * (1.0 - step(2.2, row_idx));
-	float rim_break = step(0.38, noise(vec2(cell_id.x * 0.22 + visual_time * 0.38, 3.7)));
-	water += vec3(0.14, 0.20, 0.24) * rim_row * rim_break * sky_sheen;
 
 	ALBEDO = clamp(water, vec3(0.0), vec3(1.42));
 }

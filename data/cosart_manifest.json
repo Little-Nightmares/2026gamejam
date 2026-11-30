@@ -1,0 +1,3643 @@
+{
+  "env_01_ancient_shops": {
+	"category": "场景与建筑",
+	"era": "古代",
+	"textures": {
+	  "alley_back_wall": {
+		"path": "res://art/cosart/env_01_ancient_shops/alley_back_wall.png",
+		"width": 96,
+		"height": 18,
+		"normal": "res://art/cosart/env_01_ancient_shops/alley_back_wall_normal.png",
+		"emission": ""
+	  },
+	  "alley_rope": {
+		"path": "res://art/cosart/env_01_ancient_shops/alley_rope.png",
+		"width": 48,
+		"height": 12,
+		"normal": "",
+		"emission": ""
+	  },
+	  "alley_side": {
+		"path": "res://art/cosart/env_01_ancient_shops/alley_side.png",
+		"width": 42,
+		"height": 59,
+		"normal": "res://art/cosart/env_01_ancient_shops/alley_side_normal.png",
+		"emission": ""
+	  },
+	  "frontage": {
+		"path": "res://art/cosart/env_01_ancient_shops/frontage.png",
+		"width": 186,
+		"height": 69,
+		"normal": "res://art/cosart/env_01_ancient_shops/frontage_normal.png",
+		"emission": ""
+	  },
+	  "quay_stone": {
+		"path": "res://art/cosart/env_01_ancient_shops/quay_stone.png",
+		"width": 39,
+		"height": 5,
+		"normal": "res://art/cosart/env_01_ancient_shops/quay_stone_normal.png",
+		"emission": ""
+	  },
+	  "shop_banner_0": {
+		"path": "res://art/cosart/env_01_ancient_shops/shop_banner_0.png",
+		"width": 14,
+		"height": 28,
+		"normal": "res://art/cosart/env_01_ancient_shops/shop_banner_0_normal.png",
+		"emission": ""
+	  },
+	  "shop_banner_1": {
+		"path": "res://art/cosart/env_01_ancient_shops/shop_banner_1.png",
+		"width": 14,
+		"height": 28,
+		"normal": "res://art/cosart/env_01_ancient_shops/shop_banner_1_normal.png",
+		"emission": ""
+	  },
+	  "shop_banner_2": {
+		"path": "res://art/cosart/env_01_ancient_shops/shop_banner_2.png",
+		"width": 14,
+		"height": 28,
+		"normal": "res://art/cosart/env_01_ancient_shops/shop_banner_2_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_01_ancient_watchtower": {
+	"category": "场景与建筑",
+	"era": "古代",
+	"textures": {
+	  "raised_terrace": {
+		"path": "res://art/cosart/env_01_ancient_watchtower/raised_terrace.png",
+		"width": 185,
+		"height": 17,
+		"normal": "res://art/cosart/env_01_ancient_watchtower/raised_terrace_normal.png",
+		"emission": ""
+	  },
+	  "ramp_approach": {
+		"path": "res://art/cosart/env_01_ancient_watchtower/ramp_approach.png",
+		"width": 185,
+		"height": 21,
+		"normal": "res://art/cosart/env_01_ancient_watchtower/ramp_approach_normal.png",
+		"emission": ""
+	  },
+	  "watch_room": {
+		"path": "res://art/cosart/env_01_ancient_watchtower/watch_room.png",
+		"width": 89,
+		"height": 57,
+		"normal": "res://art/cosart/env_01_ancient_watchtower/watch_room_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_01_ancient_watergate": {
+	"category": "场景与建筑",
+	"era": "古代",
+	"textures": {
+	  "outer_fence": {
+		"path": "res://art/cosart/env_01_ancient_watergate/outer_fence.png",
+		"width": 48,
+		"height": 12,
+		"normal": "res://art/cosart/env_01_ancient_watergate/outer_fence_normal.png",
+		"emission": ""
+	  },
+	  "stone_facade": {
+		"path": "res://art/cosart/env_01_ancient_watergate/stone_facade.png",
+		"width": 81,
+		"height": 69,
+		"normal": "res://art/cosart/env_01_ancient_watergate/stone_facade_normal.png",
+		"emission": ""
+	  },
+	  "timber_leaf": {
+		"path": "res://art/cosart/env_01_ancient_watergate/timber_leaf.png",
+		"width": 37,
+		"height": 46,
+		"normal": "res://art/cosart/env_01_ancient_watergate/timber_leaf_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_01_ancient_workshop_ext": {
+	"category": "场景与建筑",
+	"era": "古代",
+	"textures": {
+	  "damaged": {
+		"path": "res://art/cosart/env_01_ancient_workshop_ext/damaged.png",
+		"width": 90,
+		"height": 53,
+		"normal": "res://art/cosart/env_01_ancient_workshop_ext/damaged_normal.png",
+		"emission": ""
+	  },
+	  "intact": {
+		"path": "res://art/cosart/env_01_ancient_workshop_ext/intact.png",
+		"width": 90,
+		"height": 53,
+		"normal": "res://art/cosart/env_01_ancient_workshop_ext/intact_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_01_workshop_int": {
+	"category": "场景与建筑",
+	"era": "古代",
+	"textures": {
+	  "damaged": {
+		"path": "res://art/cosart/env_01_workshop_int/damaged.png",
+		"width": 90,
+		"height": 68,
+		"normal": "res://art/cosart/env_01_workshop_int/damaged_normal.png",
+		"emission": ""
+	  },
+	  "intact": {
+		"path": "res://art/cosart/env_01_workshop_int/intact.png",
+		"width": 90,
+		"height": 68,
+		"normal": "res://art/cosart/env_01_workshop_int/intact_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_00_prologue_ferry": {
+	"category": "场景与建筑",
+	"era": "序章",
+	"textures": {
+	  "covered_ferry": {
+		"path": "res://art/cosart/env_00_prologue_ferry/covered_ferry.png",
+		"width": 90,
+		"height": 24,
+		"normal": "res://art/cosart/env_00_prologue_ferry/covered_ferry_normal.png",
+		"emission": ""
+	  },
+	  "landing_steps": {
+		"path": "res://art/cosart/env_00_prologue_ferry/landing_steps.png",
+		"width": 98,
+		"height": 22,
+		"normal": "res://art/cosart/env_00_prologue_ferry/landing_steps_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_00_prologue_road": {
+	"category": "场景与建筑",
+	"era": "序章",
+	"textures": {
+	  "distant_watergate": {
+		"path": "res://art/cosart/env_00_prologue_road/distant_watergate.png",
+		"width": 234,
+		"height": 31,
+		"normal": "res://art/cosart/env_00_prologue_road/distant_watergate_normal.png",
+		"emission": ""
+	  },
+	  "old_willow": {
+		"path": "res://art/cosart/env_00_prologue_road/old_willow.png",
+		"width": 99,
+		"height": 62,
+		"normal": "res://art/cosart/env_00_prologue_road/old_willow_normal.png",
+		"emission": ""
+	  },
+	  "reed_bank": {
+		"path": "res://art/cosart/env_00_prologue_road/reed_bank.png",
+		"width": 101,
+		"height": 15,
+		"normal": "res://art/cosart/env_00_prologue_road/reed_bank_normal.png",
+		"emission": ""
+	  },
+	  "stone_road": {
+		"path": "res://art/cosart/env_00_prologue_road/stone_road.png",
+		"width": 99,
+		"height": 8,
+		"normal": "res://art/cosart/env_00_prologue_road/stone_road_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_03_future_elevators": {
+	"category": "场景与建筑",
+	"era": "未来",
+	"textures": {
+	  "cabin": {
+		"path": "res://art/cosart/env_03_future_elevators/cabin.png",
+		"width": 19,
+		"height": 30,
+		"normal": "res://art/cosart/env_03_future_elevators/cabin_normal.png",
+		"emission": ""
+	  },
+	  "cabin_glass": {
+		"path": "res://art/cosart/env_03_future_elevators/cabin_glass.png",
+		"width": 19,
+		"height": 30,
+		"normal": "",
+		"emission": ""
+	  },
+	  "shaft": {
+		"path": "res://art/cosart/env_03_future_elevators/shaft.png",
+		"width": 24,
+		"height": 136,
+		"normal": "res://art/cosart/env_03_future_elevators/shaft_normal.png",
+		"emission": ""
+	  },
+	  "shaft_glass": {
+		"path": "res://art/cosart/env_03_future_elevators/shaft_glass.png",
+		"width": 24,
+		"height": 136,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "env_03_future_lantern_monument": {
+	"category": "场景与建筑",
+	"era": "未来",
+	"textures": {
+	  "empty_slot": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/empty_slot.png",
+		"width": 19,
+		"height": 6,
+		"normal": "",
+		"emission": ""
+	  },
+	  "module_01_fish": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/module_01_fish.png",
+		"width": 79,
+		"height": 50,
+		"normal": "res://art/cosart/env_03_future_lantern_monument/module_01_fish_normal.png",
+		"emission": "res://art/cosart/env_03_future_lantern_monument/module_01_fish_emission.png"
+	  },
+	  "module_02_wave": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/module_02_wave.png",
+		"width": 63,
+		"height": 27,
+		"normal": "res://art/cosart/env_03_future_lantern_monument/module_02_wave_normal.png",
+		"emission": "res://art/cosart/env_03_future_lantern_monument/module_02_wave_emission.png"
+	  },
+	  "module_03_diamond": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/module_03_diamond.png",
+		"width": 34,
+		"height": 42,
+		"normal": "res://art/cosart/env_03_future_lantern_monument/module_03_diamond_normal.png",
+		"emission": "res://art/cosart/env_03_future_lantern_monument/module_03_diamond_emission.png"
+	  },
+	  "module_04_rib": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/module_04_rib.png",
+		"width": 30,
+		"height": 70,
+		"normal": "res://art/cosart/env_03_future_lantern_monument/module_04_rib_normal.png",
+		"emission": "res://art/cosart/env_03_future_lantern_monument/module_04_rib_emission.png"
+	  },
+	  "module_05_tail": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/module_05_tail.png",
+		"width": 52,
+		"height": 27,
+		"normal": "res://art/cosart/env_03_future_lantern_monument/module_05_tail_normal.png",
+		"emission": "res://art/cosart/env_03_future_lantern_monument/module_05_tail_emission.png"
+	  },
+	  "spark_01": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/spark_01.png",
+		"width": 14,
+		"height": 11,
+		"normal": "",
+		"emission": ""
+	  },
+	  "spark_02": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/spark_02.png",
+		"width": 14,
+		"height": 11,
+		"normal": "",
+		"emission": ""
+	  },
+	  "spark_03": {
+		"path": "res://art/cosart/env_03_future_lantern_monument/spark_03.png",
+		"width": 14,
+		"height": 11,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "env_03_future_skybridge_3f": {
+	"category": "场景与建筑",
+	"era": "未来",
+	"textures": {
+	  "city_skyline": {
+		"path": "res://art/cosart/env_03_future_skybridge_3f/city_skyline.png",
+		"width": 232,
+		"height": 13,
+		"normal": "res://art/cosart/env_03_future_skybridge_3f/city_skyline_normal.png",
+		"emission": ""
+	  },
+	  "quiet_mover_corridor": {
+		"path": "res://art/cosart/env_03_future_skybridge_3f/quiet_mover_corridor.png",
+		"width": 218,
+		"height": 15,
+		"normal": "res://art/cosart/env_03_future_skybridge_3f/quiet_mover_corridor_normal.png",
+		"emission": ""
+	  },
+	  "skybridge_glass": {
+		"path": "res://art/cosart/env_03_future_skybridge_3f/skybridge_glass.png",
+		"width": 238,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "skybridge_mullions": {
+		"path": "res://art/cosart/env_03_future_skybridge_3f/skybridge_mullions.png",
+		"width": 238,
+		"height": 19,
+		"normal": "res://art/cosart/env_03_future_skybridge_3f/skybridge_mullions_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_03_future_street_2f": {
+	"category": "场景与建筑",
+	"era": "未来",
+	"textures": {
+	  "old_wu_and_public_services": {
+		"path": "res://art/cosart/env_03_future_street_2f/old_wu_and_public_services.png",
+		"width": 186,
+		"height": 69,
+		"normal": "res://art/cosart/env_03_future_street_2f/old_wu_and_public_services_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_03_future_waterfront_1f": {
+	"category": "场景与建筑",
+	"era": "未来",
+	"textures": {
+	  "historic_watergate_ruin": {
+		"path": "res://art/cosart/env_03_future_waterfront_1f/historic_watergate_ruin.png",
+		"width": 81,
+		"height": 69,
+		"normal": "res://art/cosart/env_03_future_waterfront_1f/historic_watergate_ruin_normal.png",
+		"emission": ""
+	  },
+	  "historic_waterline_mark": {
+		"path": "res://art/cosart/env_03_future_waterfront_1f/historic_waterline_mark.png",
+		"width": 18,
+		"height": 8,
+		"normal": "res://art/cosart/env_03_future_waterfront_1f/historic_waterline_mark_normal.png",
+		"emission": ""
+	  },
+	  "non_slip_river_walk": {
+		"path": "res://art/cosart/env_03_future_waterfront_1f/non_slip_river_walk.png",
+		"width": 174,
+		"height": 8,
+		"normal": "res://art/cosart/env_03_future_waterfront_1f/non_slip_river_walk_normal.png",
+		"emission": ""
+	  },
+	  "trial_pool_rim": {
+		"path": "res://art/cosart/env_03_future_waterfront_1f/trial_pool_rim.png",
+		"width": 162,
+		"height": 10,
+		"normal": "res://art/cosart/env_03_future_waterfront_1f/trial_pool_rim_normal.png",
+		"emission": ""
+	  },
+	  "windbreak_stone_wall": {
+		"path": "res://art/cosart/env_03_future_waterfront_1f/windbreak_stone_wall.png",
+		"width": 185,
+		"height": 16,
+		"normal": "res://art/cosart/env_03_future_waterfront_1f/windbreak_stone_wall_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_ferry_deck_bg": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "concrete_bridge_lights": {
+		"path": "res://art/cosart/env_02_ferry_deck_bg/concrete_bridge_lights.png",
+		"width": 240,
+		"height": 11,
+		"normal": "",
+		"emission": ""
+	  },
+	  "far_shore_lights": {
+		"path": "res://art/cosart/env_02_ferry_deck_bg/far_shore_lights.png",
+		"width": 240,
+		"height": 12,
+		"normal": "",
+		"emission": ""
+	  },
+	  "river_gold_glints": {
+		"path": "res://art/cosart/env_02_ferry_deck_bg/river_gold_glints.png",
+		"width": 240,
+		"height": 10,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_ferry_deck_fg": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "deck_foreground": {
+		"path": "res://art/cosart/env_02_ferry_deck_fg/deck_foreground.png",
+		"width": 238,
+		"height": 69,
+		"normal": "res://art/cosart/env_02_ferry_deck_fg/deck_foreground_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_modern_balcony_2f": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "balcony_railing": {
+		"path": "res://art/cosart/env_02_modern_balcony_2f/balcony_railing.png",
+		"width": 99,
+		"height": 13,
+		"normal": "res://art/cosart/env_02_modern_balcony_2f/balcony_railing_normal.png",
+		"emission": ""
+	  },
+	  "external_stair": {
+		"path": "res://art/cosart/env_02_modern_balcony_2f/external_stair.png",
+		"width": 104,
+		"height": 28,
+		"normal": "res://art/cosart/env_02_modern_balcony_2f/external_stair_normal.png",
+		"emission": ""
+	  },
+	  "upper_wall": {
+		"path": "res://art/cosart/env_02_modern_balcony_2f/upper_wall.png",
+		"width": 109,
+		"height": 17,
+		"normal": "res://art/cosart/env_02_modern_balcony_2f/upper_wall_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_modern_bridge_2f": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "accessible_ramp": {
+		"path": "res://art/cosart/env_02_modern_bridge_2f/accessible_ramp.png",
+		"width": 187,
+		"height": 31,
+		"normal": "res://art/cosart/env_02_modern_bridge_2f/accessible_ramp_normal.png",
+		"emission": ""
+	  },
+	  "distant_bridge_span": {
+		"path": "res://art/cosart/env_02_modern_bridge_2f/distant_bridge_span.png",
+		"width": 225,
+		"height": 31,
+		"normal": "res://art/cosart/env_02_modern_bridge_2f/distant_bridge_span_normal.png",
+		"emission": ""
+	  },
+	  "viewing_platform": {
+		"path": "res://art/cosart/env_02_modern_bridge_2f/viewing_platform.png",
+		"width": 81,
+		"height": 8,
+		"normal": "res://art/cosart/env_02_modern_bridge_2f/viewing_platform_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_modern_foodhall": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "floor_fascia": {
+		"path": "res://art/cosart/env_02_modern_foodhall/floor_fascia.png",
+		"width": 186,
+		"height": 22,
+		"normal": "res://art/cosart/env_02_modern_foodhall/floor_fascia_normal.png",
+		"emission": ""
+	  },
+	  "ground_floor": {
+		"path": "res://art/cosart/env_02_modern_foodhall/ground_floor.png",
+		"width": 186,
+		"height": 31,
+		"normal": "res://art/cosart/env_02_modern_foodhall/ground_floor_normal.png",
+		"emission": ""
+	  },
+	  "upper_terrace": {
+		"path": "res://art/cosart/env_02_modern_foodhall/upper_terrace.png",
+		"width": 186,
+		"height": 31,
+		"normal": "res://art/cosart/env_02_modern_foodhall/upper_terrace_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_modern_street_1f": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "old_ferry_market_street": {
+		"path": "res://art/cosart/env_02_modern_street_1f/old_ferry_market_street.png",
+		"width": 186,
+		"height": 69,
+		"normal": "res://art/cosart/env_02_modern_street_1f/old_ferry_market_street_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "env_02_modern_watergate": {
+	"category": "场景与建筑",
+	"era": "现代",
+	"textures": {
+	  "eroded_mark": {
+		"path": "res://art/cosart/env_02_modern_watergate/eroded_mark.png",
+		"width": 18,
+		"height": 8,
+		"normal": "res://art/cosart/env_02_modern_watergate/eroded_mark_normal.png",
+		"emission": ""
+	  },
+	  "heritage_plaque": {
+		"path": "res://art/cosart/env_02_modern_watergate/heritage_plaque.png",
+		"width": 17,
+		"height": 16,
+		"normal": "res://art/cosart/env_02_modern_watergate/heritage_plaque_normal.png",
+		"emission": ""
+	  },
+	  "ruin": {
+		"path": "res://art/cosart/env_02_modern_watergate/ruin.png",
+		"width": 81,
+		"height": 69,
+		"normal": "res://art/cosart/env_02_modern_watergate/ruin_normal.png",
+		"emission": ""
+	  },
+	  "safety_rail": {
+		"path": "res://art/cosart/env_02_modern_watergate/safety_rail.png",
+		"width": 66,
+		"height": 13,
+		"normal": "res://art/cosart/env_02_modern_watergate/safety_rail_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "art_gap_batch1": {
+	"category": "场景与建筑",
+	"era": "跨时代",
+	"textures": {
+	  "ancient_alley_returns": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_alley_returns.png",
+		"width": 168,
+		"height": 74,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_alley_returns_normal.png",
+		"emission": ""
+	  },
+	  "ancient_awning_boat_bow": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_awning_boat_bow.png",
+		"width": 160,
+		"height": 67,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_awning_boat_bow_normal.png",
+		"emission": ""
+	  },
+	  "ancient_rice_warehouse": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_rice_warehouse.png",
+		"width": 180,
+		"height": 101,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_rice_warehouse_normal.png",
+		"emission": ""
+	  },
+	  "ancient_stone_arch_bridge": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_stone_arch_bridge.png",
+		"width": 160,
+		"height": 58,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_stone_arch_bridge_normal.png",
+		"emission": ""
+	  },
+	  "ancient_teahouse_2f": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_teahouse_2f.png",
+		"width": 192,
+		"height": 95,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_teahouse_2f_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/ancient_teahouse_2f_emission.png"
+	  },
+	  "ancient_willow_curtain_fg": {
+		"path": "res://art/cosart/art_gap_batch1/ancient_willow_curtain_fg.png",
+		"width": 140,
+		"height": 56,
+		"normal": "res://art/cosart/art_gap_batch1/ancient_willow_curtain_fg_normal.png",
+		"emission": ""
+	  },
+	  "future_control_hub_2f": {
+		"path": "res://art/cosart/art_gap_batch1/future_control_hub_2f.png",
+		"width": 192,
+		"height": 57,
+		"normal": "res://art/cosart/art_gap_batch1/future_control_hub_2f_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/future_control_hub_2f_emission.png"
+	  },
+	  "future_deck_girder_pixel": {
+		"path": "res://art/cosart/art_gap_batch1/future_deck_girder_pixel.png",
+		"width": 192,
+		"height": 70,
+		"normal": "res://art/cosart/art_gap_batch1/future_deck_girder_pixel_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/future_deck_girder_pixel_emission.png"
+	  },
+	  "future_eco_planter_tree": {
+		"path": "res://art/cosart/art_gap_batch1/future_eco_planter_tree.png",
+		"width": 130,
+		"height": 69,
+		"normal": "res://art/cosart/art_gap_batch1/future_eco_planter_tree_normal.png",
+		"emission": ""
+	  },
+	  "future_eco_towers_b": {
+		"path": "res://art/cosart/art_gap_batch1/future_eco_towers_b.png",
+		"width": 360,
+		"height": 155,
+		"normal": "res://art/cosart/art_gap_batch1/future_eco_towers_b_normal.png",
+		"emission": ""
+	  },
+	  "future_glass_balustrade_fg": {
+		"path": "res://art/cosart/art_gap_batch1/future_glass_balustrade_fg.png",
+		"width": 160,
+		"height": 55,
+		"normal": "res://art/cosart/art_gap_batch1/future_glass_balustrade_fg_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/future_glass_balustrade_fg_emission.png"
+	  },
+	  "future_glass_balustrade_glass": {
+		"path": "res://art/cosart/art_gap_batch1/future_glass_balustrade_glass.png",
+		"width": 160,
+		"height": 55,
+		"normal": "res://art/cosart/art_gap_batch1/future_glass_balustrade_glass_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_workshop_2f": {
+		"path": "res://art/cosart/art_gap_batch1/future_lantern_workshop_2f.png",
+		"width": 192,
+		"height": 66,
+		"normal": "res://art/cosart/art_gap_batch1/future_lantern_workshop_2f_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/future_lantern_workshop_2f_emission.png"
+	  },
+	  "modern_arcade_shops": {
+		"path": "res://art/cosart/art_gap_batch1/modern_arcade_shops.png",
+		"width": 192,
+		"height": 80,
+		"normal": "res://art/cosart/art_gap_batch1/modern_arcade_shops_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/modern_arcade_shops_emission.png"
+	  },
+	  "modern_community_center": {
+		"path": "res://art/cosart/art_gap_batch1/modern_community_center.png",
+		"width": 192,
+		"height": 82,
+		"normal": "res://art/cosart/art_gap_batch1/modern_community_center_normal.png",
+		"emission": ""
+	  },
+	  "modern_residential_blocks_a": {
+		"path": "res://art/cosart/art_gap_batch1/modern_residential_blocks_a.png",
+		"width": 360,
+		"height": 274,
+		"normal": "res://art/cosart/art_gap_batch1/modern_residential_blocks_a_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/modern_residential_blocks_a_emission.png"
+	  },
+	  "modern_residential_blocks_b": {
+		"path": "res://art/cosart/art_gap_batch1/modern_residential_blocks_b.png",
+		"width": 340,
+		"height": 236,
+		"normal": "res://art/cosart/art_gap_batch1/modern_residential_blocks_b_normal.png",
+		"emission": "res://art/cosart/art_gap_batch1/modern_residential_blocks_b_emission.png"
+	  },
+	  "modern_street_tree_camphor": {
+		"path": "res://art/cosart/art_gap_batch1/modern_street_tree_camphor.png",
+		"width": 150,
+		"height": 100,
+		"normal": "res://art/cosart/art_gap_batch1/modern_street_tree_camphor_normal.png",
+		"emission": ""
+	  },
+	  "modern_viaduct_pier_fg": {
+		"path": "res://art/cosart/art_gap_batch1/modern_viaduct_pier_fg.png",
+		"width": 96,
+		"height": 61,
+		"normal": "res://art/cosart/art_gap_batch1/modern_viaduct_pier_fg_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "art_gap_batch2": {
+	"category": "场景与建筑",
+	"era": "跨时代",
+	"textures": {
+	  "ancient_charcoal_casserole": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_charcoal_casserole.png",
+		"width": 69,
+		"height": 76,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_charcoal_casserole_normal.png",
+		"emission": ""
+	  },
+	  "ancient_far_mountains": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_far_mountains.png",
+		"width": 480,
+		"height": 46,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_far_mountains_normal.png",
+		"emission": ""
+	  },
+	  "ancient_firewood_water_jar": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_firewood_water_jar.png",
+		"width": 76,
+		"height": 50,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_firewood_water_jar_normal.png",
+		"emission": ""
+	  },
+	  "ancient_fish_drying_rack": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_fish_drying_rack.png",
+		"width": 76,
+		"height": 54,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_fish_drying_rack_normal.png",
+		"emission": ""
+	  },
+	  "ancient_lion_mooring": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_lion_mooring.png",
+		"width": 76,
+		"height": 58,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_lion_mooring_normal.png",
+		"emission": ""
+	  },
+	  "ancient_loaded_wheelbarrow": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_loaded_wheelbarrow.png",
+		"width": 76,
+		"height": 46,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_loaded_wheelbarrow_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_00": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_00.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_00_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_01": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_01.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_01_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_02": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_02.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_03": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_03.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_04": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_04.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_04_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_05": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_05.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_05_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_06": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_06.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_06_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_07": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_07.png",
+		"width": 48,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_07_normal.png",
+		"emission": ""
+	  },
+	  "ancient_sign_08": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_sign_08.png",
+		"width": 48,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_sign_08_normal.png",
+		"emission": ""
+	  },
+	  "ancient_tea_pennant": {
+		"path": "res://art/cosart/art_gap_batch2/ancient_tea_pennant.png",
+		"width": 66,
+		"height": 88,
+		"normal": "res://art/cosart/art_gap_batch2/ancient_tea_pennant_normal.png",
+		"emission": ""
+	  },
+	  "future_eco_bench": {
+		"path": "res://art/cosart/art_gap_batch2/future_eco_bench.png",
+		"width": 76,
+		"height": 43,
+		"normal": "res://art/cosart/art_gap_batch2/future_eco_bench_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_eco_bench_emission.png"
+	  },
+	  "future_far_mountains": {
+		"path": "res://art/cosart/art_gap_batch2/future_far_mountains.png",
+		"width": 480,
+		"height": 46,
+		"normal": "res://art/cosart/art_gap_batch2/future_far_mountains_normal.png",
+		"emission": ""
+	  },
+	  "future_glass_windbreak": {
+		"path": "res://art/cosart/art_gap_batch2/future_glass_windbreak.png",
+		"width": 76,
+		"height": 53,
+		"normal": "res://art/cosart/art_gap_batch2/future_glass_windbreak_normal.png",
+		"emission": ""
+	  },
+	  "future_glass_windbreak_glass": {
+		"path": "res://art/cosart/art_gap_batch2/future_glass_windbreak_glass.png",
+		"width": 76,
+		"height": 53,
+		"normal": "res://art/cosart/art_gap_batch2/future_glass_windbreak_glass_normal.png",
+		"emission": ""
+	  },
+	  "future_meal_delivery_cart": {
+		"path": "res://art/cosart/art_gap_batch2/future_meal_delivery_cart.png",
+		"width": 61,
+		"height": 75,
+		"normal": "res://art/cosart/art_gap_batch2/future_meal_delivery_cart_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_meal_delivery_cart_emission.png"
+	  },
+	  "future_recycling_kiosk": {
+		"path": "res://art/cosart/art_gap_batch2/future_recycling_kiosk.png",
+		"width": 76,
+		"height": 46,
+		"normal": "res://art/cosart/art_gap_batch2/future_recycling_kiosk_normal.png",
+		"emission": ""
+	  },
+	  "future_shared_micro_pod": {
+		"path": "res://art/cosart/art_gap_batch2/future_shared_micro_pod.png",
+		"width": 76,
+		"height": 66,
+		"normal": "res://art/cosart/art_gap_batch2/future_shared_micro_pod_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_shared_micro_pod_emission.png"
+	  },
+	  "future_sign_00": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_00.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_00_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_00_emission.png"
+	  },
+	  "future_sign_01": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_01.png",
+		"width": 48,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_01_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_01_emission.png"
+	  },
+	  "future_sign_02": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_02.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_02_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_02_emission.png"
+	  },
+	  "future_sign_03": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_03.png",
+		"width": 48,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_03_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_03_emission.png"
+	  },
+	  "future_sign_04": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_04.png",
+		"width": 94,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_04_normal.png",
+		"emission": ""
+	  },
+	  "future_sign_05": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_05.png",
+		"width": 106,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_05_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_05_emission.png"
+	  },
+	  "future_sign_06": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_06.png",
+		"width": 48,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_06_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_06_emission.png"
+	  },
+	  "future_sign_07": {
+		"path": "res://art/cosart/art_gap_batch2/future_sign_07.png",
+		"width": 82,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/future_sign_07_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_sign_07_emission.png"
+	  },
+	  "future_water_quality_buoy": {
+		"path": "res://art/cosart/art_gap_batch2/future_water_quality_buoy.png",
+		"width": 60,
+		"height": 76,
+		"normal": "res://art/cosart/art_gap_batch2/future_water_quality_buoy_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/future_water_quality_buoy_emission.png"
+	  },
+	  "halo_amber": {
+		"path": "res://art/cosart/art_gap_batch2/halo_amber.png",
+		"width": 48,
+		"height": 48,
+		"normal": "res://art/cosart/art_gap_batch2/halo_amber_normal.png",
+		"emission": ""
+	  },
+	  "halo_sodium": {
+		"path": "res://art/cosart/art_gap_batch2/halo_sodium.png",
+		"width": 48,
+		"height": 48,
+		"normal": "res://art/cosart/art_gap_batch2/halo_sodium_normal.png",
+		"emission": ""
+	  },
+	  "halo_teal": {
+		"path": "res://art/cosart/art_gap_batch2/halo_teal.png",
+		"width": 48,
+		"height": 48,
+		"normal": "res://art/cosart/art_gap_batch2/halo_teal_normal.png",
+		"emission": ""
+	  },
+	  "modern_barber_lightbox": {
+		"path": "res://art/cosart/art_gap_batch2/modern_barber_lightbox.png",
+		"width": 76,
+		"height": 41,
+		"normal": "res://art/cosart/art_gap_batch2/modern_barber_lightbox_normal.png",
+		"emission": ""
+	  },
+	  "modern_bollards_chain": {
+		"path": "res://art/cosart/art_gap_batch2/modern_bollards_chain.png",
+		"width": 76,
+		"height": 33,
+		"normal": "res://art/cosart/art_gap_batch2/modern_bollards_chain_normal.png",
+		"emission": ""
+	  },
+	  "modern_bus_stop": {
+		"path": "res://art/cosart/art_gap_batch2/modern_bus_stop.png",
+		"width": 31,
+		"height": 77,
+		"normal": "res://art/cosart/art_gap_batch2/modern_bus_stop_normal.png",
+		"emission": ""
+	  },
+	  "modern_double_sodium_lamp": {
+		"path": "res://art/cosart/art_gap_batch2/modern_double_sodium_lamp.png",
+		"width": 66,
+		"height": 88,
+		"normal": "res://art/cosart/art_gap_batch2/modern_double_sodium_lamp_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_double_sodium_lamp_emission.png"
+	  },
+	  "modern_far_mountains": {
+		"path": "res://art/cosart/art_gap_batch2/modern_far_mountains.png",
+		"width": 480,
+		"height": 46,
+		"normal": "res://art/cosart/art_gap_batch2/modern_far_mountains_normal.png",
+		"emission": ""
+	  },
+	  "modern_freezer_cart": {
+		"path": "res://art/cosart/art_gap_batch2/modern_freezer_cart.png",
+		"width": 66,
+		"height": 75,
+		"normal": "res://art/cosart/art_gap_batch2/modern_freezer_cart_normal.png",
+		"emission": ""
+	  },
+	  "modern_meter_cabinet": {
+		"path": "res://art/cosart/art_gap_batch2/modern_meter_cabinet.png",
+		"width": 67,
+		"height": 77,
+		"normal": "res://art/cosart/art_gap_batch2/modern_meter_cabinet_normal.png",
+		"emission": ""
+	  },
+	  "modern_sign_00": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_00.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_00_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_00_emission.png"
+	  },
+	  "modern_sign_01": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_01.png",
+		"width": 58,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_01_normal.png",
+		"emission": ""
+	  },
+	  "modern_sign_02": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_02.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_02_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_02_emission.png"
+	  },
+	  "modern_sign_03": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_03.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_03_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_03_emission.png"
+	  },
+	  "modern_sign_04": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_04.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_04_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_04_emission.png"
+	  },
+	  "modern_sign_05": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_05.png",
+		"width": 70,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_05_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_05_emission.png"
+	  },
+	  "modern_sign_06": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_06.png",
+		"width": 94,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_06_normal.png",
+		"emission": "res://art/cosart/art_gap_batch2/modern_sign_06_emission.png"
+	  },
+	  "modern_sign_07": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_07.png",
+		"width": 106,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_07_normal.png",
+		"emission": ""
+	  },
+	  "modern_sign_08": {
+		"path": "res://art/cosart/art_gap_batch2/modern_sign_08.png",
+		"width": 106,
+		"height": 20,
+		"normal": "res://art/cosart/art_gap_batch2/modern_sign_08_normal.png",
+		"emission": ""
+	  },
+	  "water_mist_0": {
+		"path": "res://art/cosart/art_gap_batch2/water_mist_0.png",
+		"width": 1536,
+		"height": 160,
+		"normal": "res://art/cosart/art_gap_batch2/water_mist_0_normal.png",
+		"emission": ""
+	  },
+	  "water_mist_1": {
+		"path": "res://art/cosart/art_gap_batch2/water_mist_1.png",
+		"width": 1536,
+		"height": 160,
+		"normal": "res://art/cosart/art_gap_batch2/water_mist_1_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "art_gap_batch3": {
+	"category": "场景与建筑",
+	"era": "跨时代",
+	"textures": {
+	  "ancient_fg_willow_frame": {
+		"path": "res://art/cosart/art_gap_batch3/ancient_fg_willow_frame.png",
+		"width": 160,
+		"height": 240,
+		"normal": "res://art/cosart/art_gap_batch3/ancient_fg_willow_frame_normal.png",
+		"emission": ""
+	  },
+	  "ancient_giant_willow_hero": {
+		"path": "res://art/cosart/art_gap_batch3/ancient_giant_willow_hero.png",
+		"width": 192,
+		"height": 208,
+		"normal": "res://art/cosart/art_gap_batch3/ancient_giant_willow_hero_normal.png",
+		"emission": ""
+	  },
+	  "ancient_hero_ferry_boat": {
+		"path": "res://art/cosart/art_gap_batch3/ancient_hero_ferry_boat.png",
+		"width": 224,
+		"height": 84,
+		"normal": "res://art/cosart/art_gap_batch3/ancient_hero_ferry_boat_normal.png",
+		"emission": "res://art/cosart/art_gap_batch3/ancient_hero_ferry_boat_emission.png"
+	  },
+	  "ancient_rescue_lantern_boat": {
+		"path": "res://art/cosart/art_gap_batch3/ancient_rescue_lantern_boat.png",
+		"width": 192,
+		"height": 76,
+		"normal": "res://art/cosart/art_gap_batch3/ancient_rescue_lantern_boat_normal.png",
+		"emission": "res://art/cosart/art_gap_batch3/ancient_rescue_lantern_boat_emission.png"
+	  },
+	  "future_eco_lantern_boat": {
+		"path": "res://art/cosart/art_gap_batch3/future_eco_lantern_boat.png",
+		"width": 160,
+		"height": 68,
+		"normal": "res://art/cosart/art_gap_batch3/future_eco_lantern_boat_normal.png",
+		"emission": "res://art/cosart/art_gap_batch3/future_eco_lantern_boat_emission.png"
+	  },
+	  "future_vertical_eco_tree_canopy": {
+		"path": "res://art/cosart/art_gap_batch3/future_vertical_eco_tree_canopy.png",
+		"width": 160,
+		"height": 216,
+		"normal": "res://art/cosart/art_gap_batch3/future_vertical_eco_tree_canopy_normal.png",
+		"emission": "res://art/cosart/art_gap_batch3/future_vertical_eco_tree_canopy_emission.png"
+	  },
+	  "modern_ferry_exterior_hull": {
+		"path": "res://art/cosart/art_gap_batch3/modern_ferry_exterior_hull.png",
+		"width": 264,
+		"height": 104,
+		"normal": "res://art/cosart/art_gap_batch3/modern_ferry_exterior_hull_normal.png",
+		"emission": "res://art/cosart/art_gap_batch3/modern_ferry_exterior_hull_emission.png"
+	  },
+	  "modern_giant_plane_tree": {
+		"path": "res://art/cosart/art_gap_batch3/modern_giant_plane_tree.png",
+		"width": 192,
+		"height": 200,
+		"normal": "res://art/cosart/art_gap_batch3/modern_giant_plane_tree_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "ui_dialogue_panel": {
+	"category": "小游戏与UI",
+	"era": "全局",
+	"textures": {
+	  "dialogue_panel": {
+		"path": "res://art/cosart/ui_dialogue_panel/dialogue_panel.png",
+		"width": 216,
+		"height": 63,
+		"normal": "",
+		"emission": ""
+	  },
+	  "next_page": {
+		"path": "res://art/cosart/ui_dialogue_panel/next_page.png",
+		"width": 11,
+		"height": 8,
+		"normal": "",
+		"emission": ""
+	  },
+	  "option_highlight": {
+		"path": "res://art/cosart/ui_dialogue_panel/option_highlight.png",
+		"width": 138,
+		"height": 18,
+		"normal": "",
+		"emission": ""
+	  },
+	  "speaker_nameplate": {
+		"path": "res://art/cosart/ui_dialogue_panel/speaker_nameplate.png",
+		"width": 68,
+		"height": 21,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "ui_world_speech_bubble": {
+	"category": "小游戏与UI",
+	"era": "全局",
+	"textures": {
+	  "speech_panel": {
+		"path": "res://art/cosart/ui_world_speech_bubble/speech_panel.png",
+		"width": 72,
+		"height": 30,
+		"normal": "",
+		"emission": ""
+	  },
+	  "speech_tail": {
+		"path": "res://art/cosart/ui_world_speech_bubble/speech_tail.png",
+		"width": 13,
+		"height": 8,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_02_bamboo_joint": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "bamboo_strip_left": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/bamboo_strip_left.png",
+		"width": 89,
+		"height": 39,
+		"normal": "",
+		"emission": ""
+	  },
+	  "bamboo_strip_right": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/bamboo_strip_right.png",
+		"width": 89,
+		"height": 39,
+		"normal": "",
+		"emission": ""
+	  },
+	  "cord_turn_1": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/cord_turn_1.png",
+		"width": 42,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  },
+	  "cord_turn_2": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/cord_turn_2.png",
+		"width": 42,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  },
+	  "cord_turn_3": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/cord_turn_3.png",
+		"width": 42,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  },
+	  "workbench": {
+		"path": "res://art/cosart/mg_02_bamboo_joint/workbench.png",
+		"width": 133,
+		"height": 62,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_03_mooring_rope": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "mooring_stake": {
+		"path": "res://art/cosart/mg_03_mooring_rope/mooring_stake.png",
+		"width": 31,
+		"height": 58,
+		"normal": "",
+		"emission": ""
+	  },
+	  "rope_slack": {
+		"path": "res://art/cosart/mg_03_mooring_rope/rope_slack.png",
+		"width": 128,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "rope_tight": {
+		"path": "res://art/cosart/mg_03_mooring_rope/rope_tight.png",
+		"width": 128,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "tension_gentle_zone": {
+		"path": "res://art/cosart/mg_03_mooring_rope/tension_gentle_zone.png",
+		"width": 25,
+		"height": 5,
+		"normal": "",
+		"emission": ""
+	  },
+	  "tension_marker": {
+		"path": "res://art/cosart/mg_03_mooring_rope/tension_marker.png",
+		"width": 9,
+		"height": 8,
+		"normal": "",
+		"emission": ""
+	  },
+	  "tension_track": {
+		"path": "res://art/cosart/mg_03_mooring_rope/tension_track.png",
+		"width": 106,
+		"height": 11,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_04_brick_stove": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "brick_stove": {
+		"path": "res://art/cosart/mg_04_brick_stove/brick_stove.png",
+		"width": 104,
+		"height": 92,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_00": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_00.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_01": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_01.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_02": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_02.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_03": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_03.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_04": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_04.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "stove_flame_05": {
+		"path": "res://art/cosart/mg_04_brick_stove/stove_flame_05.png",
+		"width": 37,
+		"height": 41,
+		"normal": "",
+		"emission": ""
+	  },
+	  "wet_wood": {
+		"path": "res://art/cosart/mg_04_brick_stove/wet_wood.png",
+		"width": 58,
+		"height": 40,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_11_fishing_kit": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "bamboo_fishing_rod": {
+		"path": "res://art/cosart/mg_11_fishing_kit/bamboo_fishing_rod.png",
+		"width": 108,
+		"height": 60,
+		"normal": "",
+		"emission": ""
+	  },
+	  "catch_bamboo_strip": {
+		"path": "res://art/cosart/mg_11_fishing_kit/catch_bamboo_strip.png",
+		"width": 36,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "catch_crucian_carp": {
+		"path": "res://art/cosart/mg_11_fishing_kit/catch_crucian_carp.png",
+		"width": 48,
+		"height": 27,
+		"normal": "",
+		"emission": ""
+	  },
+	  "catch_grass_carp": {
+		"path": "res://art/cosart/mg_11_fishing_kit/catch_grass_carp.png",
+		"width": 50,
+		"height": 21,
+		"normal": "",
+		"emission": ""
+	  },
+	  "catch_reed_sandal": {
+		"path": "res://art/cosart/mg_11_fishing_kit/catch_reed_sandal.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "catch_river_shrimp": {
+		"path": "res://art/cosart/mg_11_fishing_kit/catch_river_shrimp.png",
+		"width": 46,
+		"height": 28,
+		"normal": "",
+		"emission": ""
+	  },
+	  "red_white_bobber": {
+		"path": "res://art/cosart/mg_11_fishing_kit/red_white_bobber.png",
+		"width": 12,
+		"height": 23,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_12_shuttlecock": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "combo_line": {
+		"path": "res://art/cosart/mg_12_shuttlecock/combo_line.png",
+		"width": 72,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "shuttlecock": {
+		"path": "res://art/cosart/mg_12_shuttlecock/shuttlecock.png",
+		"width": 28,
+		"height": 36,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_01_pancake_griddle": {
+	"category": "小游戏与UI",
+	"era": "古代",
+	"textures": {
+	  "griddle_close": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/griddle_close.png",
+		"width": 110,
+		"height": 96,
+		"normal": "",
+		"emission": ""
+	  },
+	  "iron_spatula": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/iron_spatula.png",
+		"width": 66,
+		"height": 69,
+		"normal": "",
+		"emission": ""
+	  },
+	  "pancake_golden": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/pancake_golden.png",
+		"width": 54,
+		"height": 54,
+		"normal": "",
+		"emission": ""
+	  },
+	  "pancake_raw": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/pancake_raw.png",
+		"width": 54,
+		"height": 54,
+		"normal": "",
+		"emission": ""
+	  },
+	  "pancake_scorched": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/pancake_scorched.png",
+		"width": 54,
+		"height": 54,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_00": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_00.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_01": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_01.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_02": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_02.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_03": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_03.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_04": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_04.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_05": {
+		"path": "res://art/cosart/mg_01_pancake_griddle/steam_05.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_15_stone_skipping": {
+	"category": "小游戏与UI",
+	"era": "尾声",
+	"textures": {
+	  "charge_angle_arc": {
+		"path": "res://art/cosart/mg_15_stone_skipping/charge_angle_arc.png",
+		"width": 81,
+		"height": 40,
+		"normal": "",
+		"emission": ""
+	  },
+	  "flat_skipping_stone": {
+		"path": "res://art/cosart/mg_15_stone_skipping/flat_skipping_stone.png",
+		"width": 25,
+		"height": 14,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ripple_00": {
+		"path": "res://art/cosart/mg_15_stone_skipping/ripple_00.png",
+		"width": 94,
+		"height": 31,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ripple_01": {
+		"path": "res://art/cosart/mg_15_stone_skipping/ripple_01.png",
+		"width": 94,
+		"height": 31,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ripple_02": {
+		"path": "res://art/cosart/mg_15_stone_skipping/ripple_02.png",
+		"width": 94,
+		"height": 31,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ripple_03": {
+		"path": "res://art/cosart/mg_15_stone_skipping/ripple_03.png",
+		"width": 94,
+		"height": 31,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ripple_04": {
+		"path": "res://art/cosart/mg_15_stone_skipping/ripple_04.png",
+		"width": 94,
+		"height": 31,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "ui_gaze_end_overlay": {
+	"category": "小游戏与UI",
+	"era": "尾声",
+	"textures": {
+	  "ending_button": {
+		"path": "res://art/cosart/ui_gaze_end_overlay/ending_button.png",
+		"width": 115,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ending_button_focused": {
+		"path": "res://art/cosart/ui_gaze_end_overlay/ending_button_focused.png",
+		"width": 115,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  },
+	  "gaze_prompt": {
+		"path": "res://art/cosart/ui_gaze_end_overlay/gaze_prompt.png",
+		"width": 88,
+		"height": 24,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_09_toy_boat_balance": {
+	"category": "小游戏与UI",
+	"era": "未来",
+	"textures": {
+	  "battery_01": {
+		"path": "res://art/cosart/mg_09_toy_boat_balance/battery_01.png",
+		"width": 18,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "battery_02": {
+		"path": "res://art/cosart/mg_09_toy_boat_balance/battery_02.png",
+		"width": 18,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "small_lamp_boat_top": {
+		"path": "res://art/cosart/mg_09_toy_boat_balance/small_lamp_boat_top.png",
+		"width": 111,
+		"height": 62,
+		"normal": "",
+		"emission": ""
+	  },
+	  "waterproof_tape": {
+		"path": "res://art/cosart/mg_09_toy_boat_balance/waterproof_tape.png",
+		"width": 21,
+		"height": 15,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_10_lamp_stickers": {
+	"category": "小游戏与UI",
+	"era": "未来",
+	"textures": {
+	  "sticker_cat": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_cat.png",
+		"width": 38,
+		"height": 40,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sticker_fish": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_fish.png",
+		"width": 39,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sticker_moon": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_moon.png",
+		"width": 38,
+		"height": 40,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sticker_reeds": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_reeds.png",
+		"width": 38,
+		"height": 39,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sticker_river": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_river.png",
+		"width": 40,
+		"height": 35,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sticker_star": {
+		"path": "res://art/cosart/mg_10_lamp_stickers/sticker_star.png",
+		"width": 38,
+		"height": 38,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_16_rc_light_boat": {
+	"category": "小游戏与UI",
+	"era": "未来",
+	"textures": {
+	  "gold_wake_00": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/gold_wake_00.png",
+		"width": 68,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "gold_wake_01": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/gold_wake_01.png",
+		"width": 68,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "gold_wake_02": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/gold_wake_02.png",
+		"width": 68,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "gold_wake_03": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/gold_wake_03.png",
+		"width": 68,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "gold_wake_04": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/gold_wake_04.png",
+		"width": 68,
+		"height": 37,
+		"normal": "",
+		"emission": ""
+	  },
+	  "rc_lamp_boat": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/rc_lamp_boat.png",
+		"width": 101,
+		"height": 43,
+		"normal": "",
+		"emission": ""
+	  },
+	  "water_light_gate": {
+		"path": "res://art/cosart/mg_16_rc_light_boat/water_light_gate.png",
+		"width": 95,
+		"height": 38,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "ui_elevator_selector": {
+	"category": "小游戏与UI",
+	"era": "未来",
+	"textures": {
+	  "elevator_panel": {
+		"path": "res://art/cosart/ui_elevator_selector/elevator_panel.png",
+		"width": 92,
+		"height": 101,
+		"normal": "",
+		"emission": ""
+	  },
+	  "floor_button": {
+		"path": "res://art/cosart/ui_elevator_selector/floor_button.png",
+		"width": 70,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "floor_button_focused": {
+		"path": "res://art/cosart/ui_elevator_selector/floor_button_focused.png",
+		"width": 70,
+		"height": 19,
+		"normal": "",
+		"emission": ""
+	  },
+	  "floor_current_marker": {
+		"path": "res://art/cosart/ui_elevator_selector/floor_current_marker.png",
+		"width": 9,
+		"height": 9,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_05_saw_rack": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "cut_face": {
+		"path": "res://art/cosart/mg_05_saw_rack/cut_face.png",
+		"width": 52,
+		"height": 30,
+		"normal": "",
+		"emission": ""
+	  },
+	  "hand_saw": {
+		"path": "res://art/cosart/mg_05_saw_rack/hand_saw.png",
+		"width": 89,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "rack_cut": {
+		"path": "res://art/cosart/mg_05_saw_rack/rack_cut.png",
+		"width": 76,
+		"height": 80,
+		"normal": "",
+		"emission": ""
+	  },
+	  "rack_uncut": {
+		"path": "res://art/cosart/mg_05_saw_rack/rack_uncut.png",
+		"width": 76,
+		"height": 80,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sawdust_00": {
+		"path": "res://art/cosart/mg_05_saw_rack/sawdust_00.png",
+		"width": 42,
+		"height": 34,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sawdust_01": {
+		"path": "res://art/cosart/mg_05_saw_rack/sawdust_01.png",
+		"width": 42,
+		"height": 34,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sawdust_02": {
+		"path": "res://art/cosart/mg_05_saw_rack/sawdust_02.png",
+		"width": 42,
+		"height": 34,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sawdust_03": {
+		"path": "res://art/cosart/mg_05_saw_rack/sawdust_03.png",
+		"width": 42,
+		"height": 34,
+		"normal": "",
+		"emission": ""
+	  },
+	  "sawdust_04": {
+		"path": "res://art/cosart/mg_05_saw_rack/sawdust_04.png",
+		"width": 42,
+		"height": 34,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_06_sound_wave": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "meter_clipping": {
+		"path": "res://art/cosart/mg_06_sound_wave/meter_clipping.png",
+		"width": 3,
+		"height": 10,
+		"normal": "",
+		"emission": ""
+	  },
+	  "meter_green": {
+		"path": "res://art/cosart/mg_06_sound_wave/meter_green.png",
+		"width": 3,
+		"height": 10,
+		"normal": "",
+		"emission": ""
+	  },
+	  "wave_track": {
+		"path": "res://art/cosart/mg_06_sound_wave/wave_track.png",
+		"width": 112,
+		"height": 18,
+		"normal": "",
+		"emission": ""
+	  },
+	  "windguard_microphone": {
+		"path": "res://art/cosart/mg_06_sound_wave/windguard_microphone.png",
+		"width": 35,
+		"height": 35,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_07_paper_boat_folds": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "fold_base": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_base.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  },
+	  "fold_crooked": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_crooked.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  },
+	  "fold_down": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_down.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  },
+	  "fold_left": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_left.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  },
+	  "fold_right": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_right.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  },
+	  "fold_up": {
+		"path": "res://art/cosart/mg_07_paper_boat_folds/fold_up.png",
+		"width": 94,
+		"height": 78,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_08_ticket_punch": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "card_bus": {
+		"path": "res://art/cosart/mg_08_ticket_punch/card_bus.png",
+		"width": 72,
+		"height": 44,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ticket_ferry": {
+		"path": "res://art/cosart/mg_08_ticket_punch/ticket_ferry.png",
+		"width": 80,
+		"height": 46,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ticket_ferry_punched": {
+		"path": "res://art/cosart/mg_08_ticket_punch/ticket_ferry_punched.png",
+		"width": 80,
+		"height": 46,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ticket_monthly": {
+		"path": "res://art/cosart/mg_08_ticket_punch/ticket_monthly.png",
+		"width": 56,
+		"height": 77,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ticket_monthly_punched": {
+		"path": "res://art/cosart/mg_08_ticket_punch/ticket_monthly_punched.png",
+		"width": 56,
+		"height": 77,
+		"normal": "",
+		"emission": ""
+	  },
+	  "ticket_punch": {
+		"path": "res://art/cosart/mg_08_ticket_punch/ticket_punch.png",
+		"width": 70,
+		"height": 47,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_13_hopscotch": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "hopscotch_chalk": {
+		"path": "res://art/cosart/mg_13_hopscotch/hopscotch_chalk.png",
+		"width": 122,
+		"height": 130,
+		"normal": "",
+		"emission": ""
+	  },
+	  "throw_tile": {
+		"path": "res://art/cosart/mg_13_hopscotch/throw_tile.png",
+		"width": 23,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "mg_14_chess_puzzles": {
+	"category": "小游戏与UI",
+	"era": "现代",
+	"textures": {
+	  "board_grain": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/board_grain.png",
+		"width": 158,
+		"height": 178,
+		"normal": "",
+		"emission": ""
+	  },
+	  "board_xiangqi": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/board_xiangqi.png",
+		"width": 158,
+		"height": 178,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_blank": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_blank.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_cannon": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_cannon.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_chariot": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_chariot.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_elephant": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_elephant.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_guard": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_guard.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_horse": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_horse.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_king": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_king.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_black_pawn": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_black_pawn.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_blank": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_blank.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_cannon": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_cannon.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_chariot": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_chariot.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_elephant": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_elephant.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_guard": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_guard.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_horse": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_horse.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_king": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_king.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  },
+	  "piece_red_pawn": {
+		"path": "res://art/cosart/mg_14_chess_puzzles/piece_red_pawn.png",
+		"width": 17,
+		"height": 17,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_animal_dog_bird": {
+	"category": "角色与NPC",
+	"era": "全局",
+	"textures": {
+	  "bird_wings_down": {
+		"path": "res://art/cosart/chr_animal_dog_bird/bird_wings_down.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_animal_dog_bird/bird_wings_down_normal.png",
+		"emission": ""
+	  },
+	  "bird_wings_up": {
+		"path": "res://art/cosart/chr_animal_dog_bird/bird_wings_up.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_animal_dog_bird/bird_wings_up_normal.png",
+		"emission": ""
+	  },
+	  "dog_eat_flatbread": {
+		"path": "res://art/cosart/chr_animal_dog_bird/dog_eat_flatbread.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_animal_dog_bird/dog_eat_flatbread_normal.png",
+		"emission": ""
+	  },
+	  "dog_idle": {
+		"path": "res://art/cosart/chr_animal_dog_bird/dog_idle.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_animal_dog_bird/dog_idle_normal.png",
+		"emission": ""
+	  },
+	  "dog_tail_up": {
+		"path": "res://art/cosart/chr_animal_dog_bird/dog_tail_up.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_animal_dog_bird/dog_tail_up_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_npc_citizens": {
+	"category": "角色与NPC",
+	"era": "全局",
+	"textures": {
+	  "ancient_canal_guard_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle_normal.png",
+		"emission": ""
+	  },
+	  "ancient_canal_guard_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_canal_guard_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_canal_guard_move": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move_normal.png",
+		"emission": ""
+	  },
+	  "ancient_canal_guard_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_canal_guard_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_canal_guard_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_move": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_market_neighbour_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_market_neighbour_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_move": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "ancient_river_porter_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/ancient_river_porter_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_move": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_move_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_district_delegate_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_district_delegate_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_district_delegate_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_move": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_move_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_lantern_child_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_lantern_child_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_lantern_child_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_move": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "future_night_maintainer_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/future_night_maintainer_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_idle_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_move": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_move_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_commuter_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_commuter_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_commuter_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_move": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_schoolchild_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_schoolchild_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_move": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_waiting_patient_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_waiting_patient_move_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_idle": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_idle_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_idle_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_idle_dye_03_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_move": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_move_dye_02": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move_dye_02.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move_dye_02_normal.png",
+		"emission": ""
+	  },
+	  "modern_wheelchair_elder_move_dye_03": {
+		"path": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move_dye_03.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_npc_citizens/modern_wheelchair_elder_move_dye_03_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_player_traveler": {
+	"category": "角色与NPC",
+	"era": "全局",
+	"textures": {
+	  "traveler_brake": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_brake.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_idle": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_idle.png",
+		"width": 800,
+		"height": 576,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_sprint": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_sprint.png",
+		"width": 800,
+		"height": 960,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_sprint_brake": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_sprint_brake.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_sprint_start": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_sprint_start.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_sprint_stop": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_sprint_stop.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_start": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_start.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_turn": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_turn.png",
+		"width": 800,
+		"height": 384,
+		"normal": "",
+		"emission": ""
+	  },
+	  "traveler_walk": {
+		"path": "res://art/cosart/chr_player_traveler/traveler_walk.png",
+		"width": 800,
+		"height": 768,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a01_chenbo": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "farewell": {
+		"path": "res://art/cosart/chr_a01_chenbo/farewell.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a01_chenbo/farewell_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_a01_chenbo/idle.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a01_chenbo/idle_normal.png",
+		"emission": ""
+	  },
+	  "repair_bamboo": {
+		"path": "res://art/cosart/chr_a01_chenbo/repair_bamboo.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a01_chenbo/repair_bamboo_normal.png",
+		"emission": ""
+	  },
+	  "talk": {
+		"path": "res://art/cosart/chr_a01_chenbo/talk.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a01_chenbo/talk_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a02_chenshun": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "argue": {
+		"path": "res://art/cosart/chr_a02_chenshun/argue.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a02_chenshun/argue_normal.png",
+		"emission": ""
+	  },
+	  "carry_rice": {
+		"path": "res://art/cosart/chr_a02_chenshun/carry_rice.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a02_chenshun/carry_rice_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_a02_chenshun/idle.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a02_chenshun/idle_normal.png",
+		"emission": ""
+	  },
+	  "punting_rescue": {
+		"path": "res://art/cosart/chr_a02_chenshun/punting_rescue.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a02_chenshun/punting_rescue_normal.png",
+		"emission": ""
+	  },
+	  "push_cart": {
+		"path": "res://art/cosart/chr_a02_chenshun/push_cart.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a02_chenshun/push_cart_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a03_anan": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "apply_paste": {
+		"path": "res://art/cosart/chr_a03_anan/apply_paste.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a03_anan/apply_paste_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_a03_anan/idle.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a03_anan/idle_normal.png",
+		"emission": ""
+	  },
+	  "run_after_light": {
+		"path": "res://art/cosart/chr_a03_anan/run_after_light.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a03_anan/run_after_light_normal.png",
+		"emission": ""
+	  },
+	  "sniffle": {
+		"path": "res://art/cosart/chr_a03_anan/sniffle.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a03_anan/sniffle_normal.png",
+		"emission": ""
+	  },
+	  "turn_with_fish_lantern": {
+		"path": "res://art/cosart/chr_a03_anan/turn_with_fish_lantern.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a03_anan/turn_with_fish_lantern_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a04_shenan": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "chisel_waterline": {
+		"path": "res://art/cosart/chr_a04_shenan/chisel_waterline.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a04_shenan/chisel_waterline_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_a04_shenan/idle.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a04_shenan/idle_normal.png",
+		"emission": ""
+	  },
+	  "patrol_with_tally": {
+		"path": "res://art/cosart/chr_a04_shenan/patrol_with_tally.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a04_shenan/patrol_with_tally_normal.png",
+		"emission": ""
+	  },
+	  "signal_gate_lowering": {
+		"path": "res://art/cosart/chr_a04_shenan/signal_gate_lowering.png",
+		"width": 176,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a04_shenan/signal_gate_lowering_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a05_laozhou": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "brace_on_pole": {
+		"path": "res://art/cosart/chr_a05_laozhou/brace_on_pole.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a05_laozhou/brace_on_pole_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_a05_laozhou/idle.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a05_laozhou/idle_normal.png",
+		"emission": ""
+	  },
+	  "pat_gunwale": {
+		"path": "res://art/cosart/chr_a05_laozhou/pat_gunwale.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a05_laozhou/pat_gunwale_normal.png",
+		"emission": ""
+	  },
+	  "seated_punting": {
+		"path": "res://art/cosart/chr_a05_laozhou/seated_punting.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a05_laozhou/seated_punting_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_a06_axiu": {
+	"category": "角色与NPC",
+	"era": "古代",
+	"textures": {
+	  "cook_at_brick_stove": {
+		"path": "res://art/cosart/chr_a06_axiu/cook_at_brick_stove.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a06_axiu/cook_at_brick_stove_normal.png",
+		"emission": ""
+	  },
+	  "flip_flatbread": {
+		"path": "res://art/cosart/chr_a06_axiu/flip_flatbread.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a06_axiu/flip_flatbread_normal.png",
+		"emission": ""
+	  },
+	  "offer_basket": {
+		"path": "res://art/cosart/chr_a06_axiu/offer_basket.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a06_axiu/offer_basket_normal.png",
+		"emission": ""
+	  },
+	  "support_elder": {
+		"path": "res://art/cosart/chr_a06_axiu/support_elder.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_a06_axiu/support_elder_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_c01_laowu": {
+	"category": "角色与NPC",
+	"era": "未来",
+	"textures": {
+	  "cook_flatbread": {
+		"path": "res://art/cosart/chr_c01_laowu/cook_flatbread.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c01_laowu/cook_flatbread_normal.png",
+		"emission": ""
+	  },
+	  "greet_with_tray": {
+		"path": "res://art/cosart/chr_c01_laowu/greet_with_tray.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c01_laowu/greet_with_tray_normal.png",
+		"emission": ""
+	  },
+	  "inspect_kitchen_screen": {
+		"path": "res://art/cosart/chr_c01_laowu/inspect_kitchen_screen.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c01_laowu/inspect_kitchen_screen_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_c02_zhengbo": {
+	"category": "角色与NPC",
+	"era": "未来",
+	"textures": {
+	  "eat_pastry": {
+		"path": "res://art/cosart/chr_c02_zhengbo/eat_pastry.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c02_zhengbo/eat_pastry_normal.png",
+		"emission": ""
+	  },
+	  "raise_feedback_form": {
+		"path": "res://art/cosart/chr_c02_zhengbo/raise_feedback_form.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c02_zhengbo/raise_feedback_form_normal.png",
+		"emission": ""
+	  },
+	  "sit_on_bench": {
+		"path": "res://art/cosart/chr_c02_zhengbo/sit_on_bench.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c02_zhengbo/sit_on_bench_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_c03_xiaoman": {
+	"category": "角色与NPC",
+	"era": "未来",
+	"textures": {
+	  "retrieve_wet_boat": {
+		"path": "res://art/cosart/chr_c03_xiaoman/retrieve_wet_boat.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c03_xiaoman/retrieve_wet_boat_normal.png",
+		"emission": ""
+	  },
+	  "revise_drawing": {
+		"path": "res://art/cosart/chr_c03_xiaoman/revise_drawing.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c03_xiaoman/revise_drawing_normal.png",
+		"emission": ""
+	  },
+	  "wrap_waterproof_tape": {
+		"path": "res://art/cosart/chr_c03_xiaoman/wrap_waterproof_tape.png",
+		"width": 208,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c03_xiaoman/wrap_waterproof_tape_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_c04_zhouzhou": {
+	"category": "角色与NPC",
+	"era": "未来",
+	"textures": {
+	  "cut_power": {
+		"path": "res://art/cosart/chr_c04_zhouzhou/cut_power.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c04_zhouzhou/cut_power_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_c04_zhouzhou/idle.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c04_zhouzhou/idle_normal.png",
+		"emission": ""
+	  },
+	  "inspect_console": {
+		"path": "res://art/cosart/chr_c04_zhouzhou/inspect_console.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c04_zhouzhou/inspect_console_normal.png",
+		"emission": ""
+	  },
+	  "pass_terminal": {
+		"path": "res://art/cosart/chr_c04_zhouzhou/pass_terminal.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c04_zhouzhou/pass_terminal_normal.png",
+		"emission": ""
+	  },
+	  "talk_at_rail": {
+		"path": "res://art/cosart/chr_c04_zhouzhou/talk_at_rail.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_c04_zhouzhou/talk_at_rail_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b01_zhoushifu": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "dismantle_lantern_ribs": {
+		"path": "res://art/cosart/chr_b01_zhoushifu/dismantle_lantern_ribs.png",
+		"width": 224,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b01_zhoushifu/dismantle_lantern_ribs_normal.png",
+		"emission": ""
+	  },
+	  "read_appointment_slip": {
+		"path": "res://art/cosart/chr_b01_zhoushifu/read_appointment_slip.png",
+		"width": 224,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b01_zhoushifu/read_appointment_slip_normal.png",
+		"emission": ""
+	  },
+	  "teach_lantern_foot": {
+		"path": "res://art/cosart/chr_b01_zhoushifu/teach_lantern_foot.png",
+		"width": 224,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b01_zhoushifu/teach_lantern_foot_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b02_linlan": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "idle": {
+		"path": "res://art/cosart/chr_b02_linlan/idle.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b02_linlan/idle_normal.png",
+		"emission": ""
+	  },
+	  "phone_call": {
+		"path": "res://art/cosart/chr_b02_linlan/phone_call.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b02_linlan/phone_call_normal.png",
+		"emission": ""
+	  },
+	  "remove_yellow_vest": {
+		"path": "res://art/cosart/chr_b02_linlan/remove_yellow_vest.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b02_linlan/remove_yellow_vest_normal.png",
+		"emission": ""
+	  },
+	  "roll_suitcase": {
+		"path": "res://art/cosart/chr_b02_linlan/roll_suitcase.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b02_linlan/roll_suitcase_normal.png",
+		"emission": ""
+	  },
+	  "rub_reddened_eyes": {
+		"path": "res://art/cosart/chr_b02_linlan/rub_reddened_eyes.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b02_linlan/rub_reddened_eyes_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b03_acheng": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "check_rope": {
+		"path": "res://art/cosart/chr_b03_acheng/check_rope.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b03_acheng/check_rope_normal.png",
+		"emission": ""
+	  },
+	  "hold_helm": {
+		"path": "res://art/cosart/chr_b03_acheng/hold_helm.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b03_acheng/hold_helm_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_b03_acheng/idle.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b03_acheng/idle_normal.png",
+		"emission": ""
+	  },
+	  "record_load_tally": {
+		"path": "res://art/cosart/chr_b03_acheng/record_load_tally.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b03_acheng/record_load_tally_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b04_xiaolu": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "pack_camera": {
+		"path": "res://art/cosart/chr_b04_xiaolu/pack_camera.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b04_xiaolu/pack_camera_normal.png",
+		"emission": ""
+	  },
+	  "raise_camera": {
+		"path": "res://art/cosart/chr_b04_xiaolu/raise_camera.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b04_xiaolu/raise_camera_normal.png",
+		"emission": ""
+	  },
+	  "record_river_audio": {
+		"path": "res://art/cosart/chr_b04_xiaolu/record_river_audio.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b04_xiaolu/record_river_audio_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b05_zhouapo": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "check_new_cooker": {
+		"path": "res://art/cosart/chr_b05_zhouapo/check_new_cooker.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b05_zhouapo/check_new_cooker_normal.png",
+		"emission": ""
+	  },
+	  "flip_flatbread": {
+		"path": "res://art/cosart/chr_b05_zhouapo/flip_flatbread.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b05_zhouapo/flip_flatbread_normal.png",
+		"emission": ""
+	  },
+	  "serve_flatbreads": {
+		"path": "res://art/cosart/chr_b05_zhouapo/serve_flatbreads.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b05_zhouapo/serve_flatbreads_normal.png",
+		"emission": ""
+	  },
+	  "sign_contract": {
+		"path": "res://art/cosart/chr_b05_zhouapo/sign_contract.png",
+		"width": 192,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b05_zhouapo/sign_contract_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "chr_b06_xiaozhou": {
+	"category": "角色与NPC",
+	"era": "现代",
+	"textures": {
+	  "fold_paper_boat": {
+		"path": "res://art/cosart/chr_b06_xiaozhou/fold_paper_boat.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b06_xiaozhou/fold_paper_boat_normal.png",
+		"emission": ""
+	  },
+	  "hide_paper_boat": {
+		"path": "res://art/cosart/chr_b06_xiaozhou/hide_paper_boat.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b06_xiaozhou/hide_paper_boat_normal.png",
+		"emission": ""
+	  },
+	  "idle": {
+		"path": "res://art/cosart/chr_b06_xiaozhou/idle.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b06_xiaozhou/idle_normal.png",
+		"emission": ""
+	  },
+	  "run_and_jump": {
+		"path": "res://art/cosart/chr_b06_xiaozhou/run_and_jump.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b06_xiaozhou/run_and_jump_normal.png",
+		"emission": ""
+	  },
+	  "wave_paper_boat": {
+		"path": "res://art/cosart/chr_b06_xiaozhou/wave_paper_boat.png",
+		"width": 160,
+		"height": 192,
+		"normal": "res://art/cosart/chr_b06_xiaozhou/wave_paper_boat_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_01_water_mark": {
+	"category": "道具与交互",
+	"era": "全局",
+	"textures": {
+	  "centuries_eroded": {
+		"path": "res://art/cosart/prop_01_water_mark/centuries_eroded.png",
+		"width": 18,
+		"height": 8,
+		"normal": "res://art/cosart/prop_01_water_mark/centuries_eroded_normal.png",
+		"emission": ""
+	  },
+	  "freshly_cut": {
+		"path": "res://art/cosart/prop_01_water_mark/freshly_cut.png",
+		"width": 18,
+		"height": 8,
+		"normal": "res://art/cosart/prop_01_water_mark/freshly_cut_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_01_fish_lantern": {
+	"category": "道具与交互",
+	"era": "古代",
+	"textures": {
+	  "fish_charred": {
+		"path": "res://art/cosart/prop_01_fish_lantern/fish_charred.png",
+		"width": 42,
+		"height": 25,
+		"normal": "res://art/cosart/prop_01_fish_lantern/fish_charred_normal.png",
+		"emission": ""
+	  },
+	  "fish_lit": {
+		"path": "res://art/cosart/prop_01_fish_lantern/fish_lit.png",
+		"width": 42,
+		"height": 25,
+		"normal": "res://art/cosart/prop_01_fish_lantern/fish_lit_normal.png",
+		"emission": "res://art/cosart/prop_01_fish_lantern/fish_lit_emission.png"
+	  },
+	  "fish_unfinished": {
+		"path": "res://art/cosart/prop_01_fish_lantern/fish_unfinished.png",
+		"width": 42,
+		"height": 25,
+		"normal": "res://art/cosart/prop_01_fish_lantern/fish_unfinished_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_01_mooring_boat": {
+	"category": "道具与交互",
+	"era": "古代",
+	"textures": {
+	  "boat_half_sunk": {
+		"path": "res://art/cosart/prop_01_mooring_boat/boat_half_sunk.png",
+		"width": 132,
+		"height": 45,
+		"normal": "res://art/cosart/prop_01_mooring_boat/boat_half_sunk_normal.png",
+		"emission": ""
+	  },
+	  "boat_intact": {
+		"path": "res://art/cosart/prop_01_mooring_boat/boat_intact.png",
+		"width": 132,
+		"height": 45,
+		"normal": "res://art/cosart/prop_01_mooring_boat/boat_intact_normal.png",
+		"emission": ""
+	  },
+	  "wreck_plank": {
+		"path": "res://art/cosart/prop_01_mooring_boat/wreck_plank.png",
+		"width": 33,
+		"height": 14,
+		"normal": "res://art/cosart/prop_01_mooring_boat/wreck_plank_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_01_pancake_stall": {
+	"category": "道具与交互",
+	"era": "古代",
+	"textures": {
+	  "iron_griddle": {
+		"path": "res://art/cosart/prop_01_pancake_stall/iron_griddle.png",
+		"width": 38,
+		"height": 24,
+		"normal": "res://art/cosart/prop_01_pancake_stall/iron_griddle_normal.png",
+		"emission": ""
+	  },
+	  "stall_counter": {
+		"path": "res://art/cosart/prop_01_pancake_stall/stall_counter.png",
+		"width": 90,
+		"height": 59,
+		"normal": "res://art/cosart/prop_01_pancake_stall/stall_counter_normal.png",
+		"emission": ""
+	  },
+	  "steam_00": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_00.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_01": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_01.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_02": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_02.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_03": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_03.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_04": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_04.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  },
+	  "steam_05": {
+		"path": "res://art/cosart/prop_01_pancake_stall/steam_05.png",
+		"width": 38,
+		"height": 32,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_00_stone_signpost": {
+	"category": "道具与交互",
+	"era": "序章",
+	"textures": {
+	  "stele_inspect": {
+		"path": "res://art/cosart/prop_00_stone_signpost/stele_inspect.png",
+		"width": 36,
+		"height": 81,
+		"normal": "res://art/cosart/prop_00_stone_signpost/stele_inspect_normal.png",
+		"emission": ""
+	  },
+	  "stele_world": {
+		"path": "res://art/cosart/prop_00_stone_signpost/stele_world.png",
+		"width": 10,
+		"height": 25,
+		"normal": "res://art/cosart/prop_00_stone_signpost/stele_world_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_03_breaker_boxes": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "breaker_off": {
+		"path": "res://art/cosart/prop_03_breaker_boxes/breaker_off.png",
+		"width": 48,
+		"height": 44,
+		"normal": "res://art/cosart/prop_03_breaker_boxes/breaker_off_normal.png",
+		"emission": ""
+	  },
+	  "breaker_on": {
+		"path": "res://art/cosart/prop_03_breaker_boxes/breaker_on.png",
+		"width": 48,
+		"height": 44,
+		"normal": "res://art/cosart/prop_03_breaker_boxes/breaker_on_normal.png",
+		"emission": ""
+	  },
+	  "breaker_spark_00": {
+		"path": "res://art/cosart/prop_03_breaker_boxes/breaker_spark_00.png",
+		"width": 48,
+		"height": 44,
+		"normal": "",
+		"emission": ""
+	  },
+	  "breaker_spark_01": {
+		"path": "res://art/cosart/prop_03_breaker_boxes/breaker_spark_01.png",
+		"width": 48,
+		"height": 44,
+		"normal": "",
+		"emission": ""
+	  },
+	  "breaker_spark_02": {
+		"path": "res://art/cosart/prop_03_breaker_boxes/breaker_spark_02.png",
+		"width": 48,
+		"height": 44,
+		"normal": "",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_03_kid_template_lamp": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "lamp_template": {
+		"path": "res://art/cosart/prop_03_kid_template_lamp/lamp_template.png",
+		"width": 45,
+		"height": 73,
+		"normal": "res://art/cosart/prop_03_kid_template_lamp/lamp_template_normal.png",
+		"emission": "res://art/cosart/prop_03_kid_template_lamp/lamp_template_emission.png"
+	  }
+	}
+  },
+  "prop_03_light_poles": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "light_pole_01": {
+		"path": "res://art/cosart/prop_03_light_poles/light_pole_01.png",
+		"width": 24,
+		"height": 91,
+		"normal": "res://art/cosart/prop_03_light_poles/light_pole_01_normal.png",
+		"emission": "res://art/cosart/prop_03_light_poles/light_pole_01_emission.png"
+	  },
+	  "light_pole_02": {
+		"path": "res://art/cosart/prop_03_light_poles/light_pole_02.png",
+		"width": 24,
+		"height": 91,
+		"normal": "res://art/cosart/prop_03_light_poles/light_pole_02_normal.png",
+		"emission": "res://art/cosart/prop_03_light_poles/light_pole_02_emission.png"
+	  },
+	  "light_pole_03": {
+		"path": "res://art/cosart/prop_03_light_poles/light_pole_03.png",
+		"width": 24,
+		"height": 91,
+		"normal": "res://art/cosart/prop_03_light_poles/light_pole_03_normal.png",
+		"emission": "res://art/cosart/prop_03_light_poles/light_pole_03_emission.png"
+	  }
+	}
+  },
+  "prop_03_museum_cabinet": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "cabinet_frame": {
+		"path": "res://art/cosart/prop_03_museum_cabinet/cabinet_frame.png",
+		"width": 66,
+		"height": 98,
+		"normal": "res://art/cosart/prop_03_museum_cabinet/cabinet_frame_normal.png",
+		"emission": ""
+	  },
+	  "cabinet_glass": {
+		"path": "res://art/cosart/prop_03_museum_cabinet/cabinet_glass.png",
+		"width": 66,
+		"height": 98,
+		"normal": "",
+		"emission": ""
+	  },
+	  "relic_plaque": {
+		"path": "res://art/cosart/prop_03_museum_cabinet/relic_plaque.png",
+		"width": 112,
+		"height": 39,
+		"normal": "res://art/cosart/prop_03_museum_cabinet/relic_plaque_normal.png",
+		"emission": "res://art/cosart/prop_03_museum_cabinet/relic_plaque_emission.png"
+	  },
+	  "restored_fish_lantern": {
+		"path": "res://art/cosart/prop_03_museum_cabinet/restored_fish_lantern.png",
+		"width": 42,
+		"height": 25,
+		"normal": "res://art/cosart/prop_03_museum_cabinet/restored_fish_lantern_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_03_smart_meal_wall": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "locker_frame": {
+		"path": "res://art/cosart/prop_03_smart_meal_wall/locker_frame.png",
+		"width": 111,
+		"height": 87,
+		"normal": "res://art/cosart/prop_03_smart_meal_wall/locker_frame_normal.png",
+		"emission": ""
+	  },
+	  "locker_glass": {
+		"path": "res://art/cosart/prop_03_smart_meal_wall/locker_glass.png",
+		"width": 111,
+		"height": 87,
+		"normal": "",
+		"emission": ""
+	  },
+	  "locker_ready": {
+		"path": "res://art/cosart/prop_03_smart_meal_wall/locker_ready.png",
+		"width": 16,
+		"height": 15,
+		"normal": "",
+		"emission": ""
+	  },
+	  "patchwork_table": {
+		"path": "res://art/cosart/prop_03_smart_meal_wall/patchwork_table.png",
+		"width": 144,
+		"height": 47,
+		"normal": "res://art/cosart/prop_03_smart_meal_wall/patchwork_table_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_03_speaker_crates": {
+	"category": "道具与交互",
+	"era": "未来",
+	"textures": {
+	  "bench": {
+		"path": "res://art/cosart/prop_03_speaker_crates/bench.png",
+		"width": 102,
+		"height": 60,
+		"normal": "res://art/cosart/prop_03_speaker_crates/bench_normal.png",
+		"emission": ""
+	  },
+	  "material_crates": {
+		"path": "res://art/cosart/prop_03_speaker_crates/material_crates.png",
+		"width": 47,
+		"height": 49,
+		"normal": "res://art/cosart/prop_03_speaker_crates/material_crates_normal.png",
+		"emission": ""
+	  },
+	  "speaker_front": {
+		"path": "res://art/cosart/prop_03_speaker_crates/speaker_front.png",
+		"width": 43,
+		"height": 47,
+		"normal": "res://art/cosart/prop_03_speaker_crates/speaker_front_normal.png",
+		"emission": ""
+	  },
+	  "speaker_side": {
+		"path": "res://art/cosart/prop_03_speaker_crates/speaker_side.png",
+		"width": 43,
+		"height": 47,
+		"normal": "res://art/cosart/prop_03_speaker_crates/speaker_side_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_02_bamboo_rack": {
+	"category": "道具与交互",
+	"era": "现代",
+	"textures": {
+	  "gas_burner": {
+		"path": "res://art/cosart/prop_02_bamboo_rack/gas_burner.png",
+		"width": 47,
+		"height": 37,
+		"normal": "res://art/cosart/prop_02_bamboo_rack/gas_burner_normal.png",
+		"emission": ""
+	  },
+	  "rack_short": {
+		"path": "res://art/cosart/prop_02_bamboo_rack/rack_short.png",
+		"width": 76,
+		"height": 80,
+		"normal": "res://art/cosart/prop_02_bamboo_rack/rack_short_normal.png",
+		"emission": ""
+	  },
+	  "rack_wide": {
+		"path": "res://art/cosart/prop_02_bamboo_rack/rack_wide.png",
+		"width": 76,
+		"height": 80,
+		"normal": "res://art/cosart/prop_02_bamboo_rack/rack_wide_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_02_ferry_notice": {
+	"category": "道具与交互",
+	"era": "现代",
+	"textures": {
+	  "ferry_capacity_display": {
+		"path": "res://art/cosart/prop_02_ferry_notice/ferry_capacity_display.png",
+		"width": 56,
+		"height": 31,
+		"normal": "res://art/cosart/prop_02_ferry_notice/ferry_capacity_display_normal.png",
+		"emission": ""
+	  },
+	  "ferry_notice_board": {
+		"path": "res://art/cosart/prop_02_ferry_notice/ferry_notice_board.png",
+		"width": 78,
+		"height": 81,
+		"normal": "res://art/cosart/prop_02_ferry_notice/ferry_notice_board_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_02_long_table_lamps": {
+	"category": "道具与交互",
+	"era": "现代",
+	"textures": {
+	  "lamp_01": {
+		"path": "res://art/cosart/prop_02_long_table_lamps/lamp_01.png",
+		"width": 23,
+		"height": 43,
+		"normal": "res://art/cosart/prop_02_long_table_lamps/lamp_01_normal.png",
+		"emission": "res://art/cosart/prop_02_long_table_lamps/lamp_01_emission.png"
+	  },
+	  "lamp_02": {
+		"path": "res://art/cosart/prop_02_long_table_lamps/lamp_02.png",
+		"width": 29,
+		"height": 42,
+		"normal": "res://art/cosart/prop_02_long_table_lamps/lamp_02_normal.png",
+		"emission": "res://art/cosart/prop_02_long_table_lamps/lamp_02_emission.png"
+	  },
+	  "lamp_03": {
+		"path": "res://art/cosart/prop_02_long_table_lamps/lamp_03.png",
+		"width": 25,
+		"height": 40,
+		"normal": "res://art/cosart/prop_02_long_table_lamps/lamp_03_normal.png",
+		"emission": "res://art/cosart/prop_02_long_table_lamps/lamp_03_emission.png"
+	  },
+	  "long_table": {
+		"path": "res://art/cosart/prop_02_long_table_lamps/long_table.png",
+		"width": 158,
+		"height": 54,
+		"normal": "res://art/cosart/prop_02_long_table_lamps/long_table_normal.png",
+		"emission": ""
+	  }
+	}
+  },
+  "prop_02_paper_boat_prop": {
+	"category": "道具与交互",
+	"era": "现代→未来",
+	"textures": {
+	  "boat_blank": {
+		"path": "res://art/cosart/prop_02_paper_boat_prop/boat_blank.png",
+		"width": 50,
+		"height": 29,
+		"normal": "res://art/cosart/prop_02_paper_boat_prop/boat_blank_normal.png",
+		"emission": ""
+	  },
+	  "boat_lettered": {
+		"path": "res://art/cosart/prop_02_paper_boat_prop/boat_lettered.png",
+		"width": 50,
+		"height": 29,
+		"normal": "res://art/cosart/prop_02_paper_boat_prop/boat_lettered_normal.png",
+		"emission": ""
+	  }
+	}
+  }
+}

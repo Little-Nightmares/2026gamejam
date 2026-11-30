@@ -1,0 +1,1027 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/cinematic/street_paving.gdshader" id="1_wa0wb"]
+[ext_resource type="Texture2D" path="res://art/environment/ancient_riverbank/stone_facing_v01.png" id="2_ppudq"]
+[ext_resource type="Texture2D" path="res://art/environment/ancient_riverbank/stone_facing_normal_v01.png" id="3_b3kne"]
+[ext_resource type="Shader" path="res://shaders/cinematic/distant_bank.gdshader" id="4_vkm4s"]
+[ext_resource type="Shader" path="res://shaders/cinematic/river.gdshader" id="5_r7rhn"]
+[ext_resource type="Shader" path="res://shaders/cinematic/mist.gdshader" id="6_clxib"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/air_density.png" id="7_edcgj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arpmn"]
+render_priority = 0
+shader = ExtResource("1_wa0wb")
+shader_parameter/stone = null
+shader_parameter/seam = null
+shader_parameter/moss = null
+shader_parameter/puddle_reflect = 1.0
+shader_parameter/wetness = null
+shader_parameter/slab_size = null
+shader_parameter/laid_finish = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o2yww"]
+size = Vector2(260, 10.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2bpmq"]
+albedo_color = Color(0.43529412, 0.4627451, 0.43529412, 1)
+albedo_texture = ExtResource("2_ppudq")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.44
+normal_texture = ExtResource("3_b3kne")
+texture_filter = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_pvey1"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5vv2u"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fxy5w"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_skxse"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ei0mi"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cuufy"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e2gim"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7pifj"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_j1dmt"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_8wp7w"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vyrhg"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_wwy3x"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_j6hvn"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ny31d"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6plmj"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_1kuue"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gwtqt"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gfxgq"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_b27qy"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bpb5m"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ovbs0"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rekk7"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jlrrv"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0e7wa"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_my1eu"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2e17v"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_wk2lt"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_subqk"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_npn1l"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_w7dcr"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e6kww"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_a1np5"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nbixq"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_thrvb"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_h10d4"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rxi6m"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_x1t7a"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_mf5kc"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_pnwro"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qvky7"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_dyanm"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_kwdva"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_pcswx"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_hsdb8"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2kbww"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_wmajm"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_25fhk"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_2jwbj"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nyrnd"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_dpar3"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_60vhn"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_nawly"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ojl7i"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_as8gx"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c7ubk"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_y4nrt"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ccnj2"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ow3os"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_uqgly"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_h8p8l"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_5ec3q"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6bygo"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_k15bh"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jml5a"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0lhkx"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_p605y"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_a7gt1"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_s3ov3"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_j7cqk"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_yt368"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_h53mv"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qrliw"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0d2k2"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6ff0h"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gbeev"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cy16x"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e8cr4"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_722r7"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_mbp5i"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cho6y"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6xmj0"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_442y3"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e8upv"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_fdx0u"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n4qqu"]
+size = Vector2(3.2, 0.44)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1yjgg"]
+render_priority = 0
+shader = ExtResource("4_vkm4s")
+shader_parameter/sheet = -1
+shader_parameter/visual_time = null
+shader_parameter/zenith = null
+shader_parameter/horizon = null
+shader_parameter/illumination = null
+shader_parameter/moon_aperture = null
+shader_parameter/night_gain = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_lhkcv"]
+size = Vector2(124, 62)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vw6uh"]
+render_priority = 0
+shader = ExtResource("4_vkm4s")
+shader_parameter/sheet = 0
+shader_parameter/visual_time = null
+shader_parameter/zenith = null
+shader_parameter/horizon = null
+shader_parameter/illumination = null
+shader_parameter/moon_aperture = null
+shader_parameter/night_gain = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_8vdia"]
+size = Vector2(121, 42)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m3bry"]
+render_priority = 0
+shader = ExtResource("4_vkm4s")
+shader_parameter/sheet = 1
+shader_parameter/visual_time = null
+shader_parameter/zenith = null
+shader_parameter/horizon = null
+shader_parameter/illumination = null
+shader_parameter/moon_aperture = null
+shader_parameter/night_gain = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_xlwqt"]
+size = Vector2(110, 37)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ifu4"]
+render_priority = 0
+shader = ExtResource("4_vkm4s")
+shader_parameter/sheet = 2
+shader_parameter/visual_time = null
+shader_parameter/zenith = null
+shader_parameter/horizon = null
+shader_parameter/illumination = null
+shader_parameter/moon_aperture = null
+shader_parameter/night_gain = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_5gh3x"]
+size = Vector2(98, 29)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m05c7"]
+render_priority = 0
+shader = ExtResource("5_r7rhn")
+shader_parameter/visual_time = null
+shader_parameter/sky_sheen = 1.0
+shader_parameter/memory_echo = null
+shader_parameter/quay_edge = null
+shader_parameter/deep = null
+shader_parameter/far_deep = null
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mgopf"]
+size = Vector2(260, 31)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3acfw"]
+shading_mode = 0
+albedo_color = Color(0.15294118, 0.24313726, 0.28627452, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8wf2w"]
+size = Vector2(260, 45)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0clu3"]
+shader = ExtResource("6_clxib")
+shader_parameter/density_field = ExtResource("7_edcgj")
+shader_parameter/visual_time = null
+shader_parameter/amount = null
+shader_parameter/mist_color = Color(0.36078432, 0.48235294, 0.54901963, 1)
+shader_parameter/drift = null
+metadata/base_density = 0.068
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ks3nd"]
+shader = ExtResource("6_clxib")
+shader_parameter/density_field = ExtResource("7_edcgj")
+shader_parameter/visual_time = null
+shader_parameter/amount = null
+shader_parameter/mist_color = Color(0.4509804, 0.56078434, 0.5882353, 1)
+shader_parameter/drift = null
+metadata/base_density = 0.082
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dr035"]
+shader = ExtResource("6_clxib")
+shader_parameter/density_field = ExtResource("7_edcgj")
+shader_parameter/visual_time = null
+shader_parameter/amount = null
+shader_parameter/mist_color = Color(0.49411765, 0.59607846, 0.65882355, 1)
+shader_parameter/drift = null
+metadata/base_density = 0.095
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wg5my"]
+sky_top_color = Color(0.17254902, 0.24705882, 0.32156864, 1)
+sky_horizon_color = Color(0.29803923, 0.4, 0.47058824, 1)
+sky_curve = 0.24
+ground_bottom_color = Color(0.09411765, 0.13333334, 0.15686275, 1)
+ground_horizon_color = Color(0.16470589, 0.23921569, 0.2784314, 1)
+ground_curve = 0.16
+
+[sub_resource type="Sky" id="Sky_mhgg7"]
+sky_material = SubResource("ProceduralSkyMaterial_wg5my")
+
+[sub_resource type="Environment" id="Environment_6xjr0"]
+background_mode = 2
+sky = SubResource("Sky_mhgg7")
+ambient_light_source = 3
+ambient_light_energy = 0.27
+tonemap_mode = 3
+tonemap_exposure = 0.98
+tonemap_white = 2.8
+ssao_enabled = true
+ssao_radius = 0.45
+ssao_intensity = 1.35
+ssao_power = 1.6
+ssao_detail = 0.4
+glow_enabled = true
+glow_levels/2 = 0.65
+glow_levels/3 = 0.9
+glow_levels/4 = 0.7
+glow_levels/5 = 0.4
+glow_levels/6 = 0.18
+glow_intensity = 0.46
+glow_bloom = 0.14
+glow_blend_mode = 2
+glow_hdr_threshold = 0.92
+glow_hdr_scale = 1.8
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 44.0
+volumetric_fog_detail_spread = 1.4
+volumetric_fog_ambient_inject = 0.14
+volumetric_fog_sky_affect = 0.0
+volumetric_fog_temporal_reprojection_amount = 0.85
+
+[sub_resource type="Environment" id="Environment_0mewu"]
+background_mode = 2
+sky = SubResource("Sky_mhgg7")
+ambient_light_source = 3
+ambient_light_energy = 0.34
+tonemap_mode = 3
+tonemap_exposure = 1.24
+tonemap_white = 2.8
+ssao_enabled = true
+ssao_radius = 0.45
+ssao_intensity = 1.35
+ssao_power = 1.6
+ssao_detail = 0.4
+glow_enabled = true
+glow_levels/2 = 0.65
+glow_levels/3 = 0.9
+glow_levels/4 = 0.7
+glow_levels/5 = 0.4
+glow_levels/6 = 0.18
+glow_intensity = 0.46
+glow_bloom = 0.14
+glow_blend_mode = 2
+glow_hdr_threshold = 0.92
+glow_hdr_scale = 1.8
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 44.0
+volumetric_fog_detail_spread = 1.4
+volumetric_fog_ambient_inject = 0.14
+volumetric_fog_sky_affect = 0.0
+volumetric_fog_temporal_reprojection_amount = 0.85
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_ulac3"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 38.0
+dof_blur_far_transition = 22.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 17.5
+dof_blur_near_transition = 6.5
+dof_blur_amount = 0.08
+
+[node name="EnvironmentRig" type="Node3D" unique_id=693761326]
+physics_interpolation_mode = 2
+
+[node name="Ground" type="Node3D" parent="." unique_id=2002219905]
+
+[node name="WalkablePlane" type="MeshInstance3D" parent="Ground" unique_id=1502393903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, -1.13)
+material_override = SubResource("ShaderMaterial_arpmn")
+mesh = SubResource("PlaneMesh_o2yww")
+
+[node name="QuayStone_000" type="MeshInstance3D" parent="Ground" unique_id=1245558604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_pvey1")
+
+[node name="QuayStone_001" type="MeshInstance3D" parent="Ground" unique_id=1331309410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_5vv2u")
+
+[node name="QuayStone_002" type="MeshInstance3D" parent="Ground" unique_id=778019509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_fxy5w")
+
+[node name="QuayStone_003" type="MeshInstance3D" parent="Ground" unique_id=1281886148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_skxse")
+
+[node name="QuayStone_004" type="MeshInstance3D" parent="Ground" unique_id=225470851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ei0mi")
+
+[node name="QuayStone_005" type="MeshInstance3D" parent="Ground" unique_id=323093453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_cuufy")
+
+[node name="QuayStone_006" type="MeshInstance3D" parent="Ground" unique_id=1607940394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_e2gim")
+
+[node name="QuayStone_007" type="MeshInstance3D" parent="Ground" unique_id=2145286839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_7pifj")
+
+[node name="QuayStone_008" type="MeshInstance3D" parent="Ground" unique_id=1173113765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_j1dmt")
+
+[node name="QuayStone_009" type="MeshInstance3D" parent="Ground" unique_id=154441151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_8wp7w")
+
+[node name="QuayStone_010" type="MeshInstance3D" parent="Ground" unique_id=1359271002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_vyrhg")
+
+[node name="QuayStone_011" type="MeshInstance3D" parent="Ground" unique_id=506814381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_wwy3x")
+
+[node name="QuayStone_012" type="MeshInstance3D" parent="Ground" unique_id=2140679652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_j6hvn")
+
+[node name="QuayStone_013" type="MeshInstance3D" parent="Ground" unique_id=1373421124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ny31d")
+
+[node name="QuayStone_014" type="MeshInstance3D" parent="Ground" unique_id=875414611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_6plmj")
+
+[node name="QuayStone_015" type="MeshInstance3D" parent="Ground" unique_id=1780703353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_1kuue")
+
+[node name="QuayStone_016" type="MeshInstance3D" parent="Ground" unique_id=1849508860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_gwtqt")
+
+[node name="QuayStone_017" type="MeshInstance3D" parent="Ground" unique_id=1407480945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_gfxgq")
+
+[node name="QuayStone_018" type="MeshInstance3D" parent="Ground" unique_id=909853341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_b27qy")
+
+[node name="QuayStone_019" type="MeshInstance3D" parent="Ground" unique_id=1790039620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_bpb5m")
+
+[node name="QuayStone_020" type="MeshInstance3D" parent="Ground" unique_id=810586049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ovbs0")
+
+[node name="QuayStone_021" type="MeshInstance3D" parent="Ground" unique_id=1627036398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_rekk7")
+
+[node name="QuayStone_022" type="MeshInstance3D" parent="Ground" unique_id=781959516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_jlrrv")
+
+[node name="QuayStone_023" type="MeshInstance3D" parent="Ground" unique_id=1233818166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_0e7wa")
+
+[node name="QuayStone_024" type="MeshInstance3D" parent="Ground" unique_id=821689499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_my1eu")
+
+[node name="QuayStone_025" type="MeshInstance3D" parent="Ground" unique_id=947011361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_2e17v")
+
+[node name="QuayStone_026" type="MeshInstance3D" parent="Ground" unique_id=1992048042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_wk2lt")
+
+[node name="QuayStone_027" type="MeshInstance3D" parent="Ground" unique_id=867560198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_subqk")
+
+[node name="QuayStone_028" type="MeshInstance3D" parent="Ground" unique_id=1998728362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_npn1l")
+
+[node name="QuayStone_029" type="MeshInstance3D" parent="Ground" unique_id=1979279145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_w7dcr")
+
+[node name="QuayStone_030" type="MeshInstance3D" parent="Ground" unique_id=557129080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_e6kww")
+
+[node name="QuayStone_031" type="MeshInstance3D" parent="Ground" unique_id=156637589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_a1np5")
+
+[node name="QuayStone_032" type="MeshInstance3D" parent="Ground" unique_id=1305816175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_nbixq")
+
+[node name="QuayStone_033" type="MeshInstance3D" parent="Ground" unique_id=967215579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_thrvb")
+
+[node name="QuayStone_034" type="MeshInstance3D" parent="Ground" unique_id=540112799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_h10d4")
+
+[node name="QuayStone_035" type="MeshInstance3D" parent="Ground" unique_id=530396207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_rxi6m")
+
+[node name="QuayStone_036" type="MeshInstance3D" parent="Ground" unique_id=1586453445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_x1t7a")
+
+[node name="QuayStone_037" type="MeshInstance3D" parent="Ground" unique_id=723809582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_mf5kc")
+
+[node name="QuayStone_038" type="MeshInstance3D" parent="Ground" unique_id=2064175515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_pnwro")
+
+[node name="QuayStone_039" type="MeshInstance3D" parent="Ground" unique_id=1115559883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_qvky7")
+
+[node name="QuayStone_040" type="MeshInstance3D" parent="Ground" unique_id=448086206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_dyanm")
+
+[node name="QuayStone_041" type="MeshInstance3D" parent="Ground" unique_id=1325271556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_kwdva")
+
+[node name="QuayStone_042" type="MeshInstance3D" parent="Ground" unique_id=1704031594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_pcswx")
+
+[node name="QuayStone_043" type="MeshInstance3D" parent="Ground" unique_id=321008813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_hsdb8")
+
+[node name="QuayStone_044" type="MeshInstance3D" parent="Ground" unique_id=942856168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_2kbww")
+
+[node name="QuayStone_045" type="MeshInstance3D" parent="Ground" unique_id=1213006606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_wmajm")
+
+[node name="QuayStone_046" type="MeshInstance3D" parent="Ground" unique_id=128643841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_25fhk")
+
+[node name="QuayStone_047" type="MeshInstance3D" parent="Ground" unique_id=1846770755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_2jwbj")
+
+[node name="QuayStone_048" type="MeshInstance3D" parent="Ground" unique_id=11122337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_nyrnd")
+
+[node name="QuayStone_049" type="MeshInstance3D" parent="Ground" unique_id=1877953365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_dpar3")
+
+[node name="QuayStone_050" type="MeshInstance3D" parent="Ground" unique_id=1817512155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_60vhn")
+
+[node name="QuayStone_051" type="MeshInstance3D" parent="Ground" unique_id=337304336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_nawly")
+
+[node name="QuayStone_052" type="MeshInstance3D" parent="Ground" unique_id=1083579028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ojl7i")
+
+[node name="QuayStone_053" type="MeshInstance3D" parent="Ground" unique_id=1691178834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_as8gx")
+
+[node name="QuayStone_054" type="MeshInstance3D" parent="Ground" unique_id=1293627407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 132.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_c7ubk")
+
+[node name="QuayStone_055" type="MeshInstance3D" parent="Ground" unique_id=1860865784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_y4nrt")
+
+[node name="QuayStone_056" type="MeshInstance3D" parent="Ground" unique_id=1753340225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ccnj2")
+
+[node name="QuayStone_057" type="MeshInstance3D" parent="Ground" unique_id=831038509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_ow3os")
+
+[node name="QuayStone_058" type="MeshInstance3D" parent="Ground" unique_id=526722482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_uqgly")
+
+[node name="QuayStone_059" type="MeshInstance3D" parent="Ground" unique_id=1757715604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_h8p8l")
+
+[node name="QuayStone_060" type="MeshInstance3D" parent="Ground" unique_id=1484555998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_5ec3q")
+
+[node name="QuayStone_061" type="MeshInstance3D" parent="Ground" unique_id=998583901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 155.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_6bygo")
+
+[node name="QuayStone_062" type="MeshInstance3D" parent="Ground" unique_id=167134133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_k15bh")
+
+[node name="QuayStone_063" type="MeshInstance3D" parent="Ground" unique_id=1544730789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_jml5a")
+
+[node name="QuayStone_064" type="MeshInstance3D" parent="Ground" unique_id=918179274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 164.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_0lhkx")
+
+[node name="QuayStone_065" type="MeshInstance3D" parent="Ground" unique_id=1585663189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_p605y")
+
+[node name="QuayStone_066" type="MeshInstance3D" parent="Ground" unique_id=1874449460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_a7gt1")
+
+[node name="QuayStone_067" type="MeshInstance3D" parent="Ground" unique_id=1032449413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 174.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_s3ov3")
+
+[node name="QuayStone_068" type="MeshInstance3D" parent="Ground" unique_id=1397979865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_j7cqk")
+
+[node name="QuayStone_069" type="MeshInstance3D" parent="Ground" unique_id=1249113365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_yt368")
+
+[node name="QuayStone_070" type="MeshInstance3D" parent="Ground" unique_id=1104715807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_h53mv")
+
+[node name="QuayStone_071" type="MeshInstance3D" parent="Ground" unique_id=1447690389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 187.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_qrliw")
+
+[node name="QuayStone_072" type="MeshInstance3D" parent="Ground" unique_id=1987189370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_0d2k2")
+
+[node name="QuayStone_073" type="MeshInstance3D" parent="Ground" unique_id=1546652814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_6ff0h")
+
+[node name="QuayStone_074" type="MeshInstance3D" parent="Ground" unique_id=1129133727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_gbeev")
+
+[node name="QuayStone_075" type="MeshInstance3D" parent="Ground" unique_id=362441608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_cy16x")
+
+[node name="QuayStone_076" type="MeshInstance3D" parent="Ground" unique_id=740135039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 203.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_e8cr4")
+
+[node name="QuayStone_077" type="MeshInstance3D" parent="Ground" unique_id=354830090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_722r7")
+
+[node name="QuayStone_078" type="MeshInstance3D" parent="Ground" unique_id=1314952812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 209.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_mbp5i")
+
+[node name="QuayStone_079" type="MeshInstance3D" parent="Ground" unique_id=1474794141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 212.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_cho6y")
+
+[node name="QuayStone_080" type="MeshInstance3D" parent="Ground" unique_id=879294590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 216, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_6xmj0")
+
+[node name="QuayStone_081" type="MeshInstance3D" parent="Ground" unique_id=170724147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 219.2, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_442y3")
+
+[node name="QuayStone_082" type="MeshInstance3D" parent="Ground" unique_id=2040932179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 222.4, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_e8upv")
+
+[node name="QuayStone_083" type="MeshInstance3D" parent="Ground" unique_id=889879971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 225.6, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_fdx0u")
+
+[node name="QuayStone_084" type="MeshInstance3D" parent="Ground" unique_id=1328249883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 228.8, -0.214, 4.12)
+material_override = SubResource("StandardMaterial3D_2bpmq")
+mesh = SubResource("QuadMesh_n4qqu")
+
+[node name="MoonKey" type="DirectionalLight3D" parent="." unique_id=1077515749]
+transform = Transform3D(0.809017, 0.36990523, -0.45679492, 0, 0.7771459, 0.6293204, 0.58778524, -0.5091309, 0.6287243, 0, 0, 0)
+light_color = Color(0.65882355, 0.8, 0.8784314, 1)
+light_energy = 0.74
+light_angular_distance = 1.25
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_normal_bias = 0.4
+directional_shadow_mode = 1
+directional_shadow_max_distance = 32.0
+sky_mode = 1
+
+[node name="CloudOpening" type="SpotLight3D" parent="." unique_id=1352276465]
+transform = Transform3D(-0.9624595, 0.19762804, -0.18605071, 0, 0.6854582, 0.728112, 0.27142534, 0.7007783, -0.6597257, -0.69, 7.2, -5.27)
+light_color = Color(0.7058824, 0.8352941, 0.89411765, 1)
+light_energy = 2.35
+light_volumetric_fog_energy = 5.4
+light_size = 0.18
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 0.35
+spot_range = 13.5
+spot_attenuation = 1.25
+spot_angle = 11.5
+
+[node name="PlayerLantern" type="OmniLight3D" parent="." unique_id=1877840691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.5)
+light_color = Color(1, 0.68235296, 0.32941177, 1)
+light_energy = 1.72
+light_volumetric_fog_energy = 2.15
+light_size = 0.14
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.33
+omni_range = 4.1
+omni_attenuation = 1.48
+
+[node name="LocalLanternBounce" type="SpotLight3D" parent="." unique_id=496391842]
+transform = Transform3D(1, 0, 0, 0, 0.8403584, -0.54203117, 0, 0.54203117, 0.8403584, 0, 0.71, 0)
+light_color = Color(0.84313726, 0.6666667, 0.47058824, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 0.35
+spot_range = 1.6
+spot_attenuation = 1.25
+spot_angle = 57.0
+
+[node name="NightSky" type="MeshInstance3D" parent="." unique_id=779586828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.3, -76)
+material_override = SubResource("ShaderMaterial_1yjgg")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_lhkcv")
+
+[node name="HighCloud" type="MeshInstance3D" parent="." unique_id=1702113030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.1, -70)
+material_override = SubResource("ShaderMaterial_vw6uh")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_8vdia")
+
+[node name="MiddleCloud" type="MeshInstance3D" parent="." unique_id=722214615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, -62)
+material_override = SubResource("ShaderMaterial_m3bry")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xlwqt")
+
+[node name="LowCloud" type="MeshInstance3D" parent="." unique_id=1435544392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2, -54)
+material_override = SubResource("ShaderMaterial_4ifu4")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_5gh3x")
+
+[node name="River" type="MeshInstance3D" parent="." unique_id=2015522299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, -0.39, 19.62)
+layers = 4
+material_override = SubResource("ShaderMaterial_m05c7")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_mgopf")
+
+[node name="DistantRiver" type="MeshInstance3D" parent="." unique_id=1239246397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, -0.42, -26.45)
+material_override = SubResource("StandardMaterial3D_3acfw")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_8wf2w")
+
+[node name="@FogVolume@5" type="FogVolume" parent="." unique_id=748317124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 1.4, -7.2)
+size = Vector3(260, 3.8, 7.5)
+material = SubResource("ShaderMaterial_0clu3")
+
+[node name="@FogVolume@6" type="FogVolume" parent="." unique_id=1214930764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0.72, 0.9)
+size = Vector3(260, 1.85, 4.6)
+material = SubResource("ShaderMaterial_ks3nd")
+
+[node name="@FogVolume@7" type="FogVolume" parent="." unique_id=1790234623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 2.65, -1.47)
+size = Vector3(260, 6.6, 6.4)
+material = SubResource("ShaderMaterial_dr035")
+
+[node name="Atmosphere" type="WorldEnvironment" parent="." unique_id=2035810326]
+environment = SubResource("Environment_6xjr0")
+
+[node name="CinematicCamera" type="Camera3D" parent="." unique_id=627932073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.88, 27.5)
+environment = SubResource("Environment_0mewu")
+attributes = SubResource("CameraAttributesPractical_ulac3")
+current = true
+fov = 20.5
+near = 0.08
+far = 155.0

@@ -18,13 +18,7 @@ func _ready() -> void:
 	ui.save_requested.connect(save_checkpoint)
 	GameState.changed.connect(refresh_labels)
 	world.travelled.connect(refresh_labels)
-	var loaded := SaveService.load_game()
-	var error: String = world.travel(GameState.location.get("map", "ancient"), GameState.location.get("spawn", "entry"))
-	if not error.is_empty():
-		world.travel("ancient", "entry")
-		ui.notify("存档入口暂不可用，已返回安全入口。")
-	elif loaded:
-		ui.notify("已从最近的检查点继续旅程。")
+	world.travel("ancient", "entry")
 	refresh_labels()
 	var ancient_scene := load(LIGHTING_STUDY) as PackedScene
 	ancient_street = ancient_scene.instantiate()
@@ -178,12 +172,7 @@ func interact(target: Node2D) -> void:
 		return
 	audio.play_ui_interact()
 	var result: Dictionary = story.resolve(target.action_id)
-	if result.has("activity"):
-		ui.practice()
-	elif result.has("ending"):
-		ui.ending()
-	else:
-		ui.dialogue(result)
+	ui.dialogue(result)
 	world.player.controllable = not ui.busy
 
 func commit_fact(id: String) -> void:
@@ -191,11 +180,8 @@ func commit_fact(id: String) -> void:
 	save_checkpoint(false)
 
 func save_checkpoint(show_success: bool = true) -> void:
-	var error: Error = SaveService.save_game()
-	if error != OK:
-		ui.notify("保存失败，当前游玩进度仍保留在本次运行中。")
-	elif show_success:
-		ui.notify("已保存。继续旅程时从本区域最近的入口恢复。")
+	if show_success:
+		ui.notify("古代预览不保存；按 0 返回正式旅程。")
 
 func restart() -> void:
 	GameState.reset()

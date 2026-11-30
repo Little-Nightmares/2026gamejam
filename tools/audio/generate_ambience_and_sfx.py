@@ -13,6 +13,7 @@ All assets are deterministic 44.1 kHz 16-bit PCM WAVs:
 from __future__ import annotations
 
 import math
+import json
 import wave
 from pathlib import Path
 
@@ -25,6 +26,12 @@ SFX_DIR = REPO_ROOT / "audio" / "sfx"
 
 
 def write_wav(path: Path, data: np.ndarray) -> None:
+    manifest = SFX_DIR / "pack_manifest.json"
+    if manifest.exists():
+        formal = {row["path"] for row in json.loads(manifest.read_text(encoding="utf-8"))["files"]}
+        if path.relative_to(REPO_ROOT).as_posix() in formal:
+            print("Keep formal SFX:", path.name)
+            return
     path.parent.mkdir(parents=True, exist_ok=True)
     if data.ndim == 1:
         channels = 1

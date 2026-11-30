@@ -1,0 +1,903 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/cinematic/painted_surface.gdshader" id="1_jncqx"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/workshop.png" id="2_6lpjm"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/workshop_normal.png" id="3_0g3kh"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/lantern.png" id="4_dpf58"]
+[ext_resource type="Shader" path="res://shaders/cinematic/lantern_halo_3d.gdshader" id="5_fra0c"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/street/connected_shops_186.png" id="6_x31i5"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/street/connected_shops_186_normal.png" id="7_8fj2r"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/willow_ground_view.png" id="8_e12kl"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/willow_normal.png" id="9_rf023"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/wall.png" id="10_xc7s8"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/wall_normal.png" id="11_7fm8j"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/jars.png" id="12_ow67k"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/jars_normal.png" id="13_wnewr"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/crates.png" id="14_atr6u"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/crates_normal.png" id="15_she0d"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/sacks.png" id="16_0uh5x"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/sacks_normal.png" id="17_uhwd3"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/boat.png" id="18_tiudx"]
+[ext_resource type="Texture2D" path="res://art/environment/riverbank_rebuild/opening/boat_normal.png" id="19_7dy8h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ww2v3"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("2_6lpjm")
+shader_parameter/relief_map = ExtResource("3_0g3kh")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.80784315, 0.78431374, 0.7294118, 1)
+shader_parameter/painted_door = Vector4(0.395, 0.456, 0.598, 0.949)
+shader_parameter/lit_window = Vector4(0.676, 0.459, 0.827, 0.74)
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 1.0
+shader_parameter/auto_bump = 0.32
+shader_parameter/pom_depth = 0.036
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = 0.24
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_udwyf"]
+size = Vector2(7.4, 5.591111)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wkhc7"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("2_6lpjm")
+shader_parameter/uv_rect = Vector4(0.056179777, 0.15, 0.08, 0.8)
+shader_parameter/tint = Color(0.53333336, 0.5254902, 0.4862745, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = null
+shader_parameter/auto_bump = 0.45
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = 0.9
+
+[sub_resource type="QuadMesh" id="QuadMesh_6mjbm"]
+size = Vector2(3, 4.361067)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bnoty"]
+size = Vector2(3, 4.361067)
+
+[sub_resource type="QuadMesh" id="QuadMesh_uiru2"]
+size = Vector2(6.5685396, 4.361067)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mu0lk"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("2_6lpjm")
+shader_parameter/uv_rect = Vector4(0.056179777, 0.05, 0.8876405, 0.14)
+shader_parameter/tint = Color(0.40000004, 0.39411765, 0.3647059, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = null
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = 0.92
+
+[sub_resource type="QuadMesh" id="QuadMesh_vcg15"]
+size = Vector2(6.5685396, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qyxbv"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("2_6lpjm")
+shader_parameter/uv_rect = Vector4(0.32, 0.45, 0.08, 0.48)
+shader_parameter/tint = Color(0.34666666, 0.34156862, 0.31607842, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = null
+shader_parameter/auto_bump = 0.4
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = 0.88
+
+[sub_resource type="QuadMesh" id="QuadMesh_dqfse"]
+size = Vector2(0.55, 2.7564178)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vjilh"]
+size = Vector2(0.55, 2.7564178)
+
+[sub_resource type="Image" id="Image_06jaq"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 91, 68, 50, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 91, 68, 50, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 44, 32, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": "RGBA8",
+"height": 10,
+"mipmaps": false,
+"width": 14
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_bgsgn"]
+image = SubResource("Image_06jaq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdvqe"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = SubResource("ImageTexture_bgsgn")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.59607846, 0.5529412, 0.4862745, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_7skwf"]
+size = Vector2(0.52, 0.38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8uqd"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("4_dpf58")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.83137256, 0.7372549, 0.59607846, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = 0.48
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_yangl"]
+size = Vector2(0.252, 0.36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pulwn"]
+render_priority = 0
+shader = ExtResource("5_fra0c")
+shader_parameter/core_color = null
+shader_parameter/outer_color = null
+shader_parameter/intensity = 0.34
+shader_parameter/pixel_grid = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_0rr82"]
+size = Vector2(1.296, 1.296)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pvn1w"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("6_x31i5")
+shader_parameter/relief_map = ExtResource("7_8fj2r")
+shader_parameter/uv_rect = Vector4(0, 0, 0.5, 1)
+shader_parameter/tint = Color(0.68235296, 0.72156864, 0.68235296, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = 0.28
+shader_parameter/pom_depth = 0.028
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_hllsj"]
+size = Vector2(7.65, 5.6758065)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dr3qv"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("6_x31i5")
+shader_parameter/uv_rect = Vector4(0.0054347827, 0.15, 0.04, 0.8)
+shader_parameter/tint = Color(0.46666667, 0.5137255, 0.49803922, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = null
+shader_parameter/auto_bump = 0.45
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = 0.9
+
+[sub_resource type="QuadMesh" id="QuadMesh_75if3"]
+size = Vector2(2.4, 4.8244357)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gksl3"]
+size = Vector2(2.4, 4.8244357)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6xjnm"]
+size = Vector2(7.566848, 4.8244357)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ceyva"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("6_x31i5")
+shader_parameter/uv_rect = Vector4(0.0054347827, 0.05, 0.49456522, 0.14)
+shader_parameter/tint = Color(0.35, 0.38529414, 0.3735294, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = null
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = 0.92
+
+[sub_resource type="QuadMesh" id="QuadMesh_s6tra"]
+size = Vector2(7.566848, 2.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jf8r8"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = SubResource("ImageTexture_bgsgn")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.59607846, 0.5529412, 0.4862745, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_dcby8"]
+size = Vector2(0.52, 0.38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_thncw"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("4_dpf58")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.83137256, 0.7372549, 0.59607846, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = 0.48
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_rfy31"]
+size = Vector2(0.252, 0.36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb5bx"]
+render_priority = 0
+shader = ExtResource("5_fra0c")
+shader_parameter/core_color = null
+shader_parameter/outer_color = null
+shader_parameter/intensity = 0.34
+shader_parameter/pixel_grid = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_xcst3"]
+size = Vector2(1.296, 1.296)
+
+[sub_resource type="Image" id="Image_obcsd"]
+data = {
+"data": PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75, 53, 38, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 75, 53, 38, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 107, 78, 56, 255, 0, 0, 0, 0, 0, 0, 0, 0, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 75, 53, 38, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 186, 182, 162, 255, 186, 182, 162, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 186, 182, 162, 255, 43, 69, 94, 255, 43, 69, 94, 255, 186, 182, 162, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 186, 182, 162, 255, 186, 182, 162, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 186, 182, 162, 255, 186, 182, 162, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 186, 182, 162, 255, 29, 48, 66, 255, 29, 48, 66, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 186, 182, 162, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 186, 182, 162, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 0, 0, 0, 0, 0, 0, 0, 0, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 43, 69, 94, 255, 0, 0, 0, 0, 0, 0, 0, 0, 43, 69, 94, 255, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 43, 69, 94, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 69, 94, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 186, 182, 162, 255, 186, 182, 162, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 186, 182, 162, 255, 186, 182, 162, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 48, 66, 255, 29, 48, 66, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"format": "RGBA8",
+"height": 28,
+"mipmaps": false,
+"width": 14
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_ig1s8"]
+image = SubResource("Image_obcsd")
+
+[sub_resource type="Image" id="Image_d82xv"]
+data = {
+"data": PackedByteArray(127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 66, 239, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 179, 243, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 127, 240, 162, 127, 250, 169, 127, 247, 147, 127, 253, 107, 127, 253, 85, 127, 247, 92, 127, 250, 186, 127, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 143, 239, 161, 145, 249, 169, 144, 246, 146, 145, 252, 108, 145, 252, 85, 144, 246, 93, 145, 249, 185, 143, 239, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 153, 238, 161, 155, 247, 168, 154, 245, 146, 155, 250, 108, 155, 250, 86, 154, 245, 93, 155, 247, 185, 153, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 152, 238, 161, 154, 247, 168, 153, 245, 146, 154, 250, 108, 154, 250, 86, 153, 245, 93, 154, 247, 185, 152, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 141, 239, 161, 142, 249, 169, 142, 246, 147, 142, 252, 107, 142, 252, 85, 142, 246, 93, 142, 249, 185, 141, 239, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 124, 240, 162, 124, 250, 169, 124, 247, 147, 124, 253, 107, 124, 253, 85, 124, 247, 92, 124, 250, 186, 124, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 109, 239, 161, 107, 248, 169, 107, 246, 146, 106, 251, 108, 106, 251, 85, 107, 246, 93, 107, 248, 185, 109, 239, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 101, 238, 161, 99, 247, 168, 99, 244, 146, 98, 250, 108, 98, 250, 86, 99, 244, 93, 99, 247, 185, 101, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 103, 238, 161, 102, 247, 168, 102, 245, 146, 101, 250, 108, 101, 250, 86, 102, 245, 93, 102, 247, 185, 103, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 116, 240, 161, 115, 249, 169, 115, 247, 147, 114, 252, 107, 114, 252, 85, 115, 247, 93, 115, 249, 186, 116, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 133, 240, 162, 133, 250, 169, 133, 247, 147, 133, 253, 107, 133, 253, 85, 133, 247, 92, 133, 250, 186, 133, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 147, 239, 161, 149, 248, 169, 149, 246, 146, 150, 251, 108, 150, 251, 85, 149, 246, 93, 149, 248, 185, 147, 239, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 154, 238, 161, 156, 247, 168, 155, 244, 146, 156, 250, 108, 156, 250, 86, 155, 244, 93, 156, 247, 185, 154, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 149, 238, 161, 151, 248, 169, 150, 245, 146, 152, 251, 108, 152, 251, 85, 150, 245, 93, 151, 248, 185, 149, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 136, 240, 161, 136, 249, 169, 136, 247, 147, 137, 253, 107, 137, 253, 85, 136, 247, 93, 136, 249, 186, 136, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 118, 240, 161, 118, 249, 169, 118, 247, 147, 117, 253, 107, 117, 253, 85, 118, 247, 93, 118, 249, 186, 118, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 105, 238, 161, 103, 248, 169, 104, 245, 146, 102, 251, 108, 102, 251, 85, 104, 245, 93, 103, 248, 185, 105, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 100, 238, 161, 98, 247, 168, 99, 244, 146, 98, 250, 108, 98, 250, 86, 99, 244, 93, 98, 247, 185, 100, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 107, 239, 161, 105, 248, 169, 105, 246, 146, 104, 251, 108, 104, 251, 85, 105, 246, 93, 105, 248, 185, 107, 239, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 121, 240, 162, 121, 250, 169, 121, 247, 147, 121, 253, 107, 121, 253, 85, 121, 247, 92, 121, 250, 186, 121, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 68, 138, 240, 161, 139, 249, 169, 139, 247, 147, 140, 252, 107, 140, 252, 85, 139, 247, 93, 139, 249, 186, 138, 240, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 69, 151, 238, 161, 153, 247, 168, 152, 245, 146, 153, 250, 108, 153, 250, 86, 152, 245, 93, 153, 247, 185, 151, 238, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255, 127, 127, 255),
+"format": "RGB8",
+"height": 28,
+"mipmaps": false,
+"width": 14
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_w33vs"]
+image = SubResource("Image_d82xv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_035iu"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = SubResource("ImageTexture_ig1s8")
+shader_parameter/relief_map = SubResource("ImageTexture_w33vs")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.8117647, 0.7764706, 0.69803923, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.82
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = 0.065
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_inf0u"]
+size = Vector2(0.66, 1.32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b684e"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = SubResource("ImageTexture_bgsgn")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.59607846, 0.5529412, 0.4862745, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_npt6q"]
+size = Vector2(0.52, 0.38)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wy0bv"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("4_dpf58")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.83137256, 0.7372549, 0.59607846, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = 0.48
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.0
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_nv1ci"]
+size = Vector2(0.252, 0.36)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hmaaa"]
+render_priority = 0
+shader = ExtResource("5_fra0c")
+shader_parameter/core_color = null
+shader_parameter/outer_color = null
+shader_parameter/intensity = 0.34
+shader_parameter/pixel_grid = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_2pcs4"]
+size = Vector2(1.296, 1.296)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1spy0"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("8_e12kl")
+shader_parameter/relief_map = ExtResource("9_rf023")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.68235296, 0.72156864, 0.63529414, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.55
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = 0.05
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_antva"]
+size = Vector2(5.1, 7.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3dqqt"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("6_x31i5")
+shader_parameter/relief_map = ExtResource("7_8fj2r")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.36078432, 0.43529412, 0.4627451, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.68
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_pjcr3"]
+size = Vector2(18.054, 6.6974516)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jqgfd"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("10_xc7s8")
+shader_parameter/relief_map = ExtResource("11_7fm8j")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_nguko"]
+size = Vector2(8.8, 1.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mwrxe"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("10_xc7s8")
+shader_parameter/relief_map = ExtResource("11_7fm8j")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_4x8iv"]
+size = Vector2(8.8, 1.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_513l3"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("12_ow67k")
+shader_parameter/relief_map = ExtResource("13_wnewr")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_fifek"]
+size = Vector2(0.95454544, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilulu"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("14_atr6u")
+shader_parameter/relief_map = ExtResource("15_she0d")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_m5yme"]
+size = Vector2(1.0909091, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnieb"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("16_0uh5x")
+shader_parameter/relief_map = ExtResource("17_uhwd3")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_1i14l"]
+size = Vector2(1.05, 0.75)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_40pge"]
+render_priority = 0
+shader = ExtResource("1_jncqx")
+shader_parameter/painting = ExtResource("18_tiudx")
+shader_parameter/relief_map = ExtResource("19_7dy8h")
+shader_parameter/uv_rect = Vector4(0, 0, 1, 1)
+shader_parameter/tint = Color(0.7921569, 0.7764706, 0.6901961, 1)
+shader_parameter/painted_door = null
+shader_parameter/lit_window = null
+shader_parameter/amber = null
+shader_parameter/rim_color = null
+shader_parameter/lamp_core = null
+shader_parameter/warm_emissive_strength = null
+shader_parameter/normal_strength = 0.92
+shader_parameter/auto_bump = null
+shader_parameter/pom_depth = null
+shader_parameter/rim_strength = null
+shader_parameter/carving_strength = null
+shader_parameter/sway_amount = null
+shader_parameter/visual_time = null
+shader_parameter/gray = null
+shader_parameter/roughness = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_njmol"]
+size = Vector2(1.848, 0.66)
+
+[node name="05_LowerQuay" type="Node3D" unique_id=1675278733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 0)
+
+[node name="WorkshopFacade" type="MeshInstance3D" parent="." unique_id=947168869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 2.7955556, -2.3)
+material_override = SubResource("ShaderMaterial_ww2v3")
+mesh = SubResource("QuadMesh_udwyf")
+
+[node name="LeftReturn" type="MeshInstance3D" parent="WorkshopFacade" unique_id=439029374]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.2692697, -0.61502224, -1.5)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_6mjbm")
+
+[node name="RightReturn" type="MeshInstance3D" parent="WorkshopFacade" unique_id=278896609]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2692697, -0.61502224, -1.5)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_bnoty")
+
+[node name="BackClosure" type="MeshInstance3D" parent="WorkshopFacade" unique_id=843203000]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5134297e-08, -0.61502224, -3)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_uiru2")
+
+[node name="TopClosure" type="MeshInstance3D" parent="WorkshopFacade" unique_id=1669387111]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.5134297e-08, 1.5655111, -1.5)
+material_override = SubResource("ShaderMaterial_mu0lk")
+mesh = SubResource("QuadMesh_vcg15")
+
+[node name="DoorJambLeft" type="MeshInstance3D" parent="WorkshopFacade" unique_id=864230572]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.77699995, -1.1322, -0.275)
+material_override = SubResource("ShaderMaterial_qyxbv")
+mesh = SubResource("QuadMesh_dqfse")
+
+[node name="DoorJambRight" type="MeshInstance3D" parent="WorkshopFacade" unique_id=1913683777]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.72519994, -1.1322, -0.275)
+material_override = SubResource("ShaderMaterial_qyxbv")
+mesh = SubResource("QuadMesh_vjilh")
+
+[node name="LanternBracket7" type="MeshInstance3D" parent="WorkshopFacade" unique_id=230052713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.59, -0.35555562, 0.26)
+material_override = SubResource("ShaderMaterial_fdvqe")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_7skwf")
+
+[node name="OilLamp_008" type="MeshInstance3D" parent="WorkshopFacade" unique_id=1142288469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -0.5155556, 0.34)
+material_override = SubResource("ShaderMaterial_b8uqd")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_yangl")
+
+[node name="Halo" type="MeshInstance3D" parent="WorkshopFacade/OilLamp_008" unique_id=658261568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+material_override = SubResource("ShaderMaterial_pulwn")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0rr82")
+
+[node name="DoorPractical" type="OmniLight3D" parent="WorkshopFacade" unique_id=976872526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -0.5155556, 0.56)
+light_color = Color(1, 0.7921569, 0.53333336, 1)
+light_energy = 1.45
+light_volumetric_fog_energy = 0.85
+shadow_enabled = true
+omni_range = 6.8
+
+[node name="JoinedMiddleShops" type="MeshInstance3D" parent="." unique_id=1288703315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 2.8379033, -2.1)
+material_override = SubResource("ShaderMaterial_pvn1w")
+mesh = SubResource("QuadMesh_hllsj")
+
+[node name="LeftReturn" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=1361128021]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.726848, -0.4256855, -1.2)
+material_override = SubResource("ShaderMaterial_dr3qv")
+mesh = SubResource("QuadMesh_75if3")
+
+[node name="RightReturn" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=479253849]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.81, -0.4256855, -1.2)
+material_override = SubResource("ShaderMaterial_dr3qv")
+mesh = SubResource("QuadMesh_gksl3")
+
+[node name="BackClosure" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=792822238]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.041576087, -0.4256855, -2.4)
+material_override = SubResource("ShaderMaterial_dr3qv")
+mesh = SubResource("QuadMesh_6xjnm")
+
+[node name="TopClosure" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=34240026]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.041576087, 1.9865323, -1.2)
+material_override = SubResource("ShaderMaterial_ceyva")
+mesh = SubResource("QuadMesh_s6tra")
+
+[node name="LanternBracket7" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=813586403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.01, -0.2579032, 0.26)
+material_override = SubResource("ShaderMaterial_jf8r8")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_dcby8")
+
+[node name="OilLamp_006" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=1344536657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, -0.41790318, 0.34)
+material_override = SubResource("ShaderMaterial_thncw")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_rfy31")
+
+[node name="Halo" type="MeshInstance3D" parent="JoinedMiddleShops/OilLamp_006" unique_id=91156035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+material_override = SubResource("ShaderMaterial_eb5bx")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_xcst3")
+
+[node name="DoorPractical" type="OmniLight3D" parent="JoinedMiddleShops" unique_id=369016423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, -0.41790318, 0.56)
+light_color = Color(1, 0.7921569, 0.53333336, 1)
+light_energy = 1.45
+light_volumetric_fog_energy = 0.85
+shadow_enabled = true
+omni_range = 6.8
+
+[node name="ShopBanner10" type="MeshInstance3D" parent="JoinedMiddleShops" unique_id=286114419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7999992, 0.18209672, 0.31999993)
+material_override = SubResource("ShaderMaterial_035iu")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_inf0u")
+
+[node name="WorkshopFacade2" type="MeshInstance3D" parent="." unique_id=1525028574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 2.7955556, -2)
+material_override = SubResource("ShaderMaterial_ww2v3")
+mesh = SubResource("QuadMesh_udwyf")
+
+[node name="LeftReturn" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=107200852]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.2692697, -0.61502224, -1.5)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_6mjbm")
+
+[node name="RightReturn" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=1956444778]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.2692697, -0.61502224, -1.5)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_bnoty")
+
+[node name="BackClosure" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=493379663]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.5134297e-08, -0.61502224, -3)
+material_override = SubResource("ShaderMaterial_wkhc7")
+mesh = SubResource("QuadMesh_uiru2")
+
+[node name="TopClosure" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=589218775]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5.5134297e-08, 1.5655111, -1.5)
+material_override = SubResource("ShaderMaterial_mu0lk")
+mesh = SubResource("QuadMesh_vcg15")
+
+[node name="DoorJambLeft" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=1664100392]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.77699995, -1.1322, -0.275)
+material_override = SubResource("ShaderMaterial_qyxbv")
+mesh = SubResource("QuadMesh_dqfse")
+
+[node name="DoorJambRight" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=1636282061]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.72519994, -1.1322, -0.275)
+material_override = SubResource("ShaderMaterial_qyxbv")
+mesh = SubResource("QuadMesh_vjilh")
+
+[node name="LanternBracket7" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=539681273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.59, -0.35555562, 0.26)
+material_override = SubResource("ShaderMaterial_b684e")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_npt6q")
+
+[node name="OilLamp_008" type="MeshInstance3D" parent="WorkshopFacade2" unique_id=636092626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -0.5155556, 0.34)
+material_override = SubResource("ShaderMaterial_wy0bv")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nv1ci")
+
+[node name="Halo" type="MeshInstance3D" parent="WorkshopFacade2/OilLamp_008" unique_id=1449598108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+material_override = SubResource("ShaderMaterial_hmaaa")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2pcs4")
+
+[node name="DoorPractical" type="OmniLight3D" parent="WorkshopFacade2" unique_id=1978935354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, -0.5155556, 0.56)
+light_color = Color(1, 0.7921569, 0.53333336, 1)
+light_energy = 1.45
+light_volumetric_fog_energy = 0.85
+shadow_enabled = true
+omni_range = 6.8
+
+[node name="RiversideWillow" type="MeshInstance3D" parent="." unique_id=590748554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.825, -4.5)
+material_override = SubResource("ShaderMaterial_1spy0")
+mesh = SubResource("QuadMesh_antva")
+
+[node name="RiversideWillow2" type="MeshInstance3D" parent="." unique_id=1613481593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 3.825, 0.14)
+material_override = SubResource("ShaderMaterial_1spy0")
+mesh = SubResource("QuadMesh_antva")
+
+[node name="RearRoof" type="MeshInstance3D" parent="." unique_id=2099261018]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 1, 8, 2.0115442, -11)
+material_override = SubResource("ShaderMaterial_3dqqt")
+mesh = SubResource("QuadMesh_pjcr3")
+
+[node name="RearRoof2" type="MeshInstance3D" parent="." unique_id=53065095]
+transform = Transform3D(0.84, 0, 0, 0, 0.84, 0, 0, 0, 1, 28, 2.3129296, -8.1)
+material_override = SubResource("ShaderMaterial_3dqqt")
+mesh = SubResource("QuadMesh_pjcr3")
+
+[node name="RearRoof3" type="MeshInstance3D" parent="." unique_id=302488334]
+transform = Transform3D(0.71, 0, 0, 0, 0.71, 0, 0, 0, 1, 45, 1.8775953, -12.2)
+material_override = SubResource("ShaderMaterial_3dqqt")
+mesh = SubResource("QuadMesh_pjcr3")
+
+[node name="Wall_009" type="MeshInstance3D" parent="." unique_id=162830233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.54499996, -5.3)
+material_override = SubResource("ShaderMaterial_jqgfd")
+mesh = SubResource("QuadMesh_nguko")
+
+[node name="Wall_010" type="MeshInstance3D" parent="." unique_id=20151164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0.54499996, -5.3)
+material_override = SubResource("ShaderMaterial_mwrxe")
+mesh = SubResource("QuadMesh_4x8iv")
+
+[node name="Jars_011" type="MeshInstance3D" parent="." unique_id=1987202970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.375, -1.12)
+material_override = SubResource("ShaderMaterial_513l3")
+mesh = SubResource("QuadMesh_fifek")
+
+[node name="Crates_012" type="MeshInstance3D" parent="." unique_id=1335406354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0.375, -0.98)
+material_override = SubResource("ShaderMaterial_ilulu")
+mesh = SubResource("QuadMesh_m5yme")
+
+[node name="Sacks_013" type="MeshInstance3D" parent="." unique_id=1602777532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0.375, -1.04)
+material_override = SubResource("ShaderMaterial_qnieb")
+mesh = SubResource("QuadMesh_1i14l")
+
+[node name="Boat_014" type="MeshInstance3D" parent="." unique_id=1225146365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, -0.049999982, 4.95)
+material_override = SubResource("ShaderMaterial_40pge")
+mesh = SubResource("QuadMesh_njmol")

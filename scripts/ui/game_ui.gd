@@ -12,7 +12,6 @@ var content: VBoxContainer
 var message: Label
 var busy := false
 var toast_remaining := 0.0
-var practice_step := 0
 var stamina_bar: ProgressBar
 var stamina_fill: StyleBoxFlat
 const STAMINA_READY = Color("8db5a2")
@@ -145,35 +144,6 @@ func confirm_restart() -> void:
 	button("确认重新开始", func():
 		close_panel()
 		restart_requested.emit())
-
-func practice() -> void:
-	practice_step = 0
-	open_panel("协作排演 · 原型占位", "依据旧院落的线索，依次完成：观察同伴 → 等待对齐 → 一起行动。\n这里将替换为经过资料核实的文化实践玩法。")
-	for index in range(3):
-		var labels := ["观察同伴", "等待对齐", "一起行动"]
-		button(labels[index], practice_choice.bind(index))
-	button("暂时离开", close_panel)
-
-func practice_choice(index: int) -> void:
-	if index != practice_step:
-		practice_step = 0
-		message.text = "动作没能接上。重新从观察同伴开始吧。"
-		return
-	practice_step += 1
-	if practice_step == 3:
-		fact_confirmed.emit("modern.complete")
-		dialogue({"speaker": "年轻组织者", "text": "这一次，大家终于接上了彼此的动作。\n院落的灯逐渐亮起，孩子也凑过来学。"})
-	else:
-		message.text = "已完成 %d / 3 步，请继续配合。" % practice_step
-
-func ending() -> void:
-	open_panel("水门河岸", "你在旧水门前驻足。灯火映在水上，人们仍在散步、聊天、过自己的日子。\n你可以继续停留，也可以结束这段旅程。")
-	button("继续散步", close_panel)
-	button("结束旅程", func():
-		fact_confirmed.emit("journey.ended")
-		open_panel("灯火仍在人间", "旅程在这里告一段落。河岸上的生活仍在继续。")
-		button("回到河岸", close_panel)
-		button("重新开始…", confirm_restart))
 
 func notify(text: String) -> void:
 	toast_label.text = text

@@ -1,0 +1,660 @@
+{
+  "id": "art_gap_batch2",
+  "components": [
+    {
+      "id": "ancient_fish_drying_rack",
+      "source": "母版/ancient_fish_drying_rack.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        54
+      ]
+    },
+    {
+      "id": "ancient_loaded_wheelbarrow",
+      "source": "母版/ancient_loaded_wheelbarrow.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        46
+      ]
+    },
+    {
+      "id": "ancient_tea_pennant",
+      "source": "母版/ancient_tea_pennant.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        66,
+        88
+      ]
+    },
+    {
+      "id": "ancient_lion_mooring",
+      "source": "母版/ancient_lion_mooring.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        58
+      ]
+    },
+    {
+      "id": "ancient_firewood_water_jar",
+      "source": "母版/ancient_firewood_water_jar.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        50
+      ]
+    },
+    {
+      "id": "ancient_charcoal_casserole",
+      "source": "母版/ancient_charcoal_casserole.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        69,
+        76
+      ]
+    },
+    {
+      "id": "modern_bus_stop",
+      "source": "母版/modern_bus_stop.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        31,
+        77
+      ]
+    },
+    {
+      "id": "modern_double_sodium_lamp",
+      "source": "母版/modern_double_sodium_lamp.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        66,
+        88
+      ],
+      "emissionSource": "发光母版/modern_double_sodium_lamp_emission.png"
+    },
+    {
+      "id": "modern_freezer_cart",
+      "source": "母版/modern_freezer_cart.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        66,
+        75
+      ]
+    },
+    {
+      "id": "modern_meter_cabinet",
+      "source": "母版/modern_meter_cabinet.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        67,
+        77
+      ]
+    },
+    {
+      "id": "modern_bollards_chain",
+      "source": "母版/modern_bollards_chain.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        33
+      ]
+    },
+    {
+      "id": "modern_barber_lightbox",
+      "source": "母版/modern_barber_lightbox.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        41
+      ]
+    },
+    {
+      "id": "future_eco_bench",
+      "source": "母版/future_eco_bench.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        43
+      ],
+      "emissionSource": "发光母版/future_eco_bench_emission.png"
+    },
+    {
+      "id": "future_meal_delivery_cart",
+      "source": "母版/future_meal_delivery_cart.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        61,
+        75
+      ],
+      "emissionSource": "发光母版/future_meal_delivery_cart_emission.png"
+    },
+    {
+      "id": "future_recycling_kiosk",
+      "source": "母版/future_recycling_kiosk.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        46
+      ]
+    },
+    {
+      "id": "future_water_quality_buoy",
+      "source": "母版/future_water_quality_buoy.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        60,
+        76
+      ],
+      "emissionSource": "发光母版/future_water_quality_buoy_emission.png"
+    },
+    {
+      "id": "future_shared_micro_pod",
+      "source": "母版/future_shared_micro_pod.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        66
+      ],
+      "emissionSource": "发光母版/future_shared_micro_pod_emission.png"
+    },
+    {
+      "id": "future_glass_windbreak_glass",
+      "source": "母版/future_glass_windbreak_glass.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "material": "glass",
+      "pairedWith": "future_glass_windbreak"
+    },
+    {
+      "id": "future_glass_windbreak",
+      "source": "母版/future_glass_windbreak.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "kind": "prop",
+      "size": [
+        76,
+        53
+      ]
+    },
+    {
+      "id": "ancient_far_mountains",
+      "source": "母版/ancient_far_mountains.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "far",
+      "size": [
+        480,
+        46
+      ]
+    },
+    {
+      "id": "modern_far_mountains",
+      "source": "母版/modern_far_mountains.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "far",
+      "size": [
+        480,
+        46
+      ]
+    },
+    {
+      "id": "future_far_mountains",
+      "source": "母版/future_far_mountains.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "far",
+      "size": [
+        480,
+        46
+      ]
+    },
+    {
+      "id": "ancient_sign_00",
+      "source": "母版/ancient_sign_00.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "永昌米行",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_01",
+      "source": "母版/ancient_sign_01.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "老周船行",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_02",
+      "source": "母版/ancient_sign_02.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "阿秀麦饼",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_03",
+      "source": "母版/ancient_sign_03.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "临水茶肆",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_04",
+      "source": "母版/ancient_sign_04.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "陈记竹艺",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_05",
+      "source": "母版/ancient_sign_05.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "水门值房",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_06",
+      "source": "母版/ancient_sign_06.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "永昌水门",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_07",
+      "source": "母版/ancient_sign_07.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "米",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        48,
+        20
+      ]
+    },
+    {
+      "id": "ancient_sign_08",
+      "source": "母版/ancient_sign_08.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "茶汤",
+      "kind": "sign",
+      "era": "ancient",
+      "size": [
+        48,
+        20
+      ]
+    },
+    {
+      "id": "modern_sign_00",
+      "source": "母版/modern_sign_00.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "永昌旧渡口",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_00_emission.png"
+    },
+    {
+      "id": "modern_sign_01",
+      "source": "母版/modern_sign_01.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "临水老街",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        58,
+        20
+      ]
+    },
+    {
+      "id": "modern_sign_02",
+      "source": "母版/modern_sign_02.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "永昌新食集",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_02_emission.png"
+    },
+    {
+      "id": "modern_sign_03",
+      "source": "母版/modern_sign_03.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "周阿婆麦饼",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_03_emission.png"
+    },
+    {
+      "id": "modern_sign_04",
+      "source": "母版/modern_sign_04.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "热粥与馄饨",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_04_emission.png"
+    },
+    {
+      "id": "modern_sign_05",
+      "source": "母版/modern_sign_05.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "二楼观河座",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_05_emission.png"
+    },
+    {
+      "id": "modern_sign_06",
+      "source": "母版/modern_sign_06.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "永昌社区服务站",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        94,
+        20
+      ],
+      "emissionSource": "发光母版/modern_sign_06_emission.png"
+    },
+    {
+      "id": "modern_sign_07",
+      "source": "母版/modern_sign_07.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "末班船志愿服务点",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        106,
+        20
+      ]
+    },
+    {
+      "id": "modern_sign_08",
+      "source": "母版/modern_sign_08.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "市级文保·古水门",
+      "kind": "sign",
+      "era": "modern",
+      "size": [
+        106,
+        20
+      ]
+    },
+    {
+      "id": "future_sign_00",
+      "source": "母版/future_sign_00.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "老吴麦饼",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        58,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_00_emission.png"
+    },
+    {
+      "id": "future_sign_01",
+      "source": "母版/future_sign_01.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "西光梯",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        48,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_01_emission.png"
+    },
+    {
+      "id": "future_sign_02",
+      "source": "母版/future_sign_02.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "静水背风区",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        70,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_02_emission.png"
+    },
+    {
+      "id": "future_sign_03",
+      "source": "母版/future_sign_03.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "3F天桥",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        48,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_03_emission.png"
+    },
+    {
+      "id": "future_sign_04",
+      "source": "母版/future_sign_04.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "明代鱼灯复原展",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        94,
+        20
+      ]
+    },
+    {
+      "id": "future_sign_05",
+      "source": "母版/future_sign_05.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "河湾灯景调试中枢",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        106,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_05_emission.png"
+    },
+    {
+      "id": "future_sign_06",
+      "source": "母版/future_sign_06.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "东光梯",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        48,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_06_emission.png"
+    },
+    {
+      "id": "future_sign_07",
+      "source": "母版/future_sign_07.png",
+      "nativePixelMaster": true,
+      "normal": "box",
+      "text": "河湾灯船工坊",
+      "kind": "sign",
+      "era": "future",
+      "size": [
+        82,
+        20
+      ],
+      "emissionSource": "发光母版/future_sign_07_emission.png"
+    },
+    {
+      "id": "water_mist_0",
+      "source": "母版/water_mist_0.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "mist",
+      "material": "unlit_alpha",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "frameSize": [
+        256,
+        40
+      ],
+      "durationSeconds": 12
+    },
+    {
+      "id": "water_mist_1",
+      "source": "母版/water_mist_1.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "mist",
+      "material": "unlit_alpha",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "frameSize": [
+        256,
+        40
+      ],
+      "durationSeconds": 12
+    },
+    {
+      "id": "halo_amber",
+      "source": "母版/halo_amber.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "halo",
+      "material": "unlit_alpha"
+    },
+    {
+      "id": "halo_sodium",
+      "source": "母版/halo_sodium.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "halo",
+      "material": "unlit_alpha"
+    },
+    {
+      "id": "halo_teal",
+      "source": "母版/halo_teal.png",
+      "nativePixelMaster": true,
+      "normal": "flat",
+      "kind": "halo",
+      "material": "unlit_alpha"
+    }
+  ],
+  "rebuild": "python tools/cosart/export_art_gap_batches.py --batch 2",
+  "sync": "python tools/cosart/sync_assets.py",
+  "palette": "Approved native masters, up to 24 base colors. Glyphs and line repairs are authored pixels.",
+  "normalConvention": "OpenGL tangent space, G < 0.5 upward, G > 0.5 downward"
+}

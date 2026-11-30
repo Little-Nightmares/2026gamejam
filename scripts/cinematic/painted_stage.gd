@@ -273,7 +273,7 @@ func add_building_shell(parent_card: MeshInstance3D, texture: Texture2D, depth: 
 func measure_opaque_wall_bounds(texture: Texture2D, uv_rect: Vector4) -> Vector4:
 	# Scans the lower-mid solid wall band (45%..92% height) to find exact normalized [left_u, top_v, right_u, bottom_v].
 	var img := texture.get_image()
-	if img == null:
+	if img == null or (img.is_compressed() and img.decompress() != OK):
 		return Vector4(0.0, 0.0, 1.0, 1.0)
 	var iw := img.get_width()
 	var ih := img.get_height()

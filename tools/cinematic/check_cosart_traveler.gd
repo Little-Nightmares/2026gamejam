@@ -2,7 +2,6 @@ extends SceneTree
 
 const Profile = preload("res://scripts/visual/character_visual_profile.gd")
 const MAIN := "res://scenes/main/main.tscn"
-const ASSETS := "res://traveler_qa"
 const MOVEMENT := [
 	["tap", 3, 1, false], ["pause", 28, 0, false],
 	["walk", 39, 1, false], ["walk_brake", 18, 0, false],
@@ -22,6 +21,7 @@ var render_movies := false
 var folder := ""
 var seen := {}
 var turn_facings := {}
+var assets: String
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -35,7 +35,7 @@ func pair(values: Array) -> Vector2:
 	return Vector2(values[0], values[1])
 
 func load_profile() -> Profile:
-	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ASSETS + "/recipe.json"))
+	var document: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(assets.path_join("recipe.json")))
 	var layout: Dictionary = document["placement"]
 	var visual := Profile.new()
 	visual.frames = SpriteFrames.new()
@@ -47,7 +47,7 @@ func load_profile() -> Profile:
 	for clip in layout["clip_order"]:
 		var id := StringName(clip)
 		var props: Dictionary = layout["clips"][clip]
-		var atlas := (load(ASSETS.path_join(props["texture"].get_file())) as Texture2D).get_image()
+		var atlas := Image.load_from_file(ProjectSettings.globalize_path(assets.path_join(props["texture"].get_file())))
 		visual.frames.add_animation(id)
 		visual.frames.set_animation_loop(id, props["loop"])
 		visual.frames.set_animation_speed(id, props["fps"])
@@ -66,6 +66,16 @@ func load_profile() -> Profile:
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
+	var asset_arg := args.find("--assets")
+	if asset_arg < 0 or asset_arg + 1 >= args.size():
+		push_error("Use -- --assets <traveler_qa fixture directory>.")
+		quit(2)
+		return
+	assets = args[asset_arg + 1]
+	if not FileAccess.file_exists(assets.path_join("recipe.json")):
+		push_error("Traveler QA recipe.json could not be loaded.")
+		quit(2)
+		return
 	var height := 1440 if args.has("1440") else 1080
 	render_movies = not OS.has_feature("dedicated_server") and DisplayServer.get_name() != "headless"
 	var make_movies := render_movies and height == 1080 and not args.has("still")

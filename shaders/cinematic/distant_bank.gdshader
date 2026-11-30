@@ -7,6 +7,8 @@ uniform float visual_time = 0.0;
 uniform vec4 zenith : source_color = vec4(0.055, 0.095, 0.165, 1.0);
 uniform vec4 horizon : source_color = vec4(0.24, 0.36, 0.46, 1.0);
 uniform float illumination = 1.0;
+uniform float moon_aperture = 1.0;
+uniform float night_gain = 1.0;
 
 float hash(vec2 p) {
 	vec3 v = fract(p.xyx * 0.1031);
@@ -58,7 +60,7 @@ void fragment() {
 
 	vec3 sky_col = mix(horizon.rgb * 0.68, zenith.rgb, smoothstep(0.18, 0.86, h));
 	if (sheet < 0) {
-		ALBEDO = sky_col + vec3(0.32, 0.48, 0.62) * aperture * 0.42;
+		ALBEDO = (sky_col + vec3(0.32, 0.48, 0.62) * aperture * 0.42 * moon_aperture) * night_gain;
 		ALPHA = 1.0;
 	} else {
 		float k = float(sheet);
@@ -88,7 +90,7 @@ void fragment() {
 
 		float cov = (sheet == 0) ? 0.46 : ((sheet == 1) ? 0.44 : 0.49);
 		float opacity = smoothstep(cov - 0.10, cov + 0.14, d0) * (0.58 + k * 0.08) * band * (1.0 - 0.48 * aperture);
-		ALBEDO = col;
+		ALBEDO = col * night_gain;
 		ALPHA = clamp(opacity, 0.0, 0.85);
 	}
 }

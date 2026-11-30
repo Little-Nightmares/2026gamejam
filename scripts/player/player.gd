@@ -28,6 +28,8 @@ signal footstep(kind: StringName)
 @export_range(0.0, 3.0, 0.05) var stamina_recovery_delay := 0.75
 
 var controllable := true
+var activity_arrows_only := false
+var activity_walk_axis := 0.0
 var facing := 1.0
 var previous_position: Vector2
 var walk_phase := 0.0
@@ -67,6 +69,8 @@ func _physics_process(delta: float) -> void:
 	previous_position = position
 	var previous_motion := motion
 	var direction := Input.get_axis("move_left", "move_right") if controllable else 0.0
+	if controllable and activity_arrows_only:
+		direction = clampf(float(Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_LEFT)) + activity_walk_axis, -1, 1)
 	var sprint_held := Input.is_action_pressed("sprint")
 	if sprint_exhausted and not sprint_held and stamina >= REARM_STAMINA:
 		sprint_exhausted = false

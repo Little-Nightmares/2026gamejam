@@ -1,0 +1,158 @@
+[
+  {
+    "stem": "ancient_sign_00",
+    "text": "永昌米行",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_01",
+    "text": "老周船行",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_02",
+    "text": "阿秀麦饼",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_03",
+    "text": "临水茶肆",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_04",
+    "text": "陈记竹艺",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_05",
+    "text": "水门值房",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_06",
+    "text": "永昌水门",
+    "era": "ancient",
+    "width": 58
+  },
+  {
+    "stem": "ancient_sign_07",
+    "text": "米",
+    "era": "ancient",
+    "width": 48
+  },
+  {
+    "stem": "ancient_sign_08",
+    "text": "茶汤",
+    "era": "ancient",
+    "width": 48
+  },
+  {
+    "stem": "modern_sign_00",
+    "text": "永昌旧渡口",
+    "era": "modern",
+    "width": 70
+  },
+  {
+    "stem": "modern_sign_01",
+    "text": "临水老街",
+    "era": "modern",
+    "width": 58
+  },
+  {
+    "stem": "modern_sign_02",
+    "text": "永昌新食集",
+    "era": "modern",
+    "width": 70
+  },
+  {
+    "stem": "modern_sign_03",
+    "text": "周阿婆麦饼",
+    "era": "modern",
+    "width": 70
+  },
+  {
+    "stem": "modern_sign_04",
+    "text": "热粥与馄饨",
+    "era": "modern",
+    "width": 70
+  },
+  {
+    "stem": "modern_sign_05",
+    "text": "二楼观河座",
+    "era": "modern",
+    "width": 70
+  },
+  {
+    "stem": "modern_sign_06",
+    "text": "永昌社区服务站",
+    "era": "modern",
+    "width": 94
+  },
+  {
+    "stem": "modern_sign_07",
+    "text": "末班船志愿服务点",
+    "era": "modern",
+    "width": 106
+  },
+  {
+    "stem": "modern_sign_08",
+    "text": "市级文保·古水门",
+    "era": "modern",
+    "width": 106
+  },
+  {
+    "stem": "future_sign_00",
+    "text": "老吴麦饼",
+    "era": "future",
+    "width": 58
+  },
+  {
+    "stem": "future_sign_01",
+    "text": "西光梯",
+    "era": "future",
+    "width": 48
+  },
+  {
+    "stem": "future_sign_02",
+    "text": "静水背风区",
+    "era": "future",
+    "width": 70
+  },
+  {
+    "stem": "future_sign_03",
+    "text": "3F天桥",
+    "era": "future",
+    "width": 48
+  },
+  {
+    "stem": "future_sign_04",
+    "text": "明代鱼灯复原展",
+    "era": "future",
+    "width": 94
+  },
+  {
+    "stem": "future_sign_05",
+    "text": "河湾灯景调试中枢",
+    "era": "future",
+    "width": 106
+  },
+  {
+    "stem": "future_sign_06",
+    "text": "东光梯",
+    "era": "future",
+    "width": 48
+  },
+  {
+    "stem": "future_sign_07",
+    "text": "河湾灯船工坊",
+    "era": "future",
+    "width": 82
+  }
+]

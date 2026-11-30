@@ -1,0 +1,430 @@
+[
+  {
+    "source_prefix": "extremely_subtle_soft_tactile_sound_hover_ui",
+    "path": "audio/sfx/ui_hover.wav",
+    "cue": "ui_hover",
+    "max_dur": 0.35,
+    "volume_db": -11.0,
+    "bus": "UI",
+    "group": "ui"
+  },
+  {
+    "source_prefix": "gentle_restrained_paper_wooden_key_touch_sound_u",
+    "path": "audio/sfx/ui_interact.wav",
+    "cue": "interact",
+    "max_dur": 0.45,
+    "volume_db": -7.0,
+    "bus": "UI",
+    "group": "ui",
+    "single_event": true
+  },
+  {
+    "source_prefix": "gentle_breathy_switch_sound_pause_ui",
+    "path": "audio/sfx/ui_pause.wav",
+    "cue": "ui_pause",
+    "max_dur": 0.55,
+    "volume_db": -8.0,
+    "bus": "UI",
+    "group": "ui",
+    "single_event": true
+  },
+  {
+    "source_prefix": "extremely_restrained_soft_short_prompt_sound_sav",
+    "path": "audio/sfx/ui_save.wav",
+    "cue": "ui_save",
+    "max_dur": 0.65,
+    "volume_db": -8.0,
+    "bus": "UI",
+    "group": "ui",
+    "single_event": true,
+    "single_max_dur": 0.075
+  },
+  {
+    "source_prefix": "very_light_ethereal_harmonic_strike_non_intrusiv",
+    "path": "audio/journey/gaze.wav",
+    "cue": "gaze",
+    "max_dur": 2.2,
+    "volume_db": -10.0,
+    "bus": "SFX",
+    "group": "ui"
+  },
+  {
+    "source_prefix": "rubber_sole_footsteps_on_flat_asphalt_ground_lig",
+    "path": "audio/sfx/footstep_modern.wav",
+    "cue": "footstep_modern",
+    "max_dur": 0.28,
+    "volume_db": -7.0,
+    "bus": "SFX",
+    "group": "move",
+    "single_event": true
+  },
+  {
+    "source_prefix": "quick_short_footsteps_ascending_and_descending_s",
+    "path": "audio/sfx/footstep_stairs.wav",
+    "cue": "stairs",
+    "max_dur": 1.1,
+    "volume_db": -6.0,
+    "bus": "SFX",
+    "group": "move"
+  },
+  {
+    "source_prefix": "spinner_suitcase_wheels_rolling_stone_pavement_s",
+    "path": "audio/sfx/suitcase_roll.wav",
+    "cue": "suitcase_roll",
+    "max_dur": 1.8,
+    "volume_db": -10.0,
+    "bus": "SFX",
+    "group": "move"
+  },
+  {
+    "source_prefix": "extremely_soft_maglev_sliding_sound_futuristic_t",
+    "path": "audio/sfx/maglev_lift.wav",
+    "cue": "maglev_lift",
+    "max_dur": 1.8,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "move"
+  },
+  {
+    "source_prefix": "flint_spark_ignition_metal_lantern_handle_clink_",
+    "path": "audio/sfx/lantern_on.wav",
+    "cue": "on",
+    "max_dur": 0.85,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "old_wooden_door_gentle_creak_latch_click_open_an",
+    "path": "audio/sfx/door_transition.wav",
+    "cue": "door",
+    "max_dur": 1.35,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "bamboo_pole_dipping_into_water_pushing_boat_wate",
+    "path": "audio/sfx/boat_pole.wav",
+    "cue": "boat_pole",
+    "max_dur": 2.4,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "heavy_burlap_sack_dropping_dull_thud_boat_wood_c",
+    "path": "audio/sfx/sack_thud.wav",
+    "cue": "sack_thud",
+    "max_dur": 1.2,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx",
+    "single_event": true
+  },
+  {
+    "source_prefix": "thick_coarse_hemp_rope_straining_creaking_heavy_",
+    "path": "audio/sfx/rope_strain.wav",
+    "cue": "rope_strain",
+    "max_dur": 1.8,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "thin_rope_tightening_friction_bamboo_snapping_ba",
+    "path": "audio/sfx/bamboo_bind.wav",
+    "cue": "bamboo_bind",
+    "max_dur": 0.7,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx",
+    "single_event": true
+  },
+  {
+    "source_prefix": "high_piercing_crisp_bamboo_wood_urgent_clapper_a",
+    "path": "audio/sfx/crisis_clapper.wav",
+    "cue": "crisis_clapper",
+    "max_dur": 2.4,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "low_bleak_distant_coastal_warning_horn_ancient",
+    "path": "audio/journey/alarm.wav",
+    "cue": "alarm",
+    "max_dur": 3.3,
+    "volume_db": -3.0,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "deep_distant_heavy_wooden_water_gate_lifting_up_",
+    "path": "audio/sfx/gate_lift.wav",
+    "cue": "gate_lift",
+    "max_dur": 2.8,
+    "volume_db": -3.0,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "massive_wooden_gate_slamming_into_water_huge_wat",
+    "path": "audio/sfx/gate_slam.wav",
+    "cue": "gate_slam",
+    "max_dur": 2.8,
+    "volume_db": -1.5,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "heavy_wooden_boat_crashing_wet_wood_tearing_wate",
+    "path": "audio/sfx/boat_crash.wav",
+    "cue": "boat_crash",
+    "max_dur": 2.6,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "crisp_iron_chisel_striking_stone_wall_clear_impa",
+    "path": "audio/journey/chisel.wav",
+    "cue": "chisel",
+    "max_dur": 1.4,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx",
+    "single_event": true
+  },
+  {
+    "source_prefix": "paper_catching_fire_quickly_whoosh_wet_cloth_dou",
+    "path": "audio/sfx/paper_fire.wav",
+    "cue": "paper_fire",
+    "max_dur": 2.0,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "old_small_ferry_low_pitched_hoarse_short_horn_bo",
+    "path": "audio/journey/horn.wav",
+    "cue": "horn",
+    "max_dur": 3.2,
+    "volume_db": -3.5,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "iron_chain_slipping_rubber_tire_bumping_dock_sof",
+    "path": "audio/sfx/ferry_dock_bump.wav",
+    "cue": "ferry_dock_bump",
+    "max_dur": 2.2,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "metal_ticket_punch_clipping_hole_crisp_click",
+    "path": "audio/sfx/ticket_punch.wav",
+    "cue": "ticket_punch",
+    "max_dur": 0.55,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx",
+    "single_event": true
+  },
+  {
+    "source_prefix": "light_box_moving_chair_placed_steadily_floor_fol",
+    "path": "audio/sfx/chair_move.wav",
+    "cue": "chair_move",
+    "max_dur": 1.2,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "electronic_ignition_click_gas_stove_igniting_smo",
+    "path": "audio/sfx/gas_ignite.wav",
+    "cue": "gas_ignite",
+    "max_dur": 1.3,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "crisp_futuristic_tech_notification_chime_mechani",
+    "path": "audio/sfx/future_chime.wav",
+    "cue": "future_chime",
+    "max_dur": 0.85,
+    "volume_db": -6.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "crisp_circuit_breaker_switch_pulling_click_power",
+    "path": "audio/sfx/breaker_switch.wav",
+    "cue": "breaker_switch",
+    "max_dur": 0.75,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "sfx",
+    "single_event": true
+  },
+  {
+    "source_prefix": "metal_frame_swaying_wind_electric_sparks_crackli",
+    "path": "audio/sfx/electric_spark.wav",
+    "cue": "electric_spark",
+    "max_dur": 1.8,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "urgent_not_harsh_electronic_alarm_beeping_centra",
+    "path": "audio/sfx/future_alarm.wav",
+    "cue": "future_alarm",
+    "max_dur": 2.0,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "sfx"
+  },
+  {
+    "source_prefix": "low_electric_current_hum_rising_segmented_warm_l",
+    "path": "audio/journey/lamp_on.wav",
+    "cue": "lamp_on",
+    "max_dur": 3.8,
+    "volume_db": -2.5,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "realistic_restrained_crowd_wow_applause_distant",
+    "path": "audio/sfx/crowd_applause.wav",
+    "cue": "crowd_applause",
+    "max_dur": 3.8,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "climax"
+  },
+  {
+    "source_prefix": "sizzling_hot_oil_metal_spatula_flipping_pancake_",
+    "path": "audio/sfx/pancake_flip.wav",
+    "cue": "pancake_flip",
+    "max_dur": 1.4,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "blowing_air_gently_wet_firewood_crackling_igniti",
+    "path": "audio/sfx/stove_blow.wav",
+    "cue": "stove_blow",
+    "max_dur": 1.6,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg",
+    "single_event": true
+  },
+  {
+    "source_prefix": "steady_sawing_bamboo_rustling_sawdust_woodworkin",
+    "path": "audio/sfx/bamboo_saw.wav",
+    "cue": "bamboo_saw",
+    "max_dur": 0.65,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "bamboo_rod_swinging_through_air_light_plop_into_",
+    "path": "audio/sfx/fish_cast.wav",
+    "cue": "fish_cast",
+    "max_dur": 1.8,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "light_object_dropping_into_water_sloshing_pullin",
+    "path": "audio/journey/splash.wav",
+    "cue": "splash",
+    "max_dur": 1.4,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "crisp_cloth_shoe_kicking_copper_coin_light_objec",
+    "path": "audio/sfx/shuttle_kick.wav",
+    "cue": "shuttle_kick",
+    "max_dur": 0.5,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg",
+    "single_event": true
+  },
+  {
+    "source_prefix": "tile_clacking_stone_pavement_light_hopping_foots",
+    "path": "audio/sfx/hop_tile.wav",
+    "cue": "hop_tile",
+    "max_dur": 0.55,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg",
+    "single_event": true
+  },
+  {
+    "source_prefix": "flat_stone_skipping_water_surface_crisp_decreasi",
+    "path": "audio/sfx/stone_skip.wav",
+    "cue": "stone_skip",
+    "max_dur": 2.6,
+    "volume_db": -4.0,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "gentle_short_dog_bark_happy_tail_wagging_snort",
+    "path": "audio/sfx/dog_bark.wav",
+    "cue": "dog_bark",
+    "max_dur": 1.4,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "crisp_steady_wooden_chess_pieces_tapping_board",
+    "path": "audio/sfx/chess_tap.wav",
+    "cue": "chess_tap",
+    "max_dur": 0.45,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg",
+    "single_event": true
+  },
+  {
+    "source_prefix": "crisp_paper_folding_creasing_sounds_origami",
+    "path": "audio/sfx/paper_fold.wav",
+    "cue": "paper_fold",
+    "max_dur": 0.75,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "crisp_gentle_sticker_peeling_placing_sound",
+    "path": "audio/sfx/sticker_place.wav",
+    "cue": "sticker_place",
+    "max_dur": 0.7,
+    "volume_db": -4.5,
+    "bus": "SFX",
+    "group": "mg"
+  },
+  {
+    "source_prefix": "very_light_mini_motor_water_wave_sound_soft_chim",
+    "path": "audio/sfx/rc_boat_gate.wav",
+    "cue": "rc_boat_gate",
+    "max_dur": 1.4,
+    "volume_db": -5.0,
+    "bus": "SFX",
+    "group": "mg"
+  }
+]

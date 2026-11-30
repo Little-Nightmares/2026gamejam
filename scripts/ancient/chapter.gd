@@ -1,0 +1,870 @@
+extends Node
+const Save=preload("res://scripts/ancient/save_state.gd")
+const Catalog=preload("res://scripts/ancient/catalog.gd")
+const Level=preload("res://scripts/ancient/level.gd")
+const Story=preload("res://scripts/ancient/story.gd")
+const Journey=preload("res://scripts/ancient/journey.gd")
+const JourneyVisuals=preload("res://scripts/ancient/journey_visuals.gd")
+const CitizenMotion=preload("res://scripts/world/city_life.gd")
+const BoatMooringGame=preload("res://scripts/ancient/minigames/boat_mooring_game.gd")
+const Cosart=preload("res://scripts/world/cosart_kit.gd")
+const CHAPTER_TITLES={
+ "road":["永昌刻痕","水门将启 · 早船未开"],
+ "ancient":["第一幕 · 明季水门","灯火初上 · 潮声暗涌"],
+ "modern":["第二幕 · 最后一渡","老埠将迁 · 灯火相聚"],
+ "future":["第三幕 · 河岸未完","百年灯火 · 余音尚在"],
+}
+enum Mode { EXPLORE,DIALOGUE,ACTIVITY,TRANSITION,PAUSE }
+var mode=Mode.EXPLORE
+var startup_mode="continue"
+# The title shell can hand its already opaque ink to the first chapter card.
+var startup_intro_managed := false
+var state=Save.new()
+var level:Level
+var gate_closing=false
+var preview
+var pages:Array=[]
+var page_index=0
+var dialogue_done:Callable
+var bubble_pages:Array=[]
+var bubble_index=0
+var bubble_time=0.0
+var bubble_done:Callable
+var current_action=""
+var action_time=0.0
+var mooring: BoatMooringGame
+var follower_x=180.0
+var followers:Array=[]
+var escort_distance:=0.0
+var escort_direction:=1.0
+var save_pending=false
+var names_visible=true
+var bubble_at=0.0
+var bubble_height:=2.35
+var display_names:Array=[]
+var source:Dictionary
+var journey=Journey.new(self)
+var journey_visuals=JourneyVisuals.new(self)
+var gaze_active=false
+var playing_river_recording=false
+var debug_panel:PanelContainer
+var chapter_intro_running := false
+var dialogue_actor: Node3D
+var _talk_tween: Tween
+var _talk_base := Vector3.ONE
+var gate_impact_remaining := 0.0
+var _road_echo_played := false
+const GUIDE_RANGE := 10.5
+const NEAR_RANGE := 2.0
+var ambient_cooldown := 0.0
+var ambient_bubble := false
+# Reuse short excerpts from the approved script; never advance a quest here.
+const AMBIENT_LINES={
+ "ancient":[[1325,1,"market",0],[4450,1,"daily.guard",0]],
+ "modern":[[340,1,"modern.pier",2],[1030,1,"modern.market",1],[2100,1,"modern.community",2]],
+ "future":[[488,2,"future.restaurant",4],[690,2,"future.street",2]],
+}
+@onready var player=$Viewport/Player
+@onready var renderer=$Renderer
+@onready var hud=$HUDLayer/HUD
+@onready var sound=$Audio
+func _ready() -> void:
+ configure_inputs()
+ hud.voice_blip.connect(sound.blip)
+ hud.ui_cue_requested.connect(sound.cue)
+ journey.setup()
+ source=JSON.parse_string(FileAccess.get_file_as_string("res://data/ancient/story.json"))
+ renderer.setup($Viewport,$Reflection,player,$Presentation/World)
+ player.use_riverbank_visuals(true);player.hide();player.footstep.connect(sound.footstep);player.footstep.connect(renderer.spawn_footstep)
+ if startup_mode!="new":state.load_save()
+ if not load_level(state.map_id,"entry",state.x,Callable(),state.floor_id):
+  var checkpoint_path=state.path
+  state=Save.new();state.path=checkpoint_path
+  if not load_level(state.map_id,"entry",state.x):
+   set_process(false)
+   hud.notify("无法载入旅程场景。")
+  else:
+   save_pending=false
+   hud.notify("检查点场景无法载入，已回到官道。")
+ _build_debug_teleport()
+
+func _build_debug_teleport() -> void:
+ debug_panel=PanelContainer.new()
+ debug_panel.name="DebugTeleportPanel"
+ debug_panel.visible=false
+ debug_panel.anchor_left=1.0;debug_panel.anchor_right=1.0;debug_panel.anchor_top=0.0;debug_panel.anchor_bottom=0.0
+ debug_panel.offset_left=-360.0;debug_panel.offset_right=-12.0;debug_panel.offset_top=12.0;debug_panel.offset_bottom=116.0
+ var style:=StyleBoxFlat.new()
+ style.bg_color=Color(0.06,0.08,0.11,0.88)
+ style.border_color=Color(0.75,0.65,0.45,0.65)
+ style.set_border_width_all(1)
+ style.set_corner_radius_all(4)
+ style.set_content_margin_all(8)
+ debug_panel.add_theme_stylebox_override("panel",style)
+ var col:=VBoxContainer.new()
+ col.add_theme_constant_override("separation",5)
+ debug_panel.add_child(col)
+ var title:=Label.new()
+ title.text="调试传送 (F9 隐藏)"
+ title.add_theme_font_size_override("font_size",12)
+ title.add_theme_color_override("font_color",Color("e6d09c"))
+ col.add_child(title)
+ var row1:=HFlowContainer.new()
+ row1.add_theme_constant_override("h_separation",4);row1.add_theme_constant_override("v_separation",4)
+ col.add_child(row1)
+ for item in [["官道","road",0],["古代","ancient",2],["工坊","workshop",3],["后巷","alley",6],["低埠头","dock",6],["现代","modern",17],["甲板","ferry_deck",21],["未来","future",25]]:
+  var btn:=Button.new()
+  btn.text=str(item[0])
+  btn.focus_mode=Control.FOCUS_NONE
+  btn.add_theme_font_size_override("font_size",11)
+  var map_id:String=str(item[1])
+  var step_val:int=int(item[2])
+  btn.pressed.connect(func():
+   if is_instance_valid(preview):toggle_preview()
+   hud.close_dialogue();mode=Mode.EXPLORE;player.controllable=true
+   state.step=step_val
+   load_level(map_id,"entry",-1,Callable(),1)
+   hud.notify("已传送至：%s"%str(item[0]))
+  )
+  row1.add_child(btn)
+ var row2:=HBoxContainer.new()
+ row2.add_theme_constant_override("separation",4)
+ col.add_child(row2)
+ for j in [["西段",0.12],["中段",0.50],["东段",0.86]]:
+  var jb:=Button.new()
+  jb.text=str(j[0]);jb.focus_mode=Control.FOCUS_NONE;jb.add_theme_font_size_override("font_size",11)
+  var ratio:float=float(j[1])
+  jb.pressed.connect(func():
+   if is_instance_valid(level):
+    place_player(level.width*ratio,state.floor_id)
+  )
+  row2.add_child(jb)
+ for fl in [1,2,3]:
+  var fb:=Button.new()
+  fb.text="%dF"%fl;fb.focus_mode=Control.FOCUS_NONE;fb.add_theme_font_size_override("font_size",11)
+  var floor_num:int=fl
+  fb.pressed.connect(func():
+   if is_instance_valid(level) and state.map_id in [Journey.MODERN,Journey.FUTURE]:
+    place_player(state.x,floor_num)
+  )
+  row2.add_child(fb)
+ var replay_row:=HFlowContainer.new()
+ col.add_child(replay_row)
+ for id in CHAPTER_TITLES:
+  var replay:=Button.new()
+  replay.text="重播片头 · "+str({"road":"序章","ancient":"古代","modern":"现代","future":"未来"}[id])
+  replay.focus_mode=Control.FOCUS_NONE
+  replay.add_theme_font_size_override("font_size",11)
+  replay.pressed.connect(replay_chapter_intro.bind(id))
+  replay_row.add_child(replay)
+ $HUDLayer.add_child(debug_panel)
+
+func replay_chapter_intro(id:String) -> void:
+ if mode!=Mode.EXPLORE or not CHAPTER_TITLES.has(id):return
+ mode=Mode.TRANSITION
+ player.controllable=false
+ play_chapter_intro(id,true)
+
+func play_chapter_intro(id:String,replay:bool=false,covered:bool=false) -> void:
+ if chapter_intro_running:return
+ if not CHAPTER_TITLES.has(id) or (not replay and state.facts.get("chapter.seen."+id,false)):return
+ chapter_intro_running=true
+ mode=Mode.TRANSITION
+ player.controllable=false
+ if is_instance_valid(debug_panel):debug_panel.hide()
+ hud.close_dialogue();hud.hide_bubble();hud.prompt.text=""
+ if not covered:await hud.cover_with_ink()
+ sound.chapter_note()
+ await hud.show_chapter_title(CHAPTER_TITLES[id][0],CHAPTER_TITLES[id][1])
+ # Fade the title concurrently with the existing photographed ink reveal.
+ hud.fade_chapter_title()
+ await hud.reveal_from_ink()
+ if hud.title_active:
+  while hud.title_active:await get_tree().process_frame
+ if not replay:
+  state.facts["chapter.seen."+id]=true
+  save_pending=true
+ chapter_intro_running=false
+ if not covered:
+  mode=Mode.EXPLORE
+  player.controllable=true
+
+func _input(event:InputEvent) -> void:
+ if mode==Mode.TRANSITION:
+  if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
+   get_viewport().set_input_as_handled()
+  return
+ if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_F9:
+  if is_instance_valid(debug_panel):
+   debug_panel.visible=not debug_panel.visible
+   get_viewport().set_input_as_handled()
+
+func configure_inputs() -> void:
+ var bindings={"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"sprint":[KEY_SHIFT],"ancient_interact":[KEY_E]}
+ for action in bindings:
+  if not InputMap.has_action(action):InputMap.add_action(action)
+  for code in bindings[action]:
+   var event=InputEventKey.new();event.physical_keycode=code
+   if not InputMap.action_has_event(action,event):InputMap.action_add_event(action,event)
+func travel(id:String,spawn:String="entry",on_arrival:Callable=Callable(),after_reveal:Callable=Callable()) -> bool:
+ if mode==Mode.TRANSITION:return false
+ mode=Mode.TRANSITION
+ player.controllable=false
+ hud.close_dialogue()
+ hud.hide_bubble()
+ hud.prompt.text=""
+ await hud.cover_with_ink()
+ var loaded=load_level(id,spawn,-1,on_arrival)
+ # Keep both views behind opaque ink for their first rendered frame.
+ await get_tree().process_frame
+ await get_tree().process_frame
+ if loaded and CHAPTER_TITLES.has(id) and not state.facts.get("chapter.seen."+id,false):
+  await play_chapter_intro(id,false,true)
+ else:
+  await hud.reveal_from_ink()
+ mode=Mode.EXPLORE
+ player.controllable=true
+ if loaded:
+  if after_reveal.is_valid():after_reveal.call()
+ else:
+  hud.notify("无法前往该处，仍留在原地。")
+ return loaded
+
+func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Callable=Callable(),saved_floor:int=1) -> bool:
+ if not Catalog.MAPS.has(id):return false
+ var path=Catalog.MAPS[id].scene
+ if not ResourceLoader.exists(path,"PackedScene"):return false
+ var packed=load(path) as PackedScene
+ if packed==null:return false
+ var next=packed.instantiate()
+ if next==null:return false
+ if not next is Level or next.get_node_or_null("Landmarks")==null:
+  next.free()
+  return false
+ journey.author(next)
+ var entry=next.marker(spawn)
+ if exact_x<0 and entry==null:
+  next.free()
+  return false
+ if on_arrival.is_valid():on_arrival.call()
+ stage_speaker("")
+ gate_closing=false
+ gate_impact_remaining=0.0
+ ambient_bubble=false
+ bubble_pages.clear();bubble_done=Callable();hud.hide_bubble(true)
+ hud.clear_world_guides()
+ for name_label in display_names:name_label.queue_free()
+ display_names.clear();followers.clear()
+ if is_instance_valid(level):
+  if mooring:
+   mooring.cancel()
+   mooring=null
+  var bamboo=level.get_node_or_null("Mechanics/FishLantern")
+  if bamboo:bamboo.cancel()
+  $Viewport.remove_child(level);level.queue_free()
+ level=next;$Viewport.add_child(level)
+ state.map_id=id
+ var x=level.spawn_x(spawn) if exact_x<0 else exact_x
+ var floor_id=journey.floor_at(id,entry) if exact_x<0 else saved_floor
+ place_player(x,floor_id)
+ player.set_lantern_available(id in ["road","ancient","alley","dock"])
+ if id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]:
+  player.lantern_requested=false
+ journey.activities.enter_map(level)
+ renderer.enter(level)
+ sound.set_scene(id)
+ journey_visuals.enter(level)
+ journey_visuals.frame(0.0)
+ for actor in level.find_children("*","MeshInstance3D",true,false):
+  if not actor.has_meta("display_name"):continue
+  var raw_name=str(actor.get_meta("display_name","")).replace("〔占位〕","").strip_edges()
+  var label=Label.new();label.text=raw_name;label.add_theme_font_size_override("font_size",12);label.add_theme_color_override("font_color",Color(0.92,0.88,0.80,0.92));label.add_theme_color_override("font_shadow_color",Color(0.02,0.03,0.04,0.88));label.add_theme_constant_override("shadow_offset_x",1);label.add_theme_constant_override("shadow_offset_y",2);hud.add_child(label);label.set_meta("actor",actor);display_names.append(label)
+ if id=="workshop":
+  var bamboo=level.get_node("Mechanics/FishLantern")
+  bamboo.completed.connect(bamboo_finished)
+  bamboo.apply_trace(state.ancient_trace("bamboo_frame",{}))
+ if id=="ancient":
+  var line=level.get_node("Mechanics/MooringRope")
+  var mooring_trace:Dictionary=state.ancient_trace("boat_mooring",{})
+  if not mooring_trace.is_empty() or state.facts.get("rope",false):
+   BoatMooringGame.restore(line,mooring_trace,line.boat.transform)
+ if id=="ancient" and state.results.has("boats"):
+  for i in range(2):level.get_node("Mechanics/RescueBoat"+str(i)).position.x=float(state.results.boats[i])
+ if id=="ancient":update_gate(0.0)
+ if state.step==8 and id in ["alley","dock"]:
+  follower_x=float(state.results.get("follower_x",x-70))
+  escort_distance=0.0
+  escort_direction=1.0
+  for i in range(2):
+   var child:bool=id=="alley" and i==0
+   var asset:="chr_a03_anan" if child else "chr_npc_citizens"
+   var idle:="idle" if child else ("ancient_market_neighbour_idle_dye_02" if i==0 else "ancient_market_neighbour_idle_dye_03")
+   var move:="run_after_light" if child else idle.replace("_idle","_move")
+   var height:=1.76 if id=="alley" else 2.02
+   var person:=Cosart.npc(level,"EscortCitizen%d"%i,asset,idle,Vector3((follower_x-i*45)/40,0,0.03-0.28*i),"",height)
+   var base:="res://art/cosart/".path_join(asset)
+   person.set_meta("escort_gait",CitizenMotion.prepare_gait(person,base.path_join(idle+".png"),base.path_join(move+".png")))
+   followers.append(person)
+   var label=Label.new();label.text=(["阿囡","邻居娃"] if id=="alley" else ["低埠头老人","街坊"])[i];label.add_theme_font_size_override("font_size",12);label.add_theme_color_override("font_color",Color(0.92,0.88,0.80,0.92));label.add_theme_color_override("font_shadow_color",Color(0.02,0.03,0.04,0.88));label.add_theme_constant_override("shadow_offset_x",1);label.add_theme_constant_override("shadow_offset_y",2);hud.add_child(label);label.set_meta("actor",person);display_names.append(label)
+ hud.close_dialogue()
+ sound.set_indoors(level.interior)
+ save_pending=true
+ if CHAPTER_TITLES.has(id) and not state.facts.get("chapter.seen."+id,false) and mode!=Mode.TRANSITION:
+  if hud.instant_narrative:
+   state.facts["chapter.seen."+id]=true
+  else:
+   mode=Mode.TRANSITION
+   player.controllable=false
+   if startup_intro_managed:
+    startup_intro_managed=false
+   else:
+    play_chapter_intro.call_deferred(id)
+ return true
+func place_player(x:float,floor_id:int) -> void:
+ var height:=journey.height(state.map_id,floor_id,x)
+ var span:=level.walking_span(floor_id,x)
+ if state.map_id in [Journey.MODERN,Journey.FERRY,Journey.FUTURE]:
+  level.set_walking_floor(height,span)
+  x=clampf(x,span.x+32,span.y-32)
+ state.floor_id=floor_id
+ state.x=x
+ player.teleport_to(Vector2(x,364-height*40.0))
+
+func advance() -> void:
+ state.step=mini(17,state.step+1);save_pending=true
+func available_landmark(marker) -> bool:
+ if marker.spawn or not marker.enabled:return false
+ if marker.action=="door":return marker.id!="home" or state.step>=3
+ if marker.action=="ancient.cross":return state.step>=16
+ if journey.activities.knows(marker.action):
+  return journey.activities.available(marker.action) and journey.floor_at(state.map_id,marker)==state.floor_id
+ if state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]:
+  return journey.available(marker.action) and journey.floor_at(state.map_id,marker)==state.floor_id
+ return Story.available(marker.action,state)
+
+func nearest():
+ var best=null
+ var distance:=NEAR_RANGE*40.0
+ for marker in level.get_node("Landmarks").get_children():
+  if not available_landmark(marker):continue
+  var d:=absf(marker.position.x*40.0-player.position.x)
+  if d<distance:
+   best=marker
+   distance=d
+ return best
+
+func update_world_guides(target) -> void:
+ var guides:Dictionary={}
+ var focused_id:=0
+ if mode==Mode.EXPLORE and not hud.title_active and not is_instance_valid(preview):
+  var safe:Rect2=hud.get_viewport_rect().grow(-24.0)
+  safe.position.y+=54.0
+  safe.size.y-=54.0
+  for marker in level.get_node("Landmarks").get_children():
+   if not available_landmark(marker) or journey.floor_at(state.map_id,marker)!=state.floor_id:continue
+   var distance:=absf(marker.position.x-player.position.x/40.0)
+   var focused:bool=marker==target
+   if not focused and (distance<NEAR_RANGE or distance>=GUIDE_RANGE):continue
+   # Lift the opened caption above the eye-level band used by storefront plaques.
+   var height:=2.32+0.76*(1.0-smoothstep(NEAR_RANGE,4.0,distance))
+   var anchor:Vector3=marker.global_position+Vector3(0,height,0)
+   if renderer.camera.is_position_behind(anchor):continue
+   var at:=project_to_hud(anchor)
+   if not safe.has_point(at):continue
+   var action:String=marker.action
+   var route:=action in ["door","floor","ancient.cross","modern.cross","ferry.arrive"]
+   var optional:bool=journey.activities.knows(action) or action in ["road.stele","road.neighbours","modern.market","modern.foodhall","modern.patient","future.box","future.speaker","future.chair","future.late_table","future.late_pool","future.late_walk"] or action.begins_with("future.dim")
+   var id:int=marker.get_instance_id()
+   var opacity:=1.0 if focused else 0.78*(1.0-smoothstep(NEAR_RANGE,GUIDE_RANGE,distance))
+   guides[id]={"at":at,"alpha":opacity,"focus":focused,"kind":1 if route else (2 if optional else 0),"label":marker.label}
+   if focused:focused_id=id
+ hud.set_world_guides(guides,focused_id)
+
+func road_memory_echo() -> void:
+ if state.map_id!="road" or _road_echo_played:return
+ _road_echo_played=true
+ renderer.pulse_memory_echo(0.76,2.2)
+ sound.cue("gaze",0.015)
+
+func _process(delta:float) -> void:
+ if is_instance_valid(preview) or not is_instance_valid(level):return
+ state.x=player.position.x
+ journey_visuals.frame(delta)
+ var is_crisis=state.facts.get("alarm",false) and not state.facts.get("gate_closed",false)
+ renderer.set_crisis_mood(is_crisis);sound.set_crisis(is_crisis)
+ var gate_shot=gate_closing or gate_impact_remaining>0.0 or (state.step==12 and state.facts.get("gate_closed",false) and mode==Mode.DIALOGUE)
+ var waterline_shot=state.map_id=="ancient" and state.step>=16 and state.x>=4200
+ if gaze_active:renderer.frame_scene(84.0,17.0)
+ elif state.map_id==Journey.FUTURE and state.floor_id==1 and absf(state.x-2980)<275:
+  renderer.frame_scene(-1.0,-1.85)
+ else:renderer.frame_scene(108.0 if gate_shot else (111.5 if waterline_shot else -1.0),
+  -0.55 if gate_shot else (2.0 if waterline_shot else (3.6 if state.floor_id==3 else 0.0)))
+ renderer.set_cinematic_focus(mode==Mode.DIALOGUE or gaze_active or gate_shot)
+ renderer.set_gaze_echo(gaze_active)
+ renderer.focus_speaker(dialogue_actor if mode==Mode.DIALOGUE and not gate_shot and not gaze_active else null)
+ if mode==Mode.DIALOGUE and is_instance_valid(dialogue_actor) and not gate_shot and not gaze_active:
+  renderer.frame_scene(lerpf(state.x/40.0,dialogue_actor.global_position.x,0.55),0.0)
+ if gate_impact_remaining>0.0:renderer.frame_scene(108.0,3.5)
+ if state.map_id==Journey.FERRY and journey_visuals.elapsed<3.0:renderer.frame_scene(-1.0,2.5)
+ if state.map_id==Journey.FUTURE and state.facts.get("future.power_on",false) and journey_visuals.power_age<2.5:
+  var reveal:=1.0-smoothstep(1.65,2.5,journey_visuals.power_age)
+  renderer.frame_scene(lerpf(state.x/40.0,94.0,reveal),4.5*reveal)
+ renderer.sync(delta);sound.duck(mode in [Mode.DIALOGUE,Mode.TRANSITION],delta)
+ var later:bool=state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]
+ hud.location.text=Catalog.MAPS[state.map_id].title
+ if state.map_id in [Journey.MODERN,Journey.FUTURE]:hud.location.text+=" · %dF"%state.floor_id
+ if state.map_id==Journey.MODERN and state.facts.get("modern.crisis",false) and not state.choices.has("modern.ferry"):
+  hud.location.text+="   待登船 %d / 40"%journey.capacity()
+ hud.objective.text=journey.goal() if later else (Story.GOALS[16] if state.step==17 else Story.GOALS[state.step])
+ hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
+ hud.objective.visible=mode==Mode.EXPLORE and not hud.objective.text.is_empty();hud.stamina.value=player.stamina;hud.stamina.visible=player.stamina<99.5
+ var target=nearest() if mode==Mode.EXPLORE else null
+ hud.prompt.text="E · "+target.label if target else ""
+ update_world_guides(target)
+ if mode!=Mode.EXPLORE:hud.hide_bubble()
+ var placed_labels:Array=[]
+ for label in display_names:
+  var actor=label.get_meta("actor")
+  actor.visible=actor.get_meta("story_visible",true) and state.step>=int(actor.get_meta("first_step",0)) and state.step<=int(actor.get_meta("last_step",17))
+  label.visible=actor.visible and names_visible and mode==Mode.EXPLORE and absf(actor.global_position.x*40-state.x)<180 and absf(actor.global_position.y-level.floor_height)<2.8
+  if not label.visible:continue
+  var base_pos=project_to_hud(actor.global_position+Vector3(0,1.15,0))-Vector2(label.size.x/2,16)
+  for other in placed_labels:
+   if absf(base_pos.x-other.x)<68 and absf(base_pos.y-other.y)<18:
+    base_pos.y=other.y-18
+  label.position=base_pos
+  placed_labels.append(base_pos)
+ if mode==Mode.EXPLORE:
+  if state.map_id=="road" and state.x>=1880.0:road_memory_echo()
+  ambient_cooldown=maxf(0.0,ambient_cooldown-delta)
+  update_ambient_lines()
+  update_bubbles(delta);update_escort(delta)
+  if state.map_id=="road" and absf(state.x-1100)<110 and not state.facts.get("met_neighbours",false):
+   state.facts["met_neighbours"]=true;bubbles("road.neighbours",func():pass)
+  if save_pending:
+   var error=state.save();save_pending=false
+   if error!=OK:hud.notify("检查点保存失败，当前运行中的进度仍保留。")
+ if mode==Mode.ACTIVITY:update_activity(delta)
+ update_gate(delta)
+func project_to_hud(world_pos:Vector3) -> Vector2:
+ var p:Vector2=renderer.camera.unproject_position(world_pos)
+ var vp_sz:Vector2=Vector2(renderer.viewport.size)
+ var hud_sz:Vector2=hud.get_viewport_rect().size
+ return Vector2(p.x*hud_sz.x/maxf(1.0,vp_sz.x),p.y*hud_sz.y/maxf(1.0,vp_sz.y))
+func speak(id:String,done:Callable) -> void:
+ if id=="arrival" and not state.facts.get("audio.arrival",false):
+  sound.cue("sack_thud")
+  state.facts["audio.arrival"]=true
+ if id=="dinner":sound.cue("paper_fire")
+ bubble_pages.clear();hud.hide_bubble()
+ pages=[]
+ for record in source.get(id,[]):
+  var text=str(record.text)
+  var first_colon=text.find("：")
+  var continuation=text.left(first_colon+1) if first_colon>0 and first_colon<13 else ""
+  while text.length()>88:
+   var cut=86
+   for i in range(48,88):
+    if text[i] in ["。","！","？","；"]:cut=i+1
+   pages.append(text.substr(0,cut));text=continuation+text.substr(cut)
+  if text!="":pages.append(text)
+ page_index=0;dialogue_done=done;mode=Mode.DIALOGUE;player.controllable=false
+ if pages.is_empty():finish_dialogue()
+ else:show_page()
+func show_page() -> void:
+ var text=str(pages[page_index]);var speaker=""
+ if text.begins_with("小舟：") and text.contains("选后者时") and state.choices.get("return",0)!=1:
+  next_page()
+  return
+ if text.begins_with("[choice:"):
+  var choice=text.trim_prefix("[choice:").trim_suffix("]")
+  var labels:Dictionary={"identity":["借道去外乡，来找船","顺路进堡歇脚"],"promise":["我会尽量回来","不知道什么时候回来","沉默"],"return":["地方还在，算回来","确实不一样了"]}
+  hud.show_page("旅人","");var callbacks=[]
+  for i in range(labels[choice].size()):callbacks.append(select_choice.bind(choice,i))
+  hud.choose(labels[choice],callbacks);return
+ var colon=text.find("：")
+ if colon>0 and colon<13:speaker=text.substr(0,colon);text=text.substr(colon+1).strip_edges()
+ hud.show_page(speaker,text)
+ stage_speaker(speaker)
+
+func stage_speaker(who:String) -> void:
+ if _talk_tween:_talk_tween.kill()
+ if is_instance_valid(dialogue_actor):dialogue_actor.scale=_talk_base
+ dialogue_actor=null
+ if who.is_empty():return
+ for label in display_names:
+  var actor:Node3D=label.get_meta("actor")
+  if not is_instance_valid(actor) or not actor.visible:continue
+  if not label.text.contains(who) and not who.contains(label.text):continue
+  if absf(actor.global_position.y-level.floor_height)>2.8:continue
+  dialogue_actor=actor
+  _talk_base=actor.scale
+  _talk_tween=create_tween()
+  _talk_tween.tween_property(actor,"scale",_talk_base*Vector3(1,1.035,1),0.10).set_trans(Tween.TRANS_SINE)
+  _talk_tween.tween_property(actor,"scale",_talk_base,0.18).set_trans(Tween.TRANS_SINE)
+  break
+
+func advance_dialogue_input() -> void:
+ if not hud.complete_text():next_page()
+func select_choice(id:String,index:int) -> void:state.choices[id]=index;next_page()
+func next_page() -> void:
+ page_index+=1
+ if page_index>=pages.size():finish_dialogue()
+ else:show_page()
+func finish_dialogue() -> void:
+ stage_speaker("")
+ hud.close_dialogue();mode=Mode.EXPLORE;player.controllable=true
+ playing_river_recording=false
+ var done=dialogue_done;dialogue_done=Callable()
+ if done.is_valid():done.call()
+func bubbles(id:String,done:Callable) -> void:
+ ambient_bubble=false
+ bubble_pages=[]
+ for record in source.get(id,[]):
+  var text=str(record.text)
+  if text.begins_with("[choice:"):continue
+  while text.length()>88:
+   var cut=86
+   for i in range(48,88):
+    if text[i] in ["。","！","？","；"]:cut=i+1
+   bubble_pages.append(text.substr(0,cut));text=text.substr(cut)
+  if text!="":bubble_pages.append(text)
+ bubble_index=0;bubble_time=0;bubble_done=done
+ bubble_at=state.x
+ bubble_height=2.35
+ for marker in level.get_node("Landmarks").get_children():
+  if marker.action==id:bubble_at=marker.position.x*40;break
+ if bubble_pages.is_empty():done.call()
+func update_bubbles(delta:float) -> void:
+ if bubble_pages.is_empty():hud.hide_bubble();return
+ if ambient_bubble and absf(state.x-bubble_at)>220:
+  bubble_pages.clear();hud.hide_bubble();ambient_bubble=false;return
+ var screen_at=project_to_hud(Vector3(bubble_at/40,bubble_height,0))
+ hud.show_bubble(bubble_pages[bubble_index],screen_at)
+ bubble_time+=delta
+ if bubble_time>(3.4 if ambient_bubble else maxf(3.5,bubble_pages[bubble_index].length()*0.12)):
+  bubble_time=0;bubble_index+=1
+  if bubble_index>=bubble_pages.size():
+   bubble_pages.clear();hud.hide_bubble();var done=bubble_done;bubble_done=Callable()
+   if done.is_valid():done.call()
+
+func update_ambient_lines() -> void:
+ if ambient_cooldown>0.0 or not bubble_pages.is_empty():return
+ if state.map_id=="ancient" and (state.step<2 or state.step>=7):return
+ if state.map_id=="modern" and state.facts.get("modern.crisis",false):return
+ if state.map_id=="future" and state.facts.get("future.alarm",false):return
+ for entry in AMBIENT_LINES.get(state.map_id,[]):
+  var flag:="ambient.heard."+str(entry[2])+"."+str(entry[3])
+  if state.floor_id!=entry[1] or absf(state.x-float(entry[0]))>100 or state.facts.get(flag,false):continue
+  var records:Array=source.get(entry[2],[])
+  if records.size()<=int(entry[3]):continue
+  var text:String=records[int(entry[3])].text
+  var directions:=RegEx.new()
+  directions.compile("（[^）]*）")
+  text=directions.sub(text,"",true).strip_edges()
+  var colon:=text.find("：")
+  for index in range(colon+1,text.length()):
+   if text[index] in ["。","！","？"]:
+    text=text.left(index+1)
+    break
+  activity_reaction(text,Vector3(float(entry[0])/40.0,level.floor_height,0))
+  ambient_bubble=true
+  ambient_cooldown=8.0
+  state.facts[flag]=true
+  save_pending=true
+  return
+func interact(marker) -> void:
+ if mode!=Mode.EXPLORE or marker==null:return
+ sound.cue("interact")
+ var action=str(marker.action)
+ if journey.activities.knows(action):
+  if journey.activities.available(action):journey.activities.start(action)
+  return
+ if action=="ancient.cross":
+  travel(Journey.MODERN,"watergate_entry",func():
+   advance()
+   journey.set_fact("ancient.complete"),
+   func():hud.notify("约四百年后 · 现代永昌"))
+  return
+ if state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]:
+  if journey.available(action):journey.interact(marker)
+  return
+ if action=="door":
+  if state.step==8 and marker.id=="exit":
+   if absf(state.x-follower_x)>180:hud.notify("等后面的人跟上，再一起出巷。 ");return
+   sound.cue("door")
+   travel("ancient","gate_return",func():
+    state.facts["escort_safe"]=true
+    advance())
+   return
+  if state.step==8:hud.notify("先举灯带人到东侧出口。 ");return
+  if marker.destination in ["alley","dock"] and state.step<7:hud.notify(marker.label+" · 记住这条去高处的路。")
+  sound.cue("door");travel(marker.destination,marker.destination_spawn);return
+ if action=="road.stele":speak(action,road_memory_echo);return
+ if action=="road.neighbours":speak(action,func():pass);return
+ if action=="road.ferry":
+  speak(action,func():
+   sound.cue("boat_pole")
+   travel("ancient","entry",advance))
+  return
+ if action=="bamboo" or action=="promise":
+  current_action=action
+  if action=="bamboo":speak("bamboo.before",start_bamboo)
+  else:start_bamboo()
+  return
+ if action=="daily.rope":
+  current_action=action;mode=Mode.ACTIVITY;player.controllable=false
+  mooring=BoatMooringGame.new(self)
+  return
+ if action=="daily.guard":
+  bubbles(action,func():state.facts["guard"]=true;daily_check());return
+ if action=="escape.choice":
+  speak(action,func():
+   mode=Mode.DIALOGUE;player.controllable=false;hud.show_page("阿秀","")
+   hud.choose(["带孩子走后巷","去低埠头接应老人"],[choose_route.bind("alley"),choose_route.bind("dock")]))
+  return
+ if action=="white":state.facts["white"]=true;advance();hud.notify("白灯已交到望台守军手里。 ");return
+ if action=="rescue":current_action=action;action_time=0;mode=Mode.ACTIVITY;player.controllable=false;hud.notify("长按 E，和岸上居民一起把长索拉稳。 ");return
+ if action=="report":
+  if not lamps_crossed():hud.notify("还有居民灯未越过水门白线。 ");return
+  if state.facts.get("gate_closed",false):
+   speak_gate_closure()
+  else:
+   sound.cue("gate_lift")
+   gate_closing=true
+   current_action="close_gate"
+   mode=Mode.ACTIVITY
+   player.controllable=false
+   update_gate(0.0)
+  return
+ if action=="dinner":
+  speak(action,func():travel("ancient","home_return",func():
+   state.facts["alarm"]=true
+   play_crisis_warning()
+   advance()))
+  return
+ if action=="waterline":sound.cue("chisel")
+ speak(action,advance)
+
+func speak_gate_closure() -> void:
+ speak("gate.closed",func():travel("workshop","entry",advance))
+func daily_check() -> void:
+ if state.facts.get("rope",false) and state.facts.get("guard",false):advance()
+ save_pending=true
+func choose_route(route:String) -> void:
+ travel(route,"entry",func():
+  state.choices["route"]=route
+  state.results.erase("follower_x")
+  advance()
+  player.lantern_requested=false,
+  func():
+   sound.cue("boat_crash")
+   bubbles("escape."+route,func():pass))
+
+func play_crisis_warning() -> void:
+ sound.cue("crisis_clapper")
+ # The chapter owns the timer, so returning to the title cancels this warning.
+ var timer:=Timer.new()
+ timer.one_shot=true
+ timer.wait_time=0.5
+ add_child(timer)
+ timer.timeout.connect(func():
+  if state.facts.get("alarm",false) and not state.facts.get("gate_closed",false):sound.cue("alarm")
+  timer.queue_free())
+ timer.start()
+func update_escort(delta:float) -> void:
+ if state.step!=8:return
+ var lit=player.lantern_requested
+ var light_x=state.x+player.carried_lantern.position.x
+ var reach=renderer.rig.get_node("PlayerLantern").omni_range*40.0
+ var farthest=maxf(absf(light_x-follower_x),absf(light_x-(follower_x-45)))
+ var old_x:float=follower_x
+ if lit and farthest<reach and absf(state.x-follower_x)>65:
+  follower_x=move_toward(follower_x,state.x-signf(state.x-follower_x)*65,delta*160)
+ state.results["follower_x"]=follower_x
+ var movement:float=follower_x-old_x
+ var moving:=absf(movement)>0.001
+ if moving:
+  escort_distance+=absf(movement)/40
+  escort_direction=signf(movement)
+ for i in range(followers.size()):
+  var follower:MeshInstance3D=followers[i]
+  follower.position.x=(follower_x-i*45)/40
+  CitizenMotion.place_gait(follower,follower.get_meta("escort_gait"),0.0,escort_distance+0.12*i,escort_direction,moving)
+ if not lit or farthest>=reach:
+  var warn_at=project_to_hud(Vector3(follower_x/40,2.2,0))
+  hud.show_bubble("等一下！" if lit else "L · 举灯照路",warn_at)
+func update_activity(delta:float) -> void:
+ if journey.activities.id!="":
+  journey.activities.tick(delta)
+  return
+ if current_action=="rescue":
+  var pulling=Input.is_action_pressed("ancient_interact")
+  if pulling:sound.cue("rope_strain",0.03,1400)
+  action_time=maxf(0,action_time+delta*(1 if pulling else -0.4))
+  hud.prompt.text="E · 拉住长索"
+  if action_time>=3:mode=Mode.EXPLORE;player.controllable=true;state.facts["rope_rescue"]=true;renderer.add_shake(0.32);advance()
+ elif mooring:
+  if mooring.tick(delta):
+   var trace:Dictionary=state.ancient_trace("boat_mooring")
+   var at:Vector3=mooring.boat.global_position
+   mooring=null;current_action=""
+   mode=Mode.EXPLORE;player.controllable=true
+   state.facts["rope"]=true;daily_check()
+   activity_reaction(BoatMooringGame.REACTIONS[trace.laozhou_comment_id],Vector3(at.x,0,0))
+ elif current_action in ["bamboo","promise"]:
+  var bamboo=level.get_node("Mechanics/FishLantern")
+  bamboo.tick(delta)
+func bamboo_finished() -> void:
+ var next_line:="promise" if current_action=="promise" else "bamboo.after"
+ current_action=""
+ mode=Mode.EXPLORE;player.controllable=true
+ speak(next_line,advance)
+func start_bamboo() -> void:
+ mode=Mode.ACTIVITY;player.controllable=false
+ level.get_node("Mechanics/FishLantern").start(self)
+func update_gate(delta:float) -> void:
+ if state.map_id!="ancient":return
+ var mechanics=level.get_node("Mechanics")
+ var closed=state.facts.get("gate_closed",false)
+ var leaf:Node3D=mechanics.get_node("GateLeaf")
+ if gate_impact_remaining>0.0:
+  gate_impact_remaining=maxf(0.0,gate_impact_remaining-delta)
+  if gate_impact_remaining<=0.0:speak_gate_closure()
+ leaf.visible=closed or gate_closing
+ if gate_closing:
+  leaf.position.y=move_toward(leaf.position.y,1.4,delta*3.0)
+  if is_equal_approx(leaf.position.y,1.4):
+   leaf.position.y=1.4
+   gate_closing=false
+   state.facts["gate_closed"]=true
+   renderer.add_shake(0.85)
+   sound.cue("gate_slam")
+   river_ripples(5,108.0,1.0,true)
+   hud.light_pulse(0.065)
+   if hud.instant_narrative:speak_gate_closure()
+   else:gate_impact_remaining=1.2
+ elif closed:
+  leaf.position.y=1.4
+ mechanics.get_node("WhiteSignal").visible=state.facts.get("white",false)
+ if state.facts.get("rope_rescue",false):
+  for i in range(2):
+   var boat=mechanics.get_node("RescueBoat"+str(i));boat.position.x=move_toward(boat.position.x,110.2+i*2.0,delta*(1.35+i*0.1))
+  state.results["boats"]=[mechanics.get_node("RescueBoat0").position.x,mechanics.get_node("RescueBoat1").position.x]
+func lamps_crossed() -> bool:
+ if state.map_id!="ancient" or not state.facts.get("white",false) or not state.facts.get("rope_rescue",false):return false
+ for i in range(2):
+  if level.get_node("Mechanics/RescueBoat"+str(i)).position.x-0.8<108.0:return false
+ return true
+func pause_menu() -> void:
+ if get_parent().has_method("open_pause"):
+  hud.fade_guides_for_pause()
+  get_parent().open_pause()
+func _unhandled_input(event:InputEvent) -> void:
+ if mode==Mode.TRANSITION or gate_closing or gate_impact_remaining>0.0:
+  get_viewport().set_input_as_handled()
+  return
+ if mode==Mode.ACTIVITY:
+  if journey.activities.id!="" and (event is InputEventKey or journey.activities.handles_pointer()):
+   journey.activities.input(event)
+   get_viewport().set_input_as_handled()
+   return
+  if mooring or current_action in ["bamboo","promise"]:
+   if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_ESCAPE:
+    if mooring:
+     mooring.cancel();mooring=null
+    else:level.get_node("Mechanics/FishLantern").cancel()
+    current_action="";mode=Mode.EXPLORE;player.controllable=true
+   elif mooring:mooring.input(event)
+   else:level.get_node("Mechanics/FishLantern").input(event)
+   get_viewport().set_input_as_handled()
+   return
+ if event is InputEventKey and event.pressed and not event.echo:
+  var key=event.physical_keycode
+  if key==KEY_0:toggle_preview();get_viewport().set_input_as_handled();return
+  if is_instance_valid(preview):return
+  if key==KEY_ESCAPE:
+   if mode==Mode.EXPLORE:pause_menu()
+   elif mode==Mode.DIALOGUE:
+    dialogue_done=Callable()
+    gaze_active=false
+    finish_dialogue()
+   elif mode==Mode.ACTIVITY:
+    current_action="";mode=Mode.EXPLORE;player.controllable=true
+  elif key==KEY_E and mode==Mode.EXPLORE:
+   var marker=nearest()
+   if marker:hud.confirm_world_guide(marker.get_instance_id())
+   interact(marker)
+  elif key==KEY_L and mode==Mode.EXPLORE:player.toggle_lantern();sound.cue("on" if player.lantern_requested else "off")
+  elif key in [KEY_SPACE,KEY_ENTER] and mode==Mode.DIALOGUE and not hud.choices.visible:advance_dialogue_input()
+  elif key==KEY_F5 and mode==Mode.EXPLORE:save_pending=true;hud.notify("保存检查点。 ");sound.cue("ui_save")
+  elif key==KEY_F2:names_visible=not names_visible
+  get_viewport().set_input_as_handled()
+ if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and mode==Mode.DIALOGUE and not hud.choices.visible:advance_dialogue_input()
+func notify(text:String) -> void:hud.notify(text)
+
+func activity_reaction(text:String,at:Vector3) -> void:
+ ambient_bubble=false
+ bubble_pages=[text]
+ bubble_index=0
+ bubble_time=0.0
+ bubble_done=Callable()
+ bubble_at=at.x*40.0
+ bubble_height=at.y+2.22
+
+func river_ripples(count:int,origin_x:float=INF,direction:float=1.0,gate_impact:=false) -> void:
+ sound.cue("splash")
+ for index in range(count):
+  var ring:=MeshInstance3D.new()
+  var mesh:=QuadMesh.new()
+  mesh.size=Vector2(3.4,1.65) if gate_impact else Vector2(1.5,0.8)
+  ring.mesh=mesh
+  ring.rotation_degrees.x=-90
+  ring.layers=2
+  ring.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  var mat:=StandardMaterial3D.new()
+  mat.albedo_texture=load("res://art/cosart/mg_15_stone_skipping/ripple_00.png")
+  mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
+  mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+  mat.albedo_color=Color(1,0.80,0.43,0)
+  ring.material_override=mat
+  level.add_child(ring)
+  var x:float=state.x/40 if is_inf(origin_x) else origin_x
+  ring.position=Vector3(x+direction*index*0.94,-0.35,5.3+index*0.33)
+  if gate_impact:ring.position=Vector3(x+(index-2)*0.30,-0.35,4.42+index*0.23)
+  var tween:=ring.create_tween()
+  tween.tween_interval(index*(0.055 if gate_impact else 0.15))
+  tween.tween_property(mat,"albedo_color:a",0.82,0.09)
+  tween.tween_property(mat,"albedo_color:a",0.0,0.74)
+  tween.parallel().tween_property(ring,"scale",Vector3(1.7,1.7,1.7),0.74)
+  tween.tween_callback(ring.queue_free)
+
+func set_dog_eating() -> void:
+ var dog=level.get_node_or_null("Scenery/ChubbyDog")
+ if dog==null:return
+ var material:ShaderMaterial=dog.material_override
+ if not dog.has_meta("idle_painting"):
+  material=material.duplicate() as ShaderMaterial
+  dog.material_override=material
+  dog.set_meta("idle_painting",material.get_shader_parameter("painting"))
+ var active:Tween=dog.get_meta("eating_tween") if dog.has_meta("eating_tween") else null
+ if active and active.is_valid():active.kill()
+ material.set_shader_parameter("painting",load("res://art/cosart/chr_animal_dog_bird/dog_eat_flatbread.png"))
+ var tween:=dog.create_tween()
+ dog.set_meta("eating_tween",tween)
+ tween.tween_interval(2.5)
+ tween.tween_callback(func():
+  material.set_shader_parameter("painting",dog.get_meta("idle_painting"))
+  dog.remove_meta("eating_tween"))
+
+func toggle_preview() -> void:
+ if is_instance_valid(preview):
+  remove_child(preview);preview.queue_free();preview=null;$Presentation.show();$HUDLayer.show();$Viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS;renderer.set_reflection_enabled(true);player.controllable=true;mode=Mode.EXPLORE
+  sound.set_streams_paused(false)
+  if get_parent().get("preferences")!=null:get_parent().preferences.apply()
+  return
+ if mode!=Mode.EXPLORE:return
+ mode=Mode.PAUSE;player.controllable=false;$Presentation.hide();$HUDLayer.hide();$Viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED;$Reflection.render_target_update_mode=SubViewport.UPDATE_DISABLED
+ sound.set_streams_paused(true)
+ preview=load("res://scenes/main/main.tscn").instantiate();add_child(preview)

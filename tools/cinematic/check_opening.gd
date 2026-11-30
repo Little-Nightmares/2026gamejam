@@ -78,11 +78,7 @@ func run() -> void:
 	send_key(KEY_L)
 	await create_timer(0.12).timeout
 	check(street.lantern_view.visible != lamp_before,"main lantern input controls the 3D light")
-	root.get_node("GameState").record("ancient.complete")
-	main.world.travel("modern","entry")
-	await process_frame
-	check(not street.display.visible and renderer.render_target_update_mode == SubViewport.UPDATE_DISABLED,"other eras stop the ancient renderer")
-	check(main.get_node("WorldViewport").render_target_update_mode == SubViewport.UPDATE_ALWAYS,"other eras retain their view")
+	check(not main.world.registry.has("modern") and not main.world.registry.has("future"),"preview registry contains only ancient content")
 	print("ANCIENT RENDERER RESULT failures=",failures)
 	quit(0 if failures == 0 else 1)
 

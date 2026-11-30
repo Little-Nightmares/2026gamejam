@@ -15,6 +15,8 @@ references = 0
 for file in files:
     for relative in re.findall(r'''res://([^\s"'(),;]+)''', file.read_text(encoding="utf-8")):
         relative = relative.rstrip("]")
+        if relative.endswith("/") and (ROOT / relative).is_dir():
+            continue
         if relative == ".runtime" or relative.startswith(".runtime/"):
             continue
         references += 1

@@ -244,3 +244,9 @@ func _tween_bus_lpf(tween: Tween, bus_name: StringName, effect_idx: int, target_
 	if effect == null:
 		return
 	tween.tween_property(effect, "cutoff_hz", target_hz, duration)
+
+func _exit_tree() -> void:
+	for p in [music_player, ambience_player, footstep_player, brake_player, sfx_player]:
+		if is_instance_valid(p):
+			p.stop()
+			p.stream = null

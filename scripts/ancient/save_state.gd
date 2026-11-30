@@ -2,6 +2,12 @@ extends RefCounted
 const Catalog=preload("res://scripts/ancient/catalog.gd")
 const PlayerTraceData=preload("res://scripts/ancient/minigames/player_trace_data.gd")
 const LifeLoop=preload("res://scripts/ancient/life_loop.gd")
+const WATCH_SITES := {
+ "daily.rope":"boatyard","fish":"boatyard","market":"axiu","bread":"axiu",
+ "home":"workshop","bamboo":"workshop","promise":"workshop","workshop.rubbing":"workshop","ancient.shop":"shop",
+ "daily.guard":"guard","guard.rubbing":"guard","white":"guard","report":"guard",
+ "teahouse":"teahouse",
+}
 var path="user://ancient_chapter.json"
 var map_id="road"
 var x=180.0
@@ -17,6 +23,15 @@ func trace(era:String,key:String,fallback:Variant=null) -> Variant:
 
 func ancient_trace(key:String,fallback:Variant=null) -> Variant:
  return trace("ancient",key,fallback)
+
+func visit_night_watch_site(action:String) -> bool:
+ var id:String=WATCH_SITES.get(action,"")
+ if id.is_empty() or facts.has("night_watch.site."+id):return false
+ facts["night_watch.site."+id]=true
+ return true
+
+func night_watch_world_effects() -> Dictionary:
+ return ancient_trace("night_watch",{}).get("world_effects",{}).duplicate(true)
 
 func life_loop() -> Dictionary:
  return ancient_trace(LifeLoop.KEY,LifeLoop.empty())

@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Data = preload("res://scripts/ancient/future_puzzle_data.gd")
+const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
 const LABELS := ["明季水门","最后一渡","河岸未完"]
 const SCENES := ["青石高岸","末班旧渡","夜灯水湾"]
 const THEMES := ["有人举灯过险滩。","有人在岸上等一盏灯。","有人在灯下听见河水。"]
@@ -17,7 +18,8 @@ static func ancient(state) -> Array[String]:
 	var bread: Dictionary = state.ancient_trace("flatbread",{})
 	var rubbings: Dictionary = state.ancient_trace("hydrology_rubbings",{})
 	var carving: Dictionary = state.ancient_trace("waterline_carving",{})
-	return [
+	var watch_line:=Watch.story_text(state)
+	var notes:Array[String]=[
 		"拓片 %d / 3　%s"%[rubbings.size(),"水文已拼合" if state.ancient_trace("hydrology_deduced",false) else "待考"],
 		"护送　"+{"alley":"后巷避风","dock":"低埠观潮"}.get(route,"往事未录"),
 		"落款　"+String(carving.get("inscription","字迹漫漶")),
@@ -25,6 +27,8 @@ static func ancient(state) -> Array[String]:
 		"阿秀的麦饼　"+_bread(bread),
 		"鱼灯竹骨　"+("%d%% 稳度"%roundi(float(frame.stability)*100) if not frame.is_empty() else "灯影犹在"),
 	]
+	if not watch_line.is_empty():notes.append("守夜　"+watch_line)
+	return notes
 
 static func modern(state) -> Array[String]:
 	var board: Dictionary = state.trace("modern","crisis_board",{})
@@ -94,5 +98,6 @@ static func draw_spread(view, state, region: Rect2, night: bool) -> void:
 		view.text(LABELS[i],at+Vector2(11,25),18,header)
 		view.draw_line(at+Vector2(11,37),at+Vector2(width-11,37),Color("9f865a"),1)
 		var summary := lines(state,i)
+		var leading:=21 if summary.size()>6 else 24
 		for j in range(summary.size()):
-			view.text(summary[j],at+Vector2(10,58+j*24),12,ink)
+			view.text(summary[j],at+Vector2(10,58+j*leading),12,ink)

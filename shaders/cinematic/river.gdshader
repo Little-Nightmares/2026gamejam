@@ -4,6 +4,8 @@ render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
 uniform sampler2D mirror_frame : filter_nearest, repeat_disable;
 uniform float visual_time = 0.0;
 uniform float sky_sheen = 1.0;
+uniform float watch_blood_tide = 0.0;
+uniform float watch_sky_flash = 0.0;
 uniform float memory_echo = 0.0;
 uniform float quay_edge = 4.12;
 uniform vec4 deep : source_color = vec4(0.048, 0.105, 0.145, 1.0);
@@ -104,5 +106,7 @@ void fragment() {
 		water += echo_col * (vec3(1.05) - min(water, vec3(0.92)));
 	}
 
+	water = mix(water, water * vec3(1.32, 0.62, 0.48) + vec3(0.18, 0.032, 0.025) * (0.55 + current_band * 0.5), watch_blood_tide);
+	water += vec3(0.14, 0.48, 0.61) * watch_sky_flash * (0.15 + 0.60 * glint_n);
 	ALBEDO = clamp(water, vec3(0.0), vec3(1.42));
 }

@@ -4,6 +4,7 @@ const FuturePuzzle = preload("res://scripts/ancient/future_puzzle_data.gd")
 const ModernPuzzle = preload("res://scripts/ancient/modern_puzzle_data.gd")
 const Fish = preload("res://scripts/ancient/minigames/river_fish_catalog.gd")
 const Life = preload("res://scripts/ancient/life_loop.gd")
+const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
 const FISH := Fish.IDS
 const SHUTTLE_CHAINS := ["high_spin", "double_turn", "windward_turn"]
 const BOAT_ROUTES := ["calm_bay", "eddy_bend", "rapids_shortcut", "narrow_bridge"]
@@ -67,6 +68,7 @@ static func valid(data: Variant) -> bool:
 		if key not in FISH or not number(records[key], 1, 100, true):
 			return false
 	if not valid_stall_traces(ancient) or (ancient.has(Life.KEY) and not valid_life_loop(ancient[Life.KEY])):return false
+	if ancient.has(Watch.KEY) and not Watch.valid(ancient[Watch.KEY]):return false
 	if ancient.has("shuttlecock_records"):
 		var shuttle: Variant = ancient.shuttlecock_records
 		if not shuttle is Dictionary or not number(shuttle.get("max_combo"), 0, 2147483647, true):

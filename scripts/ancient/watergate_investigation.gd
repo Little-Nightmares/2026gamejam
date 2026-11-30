@@ -225,6 +225,8 @@ func draw_stage(view: Stage) -> void:
 
 func _draw_heritage(view: Stage) -> void:
 	view.tex(Data.ART,"heritage_plaque_closeup",view.ART)
+	var watch_line:=preload("res://scripts/ancient/night_watch/nw_rewards.gd").story_text(game.state)
+	if not watch_line.is_empty():view.bubble("夜援旧记 · "+watch_line,Vector2(230,335),true)
 	var y := groove_y()
 	var groove := PackedVector2Array()
 	for i in range(32):

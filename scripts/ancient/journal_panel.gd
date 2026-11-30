@@ -257,6 +257,11 @@ func _draw_traces(view: Stage) -> void:
 	_line(view, "灯面贴纸　%d 张" % state.trace("future", "lantern_stickers", []).size(), 420, 276)
 	_line(view, "灯船配重　%d 件" % state.trace("future", "lantern_ballast", {}).get("items", []).size(), 420, 300)
 	_line(view, "老吴麦饼　" + ("已留痕" if not future.is_empty() else "未留痕"), 83, 315, INK, 14)
+	var watch:Dictionary=state.ancient_trace("night_watch",{})
+	var night:Dictionary=watch.get("victory",watch.get("last",{}))
+	if not night.is_empty():
+		view.tex("night_watch","stele_victory_banner",Rect2(70,325,280,34))
+		view.center("守夜勋记　%d · %s"%[int(night.score),night.grade],Vector2(210,347),13,Color("f6d496"))
 	_line(view, "石阶胖狗　" + {"sit":"陪坐听风","leave":"道别离开"}.get(dog.get("choice",""),"未相遇"), 420, 323, INK, 14)
 
 func _draw_records(view: Stage) -> void:

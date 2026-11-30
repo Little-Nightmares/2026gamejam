@@ -266,10 +266,25 @@ func show_title() -> void:
 			menu_note.show()
 	menu_button("continue", continue_text, func(): start_game("continue"), not saved.is_empty())
 	menu_button("new", "新的旅程", new_game)
+	menu_button("night_watch", "五更守城", show_watch_menu)
 	menu_button("settings", "声画设置", func(): open_settings("title"))
 	menu_button("controls", "操作说明", func(): open_controls("title"))
 	menu_button("quit", "离开", func(): confirm_action("离开游戏？", "", func(): get_tree().quit(), "title"))
 	focus_button("continue" if not saved.is_empty() else "new")
+
+func show_watch_menu() -> void:
+	screen="night_watch"
+	clear_menu("五更守城","古水门实景 · 五更挑战","永昌堡")
+	for i in range(3):
+		menu_button("watch%d"%i,["巡夜 · 易","守夜 · 标准","五更 · 硬"][i],start_watch.bind(i))
+	menu_button("back","返回",show_title)
+	focus_button("watch1")
+
+func start_watch(difficulty:int) -> void:
+	if _starting:return
+	title_art.teardown()
+	_instantiate_game("watch")
+	game.open_night_watch(difficulty,false)
 
 func new_game() -> void:
 	if not checkpoint().is_empty():
@@ -506,6 +521,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			return_from(return_screen)
 		"developer":
 			show_title()
+		"night_watch":
+			show_title()
 		_:
 			return
 	get_viewport().set_input_as_handled()
@@ -513,6 +530,24 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if _starting and (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton):
 		get_viewport().set_input_as_handled()
+		return
+	if screen not in ["title","night_watch"] or not event is InputEventJoypadButton or not event.pressed:
+		return
+	var focus := get_viewport().gui_get_focus_owner()
+	match event.button_index:
+		JOY_BUTTON_A:
+			if focus is Button and focus in menu_buttons.values() and not focus.disabled:focus.pressed.emit()
+		JOY_BUTTON_B:
+			if screen=="night_watch":show_title()
+		JOY_BUTTON_DPAD_UP,JOY_BUTTON_DPAD_DOWN:
+			var candidates:=menu_buttons.values().filter(func(button):return not button.disabled)
+			if not candidates.is_empty():
+				var index:=candidates.find(focus)
+				var step:=1 if event.button_index==JOY_BUTTON_DPAD_DOWN else -1
+				candidates[posmod(index+step,candidates.size())].grab_focus()
+		_:
+			return
+	get_viewport().set_input_as_handled()
 
 func _exit_tree() -> void:
 	if is_instance_valid(title_art): title_art.teardown()

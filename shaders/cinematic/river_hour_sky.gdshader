@@ -7,6 +7,8 @@ uniform vec4 zenith : source_color = vec4(0.14, 0.25, 0.38, 1.0);
 uniform float haze = 0.24;
 uniform float era_mode = 0.0; // 0 = Ancient Night, 1 = Modern Golden-Blue Dusk, 2 = Future Eco Twilight
 uniform bool ancient_crisis = false;
+uniform float watch_blood_tide = 0.0;
+uniform float watch_sky_flash = 0.0;
 uniform float visual_time = 0.0;
 
 float cloud_hash(vec2 p) {
@@ -100,5 +102,7 @@ void fragment() {
 		sky = mix(sky, c_col, c_alpha);
 	}
 
+	sky = mix(sky, sky * vec3(1.68, 0.68, 0.53) + vec3(0.17, 0.029, 0.025), watch_blood_tide);
+	sky += vec3(0.25, 0.65, 0.82) * watch_sky_flash * (0.40 + 0.47 * hor_glow);
 	ALBEDO = clamp(sky, vec3(0.0), vec3(1.0));
 }

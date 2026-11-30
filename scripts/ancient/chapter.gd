@@ -19,6 +19,12 @@ const Journal=preload("res://scripts/ancient/journal_panel.gd")
 const Satchel=preload("res://scripts/ancient/satchel_panel.gd")
 const RiverShop=preload("res://scripts/ancient/river_shop_panel.gd")
 const Life=preload("res://scripts/ancient/life_loop.gd")
+const WatchStage=preload("res://scripts/ancient/night_watch/nw_stage.gd")
+const WatchStore=preload("res://scripts/ancient/night_watch/nw_rewards.gd")
+const WatchWorld=preload("res://scripts/ancient/night_watch/nw_world.gd")
+var watch_stage:WatchStage
+var watch_return:Callable
+var watch_checkpoint
 const GIFT_LOCATIONS:={"ancient":[["axiu","market","Axiu"],["zhou","rope","Zhou"],["shen","guard","Shen"]],"workshop":[["anan","bamboo","Anan"]]}
 const Escort=preload("res://scripts/ancient/ancient_escort.gd")
 const Cosart=preload("res://scripts/world/cosart_kit.gd")
@@ -110,7 +116,19 @@ func _ready() -> void:
  source=JSON.parse_string(FileAccess.get_file_as_string("res://data/ancient/story.json"))
  renderer.setup($Viewport,$Reflection,player,$Presentation/World)
  player.use_riverbank_visuals(true);player.hide();player.footstep.connect(sound.footstep);player.footstep.connect(renderer.spawn_footstep)
- if startup_mode!="new":state.load_save()
+ if startup_mode=="watch":
+  watch_checkpoint=Save.new()
+  watch_checkpoint.path=state.path
+  watch_checkpoint.load_save()
+  state.load_save()
+  state.map_id="ancient"
+  state.floor_id=1
+  state.x=4180.0
+  state.step=10
+  state.facts["alarm"]=true
+  state.facts["gate_closed"]=false
+  state.facts["chapter.seen.ancient"]=true
+ elif startup_mode!="new":state.load_save()
  if not load_level(state.map_id,"entry",state.x,Callable(),state.floor_id):
   var checkpoint_path=state.path
   state=Save.new();state.path=checkpoint_path
@@ -239,6 +257,10 @@ func play_chapter_intro(id:String,replay:bool=false,covered:bool=false) -> void:
   player.controllable=true
 
 func _input(event:InputEvent) -> void:
+ if is_instance_valid(watch_stage) and event is InputEventJoypadButton:
+  watch_stage.input(event)
+  get_viewport().set_input_as_handled()
+  return
  if mode==Mode.TRANSITION:
   if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
    get_viewport().set_input_as_handled()
@@ -291,6 +313,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
   next.free()
   return false
  journey.author(next)
+ if id=="ancient":journey.mark(next,"ancient.night_watch",4135,1,"五更守城 · 水门值夜")
  if id=="ancient":journey.mark(next,"ancient.shop",1616,1,"永昌杂货与船具铺")
  if id=="workshop":journey.mark(next,"workshop.rubbing",307,1,"门柱 · 提灯勘察")
  if id=="ancient":journey.mark(next,"guard.rubbing",3268,1,"值房墙角 · 提灯勘察")
@@ -347,6 +370,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  if id=="ancient" and state.results.has("boats"):
   for i in range(2):level.get_node("Mechanics/RescueBoat"+str(i)).position.x=float(state.results.boats[i])
  if id=="ancient":update_gate(0.0)
+ if id=="ancient" and int(state.ancient_trace("night_watch",{}).get("wins",0))>0:WatchWorld.lantern_row(level,6)
  if state.step==8 and id in ["alley","dock"]:
   follower_x=float(state.results.get("follower_x",x-70))
   escort_distance=0.0
@@ -392,6 +416,7 @@ func advance() -> void:
 func available_landmark(marker) -> bool:
  if marker.spawn or not marker.enabled:return false
  if marker.action=="ancient.shop":return true
+ if marker.action=="ancient.night_watch":return true
  if marker.action=="workshop.rubbing":return true
  if marker.action=="guard.rubbing":return state.step>=5
  if marker.action=="door":return marker.id!="home" or state.step>=3
@@ -449,6 +474,10 @@ func road_memory_echo() -> void:
 func _process(delta:float) -> void:
  if is_instance_valid(preview) or not is_instance_valid(level):return
  state.x=player.position.x
+ if mode==Mode.EXPLORE and state.map_id=="ancient" and not state.facts.has("night_watch.site.teahouse"):
+  var signpost:=level.get_node_or_null("Scenery/PlaqueChasi") as Node3D
+  if signpost!=null and absf(state.x-signpost.global_position.x*40.0)<65:
+   if state.visit_night_watch_site("teahouse"):save_pending=true
  journey_visuals.frame(delta)
  var is_crisis=state.facts.get("alarm",false) and not state.facts.get("gate_closed",false)
  renderer.set_crisis_mood(is_crisis);sound.set_crisis(is_crisis)
@@ -469,6 +498,7 @@ func _process(delta:float) -> void:
  if state.map_id==Journey.FUTURE and state.facts.get("future.power_on",false) and journey_visuals.power_age<2.5:
   var reveal:=1.0-smoothstep(1.65,2.5,journey_visuals.power_age)
   renderer.frame_scene(lerpf(state.x/40.0,94.0,reveal),4.5*reveal)
+ if is_instance_valid(watch_stage):watch_stage.tick(delta)
  renderer.sync(delta);sound.duck(mode in [Mode.DIALOGUE,Mode.TRANSITION],delta)
  var later:bool=state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]
  hud.location.text=Catalog.MAPS[state.map_id].title
@@ -482,7 +512,7 @@ func _process(delta:float) -> void:
  gift_button.visible=not recipient.is_empty()
  if gift_button.visible:gift_button.text="G · 顺手赠礼 · "+Life.PEOPLE[recipient.id]
  if escort:escort.visible(mode==Mode.EXPLORE)
- hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (puzzle or mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
+ hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (watch_stage or puzzle or mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
  hud.objective.visible=mode==Mode.EXPLORE and not hud.objective.text.is_empty();hud.stamina.value=player.stamina;hud.stamina.visible=player.stamina<99.5
  var target=nearest() if mode==Mode.EXPLORE else null
  hud.prompt.text="E · "+target.label if target else ""
@@ -507,11 +537,11 @@ func _process(delta:float) -> void:
   update_bubbles(delta);update_escort(delta)
   if state.map_id=="road" and absf(state.x-1100)<110 and not state.facts.get("met_neighbours",false):
    state.facts["met_neighbours"]=true;bubbles("road.neighbours",func():pass)
-  if save_pending:
+  if save_pending and startup_mode!="watch":
    var error=state.save();save_pending=false
    if error!=OK:hud.notify("检查点保存失败，当前运行中的进度仍保留。")
  if mode==Mode.ACTIVITY:update_activity(delta)
- update_gate(delta)
+ if not is_instance_valid(watch_stage):update_gate(delta)
 func project_to_hud(world_pos:Vector3) -> Vector2:
  var p:Vector2=renderer.camera.unproject_position(world_pos)
  var vp_sz:Vector2=Vector2(renderer.viewport.size)
@@ -644,8 +674,12 @@ func interact(marker) -> void:
  if mode!=Mode.EXPLORE or marker==null:return
  sound.cue("interact")
  var action=str(marker.action)
+ if state.map_id in ["ancient","workshop"] and state.visit_night_watch_site(action):save_pending=true
  if action=="ancient.shop":
   open_life_panel("river_shop",RiverShop.new(self))
+  return
+ if action=="ancient.night_watch":
+  open_night_watch(1,false)
   return
  if journey.activities.knows(action):
   if journey.activities.available(action):journey.activities.start(action)
@@ -707,13 +741,16 @@ func interact(marker) -> void:
  if action in ["white","rescue","report","waterline"]:
   if action=="report" and state.facts.get("gate_closed",false):
    speak_gate_closure()
+  elif action=="waterline" and not WatchStore.story_text(state).is_empty() and not waterline_watch_echo:
+   waterline_watch_echo=true
+   speak("night_watch.waterline",func():open_puzzle("waterline"),["沈安："+WatchStore.story_text(state)])
   else:open_puzzle(action)
   return
  if action=="dinner":
   speak(action,func():travel("ancient","home_return",func():
    state.facts["alarm"]=true
    play_crisis_warning()
-   advance()))
+   advance()),["沈安：暴雨涨潮，海口倭哨也趁暗摸水门来了。","阿秀：先让船里的人上岸。灯还亮着，街坊就找得着路。"])
   return
  speak(action,advance)
 
@@ -731,6 +768,43 @@ func nearby_recipient() -> Dictionary:
   reach=distance
   best={"id":entry[0],"position":actor.global_position}
  return best
+
+var waterline_watch_echo:=false
+
+func open_night_watch(difficulty:=1,story:=false,after:Callable=Callable()) -> void:
+ if is_instance_valid(watch_stage) or state.map_id!="ancient" or gate_closing or gate_impact_remaining>0:return
+ watch_return=after
+ current_action="night_watch"
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ watch_stage=WatchStage.start(self,difficulty,story,randi())
+ hud.location.hide()
+ hud.prompt.hide()
+
+func commit_night_watch(outcome:Dictionary,used:Array) -> void:
+ var records=watch_checkpoint if startup_mode=="watch" else state
+ if WatchStore.settle(records,outcome,used) and outcome.result!="exit":
+  var err:int=records.save()
+  if startup_mode=="watch":state.traces=records.traces.duplicate(true)
+  if err!=OK:hud.notify("勋记已记下，但检查点写入失败。")
+  if outcome.result=="won" and not outcome.story and level.get_node_or_null("NightWatchLanterns")==null:WatchWorld.lantern_row(level,6)
+
+func close_night_watch() -> void:
+ if not is_instance_valid(watch_stage) or watch_stage.rules.mode!="ending":return
+ commit_night_watch(watch_stage.rules.outcome,watch_stage.rules.used_oddities)
+ watch_stage.close_watch()
+ watch_stage=null
+ hud.location.show()
+ hud.prompt.show()
+ if startup_mode=="watch":
+  get_parent().return_to_title.call_deferred()
+  return
+ current_action=""
+ mode=Mode.EXPLORE
+ player.controllable=true
+ var callback:=watch_return
+ watch_return=Callable()
+ if callback.is_valid():callback.call()
 
 func open_life_panel(action:String,panel) -> void:
  current_action=action
@@ -834,12 +908,9 @@ func settle_puzzle() -> void:
    for i in range(2):
     level.get_node("Mechanics/RescueBoat%d"%i).position.x=109.1+i*1.2
    state.set_ancient_trace("gate_lamps_confirmed",true)
-   sound.cue("gate_lift")
-   gate_closing=true
-   current_action="close_gate"
-   mode=Mode.ACTIVITY
-   player.controllable=false
-   update_gate(0.0)
+   if state.ancient_trace("night_watch",{}).get("story",{}).is_empty():
+    open_night_watch(0,true,begin_gate_closure)
+   else:begin_gate_closure()
   "waterline":
    state.set_ancient_trace("waterline_carving",outcome)
    save_pending=true
@@ -848,6 +919,13 @@ func settle_puzzle() -> void:
 func speak_gate_closure() -> void:
  current_action=""
  speak("gate.closed",func():travel("workshop","entry",advance))
+func begin_gate_closure() -> void:
+ sound.cue("gate_lift")
+ gate_closing=true
+ current_action="close_gate"
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ update_gate(0.0)
 func daily_check() -> void:
  if state.facts.get("rope",false) and state.facts.get("guard",false):advance()
  save_pending=true
@@ -900,6 +978,7 @@ func update_escort(delta:float) -> void:
   var warn_at=project_to_hud(Vector3(follower_x/40,2.2,0))
   hud.show_bubble("等一下！" if lit else "L · 举灯照路",warn_at)
 func update_activity(delta:float) -> void:
+ if is_instance_valid(watch_stage):return
  if journey.activities.id!="":
   journey.activities.tick(delta)
   return
@@ -967,6 +1046,10 @@ func pause_menu() -> void:
   hud.fade_guides_for_pause()
   get_parent().open_pause()
 func _unhandled_input(event:InputEvent) -> void:
+ if is_instance_valid(watch_stage):
+  watch_stage.input(event)
+  get_viewport().set_input_as_handled()
+  return
  if mode==Mode.TRANSITION or gate_closing or gate_impact_remaining>0.0:
   get_viewport().set_input_as_handled()
   return

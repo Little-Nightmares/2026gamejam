@@ -1,5 +1,5 @@
 
-extends "res://scripts/ancient/minigames/flatbread_game.gd"
+extends "res://scripts/ancient/minigames/flatbread_cooking_base.gd"
 
 const FUTURE_PANS := [Vector2(138, 181), Vector2(364, 181)]
 const FUTURE_PLATES := [Vector2(138, 318), Vector2(364, 318)]

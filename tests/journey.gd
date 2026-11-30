@@ -1,5 +1,7 @@
 extends SceneTree
 
+const FutureData=preload("res://scripts/ancient/future_puzzle_data.gd")
+const Echoes=preload("res://scripts/ancient/three_era_echoes.gd")
 const Save=preload("res://scripts/ancient/save_state.gd")
 var failures:=0
 var shell
@@ -49,6 +51,158 @@ func key(id:int, down:=true) -> void:
  event.pressed=down
  game.journey.activities.input(event)
 
+func puzzle_key(id: Key,down:=true) -> void:
+ var event:=InputEventKey.new()
+ event.physical_keycode=id
+ event.pressed=down
+ root.push_input(event,true)
+
+func click(at:Vector2,down:=true) -> void:
+ var event:=InputEventMouseButton.new()
+ event.button_index=MOUSE_BUTTON_LEFT
+ event.pressed=down
+ event.position=game.puzzle.stage.get_global_transform_with_canvas()*at
+ root.push_input(event,true)
+
+func slide(at:Vector2) -> void:
+ var event:=InputEventMouseMotion.new()
+ event.position=game.puzzle.stage.get_global_transform_with_canvas()*at
+ root.push_input(event,true)
+
+func match_cards(source:Rect2,target:Rect2) -> void:
+ click(source.get_center())
+ slide(target.get_center())
+ click(target.get_center(),false)
+
+func test_modern_archive() -> void:
+ go("modern.watergate")
+ var plaque=game.puzzle
+ check(plaque.kind=="heritage" and plaque.carving.is_empty() and plaque.groove_y()==plaque.WATERLINE,"A version 1 save shows the default weathered cut.")
+ check("rubbing" in game.state.trace("modern","archive_evidence",[]),"The fallback plaque still provides usable evidence.")
+ puzzle_key(KEY_ESCAPE)
+ check(game.state.set_ancient_trace("waterline_carving",{"height_offset":7.25,"completion":1.0,"points":5,"inscription":"鱼灯同渡"}),"A Batch 1 carving can be supplied.")
+ go("modern.watergate")
+ plaque=game.puzzle
+ check(plaque.carving.inscription=="鱼灯同渡" and is_equal_approx(plaque.groove_y(),plaque.WATERLINE+7.25),"Plaque preserves the exact hand-carved height and inscription.")
+ puzzle_key(KEY_ENTER)
+ go("modern.echo_probe")
+ var echo=game.puzzle
+ for i in range(27):
+  puzzle_key(KEY_D);puzzle_key(KEY_D,false)
+ game.update_activity(1.1)
+ check(not echo.locked and echo.held==0.0,"An aligned frequency alone never locks a mismatched reflection.")
+ click(echo.KNOBS[1])
+ slide(echo.KNOBS[1]+Vector2(-67,0))
+ click(echo.KNOBS[1]+Vector2(-67,0),false)
+ game.update_activity(0.55)
+ check(not echo.locked and echo.held>0.5,"The recorder needs a sustained two-parameter lock.")
+ puzzle_key(KEY_D,true)
+ game.update_activity(0.32)
+ puzzle_key(KEY_D,false)
+ check(not echo.locked and echo.held==0.0,"Leaving resonance resets the dwell timer.")
+ for i in range(6):
+  puzzle_key(KEY_A);puzzle_key(KEY_A,false)
+ for i in range(63):game.update_activity(1.0/60.0)
+ check(echo.locked and game.state.trace("modern","echo_relic_found",false),"The acoustic lock registers the copper relic.")
+ puzzle_key(KEY_ENTER)
+ go("modern.archive_box")
+ check(game.state.trace("modern","archive_evidence",[]).size()==3,"The plaque, old things and acoustic relic supply three independent clues.")
+ puzzle_key(KEY_J)
+ puzzle_key(KEY_DOWN);puzzle_key(KEY_ENTER)
+ var archive=game.puzzle
+ check(archive.kind=="archive","The journal opens the same archive desk as the world.")
+ match_cards(archive.evidence_card(0),archive.question_card(0))
+ check(archive.links.is_empty() and not archive.locked,"The wrong evidence cannot support a conclusion.")
+ for pair in [[0,2],[1,1],[2,0]]:
+  match_cards(archive.evidence_card(pair[0]),archive.question_card(pair[1]))
+ check(archive.locked and game.state.trace("modern","archive_solved",false),"Three valid links close the case.")
+ puzzle_key(KEY_ESCAPE)
+ check(game.current_action=="journal","Escape restores the journal from a nested archive desk.")
+ puzzle_key(KEY_3)
+ puzzle_key(KEY_J)
+
+func position_slider(area:Rect2,mix:float) -> void:
+ var value:=area.position+Vector2(area.size.x*mix,area.size.y*0.5)
+ click(value)
+ click(value,false)
+
+func test_future_start() -> void:
+ var state = game.state
+ var before: Dictionary = state.traces.duplicate(true)
+ state.traces.erase("ancient")
+ state.traces.erase("modern")
+ go("future.cabinet")
+ check(game.puzzle.kind=="cabinet" and "漫漶" in FutureData.carving_text(state) and "待考" in FutureData.archive_text(state),"A direct future save displays coherent defaults.")
+ check(Echoes.ancient(state).size()==6 and Echoes.modern(state).size()==5,"The blank journey has readable era cards.")
+ puzzle_key(KEY_ESCAPE)
+ state.traces=before
+ go("future.cabinet")
+ check("鱼灯同渡" in FutureData.carving_text(state) and "沈安" in FutureData.archive_text(state),"Cabinet joins the real carving and solved archive.")
+ puzzle_key(KEY_ENTER)
+ go("future.box")
+ var quiet=game.puzzle
+ click(quiet.object_control(0).get_center())
+ click(quiet.object_control(1).get_center())
+ click(quiet.object_control(1).get_center())
+ click(quiet.object_control(2).get_center())
+ check(not game.journey.quiet(),"Moving all three props does not by itself satisfy both targets.")
+ position_slider(quiet.lamp_control(2),0.1)
+ position_slider(quiet.lamp_control(0),0.24)
+ position_slider(quiet.lamp_control(1),0.37)
+ check(not FutureData.comfort(quiet.settings).public_ok,"Over-dimming the east side breaks the shared-space requirement.")
+ position_slider(quiet.lamp_control(2),0.79)
+ var meters:=FutureData.comfort(quiet.settings)
+ check(game.journey.quiet() and meters.seat_ok and meters.public_ok,"Adjusted wind, sound and all three lights meet both goals.")
+ game.journey_visuals.future(state.facts,0.0)
+ var chair:Node3D=game.level.get_node("Scenery/QuietBench")
+ check(chair.position!=chair.get_meta("quiet_position") and float(state.results["future.dim1"])<0.55,"Scene transforms and stored light levels match the tuner.")
+ puzzle_key(KEY_ESCAPE)
+ puzzle_key(KEY_J);puzzle_key(KEY_DOWN);puzzle_key(KEY_ENTER)
+ check(game.puzzle.kind=="quiet" and game.journey.quiet(),"The journal can reopen persisted tuning.")
+ puzzle_key(KEY_ESCAPE);puzzle_key(KEY_J)
+
+func inspect_branch(number: int) -> void:
+ go("future.breaker%d"%number)
+ check(game.puzzle.kind=="meter" and game.puzzle.branch==number,"The meter opens for the chosen branch.")
+ if number==2:
+  puzzle_key(KEY_ENTER)
+  check(FutureData.power(game.state).isolated.is_empty(),"An unmeasured box cannot be switched.")
+ puzzle_key(KEY_SPACE)
+ game.update_activity(0.42)
+ check(game.puzzle.readout and number in game.state.trace("future","power_diagnosis",{}).measured,"Readings require measurement and are saved.")
+
+func test_bay_power() -> void:
+ var state = game.state
+ check(not game.journey.available("future.main_switch"),"The master switch is locked before exact isolation.")
+ inspect_branch(2)
+ puzzle_key(KEY_ENTER)
+ check(2 in FutureData.power(state).isolated and int(FutureData.power(state).mistakes)==1,"Cutting the shared-bus decoy records a recoverable mistake.")
+ puzzle_key(KEY_D);puzzle_key(KEY_ENTER)
+ check(2 not in FutureData.power(state).isolated,"Reclosing restores the healthy branch.")
+ puzzle_key(KEY_ESCAPE)
+ inspect_branch(4)
+ puzzle_key(KEY_ENTER)
+ puzzle_key(KEY_ESCAPE)
+ check(not game.journey.available("future.main_switch"),"One isolated fault is insufficient.")
+ inspect_branch(5)
+ puzzle_key(KEY_ENTER)
+ puzzle_key(KEY_ESCAPE)
+ go("future.main_switch")
+ var balance=game.puzzle
+ puzzle_key(KEY_ENTER)
+ check(not state.facts.get("future.power_on",false) and "超过" in balance.note,"Overload cannot activate the riverfront.")
+ for i in range(3):
+  position_slider(balance.slider(i),(float([0.67,0.76,0.63][i])-0.55)/0.45)
+ puzzle_key(KEY_ENTER)
+ pages_until_choice()
+ var power:Dictionary=state.trace("future","power_diagnosis",{})
+ var output:=FutureData.balanced(power.get("power_balance",[]))
+ check(state.facts.get("future.power_on",false) and output.safe and output.uniform and not power.zero_mistake,"A balanced load energizes the bay and retains the repaired error.")
+ check(state.save()==OK,"Future puzzle checkpoint saves.")
+ var saved:=Save.new()
+ saved.path=state.path
+ check(saved.load_save() and int(saved.trace("future","power_diagnosis",{}).mistakes)==1 and saved.trace("future","quiet_corner_tuned",false),"Future power and quiet data survive disk reload.")
+
 func run() -> void:
  shell=load("res://scenes/ancient/game.tscn").instantiate()
  shell.checkpoint_path="user://v33_journey_test.json"
@@ -63,7 +217,7 @@ func run() -> void:
  go("ancient.cross");await wait_transition()
  check(game.state.map_id=="modern","The eastern ruin spawn follows the ancient finale.")
  check(game.level.marker("modern.watergate").position.x*40.0<game.player.position.x,"Modern arrival is east of the ruin.")
- go("modern.watergate")
+ test_modern_archive()
  go("modern.pier")
  go("modern.community")
  go("activity.saw")
@@ -123,12 +277,14 @@ func run() -> void:
  check(game.state.results.get("modern.chess",0)==1 and chess.ending,"A legal two-move mate clears the puzzle.")
  key(KEY_ESCAPE)
  go("modern.crisis")
- check(game.journey.capacity()==67,"The crisis begins with 67 queued passengers.")
- go("modern.patient")
- check(game.journey.capacity()==67,"The elder keeps his seat.")
- go("modern.motion")
- go("modern.photos")
- check(game.journey.capacity()==58,"Motion and photography groups are counted once.")
+ check(game.journey.capacity()==67 and game.current_action=="modern_puzzle","The crisis opens the empty manifest at 67.")
+ puzzle_key(KEY_ESCAPE)
+ for id in ["patient","motion","photos","neighbors","movers","ginger","cart"]:
+  go("modern."+id)
+ go("modern.ramp_ground");await wait_transition()
+ go("modern.panorama")
+ go("modern.ramp_upper");await wait_transition()
+ check(game.state.trace("modern","crisis_requests",[]).size()==5 and game.journey.capacity()==67,"Five visits and three resources do not change the count.")
  go("modern.push")
  Input.action_press("ancient_interact")
  game.journey.activities.tick(3.0)
@@ -136,7 +292,27 @@ func run() -> void:
  go("modern.lamp1")
  go("modern.lamp2")
  go("modern.lamp3")
- check(game.journey.capacity()==38,"Three lights finish the twenty-person shore group.")
+ check(game.journey.capacity()==67 and "table" in game.state.trace("modern","crisis_options",[]),"Lighting the table earns a resource without freeing seats.")
+ puzzle_key(KEY_J);puzzle_key(KEY_ENTER)
+ var manifest=game.puzzle
+ match_cards(manifest.option_card(2),manifest.guest_card(0))
+ check("优先上船" in manifest.note and game.journey.capacity()==67,"The elder remains protected from every resource.")
+ match_cards(manifest.option_card(2),manifest.guest_card(2))
+ check("拍不全" in manifest.note and game.journey.capacity()==67,"A mismatched offer yields a character-specific response.")
+ match_cards(manifest.option_card(2),manifest.guest_card(1))
+ match_cards(manifest.option_card(0),manifest.guest_card(2))
+ match_cards(manifest.option_card(3),manifest.guest_card(3))
+ check(game.journey.capacity()==38 and game.state.facts.get("modern.crisis_resolved",false),"Three fitting matches meet the safety limit.")
+ puzzle_key(KEY_ESCAPE);puzzle_key(KEY_J)
+ go("modern.crisis")
+ manifest=game.puzzle
+ match_cards(manifest.option_card(1),manifest.guest_card(4))
+ check(game.journey.capacity()==34 and game.state.trace("modern","crisis_board",{}).all_settled and game.state.trace("modern","crisis_comment")=="every_group_cared_for","The optional fourth match gives the perfect 34-seat outcome.")
+ puzzle_key(KEY_ESCAPE)
+ check(game.state.save()==OK,"Modern puzzle state writes a checkpoint.")
+ var reopened:=Save.new()
+ reopened.path=game.state.path
+ check(reopened.load_save() and reopened.trace("modern","crisis_board",{}).boarding==34 and reopened.trace("modern","archive_solved",false),"Puzzle matches and the solved archive survive reload.")
  go("activity.ticket")
  for code in [KEY_SPACE,KEY_F,KEY_R,KEY_SPACE,KEY_R,KEY_SPACE]:
   key(code);key(KEY_ENTER)
@@ -157,7 +333,9 @@ func run() -> void:
  go("ferry.stern")
  go("ferry.arrive");await wait_transition()
  go("modern.dinner")
+ check(game.pages.any(func(page):return "晚一步到岸" in page),"The solved archive adds the dinner reaction.")
  go("modern.dawn");choose(1)
+ check(game.pages.any(func(page):return "沈安的名字" in page),"The solved archive adds the dawn reaction.")
  go("modern.cross");await wait_transition()
  check(game.state.map_id=="future" and game.state.floor_id==2,"The future chapter opens on the second floor.")
  go("future.restaurant")
@@ -167,21 +345,16 @@ func run() -> void:
  check(game.state.floor_id==3,"East lift reaches the glass skybridge.")
  go("future.west3");choose(0);await wait_transition()
  check(game.state.floor_id==1,"The glass skybridge has a reachable west lift.")
- go("future.cabinet")
- go("future.box")
- go("future.speaker")
- go("future.chair")
- check(game.journey.quiet(),"Quiet zone requires all three changes.")
+ test_future_start()
  go("future.east1");choose(0);await wait_transition()
- go("future.dim3");choose(1)
+ go("future.dim3")
+ check(game.puzzle.kind=="quiet" and game.puzzle.focus==5,"The upstairs lamp opens the same tuner on its own slider.")
+ puzzle_key(KEY_ESCAPE)
  go("future.alarm")
+ check(game.puzzle.kind=="topology" and FutureData.BRANCH[1][1]>1.0,"The console distinguishes a high-current healthy branch from a failed one.")
+ puzzle_key(KEY_ESCAPE)
  go("future.east2");choose(0);await wait_transition()
- go("future.breaker1")
- go("future.main_switch")
- check(not game.state.facts.get("future.power_on",false),"Healthy circuit and premature master switch cannot advance.")
- go("future.breaker4")
- go("future.breaker5")
- go("future.main_switch")
+ test_bay_power()
  go("future.farewell")
  go("activity.dog");key(KEY_SPACE)
  game.journey.activities.tick(1.4)
@@ -190,9 +363,21 @@ func run() -> void:
  go("activity.remote")
  check(is_instance_valid(game.journey.activities.minigame.stage),"Remote control opens a dedicated night bay.")
  key(KEY_ESCAPE)
- go("ending.gaze");choose(0)
+ go("ending.gaze")
+ check(game.puzzle.kind=="echoes","The personal review appears after the river dialogue.")
+ puzzle_key(KEY_4)
+ check(game.puzzle.page==3 and Echoes.future(game.state)[0].contains("修正 1 次"),"Future card reflects actual repair history.")
+ click(game.puzzle.tab(0).get_center())
+ check(game.puzzle.page==0,"Mouse returns to the three-era overview.")
+ puzzle_key(KEY_ENTER);choose(0)
  check(game.mode==game.Mode.EXPLORE and not game.gaze_active,"Stay a while restores free exploration.")
- go("ending.gaze");choose(1)
+ var all_traces:Dictionary=game.state.traces.duplicate(true)
+ game.state.traces.erase("ancient")
+ game.state.traces.erase("modern")
+ go("ending.gaze")
+ check(game.puzzle.kind=="echoes" and "字迹漫漶" in Echoes.ancient(game.state)[2] and "仍待印证" in Echoes.modern(game.state)[1],"The ending can render both missing eras while preserving current future progress.")
+ game.state.traces=all_traces
+ puzzle_key(KEY_ENTER);choose(1)
  var deadline:=Time.get_ticks_msec()+5200
  while shell.screen!="credits" and Time.get_ticks_msec()<deadline:await process_frame
  check(shell.screen=="credits" and game.state.facts.get("game.ended",false),"Ending reaches the credits and preserves completion.")

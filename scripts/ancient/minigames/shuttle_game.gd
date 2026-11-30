@@ -1,5 +1,13 @@
 extends "res://scripts/ancient/minigames/resident_activity.gd"
 
+const Run = preload("res://scripts/ancient/minigames/ancient_run.gd")
+var run := Run.new()
+var round_best := 0
+var footwork := 0
+var falls := 0
+var tricks := 0
+var finale_bonus := 0
+var footing := 1.0
 const ART := "mg_12_shuttlecock"
 const FLOOR := 295.0
 const MOVE := Rect2(38, 113, 691, 197)
@@ -32,6 +40,11 @@ func _init(chapter) -> void:
 	special = data.get("special_chains", []).duplicate()
 
 func input(event: InputEvent) -> void:
+	if run.reviewing:
+		match run.command(stage,event):
+			1:game.journey.activities.cancel()
+			2:game.journey.activities.restart_ancient()
+		return
 	if event is InputEventKey and not event.echo:
 		match event.physical_keycode:
 			KEY_A, KEY_LEFT: left = event.pressed
@@ -58,6 +71,12 @@ func input(event: InputEvent) -> void:
 			kick(clampi(int((at.x - 69) / 210), 0, 2))
 
 func tick(delta: float) -> void:
+	if run.reviewing:return
+	run.tick(delta,game)
+	if run.done():
+		var quality:=mini(100,round_best*6+tricks*6+finale_bonus*4+mini(22,footwork))
+		run.review(game,"shuttle",quality,["最高连踢 %d · 花式 %d 次"%[round_best,tricks],"落地 %d 次 · 强风接住 %d 次"%[falls,finale_bonus]],["gust_chain"] if finale_bonus>=3 else [])
+		return
 	age += delta
 	var virtual := float(right) - float(left)
 	if virtual != 0:
@@ -66,7 +85,12 @@ func tick(delta: float) -> void:
 	elif pointer_control:
 		foot = move_toward(foot, foot_target, delta * 550)
 	foot = clampf(foot, 65, 705)
-	wind = 34.0 * sin(age * 0.74) + 24.0 * sin(age * 1.37 + 1.2)
+	var phase_noise := float(run.seed%17)*0.19 if run.phase>0 else 0.0
+	var gain: float = [1.0,1.42,1.82][run.phase]
+	wind = float(gain)*(34.0*sin(age*0.74+phase_noise)+24.0*sin(age*1.37+1.2))
+	if run.phase>0:
+		var traveling:=virtual!=0 or (pointer_control and absf(foot-foot_target)>24)
+		footing=clampf(footing+delta*(-0.25 if traveling else 0.91),0.26,1)
 	flair = maxf(0, flair - delta)
 	if not active:
 		return
@@ -80,7 +104,9 @@ func tick(delta: float) -> void:
 	height += dy * t
 	if height <= 0.0:
 		active = false
+		falls+=1
 		height = 0
+		game.sound.cue("sack_thud",0.05,240)
 		note = "本轮 %d 连踢 · %d 花式分。随时开下一轮。" % [combo, score]
 
 func kick(style: int) -> void:
@@ -98,11 +124,17 @@ func kick(style: int) -> void:
 		return
 	var range_x: float = [51.0, 42.0, 34.0][style]
 	var window := Vector2(7, 84) if style == 0 else (Vector2(9, 64) if style == 1 else Vector2(18, 46))
-	if absf(x - foot) > range_x or dy >= 0 or height < window.x or height > window.y:
+	if absf(x - foot) > range_x*lerpf(0.72,1.0,footing) or dy >= 0 or height < window.x or height > window.y:
 		if style == 2 and dy < 0:
 			dx += signf(x - foot) * 44.0
 		return
 	combo += 1
+	round_best=maxi(round_best,combo)
+	footwork+=1
+	if run.phase==2:finale_bonus+=1
+	if style==2:tricks+=1
+	var approach:=clampf((x-foot)/45,-1,1)
+	run.flash=0.18 if style==0 else 0.30
 	score += [1, 2, 4][style]
 	if style == 2:
 		flair = 0.46
@@ -119,8 +151,9 @@ func kick(style: int) -> void:
 	last_style = style
 	dx = -dx * (0.43 if style < 2 else 0.70) + (x - foot) * (1.3 if style == 0 else 2.3)
 	dy = [216.0, 335.0, 255.0][style]
+	if run.phase>0:dx+=approach*(38 if style==0 else 26)
 	height = maxf(19, height)
-	game.sound.cue("shuttle_kick", 0.04)
+	game.sound.cue("shuttle_kick",0.025,70,1.0+0.034*mini(combo,10),-1.0)
 	if combo > best or game.state.ancient_trace("shuttlecock_records", {}).get("special_chains", []) != special:
 		best = maxi(combo, best)
 		save_trace("ancient", "shuttlecock_records", {"max_combo":best,"special_chains":special.duplicate()})
@@ -160,3 +193,6 @@ func draw_stage(view: Stage) -> void:
 		view.bubble("已会 " + " · ".join(learned), Vector2(604, 152))
 	for i in range(3):
 		view.button(Rect2(69 + i * 210, 325, 184, 33), ["接毽 · Space", "高踢 · W", "转身 · E"][i], active and last_style == i)
+	if run.phase>0:
+		view.draw_arc(Vector2(foot,FLOOR+8),15,0,maxf(0.1,TAU*footing),28,Color("d9c088"),1.5,true)
+	run.draw(view,["看影开毽","穿巷风 · 停步站稳","风口献技 · 保连踢或转身"][run.phase],false)

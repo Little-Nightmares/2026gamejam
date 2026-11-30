@@ -301,6 +301,11 @@ func _settle_future() -> void:
 			state.set_trace("future", "dog_feeding", trace)
 	finish("", id != "dog")
 
+func restart_ancient() -> void:
+	var key := id
+	cancel()
+	begin(key)
+
 func input(event: InputEvent) -> void:
 	if minigame:
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
@@ -309,14 +314,16 @@ func input(event: InputEvent) -> void:
 				if not minigame.outcome.is_empty():
 					_settle_future()
 					return
+			if id=="bread":minigame.finish_on_exit()
 			cancel()
 		elif id in ["bread", "wu_bread"]:
 			if minigame.input(event):
-				var era := "ancient" if id == "bread" else "future"
 				var reaction: String = minigame.reaction
-				var state = game().state
-				state.set_trace(era, "flatbread", minigame.make_trace(state.trace(era, "flatbread", {})))
-				world.record(id, minigame.compatibility_score)
+				if id=="wu_bread":
+					var state = game().state
+					var trace: Dictionary = minigame.make_trace(state.trace("future","flatbread",{}))
+					state.set_trace("future","flatbread",trace)
+					world.record(id,minigame.compatibility_score)
 				finish("", false)
 				game().activity_reaction(reaction, world.site)
 		else:

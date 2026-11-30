@@ -6,6 +6,12 @@ const HearthFireGame := preload("res://scripts/ancient/minigames/hearth_fire_gam
 const Cosart := preload("res://scripts/world/cosart_kit.gd")
 const HeatEffects := preload("res://scripts/ancient/minigames/heat_effects.gd")
 const FISH_CATCHES := {
+	"小鲫鱼":"catch_crucian_carp",
+	"大草鱼":"catch_grass_carp",
+	"花鲢":"catch_silver_carp",
+	"黑鱼":"catch_snakehead",
+	"河鳗":"catch_river_eel",
+	"金鳞鲤":"catch_gold_carp",
 	"桂鱼": "catch_mandarin_fish",
 	"鲫鱼": "catch_crucian_carp",
 	"草鱼": "catch_grass_carp",

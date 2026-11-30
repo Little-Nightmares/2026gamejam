@@ -7,6 +7,20 @@ const Journey=preload("res://scripts/ancient/journey.gd")
 const JourneyVisuals=preload("res://scripts/ancient/journey_visuals.gd")
 const CitizenMotion=preload("res://scripts/world/city_life.gd")
 const BoatMooringGame=preload("res://scripts/ancient/minigames/boat_mooring_game.gd")
+const PuzzleStage=preload("res://scripts/ancient/ancient_puzzle_stage.gd")
+const ModernPuzzleData=preload("res://scripts/ancient/modern_puzzle_data.gd")
+const FuturePuzzleData=preload("res://scripts/ancient/future_puzzle_data.gd")
+const FuturePower=preload("res://scripts/ancient/future_power_stage.gd")
+const FutureQuiet=preload("res://scripts/ancient/future_quiet_stage.gd")
+const FutureEcho=preload("res://scripts/ancient/future_echo_stage.gd")
+const Manifest=preload("res://scripts/ancient/ferry_manifest_board.gd")
+const Investigation=preload("res://scripts/ancient/watergate_investigation.gd")
+const Journal=preload("res://scripts/ancient/journal_panel.gd")
+const Satchel=preload("res://scripts/ancient/satchel_panel.gd")
+const RiverShop=preload("res://scripts/ancient/river_shop_panel.gd")
+const Life=preload("res://scripts/ancient/life_loop.gd")
+const GIFT_LOCATIONS:={"ancient":[["axiu","market","Axiu"],["zhou","rope","Zhou"],["shen","guard","Shen"]],"workshop":[["anan","bamboo","Anan"]]}
+const Escort=preload("res://scripts/ancient/ancient_escort.gd")
 const Cosart=preload("res://scripts/world/cosart_kit.gd")
 const CHAPTER_TITLES={
  "road":["永昌刻痕","水门将启 · 早船未开"],
@@ -30,8 +44,14 @@ var bubble_pages:Array=[]
 var bubble_index=0
 var bubble_time=0.0
 var bubble_done:Callable
-var current_action=""
-var action_time=0.0
+var current_action: String=""
+var puzzle: RefCounted
+var puzzle_back_to_journal:=false
+var escort: RefCounted
+var journal_button: Button
+var satchel_button: Button
+var gift_button: Button
+var deduction_before := false
 var mooring: BoatMooringGame
 var follower_x=180.0
 var followers:Array=[]
@@ -70,6 +90,20 @@ const AMBIENT_LINES={
 @onready var sound=$Audio
 func _ready() -> void:
  configure_inputs()
+ journal_button=Button.new()
+ journal_button.text="J · 刻痕簿"
+ journal_button.add_theme_font_size_override("font_size",14)
+ hud.add_child(journal_button)
+ journal_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+ journal_button.offset_left=-150
+ journal_button.offset_right=-23
+ journal_button.offset_top=-44
+ journal_button.offset_bottom=-12
+ journal_button.focus_mode=Control.FOCUS_NONE
+ journal_button.pressed.connect(open_journal)
+ satchel_button=life_button("I · 行囊",-282,-157,-44,open_satchel)
+ gift_button=life_button("G · 顺手赠礼",-282,-23,-82,open_gift)
+
  hud.voice_blip.connect(sound.blip)
  hud.ui_cue_requested.connect(sound.cue)
  journey.setup()
@@ -87,6 +121,21 @@ func _ready() -> void:
    save_pending=false
    hud.notify("检查点场景无法载入，已回到官道。")
  _build_debug_teleport()
+
+func life_button(label:String,left:float,right:float,top:float,action:Callable) -> Button:
+ var button:=Button.new()
+ button.text=label
+ button.focus_mode=Control.FOCUS_NONE
+ button.add_theme_font_size_override("font_size",14)
+ hud.add_child(button)
+ button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+ button.offset_left=left
+ button.offset_right=right
+ button.offset_top=top
+ button.offset_bottom=top+32.0
+ button.pressed.connect(action)
+ button.hide()
+ return button
 
 func _build_debug_teleport() -> void:
  debug_panel=PanelContainer.new()
@@ -242,6 +291,9 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
   next.free()
   return false
  journey.author(next)
+ if id=="ancient":journey.mark(next,"ancient.shop",1616,1,"永昌杂货与船具铺")
+ if id=="workshop":journey.mark(next,"workshop.rubbing",307,1,"门柱 · 提灯勘察")
+ if id=="ancient":journey.mark(next,"guard.rubbing",3268,1,"值房墙角 · 提灯勘察")
  var entry=next.marker(spawn)
  if exact_x<0 and entry==null:
   next.free()
@@ -256,6 +308,10 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  for name_label in display_names:name_label.queue_free()
  display_names.clear();followers.clear()
  if is_instance_valid(level):
+  if puzzle:
+   puzzle.cancel();puzzle=null;current_action="";puzzle_back_to_journal=false
+  if escort:
+   escort.close();escort=null
   if mooring:
    mooring.cancel()
    mooring=null
@@ -295,6 +351,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
   follower_x=float(state.results.get("follower_x",x-70))
   escort_distance=0.0
   escort_direction=1.0
+  escort=Escort.new(self)
   for i in range(2):
    var child:bool=id=="alley" and i==0
    var asset:="chr_a03_anan" if child else "chr_npc_citizens"
@@ -334,6 +391,9 @@ func advance() -> void:
  state.step=mini(17,state.step+1);save_pending=true
 func available_landmark(marker) -> bool:
  if marker.spawn or not marker.enabled:return false
+ if marker.action=="ancient.shop":return true
+ if marker.action=="workshop.rubbing":return true
+ if marker.action=="guard.rubbing":return state.step>=5
  if marker.action=="door":return marker.id!="home" or state.step>=3
  if marker.action=="ancient.cross":return state.step>=16
  if journey.activities.knows(marker.action):
@@ -373,7 +433,7 @@ func update_world_guides(target) -> void:
    if not safe.has_point(at):continue
    var action:String=marker.action
    var route:=action in ["door","floor","ancient.cross","modern.cross","ferry.arrive"]
-   var optional:bool=journey.activities.knows(action) or action in ["road.stele","road.neighbours","modern.market","modern.foodhall","modern.patient","future.box","future.speaker","future.chair","future.late_table","future.late_pool","future.late_walk"] or action.begins_with("future.dim")
+   var optional:bool=journey.activities.knows(action) or action in ["workshop.rubbing","guard.rubbing","road.stele","road.neighbours","modern.market","modern.foodhall","modern.patient","future.box","future.speaker","future.chair","future.late_table","future.late_pool","future.late_walk"] or action.begins_with("future.dim")
    var id:int=marker.get_instance_id()
    var opacity:=1.0 if focused else 0.78*(1.0-smoothstep(NEAR_RANGE,GUIDE_RANGE,distance))
    guides[id]={"at":at,"alpha":opacity,"focus":focused,"kind":1 if route else (2 if optional else 0),"label":marker.label}
@@ -416,7 +476,13 @@ func _process(delta:float) -> void:
  if state.map_id==Journey.MODERN and state.facts.get("modern.crisis",false) and not state.choices.has("modern.ferry"):
   hud.location.text+="   待登船 %d / 40"%journey.capacity()
  hud.objective.text=journey.goal() if later else (Story.GOALS[16] if state.step==17 else Story.GOALS[state.step])
- hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
+ journal_button.visible=mode==Mode.EXPLORE and not is_instance_valid(preview)
+ satchel_button.visible=journal_button.visible and not later
+ var recipient:=nearby_recipient() if satchel_button.visible else {}
+ gift_button.visible=not recipient.is_empty()
+ if gift_button.visible:gift_button.text="G · 顺手赠礼 · "+Life.PEOPLE[recipient.id]
+ if escort:escort.visible(mode==Mode.EXPLORE)
+ hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (puzzle or mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
  hud.objective.visible=mode==Mode.EXPLORE and not hud.objective.text.is_empty();hud.stamina.value=player.stamina;hud.stamina.visible=player.stamina<99.5
  var target=nearest() if mode==Mode.EXPLORE else null
  hud.prompt.text="E · "+target.label if target else ""
@@ -451,7 +517,7 @@ func project_to_hud(world_pos:Vector3) -> Vector2:
  var vp_sz:Vector2=Vector2(renderer.viewport.size)
  var hud_sz:Vector2=hud.get_viewport_rect().size
  return Vector2(p.x*hud_sz.x/maxf(1.0,vp_sz.x),p.y*hud_sz.y/maxf(1.0,vp_sz.y))
-func speak(id:String,done:Callable) -> void:
+func speak(id:String,done:Callable,extra_pages:Array=[]) -> void:
  if id=="arrival" and not state.facts.get("audio.arrival",false):
   sound.cue("sack_thud")
   state.facts["audio.arrival"]=true
@@ -468,6 +534,7 @@ func speak(id:String,done:Callable) -> void:
     if text[i] in ["。","！","？","；"]:cut=i+1
    pages.append(text.substr(0,cut));text=continuation+text.substr(cut)
   if text!="":pages.append(text)
+ pages.append_array(extra_pages)
  page_index=0;dialogue_done=done;mode=Mode.DIALOGUE;player.controllable=false
  if pages.is_empty():finish_dialogue()
  else:show_page()
@@ -577,6 +644,9 @@ func interact(marker) -> void:
  if mode!=Mode.EXPLORE or marker==null:return
  sound.cue("interact")
  var action=str(marker.action)
+ if action=="ancient.shop":
+  open_life_panel("river_shop",RiverShop.new(self))
+  return
  if journey.activities.knows(action):
   if journey.activities.available(action):journey.activities.start(action)
   return
@@ -591,6 +661,7 @@ func interact(marker) -> void:
   return
  if action=="door":
   if state.step==8 and marker.id=="exit":
+   if escort and not escort.can_leave():hud.notify("先回去接人，一起越过险段。 ");return
    if absf(state.x-follower_x)>180:hud.notify("等后面的人跟上，再一起出巷。 ");return
    sound.cue("door")
    travel("ancient","gate_return",func():
@@ -600,7 +671,16 @@ func interact(marker) -> void:
   if state.step==8:hud.notify("先举灯带人到东侧出口。 ");return
   if marker.destination in ["alley","dock"] and state.step<7:hud.notify(marker.label+" · 记住这条去高处的路。")
   sound.cue("door");travel(marker.destination,marker.destination_spawn);return
- if action=="road.stele":speak(action,road_memory_echo);return
+ if action=="road.stele":
+  if not state.facts.get("stele_read",false):
+   speak(action,func():
+    state.facts["stele_read"]=true
+    road_memory_echo()
+    save_pending=true
+    open_puzzle("rubbing",0))
+  else:open_puzzle("rubbing",0)
+  return
+ if action=="workshop.rubbing":open_puzzle("rubbing",2);return
  if action=="road.neighbours":speak(action,func():pass);return
  if action=="road.ferry":
   speak(action,func():
@@ -618,24 +698,16 @@ func interact(marker) -> void:
   return
  if action=="daily.guard":
   bubbles(action,func():state.facts["guard"]=true;daily_check());return
+ if action=="guard.rubbing":open_puzzle("rubbing",1);return
  if action=="escape.choice":
   speak(action,func():
    mode=Mode.DIALOGUE;player.controllable=false;hud.show_page("阿秀","")
    hud.choose(["带孩子走后巷","去低埠头接应老人"],[choose_route.bind("alley"),choose_route.bind("dock")]))
   return
- if action=="white":state.facts["white"]=true;advance();hud.notify("白灯已交到望台守军手里。 ");return
- if action=="rescue":current_action=action;action_time=0;mode=Mode.ACTIVITY;player.controllable=false;hud.notify("长按 E，和岸上居民一起把长索拉稳。 ");return
- if action=="report":
-  if not lamps_crossed():hud.notify("还有居民灯未越过水门白线。 ");return
-  if state.facts.get("gate_closed",false):
+ if action in ["white","rescue","report","waterline"]:
+  if action=="report" and state.facts.get("gate_closed",false):
    speak_gate_closure()
-  else:
-   sound.cue("gate_lift")
-   gate_closing=true
-   current_action="close_gate"
-   mode=Mode.ACTIVITY
-   player.controllable=false
-   update_gate(0.0)
+  else:open_puzzle(action)
   return
  if action=="dinner":
   speak(action,func():travel("ancient","home_return",func():
@@ -643,10 +715,138 @@ func interact(marker) -> void:
    play_crisis_warning()
    advance()))
   return
- if action=="waterline":sound.cue("chisel")
  speak(action,advance)
 
+func nearby_recipient() -> Dictionary:
+ if mode!=Mode.EXPLORE or not is_instance_valid(level) or gate_closing or gate_impact_remaining>0.0:return {}
+ var best:={}
+ var reach:=98.0
+ for entry in GIFT_LOCATIONS.get(state.map_id,[]):
+  var marker=level.marker(entry[1])
+  if not marker:continue
+  var actor=marker.get_node_or_null(entry[2])
+  if not actor or not actor.get_meta("story_visible",true) or state.step<int(actor.get_meta("first_step",0)) or state.step>int(actor.get_meta("last_step",17)):continue
+  var distance:=absf(float(actor.global_position.x)*40.0-player.position.x)
+  if distance>=reach or Life.options(state,entry[0]).is_empty():continue
+  reach=distance
+  best={"id":entry[0],"position":actor.global_position}
+ return best
+
+func open_life_panel(action:String,panel) -> void:
+ current_action=action
+ puzzle=panel
+ mode=Mode.ACTIVITY
+ player.controllable=false
+
+func open_satchel() -> void:
+ if mode!=Mode.EXPLORE or is_instance_valid(preview) or state.map_id in [Journey.MODERN,Journey.FERRY,Journey.FUTURE]:return
+ open_life_panel("satchel",Satchel.new(self))
+
+func open_gift() -> void:
+ if is_instance_valid(preview):return
+ var recipient:=nearby_recipient()
+ if recipient.is_empty():return
+ open_life_panel("gift",Satchel.new(self,recipient.id,recipient.position))
+
+func open_journal() -> void:
+ if mode!=Mode.EXPLORE or is_instance_valid(preview):return
+ deduction_before=state.ancient_trace("hydrology_deduced",false)
+ current_action="journal"
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ puzzle=Journal.new(self)
+
+func open_puzzle(kind:String,index:=0) -> void:
+ current_action=kind
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ puzzle=PuzzleStage.new(self,kind,index)
+
+func open_modern_puzzle(kind:String,from_journal:=false) -> void:
+ if puzzle:puzzle.cancel()
+ puzzle_back_to_journal=from_journal
+ current_action="modern_puzzle"
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ puzzle=Manifest.new(self) if kind=="manifest" else Investigation.new(self,kind)
+
+func open_future_puzzle(kind:String,index:=1,from_journal:=false) -> void:
+ if puzzle:puzzle.cancel()
+ puzzle_back_to_journal=from_journal
+ current_action="future_puzzle"
+ mode=Mode.ACTIVITY
+ player.controllable=false
+ match kind:
+  "quiet":puzzle=FutureQuiet.new(self,index)
+  "cabinet","echoes":puzzle=FutureEcho.new(self,kind)
+  _:puzzle=FuturePower.new(self,kind,index)
+
+func close_puzzle() -> void:
+ var action:=current_action
+ if action=="future_puzzle" and puzzle.kind=="echoes":gaze_active=false
+ var quiet_reply:String=puzzle.note if action=="future_puzzle" and puzzle.kind=="quiet" else ""
+ puzzle.cancel()
+ puzzle=null
+ current_action=""
+ mode=Mode.EXPLORE
+ player.controllable=true
+ if not quiet_reply.is_empty():
+  if puzzle_back_to_journal:hud.notify(quiet_reply)
+  else:activity_reaction(quiet_reply,Vector3(state.x/40.0,level.floor_height,0))
+ if puzzle_back_to_journal:
+  puzzle_back_to_journal=false
+  open_journal()
+  return
+ if action=="journal" and not deduction_before and state.ancient_trace("hydrology_deduced",false):
+  var at:=Vector3(state.x/40.0,level.floor_height,0)
+  var speaker:="沈安：就按旧刻备灯，退浪只有三息。" if state.map_id=="ancient" else "阿秀：我记住了，西口等风歇，低埠等浪退。"
+  if state.map_id in ["ancient","workshop","alley","dock"]:activity_reaction(speaker,at)
+  hud.notify("水文推理已入簿 · 护送可看风浪预警")
+
+func settle_puzzle() -> void:
+ var action:=current_action
+ var outcome:Dictionary=puzzle.result
+ close_puzzle()
+ match action:
+  "rubbing":
+   var id: String=outcome.source
+   var found: Dictionary=state.ancient_trace("hydrology_rubbings",{}).duplicate(true)
+   if not found.has(id):
+    found[id]=true
+    state.set_ancient_trace("hydrology_rubbings",found)
+    save_pending=true
+    hud.notify("新线索入簿 · 按 J 查看")
+    sound.cue("ui_save")
+   elif id=="guard" and state.ancient_trace("hydrology_deduced",false):
+    activity_reaction("沈安：你把旧刻读对了。三号线以上，今夜须多留一盏灯。",Vector3(state.x/40.0,0,0))
+   else:hud.notify("这张拓片已经记在簿里。")
+  "white":
+   state.facts["white"]=true
+   state.set_ancient_trace("white_signal",["long","short","short"])
+   advance()
+   hud.notify("望台已回闪 · 暂缓落闸")
+  "rescue":
+   state.facts["rope_rescue"]=true
+   state.set_ancient_trace("rope_rescue_completed",true)
+   renderer.add_shake(0.32)
+   advance()
+  "report":
+   for i in range(2):
+    level.get_node("Mechanics/RescueBoat%d"%i).position.x=109.1+i*1.2
+   state.set_ancient_trace("gate_lamps_confirmed",true)
+   sound.cue("gate_lift")
+   gate_closing=true
+   current_action="close_gate"
+   mode=Mode.ACTIVITY
+   player.controllable=false
+   update_gate(0.0)
+  "waterline":
+   state.set_ancient_trace("waterline_carving",outcome)
+   save_pending=true
+   speak("waterline",advance)
+
 func speak_gate_closure() -> void:
+ current_action=""
  speak("gate.closed",func():travel("workshop","entry",advance))
 func daily_check() -> void:
  if state.facts.get("rope",false) and state.facts.get("guard",false):advance()
@@ -655,11 +855,15 @@ func choose_route(route:String) -> void:
  travel(route,"entry",func():
   state.choices["route"]=route
   state.results.erase("follower_x")
+  state.set_ancient_trace("escort_progress",{"route":route,"saw_stones":false,"crossed":false})
   advance()
   player.lantern_requested=false,
   func():
    sound.cue("boat_crash")
-   bubbles("escape."+route,func():pass))
+   bubbles("escape."+route,func():
+    if state.ancient_trace("hydrology_deduced",false):
+     var warning:="阿秀：西口的风先到。进屋檐等这阵风过去。" if route=="alley" else "阿秀：低阶退浪只三息。浪起先上石墩。"
+     activity_reaction(warning,Vector3(state.x/40.0,0,0))))
 
 func play_crisis_warning() -> void:
  sound.cue("crisis_clapper")
@@ -673,13 +877,14 @@ func play_crisis_warning() -> void:
   timer.queue_free())
  timer.start()
 func update_escort(delta:float) -> void:
- if state.step!=8:return
+ if state.step!=8 or not escort:return
+ var can_move:bool=escort.tick(delta)
  var lit=player.lantern_requested
  var light_x=state.x+player.carried_lantern.position.x
  var reach=renderer.rig.get_node("PlayerLantern").omni_range*40.0
  var farthest=maxf(absf(light_x-follower_x),absf(light_x-(follower_x-45)))
  var old_x:float=follower_x
- if lit and farthest<reach and absf(state.x-follower_x)>65:
+ if can_move and lit and farthest<reach and absf(state.x-follower_x)>65:
   follower_x=move_toward(follower_x,state.x-signf(state.x-follower_x)*65,delta*160)
  state.results["follower_x"]=follower_x
  var movement:float=follower_x-old_x
@@ -698,12 +903,9 @@ func update_activity(delta:float) -> void:
  if journey.activities.id!="":
   journey.activities.tick(delta)
   return
- if current_action=="rescue":
-  var pulling=Input.is_action_pressed("ancient_interact")
-  if pulling:sound.cue("rope_strain",0.03,1400)
-  action_time=maxf(0,action_time+delta*(1 if pulling else -0.4))
-  hud.prompt.text="E · 拉住长索"
-  if action_time>=3:mode=Mode.EXPLORE;player.controllable=true;state.facts["rope_rescue"]=true;renderer.add_shake(0.32);advance()
+ if puzzle:
+  puzzle.tick(delta)
+  if current_action not in ["journal","modern_puzzle","future_puzzle","satchel","river_shop","gift"] and puzzle.done:settle_puzzle()
  elif mooring:
   if mooring.tick(delta):
    var trace:Dictionary=state.ancient_trace("boat_mooring")
@@ -715,6 +917,10 @@ func update_activity(delta:float) -> void:
  elif current_action in ["bamboo","promise"]:
   var bamboo=level.get_node("Mechanics/FishLantern")
   bamboo.tick(delta)
+func restart_mooring() -> void:
+ mooring.cancel()
+ mooring=BoatMooringGame.new(self)
+
 func bamboo_finished() -> void:
  var next_line:="promise" if current_action=="promise" else "bamboo.after"
  current_action=""
@@ -747,7 +953,7 @@ func update_gate(delta:float) -> void:
  elif closed:
   leaf.position.y=1.4
  mechanics.get_node("WhiteSignal").visible=state.facts.get("white",false)
- if state.facts.get("rope_rescue",false):
+ if state.facts.get("rope_rescue",false) and current_action!="report":
   for i in range(2):
    var boat=mechanics.get_node("RescueBoat"+str(i));boat.position.x=move_toward(boat.position.x,110.2+i*2.0,delta*(1.35+i*0.1))
   state.results["boats"]=[mechanics.get_node("RescueBoat0").position.x,mechanics.get_node("RescueBoat1").position.x]
@@ -765,6 +971,18 @@ func _unhandled_input(event:InputEvent) -> void:
   get_viewport().set_input_as_handled()
   return
  if mode==Mode.ACTIVITY:
+  if puzzle:
+   if current_action in ["modern_puzzle","future_puzzle"] and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+    var back:=FuturePuzzleData.BACK if current_action=="future_puzzle" else ModernPuzzleData.BACK
+    if back.has_point(puzzle.stage.local_point(event)):
+     close_puzzle()
+     get_viewport().set_input_as_handled()
+     return
+   if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_ESCAPE or (event.physical_keycode==KEY_J and current_action=="journal") or (event.physical_keycode==KEY_I and current_action=="satchel")):
+    close_puzzle()
+   else:puzzle.input(event)
+   get_viewport().set_input_as_handled()
+   return
   if journey.activities.id!="" and (event is InputEventKey or journey.activities.handles_pointer()):
    journey.activities.input(event)
    get_viewport().set_input_as_handled()
@@ -791,6 +1009,9 @@ func _unhandled_input(event:InputEvent) -> void:
     finish_dialogue()
    elif mode==Mode.ACTIVITY:
     current_action="";mode=Mode.EXPLORE;player.controllable=true
+  elif key==KEY_J and mode==Mode.EXPLORE:open_journal()
+  elif key==KEY_I and mode==Mode.EXPLORE:open_satchel()
+  elif key==KEY_G and mode==Mode.EXPLORE:open_gift()
   elif key==KEY_E and mode==Mode.EXPLORE:
    var marker=nearest()
    if marker:hud.confirm_world_guide(marker.get_instance_id())

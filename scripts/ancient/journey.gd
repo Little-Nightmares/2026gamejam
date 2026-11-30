@@ -1,6 +1,9 @@
 extends RefCounted
 
 const Landmark=preload("res://scripts/ancient/landmark.gd")
+const Cosart=preload("res://scripts/world/cosart_kit.gd")
+const FutureData=preload("res://scripts/ancient/future_puzzle_data.gd")
+const PuzzleData=preload("res://scripts/ancient/modern_puzzle_data.gd")
 const Act=preload("res://scripts/ancient/activities.gd")
 const MODERN="modern"
 const FUTURE="future"
@@ -8,6 +11,9 @@ const FERRY="ferry_deck"
 const HEIGHTS=[0.0,3.85,7.35]
 const EVENTS={
  "modern.watergate":["古水门 · 看文保牌",""],
+ "modern.echo_probe":["拱洞 · 调频勘察","modern.watergate"],
+ "modern.archive_box":["周阿婆 · 旧物箱","modern.watergate"],
+ "modern.archive_desk":["古水门 · 档案拼图","modern.watergate"],
  "modern.pier":["阿诚 · 停运告示","modern.watergate"],
  "modern.market":["周阿婆 · 老市集","modern.watergate"],
  "modern.foodhall":["周阿婆 · 新食集","modern.watergate"],
@@ -16,6 +22,11 @@ const EVENTS={
  "modern.motion":["候船的同学","modern.crisis"],
  "modern.photos":["想给末班船拍照的夫妻","modern.crisis"],
  "modern.patient":["拿挂号单的老大爷","modern.crisis"],
+ "modern.neighbors":["舍不得老埠头的街坊","modern.crisis"],
+ "modern.movers":["怕没人搬木箱的老邻居","modern.crisis"],
+ "modern.ginger":["社区小屋 · 姜茶与候车座","modern.crisis"],
+ "modern.panorama":["二楼观景台 · 离港全景","modern.crisis"],
+ "modern.cart":["周师傅 · 手推车与货船","modern.crisis"],
  "modern.push":["把长桌推到河边","modern.crisis"],
  "modern.lamp1":["摆第一盏灯","modern.push"],
  "modern.lamp2":["摆第二盏灯","modern.push"],
@@ -35,10 +46,10 @@ const EVENTS={
  "future.console":["周舟 · 公共调试台","future.visited_street"],
  "future.cabinet":["古水门 · 鱼灯展柜","future.console"],
  "future.alarm":["调试台 · 18:50","future.archive_seen"],
- "future.template":["调试台 · 标准灯景","future.alarm"],
- "future.box":["搬开物料箱","future.archive_seen"],
- "future.speaker":["把音箱转向东侧","future.archive_seen"],
- "future.chair":["把椅子挪进背风处","future.archive_seen"],
+ "future.template":["调试台 · 配电拓扑","future.alarm"],
+ "future.box":["物料箱 · 听水静角","future.archive_seen"],
+ "future.speaker":["音箱 · 听水静角","future.archive_seen"],
+ "future.chair":["郑伯座椅 · 听水静角","future.archive_seen"],
  "future.dim1":["调节 1 段路灯","future.archive_seen"],
  "future.dim2":["调节 2 段路灯","future.archive_seen"],
  "future.dim3":["调节 3 段路灯","future.archive_seen"],
@@ -62,9 +73,10 @@ const RESULT_FACT={
  "future.farewell":"future.lantern_lit",
 }
 const MODERN_EVENTS=[
- ["modern.watergate",3580],["modern.pier",340],["modern.market",1020],
- ["modern.foodhall",1280],["modern.community",2100],["modern.crisis",340],
+ ["modern.watergate",3580],["modern.echo_probe",3450],["modern.archive_desk",3710],["modern.archive_box",1115],["modern.pier",340],["modern.market",1020],
+ ["modern.foodhall",1280],["modern.community",2100],["modern.crisis",401],
  ["modern.motion",490],["modern.photos",640],["modern.patient",220],
+ ["modern.neighbors",755],["modern.movers",860],["modern.ginger",2190],["modern.panorama",3380,2],["modern.cart",960],
  ["modern.push",2290],["modern.lamp1",2465],["modern.lamp2",2540],["modern.lamp3",2615],
  ["modern.board",340],
  ["modern.shore_lamps",2460],["modern.shore_kitchen",2600],["modern.dinner",2530],
@@ -75,7 +87,7 @@ const FERRY_EVENTS=[
 ]
 const FUTURE_EVENTS=[
  ["future.restaurant",488,2],["future.street",690,2],
- ["future.console",3040,2],["future.cabinet",2980],
+ ["future.console",3040,2],["future.cabinet",2870],
  ["future.alarm",3040,2],["future.template",3170,2],
  ["future.box",1488],["future.speaker",1400],["future.chair",1260],
  ["future.dim1",1360,2],["future.dim2",2000,2],["future.dim3",2640,2],
@@ -116,6 +128,7 @@ func author(level) -> void:
   "ancient":
    mark(level,"ancient.cross",4680,1,"沿河岸继续走")
   MODERN:
+   Cosart.card(level.get_node("Scenery"),"ArchiveKeepsakeBox","prop_03_speaker_crates","material_crates",Vector3(27.9,0,-0.65),Color("bbb1a0"),0.64,1.0,false)
    mark(level,"watergate_entry",3640,1,"","",true)
    mark(level,"return_from_ferry",530,1,"","",true)
    mark(level,"modern.stair_ground",1760,1,"上楼 · 新食集与社区","floor")
@@ -148,14 +161,20 @@ func available(id:String) -> bool:
  var required:String=EVENTS[id][1]
  if required!="" and not facts.get(required,false):return false
  if id=="modern.crisis":
-  return not facts.get(id,false) and game.state.results.has("activity.saw") and (facts.get("modern.fold",false) or facts.get("modern.record",false))
+  return facts.get(id,false) or (game.state.results.has("activity.saw") and (facts.get("modern.fold",false) or facts.get("modern.record",false)))
+ if id in ["modern.watergate","modern.echo_probe","modern.archive_desk"]:return true
+ if id=="modern.archive_box":return "album" not in PuzzleData.recorded(game.state,"archive_evidence")
  if id.begins_with("modern.shore") and game.state.choices.get("modern.ferry","")!="shore":return false
  if id=="modern.board":return not game.state.choices.has("modern.ferry") and (facts.get("modern.ticket",false) or game.state.results.has("activity.ticket"))
- if id in ["modern.motion","modern.photos","modern.patient","modern.push","modern.lamp1","modern.lamp2","modern.lamp3"]:
-  return not facts.get("modern.crisis_resolved",false) and not facts.get(id,false)
- if id.begins_with("future.dim"):return true
- if id in ["future.template","future.main_switch"]:return not facts.get("future.power_on",false)
- if id.begins_with("future.breaker"):return not facts.get("future.power_on",false) and not facts.get(id,false)
+ if id.get_slice(".",1) in ["motion","photos","patient","neighbors","movers"] and id.begins_with("modern."):
+  return id.get_slice(".",1) not in PuzzleData.recorded(game.state,"crisis_requests")
+ if id in ["modern.ginger","modern.panorama","modern.cart"]:
+  return id.get_slice(".",1) not in PuzzleData.recorded(game.state,"crisis_options")
+ if id in ["modern.push","modern.lamp1","modern.lamp2","modern.lamp3"]:
+  return not facts.get(id,false)
+ if id.begins_with("future.dim") or id in ["future.template","future.cabinet","future.box","future.speaker","future.chair"]:return true
+ if id=="future.main_switch":return not facts.get("future.power_on",false) and FutureData.exact_isolation(FutureData.power(game.state).isolated)
+ if id.begins_with("future.breaker"):return true
  return not facts.get(RESULT_FACT.get(id,id),false)
 
 func goal() -> String:
@@ -168,7 +187,7 @@ func goal() -> String:
    if game.state.choices.get("modern.ferry","")=="shore":return "去岸边长桌看看周师傅和周阿婆"
    if f.get("modern.crisis_resolved",false):
     return "回码头决定是否登船" if f.get("modern.ticket",false) or game.state.results.has("activity.ticket") else "去旧渡口帮阿诚核对末班船票"
-   if f.get("modern.crisis",false):return "帮阿诚分流候船乘客"
+   if f.get("modern.crisis",false):return "走访诉求、收集筹码，在候船牌或刻痕簿配对"
    if f.get("modern.started",false):
     if not game.state.results.has("activity.saw"):return "到新食集帮周阿婆锯短旧竹架"
     return "回旧渡码头看候船名单" if f.get("modern.fold",false) or f.get("modern.record",false) else "陪小舟折纸船，或帮小陆录河声"
@@ -186,7 +205,8 @@ func goal() -> String:
    if f.get("future.power_on",false):
     if not game.state.results.has("future.stickers"):return "给河岸灯架贴纸，或去栏杆边找周舟"
     return "去河岸栏杆边找周舟"
-   if f.get("future.alarm",false):return "到河湾找出异常灯组，再去主闸"
+   if f.get("future.alarm",false):
+    return "到河湾主闸平衡三段功率" if FutureData.exact_isolation(FutureData.power(game.state).isolated) else "在二楼看拓扑，到一楼实测并隔离故障"
    if f.get("future.archive_seen",false):
     if not game.state.results.has("future.balance"):return "到试航湾给灯船配重，或回二楼找周舟"
     return "回二楼调试台找周舟"
@@ -213,15 +233,51 @@ func interact(marker) -> void:
   "ferry.arrive":
    game.sound.cue("ferry_dock_bump")
    game.travel(MODERN,"return_from_ferry",set_fact.bind("modern.branch_done"))
-  "modern.motion","modern.photos","modern.lamp1","modern.lamp2","modern.lamp3":
+  "modern.watergate":
+   game.open_modern_puzzle("heritage")
+  "modern.echo_probe":
+   game.open_modern_puzzle("echo")
+  "modern.archive_desk":
+   game.open_modern_puzzle("archive")
+  "modern.archive_box":
+   if PuzzleData.collect(game,"archive_evidence","album"):
+    game.activity_reaction("周阿婆：照片背面夹着旧渡票。你看，岸上那三盏灯，年年都送最后一班船。",marker.position)
+    game.hud.notify("新线索入簿 · 老照片与旧渡票")
+  "modern.crisis":
+   if game.state.facts.get(id,false):
+    PuzzleData.ensure_board(game)
+    _restore_table_resource()
+    game.open_modern_puzzle("manifest")
+   else:
+    game.speak(id,func():
+     set_fact(id)
+     PuzzleData.ensure_board(game)
+     game.open_modern_puzzle("manifest"))
+  "modern.motion","modern.photos","modern.patient","modern.neighbors","modern.movers":
+   var subject:=id.get_slice(".",1)
+   if PuzzleData.collect(game,"crisis_requests",subject):
+    var speaker: String = {"motion":"同学","photos":"夫妻俩","patient":"老大爷","neighbors":"街坊","movers":"老邻居"}[subject]
+    for item in PuzzleData.GUESTS:
+     if item[0]==subject:game.activity_reaction(speaker+"："+item[2],marker.position)
+    game.hud.notify("诉求入簿 · 按 J 打开分流板")
+  "modern.ginger","modern.panorama","modern.cart":
+   var option:=id.get_slice(".",1)
+   if PuzzleData.collect(game,"crisis_options",option):
+    var reply: String = {"ginger":"林岚：我把姜茶备好了。住这儿歇一会儿，明早大巴有座。","panorama":"从二楼望过去，连船尾划开的水纹也能收进一张照片。","cart":"周师傅：手推车给你留着。明早我搭把手，木箱随货船过江。"}[option]
+    game.activity_reaction(reply,marker.position)
+    game.hud.notify("筹码入簿 · 按 J 打开分流板")
+  "modern.lamp1","modern.lamp2","modern.lamp3":
+   PuzzleData.ensure_board(game)
    set_fact(id)
-   update_capacity()
+   _restore_table_resource()
+   game.sound.cue("on",0.025)
    game.hud.light_pulse(0.035)
-  "modern.patient":
-   game.hud.notify("林岚：他是过江看病的，让他先上。")
   "modern.push":
    activities.start("modern.push")
   "modern.board":
+   var praise: Array=[]
+   if game.state.trace("modern","crisis_comment","")=="every_group_cared_for":
+    praise=["阿诚：名册上三十四位。看病的那位留着船上座位，岸上四组也都有人照应。","林岚：谢谢你一组组去问。今天咱们说出口的话，都有地方落。"]
    game.speak(id,func():choose("阿诚",["使用志愿者票，登船","把票让给候补居民，留在岸上"],[
     func():
      game.sound.cue("horn")
@@ -230,72 +286,66 @@ func interact(marker) -> void:
     func():
      game.state.choices["modern.ferry"]="shore"
      game.save_pending=true
-     game.finish_dialogue()]))
-  "modern.dinner":
-   game.playing_river_recording=true
-   game.speak(id,set_fact.bind(id))
+     game.finish_dialogue()]),praise)
+  "modern.dinner","modern.dawn":
+   if id=="modern.dinner":game.playing_river_recording=true
+   var extra: Array=[]
+   if game.state.trace("modern","archive_solved",false):
+    extra = ["周阿婆：沈安记的是哪儿起了水，刻字的人记的是谁还没回来。","林岚：咱们再留一盏，给晚一步到岸的人。"] if id=="modern.dinner" else ["小舟：我把沈安的名字补进照片背面了。以后有人问，外婆就知道从哪儿讲。","阿诚：记住人就行。船停了，这儿还有灯。"]
+   game.speak(id,set_fact.bind(id),extra)
+  "future.cabinet":
+   set_fact("future.archive_seen")
+   game.open_future_puzzle("cabinet")
   "future.box","future.speaker","future.chair":
-   game.sound.cue("chair_move")
-   set_fact(id)
-   if quiet():game.hud.notify("郑伯：别贴什么专座，我就是坐会儿。")
+   game.open_future_puzzle("quiet",["future.box","future.speaker","future.chair"].find(id))
   "future.dim1","future.dim2","future.dim3":
-   choose("周舟",["亮一点","暗一点","保持原样"],[
-    set_brightness.bind(id,1.28),set_brightness.bind(id,0.62),set_brightness.bind(id,1.0)])
+   game.open_future_puzzle("quiet",int(id.right(1))+2)
   "future.template":
-   game.hud.notify("周舟：先把没通过检测的灯组找出来。")
-  "future.breaker1","future.breaker2","future.breaker3":
-   game.hud.notify("周舟：这组灯没事，留着。")
-  "future.breaker4","future.breaker5":
-   game.sound.cue("electric_spark")
-   set_fact(id)
-   game.renderer.add_shake(0.22)
-   game.sound.cue("breaker_switch")
-   game.hud.notify(id.right(1)+" 号灯组已断开")
+   game.open_future_puzzle("topology")
+  "future.breaker1","future.breaker2","future.breaker3","future.breaker4","future.breaker5":
+   game.open_future_puzzle("meter",int(id.right(1)))
   "future.main_switch":
-   if not game.state.facts.get("future.breaker4",false) or not game.state.facts.get("future.breaker5",false):
-    game.hud.notify("还有异常灯组没有断开。")
-    return
-   game.speak("future.safety",func():
-    game.sound.cue("breaker_switch")
-    set_fact("future.power_on")
-    game.renderer.pulse_memory_echo(0.45,2.45)
-    game.speak("future.lights",func():pass))
+   game.open_future_puzzle("balance")
   "future.alarm":
    game.sound.cue("future_alarm")
-   game.speak(id,set_fact.bind(id))
+   game.speak(id,func():
+    set_fact(id)
+    game.open_future_puzzle("topology"))
   "ending.gaze":
    game.sound.cue("gaze")
    game.gaze_active=true
-   game.speak(id,func():
-    choose("旅人",["再待一会儿","结束旅程"],[
-     func():game.gaze_active=false;game.finish_dialogue(),
-     func():finish_journey()]))
+   game.speak(id,func():game.open_future_puzzle("echoes"))
   _:
    if id=="modern.community":game.sound.cue("chair_move")
    game.speak(id,set_fact.bind(RESULT_FACT.get(id,id)))
 
-func set_brightness(id:String,value:float) -> void:
- game.state.results[id]=value
- game.save_pending=true
- game.finish_dialogue()
+func energize_bay(diagnosis:Dictionary) -> void:
+ var extra: Array=[]
+ if diagnosis.zero_mistake:
+  extra=["周舟：你没让假警报带偏。两处故障隔离得很准，健康的三段一盏没少。"]
+ game.speak("future.safety",func():
+  game.state.set_trace("future","power_diagnosis",diagnosis)
+  game.sound.cue("breaker_switch")
+  set_fact("future.power_on")
+  game.renderer.pulse_memory_echo(0.45,2.45)
+  game.speak("future.lights",func():pass),extra)
+
+func ending_choice() -> void:
+ game.gaze_active=true
+ choose("旅人",["再待一会儿","结束旅程"],[
+  func():game.gaze_active=false;game.finish_dialogue(),
+  func():finish_journey()])
 
 func quiet() -> bool:
- var facts:Dictionary=game.state.facts
- return facts.get("future.box",false) and facts.get("future.speaker",false) and facts.get("future.chair",false)
+ var facts: Dictionary = game.state.facts
+ return game.state.trace("future","quiet_corner_tuned",facts.get("future.box",false) and facts.get("future.speaker",false) and facts.get("future.chair",false))
 
 func capacity() -> int:
- var f:Dictionary=game.state.facts
- var n:=67
- if f.get("modern.motion",false):n-=1
- if f.get("modern.photos",false):n-=8
- if f.get("modern.lamp1",false) and f.get("modern.lamp2",false) and f.get("modern.lamp3",false):n-=20
- return n
+ return int(PuzzleData.board(game.state).boarding)
 
-func update_capacity() -> void:
- game.sound.cue("suitcase_roll",0.02,1000)
- var count:=capacity()
- game.hud.notify("待登船 %d / 核载 40"%count)
- if count<=40:set_fact("modern.crisis_resolved")
+func _restore_table_resource() -> void:
+ if game.state.facts.get("modern.push",false) and PuzzleData.all_lamps(game.state.facts) and PuzzleData.collect(game,"crisis_options","table"):
+  game.hud.notify("三盏灯已齐 · 岸边长桌筹码入簿")
 
 func set_fact(key:String) -> void:
  game.state.facts[key]=true

@@ -2,6 +2,18 @@ extends Node3D
 
 signal completed
 
+const Run = preload("res://scripts/ancient/minigames/ancient_run.gd")
+var run: Run
+var knots_done := 0
+var tail := false
+var check_interval := 0.0
+var balance_checked := false
+var knot_x := [0.0,0.0,0.0]
+var flex := 0.0
+var demand := 1
+var winding := 0.0
+var pointer_angle := 0.0
+var wrap_wait := 0.0
 const Stage = preload("res://scripts/ancient/minigames/closeup_stage.gd")
 const Closeups = preload("res://scripts/ancient/minigames/ancient_closeups.gd")
 var stage: Stage
@@ -75,6 +87,16 @@ func _ready() -> void:
 
 func start(chapter) -> void:
 	game = chapter
+	run=Run.new()
+	knots_done=0
+	tail=false
+	check_interval=0.0
+	balance_checked=false
+	knot_x=[0.0,0.0,0.0]
+	flex=0.0
+	demand=1
+	winding=0.0
+	wrap_wait=0.0
 	stage = Stage.open(chapter, self, "双键稳竹骨", "找支点，再缠绳")
 	active = true
 	choosing = true
@@ -95,6 +117,23 @@ func start(chapter) -> void:
 func input(event: InputEvent) -> void:
 	if not active:
 		return
+	if run.reviewing:
+		match run.command(stage,event):
+			1: _commit()
+			2: cancel(); start(game)
+		return
+	if run.deliver(stage,event):
+		_review()
+		return
+	if event is InputEventMouseMotion and mouse_down and not choosing:
+		var at:=stage.local_point(event)-Vector2(Closeups.SUPPORTS[selected])
+		if at.length()>16:
+			if at.length()<118:
+				winding+=absf(angle_difference(pointer_angle,at.angle()))
+				if winding>2.2:
+					winding=0.0
+					bind_once()
+			pointer_angle=at.angle()
 	if event is InputEventKey and not event.echo:
 		var key: int = event.physical_keycode
 		if choosing and event.pressed:
@@ -105,8 +144,12 @@ func input(event: InputEvent) -> void:
 		elif not choosing:
 			if key == KEY_A:
 				key_down = event.pressed
-			elif key == KEY_D and event.pressed:
+			elif key==KEY_D and event.pressed:
 				bind_once()
+			elif event.pressed and key in [KEY_1,KEY_2,KEY_3]:
+				selected=key-KEY_1
+			elif event.pressed and key==KEY_W and run.phase==2:
+				_test_balance()
 	elif event is InputEventMouseButton:
 		if choosing and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var point := stage.local_point(event)
@@ -117,7 +160,16 @@ func input(event: InputEvent) -> void:
 				selected = index
 		elif not choosing:
 			if event.button_index == MOUSE_BUTTON_LEFT:
-				mouse_down = event.pressed and Stage.ART.has_point(stage.local_point(event))
+				var point:=stage.local_point(event)
+				if event.pressed and run.phase==2 and Closeups.CONFIRM.has_point(point):
+					_test_balance()
+					return
+				var target:=Closeups.nearest(point,Closeups.SUPPORTS,26)
+				if event.pressed and target>=0:selected=target
+				mouse_down=event.pressed and Stage.ART.has_point(point)
+				if mouse_down:
+					winding=0.0
+					pointer_angle=(point-Vector2(Closeups.SUPPORTS[selected])).angle()
 			elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 				bind_once()
 
@@ -128,47 +180,94 @@ func _confirm() -> void:
 func tick(delta: float) -> void:
 	if not active:
 		return
+	if run.reviewing:return
+	if run.tick(delta,game):
+		wraps=0
+		demand=run.rng.randi_range(0,2)
+	if run.phase==1 and run.elapsed>=32.0 and not tail:
+		tail=true
+		wraps=0
+		demand=(demand+1)%3
+		run.flash=0.4
+	if run.phase>0:
+		check_interval+=delta
+		if wraps==3 and check_interval>=3.1:
+			check_interval=0.0
+			demand=(demand+1+run.rng.randi_range(0,1))%3
+			run.flash=0.24
+	if run.done():
+		_review()
+		return
+	wrap_wait=maxf(0,wrap_wait-delta)
 	elapsed += delta
 	var pressing := key_down or mouse_down
-	if held and not pressing and wraps > 0:
+	if held and not pressing and wraps > 0 and flex > 0.55:
 		_slide()
 	if pressing and not held:
 		game.sound.cue("bamboo_saw", 0.19, 200)
 	held = pressing
-	var leverage := absf(SUPPORTS[selected]) / SUPPORTS[-1]
+	var leverage := absf(float(selected-demand))*0.5
+	var load := 0.27 if run.phase==0 else (0.52+0.25*sin(elapsed*(2.15 if game.current_action=="promise" else 1.7)))
+	flex=lerpf(flex,clampf(load+leverage*0.47-pressure*0.60,0,1),minf(1,delta*5.0))
 	pressure = move_toward(pressure, 1.0 if held else 0.0, delta * (2.8 - leverage * 0.7))
 	var vibration := sin(elapsed * (23.0 if held else 9.0)) * (0.023 + 0.052 * leverage)
-	var gap := 1.0 - pressure
+	var gap := minf(1,1.0-pressure+flex*0.55)
 	left.rotation.z = -0.21 * gap + vibration * (0.22 + gap)
 	right.rotation.z = 0.12 * gap - vibration
 	bindings.rotation.z = left.rotation.z * 0.6
 	brace.rotation.z = PI * 0.5 + bindings.rotation.z
 func draw_stage(view: Stage) -> void:
 	Closeups.bamboo(view, self)
+	view.glow(Closeups.SUPPORTS[demand],30,Color(0.92,0.62,0.32,0.48))
+	if run.phase==2 and not choosing:view.button(Closeups.CONFIRM,"举灯试摆 · W",balance_checked)
+	view.hint="1–3 / 点击选支点　A / 左键扶稳　D / 绕线拖弧缠绳　W 试摆"
+	run.draw(view,["试绑 · 顺着回弹","尾节 · 换支点" if tail else "鱼身 · 换支点","横撑加固 · 举灯试摆"][run.phase])
 
 func bind_once() -> void:
-	if not active or choosing:
-		return
-	if not (key_down or mouse_down) or pressure < 0.73:
+	if not active or choosing or run.reviewing or wrap_wait>0:return
+	wrap_wait=0.43
+	if not (key_down or mouse_down) or pressure<0.68 or flex>0.58:
 		_slide()
+		run.flash=0.24
 		return
-	wraps += 1
-	tightness = minf(1.0, tightness + 1.0 / 3.0)
-	game.sound.cue("bamboo_bind", 0.04)
-	var coil: Node3D = bindings.get_child(wraps - 1)
-	coil.position = Vector3(SUPPORTS[selected] + (wraps - 2) * 0.047, -0.055, 0.19)
+	if wraps>=3:
+		if selected==demand:
+			tightness=clampf(tightness+0.04,0,1)
+			game.sound.cue("bamboo_bind",0.025,150,1.12,-1)
+			run.flash=0.2
+		else:
+			_slide()
+		return
+	wraps+=1
+	tightness=clampf(tightness+0.15+0.06*(1-flex),0,1)
+	knots_done+=1
+	knot_x[run.phase]=SUPPORTS[selected]
+	game.sound.cue("bamboo_bind",0.04)
+	run.flash=0.31
+	var coil: Node3D=bindings.get_child(wraps-1)
+	coil.position=Vector3(SUPPORTS[selected]+(wraps-2)*0.047,-0.055,0.19)
 	coil.show()
-	if wraps < 3:
-		return
-	var tilt := signf(SUPPORTS[selected]) * 2.8
-	tilt += (-1.0 if selected == 0 else 1.0) * minf(slips * 0.92, 9.0)
-	var knots := []
-	for child in bindings.get_children():
-		knots.append(child.position.x)
-	var trace := {"stability": clampf(tightness - absf(SUPPORTS[selected]) * 0.16, 0.0, 1.0),
-		"tilt_angle": tilt, "knot_positions": knots}
-	game.state.set_ancient_trace("bamboo_frame", trace)
-	active = false
+	if run.phase>0 and wraps==1:demand=(demand+1+run.rng.randi_range(0,1))%3
+
+func _test_balance() -> void:
+	if balance_checked:return
+	balance_checked=true
+	tightness=clampf(tightness+(0.12 if flex<0.5 else 0.02),0,1)
+	game.sound.cue("bamboo_saw",0.04,230)
+	run.flash=0.4
+
+func _review() -> void:
+	var score:=roundi(45*minf(1,knots_done/8.0)+35*tightness+15*float(balance_checked)+5*(1-flex))
+	run.review(game,"promise" if game.current_action=="promise" else "bamboo",score,
+		["绕线 %d 圈 · 滑绳 %d 次"%[knots_done,slips],"稳度 %d%% · %s"%[roundi(tightness*100),"已试摆" if balance_checked else "陈伯帮忙复核"]],["strong_frame"] if score>=85 else [])
+
+func _commit() -> void:
+	var tilt:=clampf((float(knot_x[0])+float(knot_x[1])+float(knot_x[2]))*2.6+(flex-0.40)*6,-15,15)
+	var knots: Array=[]
+	for i in range(3):knots.append(float(knot_x[i])+(i-1)*0.047)
+	var trace:={"stability":tightness,"tilt_angle":tilt,"knot_positions":knots}
+	game.state.set_ancient_trace("bamboo_frame",trace)
+	active=false
 	_clear_guides()
 	apply_trace(trace)
 	completed.emit()

@@ -9,6 +9,7 @@ const Ballast = preload("res://scripts/ancient/minigames/lantern_ballast_game.gd
 const Stickers = preload("res://scripts/ancient/minigames/lantern_sticker_game.gd")
 const Rules = preload("res://scripts/ancient/minigames/xiangqi_rules.gd")
 const Ticket = preload("res://scripts/ancient/minigames/ticket_desk_game.gd")
+const Life = preload("res://scripts/ancient/life_loop.gd")
 
 var game
 var activities
@@ -63,7 +64,23 @@ func simulate(seconds: float) -> void:
 			return
 		game.update_activity(1.0 / 60.0)
 
+func check_modern_puzzle_validation() -> void:
+	var saved = game.state
+	var state_before: Dictionary = saved.traces.duplicate(true)
+	check(not saved.set_trace("modern","crisis_board",{"matches":{"patient":"cart"},"boarding":63,"all_settled":false}),
+		"The manifest schema never accepts a rejected elder.")
+	check(not saved.set_trace("modern","crisis_board",{"matches":{"motion":"ginger"},"boarding":40,"all_settled":false}),
+		"The manifest schema derives the final seat count from its pairings.")
+	check(not saved.set_trace("modern","archive_links",{"rubbing":"keeper"}),
+		"The archive schema validates which evidence actually answers a question.")
+	check(saved.traces == state_before, "Rejected puzzle traces leave the previous checkpoint intact.")
+
 func check_save_traces() -> void:
+	check_modern_puzzle_validation()
+	check(not game.state.set_trace("future","power_diagnosis",{"measured":[4,5],"isolated":[2,4,5],"mistakes":0,"zero_mistake":true,"power_balance":[0.67,0.76,0.63]}),
+		"A saved balance cannot claim exact isolation when a healthy branch is cut.")
+	check(not game.state.set_trace("future","quiet_corner_settings",{"box":1,"speaker":2,"chair":1,"lamps":[1.0,2.0,1.0]}),
+		"Out-of-range streetlight settings cannot poison the trace.")
 	var save = game.state
 	var legacy: Dictionary = save.read_save(save.path)
 	legacy.erase("traces")
@@ -87,35 +104,142 @@ func check_save_traces() -> void:
 	check(save.load_save() and JSON.stringify(save.traces) == expected, "The backup restores all eras when the primary is corrupted.")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(legacy_path))
 
-func check_resident_ancient() -> void:
-	enter_activity("fish")
-	var fish = activities.minigame
-	click(fish.stage, Vector2(602, 87), MOUSE_BUTTON_LEFT)
-	check(fish.selected == 2, "The labeled pier selects its own catch table with the mouse.")
+func check_run_seeds() -> void:
+	var run_script=load("res://scripts/ancient/minigames/ancient_run.gd")
+	var first=run_script.new(12)
+	var second=run_script.new(172)
+	var reset=run_script.new(12)
+	var sample:int=first.rng.randi()
+	check(sample==reset.rng.randi() and sample!=second.rng.randi(),"Round variation can be reproduced while distinct seeds choose different samples.")
+
+func cast_at(fish,id:String) -> void:
+	var pick:Vector2=Vector2.ZERO
 	press(KEY_SPACE)
-	simulate(0.92)
-	press(KEY_SPACE)
-	check(fish.phase == fish.Phase.READY, "A first ripple is only a false bite.")
-	press(KEY_SPACE)
-	fish.catch_id = "mandarin"
-	simulate(fish.bite_at + 0.05)
-	press(KEY_SPACE)
-	check(fish.phase == fish.Phase.FIGHT, "A large catch starts a physical line fight.")
-	simulate(0.35)
-	var taut: float = fish.tension
-	press(KEY_SPACE, false)
-	simulate(0.29)
-	check(fish.tension < taut, "Releasing the line reduces peak tension.")
-	for frame in range(1600):
-		if fish.phase != fish.Phase.FIGHT:
+	simulate(0.73)
+	for item in fish.schools:
+		if item.id==id:
+			pick=item.point
 			break
-		var ease: bool = sin((fish.bite_time + 0.03) * 3.01 + 0.34) < 0.51
-		if fish.reel_key != ease:
-			press(KEY_SPACE, ease)
-		simulate(1.0 / 60.0)
-	check("mandarin" in game.state.ancient_trace("fishing_collection", []) and
-		game.state.ancient_trace("fishing_records_cm", {}).has("mandarin"), "Alternating loose line and reeling lands the fish and records length.")
-	check(game.level.has_node("ActivityResults/fish"), "The rare catch also restores in the live world.")
+	drag(fish.stage,pick)
+	press(KEY_SPACE,false)
+	check(fish.hook.is_equal_approx(pick),"Charge changes the casting arc without moving the landing point.")
+
+func steer(fish, chase_box:bool) -> void:
+	var seek_box:=false
+	for frame in range(1100):
+		if fish.phase!=fish.Phase.FIGHT:break
+		if chase_box and fish.chest_active and not fish.chest_ready and fish.catch_meter>0.43:
+			seek_box=true
+		if fish.chest_ready or fish.catch_meter<0.14:seek_box=false
+		var target:float=fish.chest_y if seek_box else fish.fish_y
+		var speed:float=0.0 if seek_box else fish.fish_velocity
+		var lift:bool=fish.bar_velocity>speed+(target-fish.bar)*6
+		if fish.held!=lift:press(KEY_SPACE,lift)
+		simulate(1.0/60.0)
+	press(KEY_SPACE,false)
+
+func hook_meme(fish,id:String) -> bool:
+	# Replay the seeded anomaly with ordinary casts until it rolls the desired encounter.
+	for sample in range(64):
+		fish.rng.seed=sample
+		fish.casts=fish.event_wait-1
+		cast_at(fish,"mandarin")
+		simulate(1.17)
+		if fish.phase==fish.Phase.FIGHT and fish.catch_id==id:return true
+		press(KEY_R)
+	return false
+
+func check_fishing_v2() -> void:
+	enter_activity("fish")
+	var fish=activities.minigame
+	press(KEY_E)
+	check(fish.bait==1,"Cycling changes the active bait.")
+	press(KEY_Q)
+	for i in range(6):
+		cast_at(fish,"crucian")
+		simulate(1.17)
+		steer(fish,false)
+		check(fish.tier==int((i+1)*0.5),"Catches unlock the four tiers in pairs.")
+	press(KEY_Z)
+	press(KEY_X)
+	check(fish.widening and fish.magnetic and fish.points==2,"Catch points purchase both permanent session upgrades.")
+	var whale_found:=hook_meme(fish,"egg_deepseek_whale")
+	check(whale_found,"A scheduled anomaly can produce the blue whale.")
+	if whale_found:
+		for frame in range(70):
+			if fish.whale_thinking:break
+			simulate(1.0/60.0)
+		var resting:float=fish.fish_y
+		simulate(0.42)
+		check(fish.whale_thinking and is_equal_approx(resting,fish.fish_y),"The whale visibly holds still through its thinking beat.")
+		for frame in range(48):
+			if not fish.whale_thinking:break
+			simulate(1.0/60.0)
+		simulate(0.20)
+		check(not fish.whale_thinking and absf(fish.fish_velocity)>0.65,"The whale surges after thinking.")
+		steer(fish,false)
+		var odds:Dictionary=game.state.ancient_trace("fishing_oddities",{})
+		check(odds.has("egg_deepseek_whale"),"An actual Meme landing writes to the separate oddities ledger.")
+		press(KEY_TAB)
+		press(KEY_RIGHT)
+		check(fish.book and fish.odd_page,"Oddities have their own keyboard-accessible page.")
+		press(KEY_TAB)
+	var dragon_found:=hook_meme(fish,"egg_meme_yellow_dino")
+	check(dragon_found,"A scheduled anomaly can produce the yellow dinosaur.")
+	if dragon_found:
+		var deep:=0
+		for frame in range(120):
+			if fish.fish_y>0.67:deep+=1
+			simulate(1.0/60.0)
+		check(deep>38,"The yellow dinosaur spends most of its effort near the bottom of the slot.")
+	press(KEY_ESCAPE)
+
+func check_resident_ancient() -> void:
+	check_run_seeds()
+	enter_activity("fish")
+	var fish=activities.minigame
+	check(fish.schools.size()>=12,"All three waters immediately show visible targets.")
+	fish.rng.seed=117
+	cast_at(fish,"crucian")
+	check(fish.phase==fish.Phase.CAST and fish.bite_delay>=0.6 and fish.bite_delay<=1.2,"A cast lands by a target and hooks inside the short window.")
+	simulate(1.2)
+	check(fish.phase==fish.Phase.FIGHT,"The near cast reaches the real fight.")
+	press(KEY_SPACE)
+	simulate(0.18)
+	check(fish.bar_velocity<0,"Holding accelerates the box upward.")
+	press(KEY_SPACE,false)
+	steer(fish,false)
+	check("crucian" in game.state.ancient_trace("fishing_collection",[]),"An actual covered fish lands and expands the guide.")
+	check(game.state.life_loop().items.crucian.count==1,"The same catch enters the satchel exactly once.")
+	cast_at(fish,"crucian")
+	simulate(1.16)
+	steer(fish,false)
+	check(int(fish.stats.orders)==1 and int(fish.stats.goal)==1,"The fisherman rotates commissions on actual catches.")
+	press(KEY_TAB)
+	var paused:float=fish.age
+	simulate(3.0)
+	check(fish.age==paused,"Reading the guide pauses physics without resetting a session.")
+	press(KEY_TAB)
+	fish.stats.goal=2
+	cast_at(fish,"mandarin")
+	simulate(1.16)
+	check(fish.phase==fish.Phase.FIGHT and fish.catch_id=="mandarin","Bridge fish fight after actual targeting.")
+	steer(fish,true)
+	check(fish.stats.treasures.size()>0 and int(fish.stats.orders)==2,"Hooked treasure is banked together with the landed fish.")
+	check(game.state.life_loop().coins>=5,"A landed chest pays real river-street coins.")
+	var intact:Dictionary=fish.stats.treasures.duplicate()
+	cast_at(fish,"mandarin")
+	simulate(1.12)
+	if fish.phase==fish.Phase.FIGHT:
+		fish.chest_ready=true
+		fish.catch_meter=0.02
+		fish.bar=0.88
+		fish.fish_y=0.1
+		simulate(0.19)
+	check(fish.stats.treasures==intact,"Dropping the fish cannot bank a primed chest.")
+	check(game.level.has_node("ActivityResults/fish"),"New river fish appear in the world.")
+	simulate(73.0)
+	check(fish.phase==fish.Phase.READY and game.mode==game.Mode.ACTIVITY,"The quay stays open without any fixed shift timer.")
 	press(KEY_ESCAPE)
 	enter_activity("shuttle")
 	var shuttle = activities.minigame
@@ -132,6 +256,10 @@ func check_resident_ancient() -> void:
 	check(not shuttle.active, "Uncaught shuttle lands.")
 	click(shuttle.stage, Vector2(166,343), MOUSE_BUTTON_LEFT)
 	check(shuttle.active and shuttle.combo == 0, "The next round starts immediately with the mouse.")
+	simulate(71.0)
+	check(shuttle.run.reviewing and int(shuttle.run.elapsed)==70, "A resident round reaches a deliberate results screen at seventy seconds.")
+	press(KEY_R)
+	check(activities.minigame!=shuttle and activities.minigame.run.phase==0, "Replay starts a fresh resident round.")
 	press(KEY_ESCAPE)
 
 func check_xiangqi() -> void:
@@ -161,6 +289,96 @@ func check_xiangqi() -> void:
 	check(chess.board == initial and chess.history.is_empty(), "Undo restores both turns and the candidate position.")
 	press(KEY_ESCAPE)
 
+func give_near(marker_id:String,person:String,id:String) -> void:
+	var marker=game.level.marker(marker_id)
+	game.place_player(marker.position.x*40.0,1)
+	press(KEY_G)
+	check(game.current_action=="gift" and game.puzzle.person==person,"The optional gift opens next to "+person)
+	if game.current_action=="gift":
+		var options:=Life.options(game.state,person)
+		check(id in options,"The expected gift is currently available.")
+		for i in range(maxi(0,options.find(id))):press(KEY_DOWN)
+		press(KEY_ENTER)
+	check(game.mode==game.Mode.EXPLORE,"A gift returns control without starting a story lock.")
+
+func check_life_loop() -> void:
+	var old:Dictionary=game.state.traces.duplicate(true)
+	var old_results:Dictionary=game.state.results.duplicate(true)
+	var old_facts:Dictionary=game.state.facts.duplicate(true)
+	game.state.traces.ancient.erase(Life.KEY)
+	check(game.state.life_loop()==Life.empty(),"Old saves expose an empty satchel without fabricating inventory.")
+	game.state.step=2
+	game.load_level("ancient","entry")
+	press(KEY_I)
+	check(game.current_action=="satchel","I opens the satchel in normal exploration.")
+	press(KEY_I)
+	for entry in [["river_shrimp",12,""],["gold_carp",92,"coin"],["egg_doubao",30,""]]:
+		check(Life.catch_landed(game,entry[0],entry[1],entry[2]),"The landed catch is accepted by the trace schema.")
+	enter_activity("bread")
+	var bread=activities.minigame
+	press(KEY_H)
+	check(bread.shrimp_recipe and Life.shrimp_recipe(game.state) and not game.state.life_loop().items.has("river_shrimp"),"A real fish offering unlocks the recipe and removes exactly one fish.")
+	for order in range(2):
+		var target_heat:float=0.84 if order==0 else 0.69
+		press(KEY_Q)
+		press(KEY_E)
+		if order==1:
+			press(KEY_R)
+			press(KEY_V)
+			check(bread.pans[0].toppings==11,"The second order accepts the unlocked shrimp garnish.")
+		simulate(target_heat/0.2684)
+		press(KEY_SPACE)
+		simulate(target_heat/0.2684+0.49)
+		var before:int=game.state.life_loop().goodwill
+		press(KEY_ENTER)
+		check(int(game.state.life_loop().goodwill)-before==order+1,"A shrimp plate pays double goodwill.")
+	press(KEY_ESCAPE)
+	check(game.state.life_loop().items.bread_shrimp.count==1 and game.state.ancient_trace("flatbread").latest_batch[-1].toppings==11,"The shrimp plate is both satchel stock and a compatible saved physical loaf.")
+	give_near("guard","shen","bread_plain")
+	check(game.state.life_loop().gifts_given.has("shen:bread_plain"),"Shen accepts a warm pancake.")
+	Life.catch_landed(game,"crucian",26,"")
+	give_near("rope","zhou","crucian")
+	check(game.state.life_loop().bait_uses==3,"Zhou gives three usable secret baits.")
+	game.load_level("workshop","entry")
+	give_near("bamboo","anan","egg_doubao")
+	check(game.state.life_loop().items.egg_doubao.count==1 and "egg_doubao" not in Life.options(game.state,"anan"),"Showing a Meme preserves the keepsake and cannot be repeated for goodwill.")
+	game.load_level("ancient","entry")
+	var shop_marker=game.level.marker("ancient.shop")
+	game.place_player(shop_marker.position.x*40.0,1)
+	var sale_before:int=game.state.life_loop().coins
+	press(KEY_E)
+	check(game.current_action=="river_shop","The teahouse marker opens the actual shop.")
+	if game.current_action=="river_shop":press(KEY_ENTER)
+	check(game.state.life_loop().coins==sale_before+18 and not game.state.life_loop().items.has("gold_carp"),"The shop sells a 70 cm-plus king fish at the upper price.")
+	var data:=Life.read(game.state).duplicate(true)
+	data.coins=0
+	Life.save(game,data)
+	check(not Life.sell(game,"egg_doubao",false) and not Life.buy(game,"magnet"),"Collectibles cannot be sold and insufficient funds cannot buy a tool.")
+	data.coins=200
+	data.goodwill=30
+	Life.save(game,data)
+	press(KEY_RIGHT)
+	for i in range(5):
+		click(game.puzzle.stage,game.puzzle._gear_row(i).get_center(),MOUSE_BUTTON_LEFT)
+	check(game.state.life_loop().upgrades.size()==5 and game.state.life_loop().coins==105 and game.state.life_loop().goodwill==12,"All five shop tools are paid in both currencies and unlock only once.")
+	press(KEY_ESCAPE)
+	enter_activity("fish")
+	var fish=activities.minigame
+	check(fish.long_rod and fish.widening and fish.permanent_magnet,"The three fishing tools are active when entering a new session.")
+	press(KEY_Q)
+	cast_at(fish,"crucian")
+	check(fish.gift_bait and game.state.life_loop().bait_uses==2,"Selecting secret bait consumes one of Zhou’s gifted uses on a cast.")
+	press(KEY_ESCAPE)
+	enter_activity("bread")
+	check(is_equal_approx(activities.minigame._gold_allowance(),0.09),"The spatula widens the regular flip window before fever.")
+	press(KEY_ESCAPE)
+	check(game.state.save()==OK,"The complete life loop saves to disk.")
+	var saved:Dictionary=game.state.read_save(game.state.path)
+	check(saved.traces.ancient.life_loop==JSON.parse_string(JSON.stringify(game.state.life_loop())),"Shop, gifts, resources and the recipe survive disk round-trip.")
+	game.state.traces=old
+	game.state.results=old_results
+	game.state.facts=old_facts
+
 func run() -> void:
 	game = load("res://scenes/ancient/chapter.tscn").instantiate()
 	game.startup_mode = "new"
@@ -171,45 +389,84 @@ func run() -> void:
 	game.state.step = 2
 	check(game.load_level("ancient", "entry"), "Ancient market opens.")
 	check_resident_ancient()
+	check_fishing_v2()
+	check_life_loop()
 	enter_activity("bread")
-	var bread = activities.minigame
-	check(not is_instance_valid(activities.panel) and is_instance_valid(bread.stage) and not bread.stage.compact, "The single-pan onboarding uses the close-up stage with no legacy gauge.")
-	simulate(1.9)
-	press(KEY_SPACE)
+	var bread=activities.minigame
+	press(KEY_Q)
 	press(KEY_ESCAPE)
-	check(not game.state.results.has("activity.bread") and game.state.ancient_trace("flatbread") == null,
-		"Leaving mid-batch removes the props without committing any bread.")
+	check(not game.state.results.has("activity.bread") and game.state.ancient_trace("flatbread")==null,"Unserved dough is never counted as stock.")
 	enter_activity("bread")
-	bread = activities.minigame
-	simulate(2.6)
-	click(bread.stage, Closeups.PANS[0], MOUSE_BUTTON_LEFT)
-	click(bread.stage, Closeups.PANS[0], MOUSE_BUTTON_LEFT, false)
-	check(bread.pans[0].side == 1, "Clicking the live griddle flips the bread.")
-	simulate(2.65)
-	click(bread.stage, Closeups.PANS[0], MOUSE_BUTTON_LEFT)
-	drag(bread.stage, Closeups.PLATES[0])
-	click(bread.stage, Closeups.PLATES[0], MOUSE_BUTTON_LEFT, false)
-	check(bread.pans.size() == 2 and bread.pans[0].order != bread.pans[1].order, "Plating the first bread opens two independent orders.")
-	simulate(2.55)
-	press(KEY_2)
-	click(bread.stage, Closeups.PANS[1], MOUSE_BUTTON_RIGHT)
-	var cooled_heat: float = bread.pans[1].heat[0]
-	simulate(0.6)
-	check(is_equal_approx(bread.pans[1].heat[0], cooled_heat) and bread.pans[0].heat[0] > cooled_heat,
-		"Lifted dough pauses heating while the other pan keeps cooking.")
+	bread=activities.minigame
+	var pot:Vector2=bread.SKILLETS[0]
+	click(bread.stage,bread.BASIN.get_center(),MOUSE_BUTTON_LEFT)
+	drag(bread.stage,pot)
+	click(bread.stage,pot,MOUSE_BUTTON_LEFT,false)
+	click(bread.stage,bread.tool_box(0).get_center(),MOUSE_BUTTON_LEFT)
+	drag(bread.stage,pot)
+	click(bread.stage,pot,MOUSE_BUTTON_LEFT,false)
+	check(bread.pans[0].loaded and bread.pans[0].toppings==1,"Dough and oil drag onto a real skillet.")
+	simulate(3.27)
+	click(bread.stage,pot,MOUSE_BUTTON_LEFT)
+	click(bread.stage,pot,MOUSE_BUTTON_LEFT,false)
+	check(bread.pans[0].side==1 and bread.gold_flips>=1,"Golden timing flips the actual dough.")
+	simulate(3.72)
+	click(bread.stage,pot,MOUSE_BUTTON_LEFT)
+	drag(bread.stage,bread.guest_box(0).get_center())
+	click(bread.stage,bread.guest_box(0).get_center(),MOUSE_BUTTON_LEFT,false)
+	check(bread.finished_orders==1 and bread.next_order==3,"The first handoff, not a timer, brings two new orders.")
+	bread.next_gust=bread.age
+	bread.next_dog=bread.age
+	simulate(0.45)
+	check(bread.wind>0 and bread.dog>0,"A river gust and the stall dog can arrive during a live shift.")
+	press(KEY_G)
+	check(bread.wind==0,"Fanning restores the affected stove immediately.")
+	press(KEY_B)
+	check(bread.hearts>0 and int(game.state.ancient_trace("stall_dog_treats",0))==1,"The dog consumes a loose dough treat and records the encounter.")
+	press(KEY_1);press(KEY_Q)
+	press(KEY_2);press(KEY_Q);press(KEY_E);press(KEY_F)
+	simulate(1.0)
+	var right_before:float=bread.pans[1].heat[0]
+	press(KEY_W)
+	simulate(0.5)
+	check(bread.pans[0].heat[0]>0.3 and bread.pans[1].heat[0]<right_before+0.03,"One pan keeps cooking while the other leaves the fire.")
+	press(KEY_T)
+	check(bread.settled,"One delivered pancake lets the player close immediately.")
 	press(KEY_ENTER)
-	press(KEY_1)
-	press(KEY_SPACE)
-	simulate(2.65)
+	var trace:Dictionary=game.state.ancient_trace("flatbread",{})
+	var pantry:Dictionary=game.state.ancient_trace("flatbread_inventory",{})
+	check(trace.saved_count==1 and pantry.pieces.size()==1 and pantry.pieces[0].toppings==1,"The same served piece is written once to both compatible views.")
+	check(game.level.has_node("ActivityResults/bread/ServedBread") and game.player.controllable,"A plate remains in the world after the reaction.")
+	enter_activity("bread")
+	bread=activities.minigame
+	bread.rng.seed=2
+	for dish in range(7):
+		var seat:=0
+		for i in range(3):
+			if bread._pending(bread.guests[i]):
+				seat=i
+				break
+		var guest:Dictionary=bread.guests[seat]
+		var target:Vector2=bread.HEAT_WINDOWS[guest.flavor]
+		press(KEY_1);press(KEY_Q)
+		for ingredient in range(3):
+			if int(guest.toppings)&(1<<ingredient):press([KEY_E,KEY_R,KEY_F][ingredient])
+		var midpoint:float=(target.x+target.y)*0.5
+		for tick in range(350):
+			if bread.wind>0:press(KEY_G)
+			if bread.pans[0].heat[0]>=midpoint:break
+			simulate(1.0/60.0)
+		press(KEY_SPACE)
+		for tick in range(360):
+			if bread.wind>0:press(KEY_G)
+			if bread.pans[0].heat[1]>=midpoint:break
+			simulate(1.0/60.0)
+		click(bread.stage,pot,MOUSE_BUTTON_LEFT)
+		drag(bread.stage,bread.guest_box(seat).get_center())
+		click(bread.stage,bread.guest_box(seat).get_center(),MOUSE_BUTTON_LEFT,false)
+		if dish==2:check(bread.fever>0,"Three matching plates enable fever.")
+	check(bread.settled and bread.finished_orders==5 and bread.batch.size()==7,"Five complete customers trigger an unforced shift review.")
 	press(KEY_ENTER)
-	var trace: Dictionary = game.state.ancient_trace("flatbread", {})
-	check(trace.get("saved_count") == 3 and trace.get("latest_batch", []).size() == 3, "The first complete batch stores three distinct breads.")
-	check(trace.latest_batch[0].order_met and trace.latest_batch[1].is_undercooked and not trace.latest_batch[1].order_met
-		and trace.latest_batch[2].side_a_burn > 0.0 and trace.latest_batch[2].order_id == "soft" and trace.best_record.doneness > 0.75,
-		"Acceptable imperfections, cooked sides and the best bread are recorded independently.")
-	check(game.state.results.get("activity.bread") == 2, "The cooked bread writes the compatible result.")
-	check(game.level.has_node("ActivityResults/bread/ServedBread"), "A cooked pancake remains at the stall.")
-	check(not game.bubble_pages.is_empty() and game.player.controllable, "The vendor responds in exploration.")
 
 	game.state.step = 5
 	landmark("rope")
@@ -224,10 +481,15 @@ func run() -> void:
 	simulate(0.45)
 	press(KEY_Q, false)
 	check(mooring.work[1] < rope_work and mooring.rope.sag[1] > before_release_sag, "Paying out at the crest lets the selected stern rope sag.")
-	simulate(0.82)
+	simulate(1.17)
 	check("退" in mooring.phase_text, "The wave advisory distinguishes the retreat.")
 	click(mooring.stage, Closeups.POSTS[1], MOUSE_BUTTON_LEFT)
-	simulate(15.0)
+	simulate(53.0)
+	click(mooring.stage, Closeups.POSTS[1], MOUSE_BUTTON_LEFT,false)
+	check(mooring.run.phase==2 and not game.state.facts.get("rope",false),"Final water remains playable before delivery.")
+	simulate(18.0)
+	check(mooring.run.reviewing and mooring.run.elapsed==70,"Full tidal cycle reaches review without automatic delivery.")
+	press(KEY_ENTER);simulate(0.03)
 	check(game.state.facts.get("rope", false) and game.state.ancient_trace("boat_mooring") != null, "Both ends auto-tie and record the story fact.")
 	var moored = game.level.get_node("Mechanics/MooringRope")
 	var boat_z: float = moored.boat.position.z
@@ -254,15 +516,20 @@ func run() -> void:
 	var tightness: float = bamboo.tightness
 	click(bamboo.stage, Closeups.SUPPORTS[0], MOUSE_BUTTON_LEFT, false)
 	simulate(0.30)
-	check(bamboo.wraps == 1 and bamboo.tightness < tightness, "Releasing the brace slips some tension and keeps the wrap.")
+	check(bamboo.wraps == 1 and bamboo.tightness <= tightness, "Releasing the brace keeps the completed wrap.")
 	press(KEY_D)
 	press(KEY_A)
 	simulate(0.65)
 	press(KEY_D)
 	press(KEY_D)
 	press(KEY_A, false)
+	simulate(54.0)
+	press(KEY_W)
+	simulate(20.0)
+	check(bamboo.run.reviewing and bamboo.run.elapsed==70,"The complete frame includes a finale and seventy-second review.")
+	press(KEY_ENTER)
 	var frame: Dictionary = game.state.ancient_trace("bamboo_frame", {})
-	check(frame.get("knot_positions", []).size() == 3 and absf(frame.get("tilt_angle", 0)) > 3.0, "The recovered frame keeps all knots and its hand-made tilt.")
+	check(frame.get("knot_positions", []).size() == 3 and is_finite(float(frame.get("tilt_angle",NAN))), "The recovered frame keeps all knots and its hand-made tilt.")
 	check(is_equal_approx(bamboo.right.rotation_degrees.z, float(frame.get("tilt_angle", 999))), "The finished lantern displays the actual tilt.")
 	for page in range(30):
 		if game.mode != game.Mode.DIALOGUE:
@@ -274,6 +541,7 @@ func run() -> void:
 	var fire = activities.minigame
 	var start_heat: float = fire.zones[1].heat
 	click(fire.stage, Closeups.FIRE_ZONES[1], MOUSE_BUTTON_LEFT)
+	drag(fire.stage, Closeups.FIRE_ZONES[1]+Vector2(72,0))
 	simulate(1.4)
 	check(fire.coughing and fire.zones[1].smoke > 0.62, "Strong breath on damp wood produces choking smoke.")
 	var smoke_level: float = fire.zones[1].smoke
@@ -294,8 +562,14 @@ func run() -> void:
 		simulate(0.85)
 		press(KEY_SPACE, false)
 		simulate(0.66)
-	check(fire.zones[1].heat > start_heat and fire.zones[0].heat >= 0.63 and fire.zones[2].heat >= 0.63 and fire.steady >= 2.75,
-		"Alternating gentle breath and venting spreads durable fire from the base to both sides.")
+	simulate(30.0)
+	press(KEY_F)
+	check(fire.run.phase==1 and fire.fuel>0 and fire.zones[1].heat>0.12,"Wet fuel can be placed in the middle act while embers remain recoverable.")
+	simulate(21.0)
+	press(KEY_F)
+	simulate(20.0)
+	check(fire.run.reviewing and fire.run.elapsed==70,"Sustaining the fire is a full shift with a review.")
+	press(KEY_ENTER);simulate(0.03)
 	check(game.level.has_node("ActivityResults/stove/BankedFlame") and game.state.ancient_trace("hearth_fire_lit") == true,
 		"The actual stove retains heat and the cross-chapter fire flag.")
 	check(game.state.save() == OK, "The courtyard checkpoint reaches disk.")

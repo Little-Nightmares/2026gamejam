@@ -72,18 +72,22 @@ func run() -> void:
  game.state.step=2
  game.load_level("ancient")
  begin("bread")
+ press(KEY_Q);press(KEY_E)
  var bread=game.journey.activities.minigame
- game.journey.activities.tick(2.6)
- check(bread.sizzle.playing and bread.sizzle.pitch_scale>1.0,"The griddle sizzle is audible and rises in pitch as the pan heats.")
+ game.journey.activities.tick(1.0/60.0)
+ var cold_pitch:float=bread.sizzle.pitch_scale
+ for frame in range(155):game.journey.activities.tick(1.0/60.0)
+ check(bread.sizzle.playing and bread.sizzle.pitch_scale>cold_pitch+0.35,"The griddle sizzle is audible and rises in pitch as the pan heats.")
  press(KEY_SPACE)
  expect("pancake_flip")
  begin("fish")
- press(KEY_SPACE)
- expect("fish_cast")
  var fish=game.journey.activities.minigame
- fish.catch_id="crucian"
- game.journey.activities.tick(fish.bite_at+0.05)
+ fish._set_aim(fish.schools[1].point)
  press(KEY_SPACE)
+ press(KEY_SPACE,true)
+ expect("fish_cast")
+ game.journey.activities.tick(0.15)
+ game.journey.activities.tick(1.10)
  expect("splash")
  begin("shuttle")
  press(KEY_SPACE)

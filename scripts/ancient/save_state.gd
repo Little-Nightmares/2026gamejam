@@ -1,6 +1,7 @@
 extends RefCounted
 const Catalog=preload("res://scripts/ancient/catalog.gd")
 const PlayerTraceData=preload("res://scripts/ancient/minigames/player_trace_data.gd")
+const LifeLoop=preload("res://scripts/ancient/life_loop.gd")
 var path="user://ancient_chapter.json"
 var map_id="road"
 var x=180.0
@@ -16,6 +17,9 @@ func trace(era:String,key:String,fallback:Variant=null) -> Variant:
 
 func ancient_trace(key:String,fallback:Variant=null) -> Variant:
  return trace("ancient",key,fallback)
+
+func life_loop() -> Dictionary:
+ return ancient_trace(LifeLoop.KEY,LifeLoop.empty())
 
 func set_ancient_trace(key:String,value:Variant) -> bool:
  return set_trace("ancient",key,value)
@@ -61,7 +65,7 @@ func read_save(file:String) -> Dictionary:
    continue
   if not clip is Dictionary or not numeric_in(clip.get("source"),0,3,true) or not numeric_in(clip.get("offset"),0,7):return {}
  for index in range(1,4):
-  if not numeric_in(data.results.get("future.dim%d"%index,1.0),0.5,1.5):return {}
+  if not numeric_in(data.results.get("future.dim%d"%index,1.0),0.25,1.5):return {}
  var stickers=data.results.get("future.stickers",[])
  if not stickers is Array or stickers.size()>6:return {}
  for index in stickers:

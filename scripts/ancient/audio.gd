@@ -305,7 +305,7 @@ func footstep(kind:StringName) -> void:
  effects.pitch_scale=randf_range(0.93,1.07) if modern else 1.0
  effects.play()
 
-func cue(id:String,pitch_jitter:float=0.0,cooldown_ms:int=0) -> void:
+func cue(id:String,pitch_jitter:float=0.0,cooldown_ms:int=0,pitch:float=1.0,volume_trim:float=0.0) -> void:
  if not CUE_TABLE.has(id):
   push_warning("Unknown audio cue: "+id)
   return
@@ -327,8 +327,8 @@ func cue(id:String,pitch_jitter:float=0.0,cooldown_ms:int=0) -> void:
  if pitch_jitter==0.0 and id in VARIED_CUES:pitch_jitter=0.04
  target.stream=_cue_cache[entry[0]]
  target.bus=entry[2]
- target.volume_db=entry[1]
- target.pitch_scale=randf_range(1.0-pitch_jitter,1.0+pitch_jitter)
+ target.volume_db=float(entry[1])+volume_trim
+ target.pitch_scale=pitch*randf_range(1.0-pitch_jitter,1.0+pitch_jitter)
  target.play()
  cue_played.emit(id)
 

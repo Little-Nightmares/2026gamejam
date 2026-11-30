@@ -35,6 +35,11 @@ func _init(chapter) -> void:
 			continue
 		era = period
 		piece = items[items.size() - 1 - (used % items.size())]
+		if period=="ancient":
+			var inventory: Dictionary = game.state.ancient_trace("flatbread_inventory",{})
+			var position:=used-int(inventory.get("first_index",used+1))
+			var stocked: Array = inventory.get("pieces",[])
+			if position>=0 and position<stocked.size():piece=stocked[stocked.size()-1-position]
 		heat = Bread.piece_heat(piece)
 		break
 	stage = Stage.open(chapter, self, "喂胖狗", "河岸石阶", "future")

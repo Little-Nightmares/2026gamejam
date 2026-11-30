@@ -1,5 +1,11 @@
 extends RefCounted
 
+const Run = preload("res://scripts/ancient/minigames/ancient_run.gd")
+var run := Run.new()
+var peak := 0.0
+var yaw := 0.0
+var drag_start := Vector2.ZERO
+var drag_value := 0.0
 const Stage = preload("res://scripts/ancient/minigames/closeup_stage.gd")
 const Closeups = preload("res://scripts/ancient/minigames/ancient_closeups.gd")
 var stage: Stage
@@ -37,6 +43,16 @@ func _init(chapter) -> void:
 	rest_pose = boat.transform
 	rope.tied = [false, false]
 func input(event: InputEvent) -> void:
+	if run.reviewing:
+		match run.command(stage,event):
+			1:run.confirmed=true
+			2:game.restart_mooring()
+		return
+	if run.deliver(stage,event):
+		_review()
+		return
+	if event is InputEventMouseMotion and mouse_reel:
+		drag_value=clampf((drag_start.y-stage.local_point(event).y)/62.0,-1,1)
 	if event is InputEventKey and not event.echo:
 		var key: int = event.physical_keycode
 		if key in [KEY_E, KEY_Q, KEY_A]:
@@ -52,20 +68,33 @@ func input(event: InputEvent) -> void:
 			if index >= 0:
 				select(index)
 		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				drag_start=stage.local_point(event)
+				drag_value=0.32
 			mouse_reel = event.pressed and Stage.ART.has_point(stage.local_point(event))
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			mouse_pay = event.pressed and Stage.ART.has_point(stage.local_point(event))
 
 func select(index: int) -> void:
-	if not rope.tied[index] and selected != index:
+	if selected != index:
 		selected = index
 		strain_age = 0.0
 
 func tick(delta: float) -> bool:
+	if run.reviewing:
+		if run.confirmed:
+			_settle()
+			return true
+		return false
+	if run.tick(delta,game):
+		strain_age=0.0
+		if run.phase==2:velocity+=0.14
 	elapsed += delta
 	var phase := fposmod(elapsed / 4.2, 1.0)
-	var push := sin(TAU * phase)
-	var pay: bool = keys.get(KEY_Q, false) or keys.get(KEY_A, false) or mouse_pay
+	var curl:=float(run.seed%13)*0.17
+	var push := sin(TAU*phase)*(0.54 if run.phase==0 else 0.86) 
+	if run.phase>0:push=clampf(push+sin(elapsed*(4.1 if run.phase==2 else 2.9)+curl)*0.48,-1.2,1.2)
+	var pay: bool = keys.get(KEY_Q, false) or keys.get(KEY_A, false) or mouse_pay or (mouse_reel and drag_value< -0.10)
 	var reel: bool = (keys.get(KEY_E, false) or mouse_reel or Input.is_action_pressed("ancient_interact")) and not pay
 	var force := 0.73 * push
 	if pay:
@@ -74,41 +103,46 @@ func tick(delta: float) -> bool:
 		work[selected] = maxf(0.0, work[selected] - delta * 0.20)
 		force += 0.13
 	elif reel:
-		work[selected] = minf(1.0, work[selected] + delta * lerpf(0.09, 0.53, smoothstep(-0.10, 1.0, -push)))
+		var strength:=clampf(drag_value,0.20,1.0) if mouse_reel else 1.0
+		work[selected] = minf(1.0, work[selected] + delta * strength * lerpf(0.09, 0.53, smoothstep(-0.10, 1.0, -push)))
 		force -= 0.24 + work[selected] * 0.83
-	var limit := 1.16 - work[selected] * 0.9
+	var limit := 1.16 - (0.67*work[selected]+0.33*work[1-selected])*0.9
+	yaw=move_toward(yaw,(work[0]-work[1])*0.14+push*0.048,delta*1.2)
 	velocity += (force + (limit - distance) * 2.4 - velocity * 1.9) * delta
 	distance = clampf(distance + velocity * delta, 0.14, 1.55)
 	if distance in [0.14, 1.55]:
 		velocity *= 0.2
 	var tightness := clampf(0.14 + maxf(0.0, push) * (0.52 if reel else 0.27)
 		+ (0.33 * work[selected] if reel else 0.15 * work[selected]) + maxf(0.0, distance - limit) * 0.45, 0, 1)
+	peak=maxf(peak,tightness)
 	strain_age = strain_age + delta if reel and tightness > 0.76 else 0.0
 	if strain_age > 0.46:
 		work[selected] = maxf(0.0, work[selected] - 0.13)
 		strain_age = 0.0
 		velocity += 0.12
 		slipped += 1
+		run.flash=0.33
+		game.sound.cue("splash",0.10,320)
 		game.sound.cue("rope_strain", 0.08, 490)
 	for i in range(2):
-		rope.tension[i] = 0.28 if rope.tied[i] else (tightness if i == selected else 0.16)
-		rope.sag[i] = fixed_sag[i] if rope.tied[i] else lerpf(0.66, 0.09, rope.tension[i])
+		rope.tension[i] = tightness if i==selected else clampf(0.15+work[i]*0.26+absf(yaw)*1.5,0,1)
+		rope.sag[i] = lerpf(0.66,0.09,rope.tension[i])
 	boat.position.z = rest_pose.origin.z + distance
 	boat.position.y = rest_pose.origin.y + 0.045 * push
-	boat.rotation.z = (work[0] - work[1]) * 0.046 + push * 0.045
+	boat.rotation.z = yaw
 
-	if work[selected] >= 0.73 and distance < (0.42 if rope.tied[1 - selected] else 0.50) and push < 0.44:
-		fixed_sag[selected] = clampf(0.11 + absf(velocity) * 0.31 + clampf(distance - 0.15, 0, 0.32) * 0.40, 0.11, 0.53)
-		rope.tied[selected] = true
-		game.sound.cue("rope_strain", 0.05, 150)
-		if rope.tied[0] and rope.tied[1]:
-			_settle()
-			return true
-		select(1 - selected)
+	for i in range(2):
+		rope.tied[i]=work[i]>=0.73
+		fixed_sag[i]=clampf(0.15+(1-work[i])*0.37+absf(velocity)*0.12,0.13,0.62)
+	if run.done():_review()
 	rope.selected = selected
 	rope.draw_rope()
 	_draw_labels(push, tightness)
 	return false
+
+func _review() -> void:
+	var score:=roundi(55*(work[0]+work[1])/2.0+25*(1-clampf(distance/1.55,0,1))+20*(1-clampf(slipped/10.0,0,1)))
+	run.review(game,"daily.rope",score,["偏距 %.2f · 船头 %d%% / 船尾 %d%%"%[distance,int(work[0]*100),int(work[1]*100)],"峰值张力 %d%% · 打滑 %d 次"%[int(peak*100),slipped]],["steady_moor"] if score>=80 else [])
 
 func _settle() -> void:
 	var sag := (fixed_sag[0] + fixed_sag[1]) * 0.5
@@ -150,3 +184,5 @@ func _draw_labels(push: float, tightness: float) -> void:
 
 func draw_stage(view: Stage) -> void:
 	Closeups.mooring(view, self)
+	view.hint="1/2 选端　E 收绳　Q 放绳　鼠标左键上拖收绳、下拖松绳 / 右键放绳"
+	run.draw(view,["缓水 · 试收船首","交替浪 · 两端联动","交叉涌浪 · 留绳垂"][run.phase])

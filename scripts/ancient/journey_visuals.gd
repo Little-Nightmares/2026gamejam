@@ -1,5 +1,8 @@
 extends RefCounted
 
+const FuturePuzzle = preload("res://scripts/ancient/future_puzzle_data.gd")
+const ModernPuzzle = preload("res://scripts/ancient/modern_puzzle_data.gd")
+
 const StickerGame=preload("res://scripts/ancient/minigames/lantern_sticker_game.gd")
 
 const PaperFoldGame=preload("res://scripts/ancient/minigames/paper_fold_game.gd")
@@ -135,8 +138,9 @@ func modern_hour(facts:Dictionary) -> String:
 
 func modern(facts:Dictionary,delta:float) -> void:
  var crisis:bool=facts.get("modern.crisis",false)
+ var manifests:Dictionary=ModernPuzzle.board(game.state).matches if crisis else {}
  var disburse:bool=crisis and not game.state.choices.has("modern.ferry")
- var remaining:int=game.journey.capacity()
+ var remaining:int=game.journey.capacity() if crisis else 67
  capacity_board.visible=disburse
  capacity_board.text="%d / 40"%remaining
  var laid:=0
@@ -181,7 +185,10 @@ func modern(facts:Dictionary,delta:float) -> void:
    departed=true
    photo_group=true
    destination_x=82.0
-  elif index>=47 and laid==3:
+  elif index>=38 and index<42 and manifests.has("movers"):
+   departed=true
+   destination_x=26.0+(index-38)*0.35
+  elif index>=47 and manifests.has("neighbors"):
    departed=true
    destination_x=62.5+(index-47)*0.32
   var start:Vector3=actor.get_meta("start")
@@ -217,6 +224,7 @@ func ferry(_delta:float) -> void:
 func future(facts:Dictionary,delta:float) -> void:
  var signaled:bool=facts.get("future.alarm",false)
  var running:bool=facts.get("future.power_on",false)
+ var balance: Array = FuturePuzzle.power(game.state).power_balance if running else []
  if running:power_age+=delta
  if running:
   var stage:=mini(4,int(power_age/0.32))
@@ -238,6 +246,7 @@ func future(facts:Dictionary,delta:float) -> void:
   var prop:=scenery.get_node_or_null(MONUMENTS[index]) as MeshInstance3D
   var cut:bool=facts.get("future.breaker%d"%(index+1),false)
   var fault:bool=signaled and index>=3 and not cut
+  var output:=1.0 if index>=balance.size() else float(balance[index])*float(FuturePuzzle.EFFICIENCY[index])
   if prop:
    prop.visible=not cut
    prop.rotation.z=sin(elapsed*19.0+index)*0.064 if fault else 0.0
@@ -248,7 +257,7 @@ func future(facts:Dictionary,delta:float) -> void:
    if glow:
     glow.visible=(running and raised>0.0) or fault
     (glow.material_override as StandardMaterial3D).emission_energy_multiplier=(
-     0.78+1.65*absf(sin(elapsed*26+index)) if fault else 1.08*raised)
+     0.78+1.65*absf(sin(elapsed*26+index)) if fault else 1.08*raised*output)
   var circuit:=scenery.get_node_or_null("Circuit%d"%(index+1)) as MeshInstance3D
   if circuit:
    var mat:=circuit.material_override as ShaderMaterial
@@ -271,15 +280,25 @@ func future(facts:Dictionary,delta:float) -> void:
    var emission:=pole.get_child(0) as MeshInstance3D
    if emission and emission.material_override is StandardMaterial3D:
     emission.material_override.emission_energy_multiplier=1.4*factor
- for prop_name in {"QuietCrates":"future.box","QuietSpeaker":"future.speaker","QuietBench":"future.chair"}:
-  var item:=scenery.get_node_or_null(prop_name) as Node3D
-  if item and facts.get({"QuietCrates":"future.box","QuietSpeaker":"future.speaker","QuietBench":"future.chair"}[prop_name],false):
-   if not item.has_meta("quiet_position"):
-    item.set_meta("quiet_position",item.position)
-   var at:Vector3=item.get_meta("quiet_position")
-   if prop_name=="QuietSpeaker":item.rotation_degrees.y=-50
-   else:item.position=at+Vector3(-1.27,0,-0.31)
- game.sound.quiet_amount=0.40 if game.journey.quiet() and game.state.floor_id==1 and absf(game.state.x-1310)<320 else 1.0
+ var settings:=FuturePuzzle.quiet_settings(game.state)
+ for entry in [["QuietCrates","box"],["QuietSpeaker","speaker"],["QuietBench","chair"]]:
+  var item:=scenery.get_node_or_null(entry[0]) as Node3D
+  if not item:continue
+  if not item.has_meta("quiet_position"):
+   item.set_meta("quiet_position",item.position)
+   item.set_meta("quiet_angle",item.rotation.y)
+  var variant:int=settings[entry[1]]
+  if entry[1]=="speaker":
+   item.rotation.y=float(item.get_meta("quiet_angle"))-deg_to_rad(float(variant)*25.0)
+  else:
+   var origin:Vector3=item.get_meta("quiet_position")
+   var offsets: Array = [Vector3.ZERO,Vector3(-1.27,0,-0.31),Vector3(0.94,0,0.55)] if entry[1]=="box" else [Vector3.ZERO,Vector3(-1.27,0,-0.31),Vector3(2.65,0,0.23)]
+   item.position=origin+Vector3(offsets[variant])
+ var quiet_mix:=1.0
+ if game.state.floor_id==1 and absf(game.state.x-1310)<320:
+  var comfort:=FuturePuzzle.comfort(settings)
+  quiet_mix=clampf(float(comfort.seat_sound)/55.0-0.48,0.40,1.0)
+ game.sound.quiet_amount=quiet_mix
  if paper:PaperFoldGame.apply_pose(paper,game.state.trace("modern","paper_boat",{}),float(game.state.results.get("modern.paper_angle",10)))
  update_stickers()
 

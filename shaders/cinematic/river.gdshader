@@ -6,6 +6,13 @@ uniform float visual_time = 0.0;
 uniform float sky_sheen = 1.0;
 uniform float watch_blood_tide = 0.0;
 uniform float watch_sky_flash = 0.0;
+uniform float watch_mist = 0.0;
+uniform float watch_dawn = 0.0;
+uniform float watch_gale = 0.0;
+uniform float watch_bay = 0.0;
+const int WATCH_LIGHT_COUNT = 12;
+uniform vec4 watch_emitters[WATCH_LIGHT_COUNT];
+uniform vec4 watch_tints[WATCH_LIGHT_COUNT];
 uniform float memory_echo = 0.0;
 uniform float quay_edge = 4.12;
 uniform vec4 deep : source_color = vec4(0.048, 0.105, 0.145, 1.0);
@@ -108,5 +115,23 @@ void fragment() {
 
 	water = mix(water, water * vec3(1.32, 0.62, 0.48) + vec3(0.18, 0.032, 0.025) * (0.55 + current_band * 0.5), watch_blood_tide);
 	water += vec3(0.14, 0.48, 0.61) * watch_sky_flash * (0.15 + 0.60 * glint_n);
+	if (watch_bay > 0.5) {
+		float band = 1.0 - smoothstep(0.018, 0.084, abs(SCREEN_UV.x - 0.206 + (crest_n - 0.5) * 0.095));
+		float silver = band * step(0.58, glint_n * 0.68 + crest_n * 0.32) * smoothstep(0.19, 0.31, SCREEN_UV.y);
+		water += mix(vec3(0.25, 0.38, 0.47), vec3(0.42, 0.12, 0.06), watch_blood_tide) * silver * (0.53 - watch_mist * 0.29);
+		water = mix(water, water * 0.78 + vec3(0.051, 0.091, 0.108), watch_mist * (0.25 + 0.24 * depth_t));
+		water = mix(water, water * 0.76 + vec3(0.021, 0.046, 0.066) + cool_glint * 0.07, watch_gale * 0.73);
+		vec3 lamp_pool = vec3(0.0);
+		for (int i=0;i<WATCH_LIGHT_COUNT;i++) {
+			vec4 source = watch_emitters[i];
+		if (source.w <= 0.0) continue;
+			vec2 offset = (cell_id/vec2(12.5,11.0) - source.xy) / max(source.z,0.85);
+			offset.y *= 0.74;
+			lamp_pool += watch_tints[i].rgb * source.w * exp(-3.7 * dot(offset,offset));
+		}
+		float shards = 0.17 + 0.83 * step(0.49,glint_n*0.72+crest_n*0.28);
+		water += shards * 0.48 * lamp_pool/(vec3(1.0)+lamp_pool);
+		water += vec3(0.15, 0.24, 0.20) * watch_dawn * (0.27 + silver * 0.73);
+	}
 	ALBEDO = clamp(water, vec3(0.0), vec3(1.42));
 }

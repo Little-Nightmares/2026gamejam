@@ -1,8 +1,9 @@
 extends RefCounted
 
 const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
-const ARMOR:={"T16":10,"T25":14,"T28":12}
-const FLEET:=["T03","T07","T08","T13","T15","T16","T18","T22","T24","T25","T26","T27","T28","T30"]
+const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
+const ARMOR:={"T16":10,"T25":14,"T28":12,"T35":14}
+const FLEET:=["T03","T07","T08","T13","T15","T16","T18","T22","T24","T25","T26","T27","T28","T30","T31","T32","T33","T34","T35","T36","T37","T38"]
 
 static func intent(card:Dictionary,state:Dictionary) -> Dictionary:
  if card.get("stun",0)>0:return _act("skip","破盾眩晕 · 跳过行动")
@@ -83,10 +84,7 @@ static func apply(rules,state:Dictionary,card:Dictionary,action:Dictionary,summo
 
 
 static func neighbors(state:Dictionary,index:int) -> Array:
- var adjacent:Array=[]
- if index>0:adjacent.append(state.intent[index-1])
- if index+1<state.intent.size():adjacent.append(state.intent[index+1])
- return adjacent
+ return Sea.protected_neighbors(state.intent,index)
 
 static func covered(state:Dictionary,index:int) -> bool:
  if state.intent[index].id not in FLEET:return false

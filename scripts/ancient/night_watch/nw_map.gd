@@ -26,6 +26,11 @@ const SITE_IDS := {
 }
 const LABELS := {"battle":"守防","elite":"险水精英","workshop":"工坊","market":"船具铺","camp":"休整","unknown":"未知夜巡","boss":"首领"}
 const WEATHER := {"storm":"雷暴夜","moon":"血月大潮"}
+const MODIFIERS:={
+ "bounty":["双倍赏金急援","本场胜赏翻倍"],
+ "black_market":["隐藏黑市船商","船具摊再打七五折"],
+ "stele_page":["失落古碑残页","战后附送一张附魔牌"]
+}
 var layers:Array=[]
 var mutator:String
 var floor:=-1
@@ -34,6 +39,8 @@ var lane:=-1
 func _init(seed_value:int) -> void:
  var rng:=RandomNumberGenerator.new()
  rng.seed=seed_value
+ var twists:=RandomNumberGenerator.new()
+ twists.seed=seed_value ^ 0x2b147
  mutator=MUTATORS.keys()[rng.randi_range(0,MUTATORS.size()-1)]
  var markets:=["workshop","market","camp","elite","unknown","battle"]
  _shuffle(markets,rng)
@@ -63,8 +70,13 @@ func _init(seed_value:int) -> void:
    var weather:=""
    if depth>0 and kind in ["boss","battle","elite","unknown"] and rng.randf()<0.28:
     weather="storm" if rng.randf()<0.5 else "moon"
+   var modifier:=""
+   if depth>0 and twists.randf()<0.44:
+    if kind=="market":modifier="black_market"
+    elif kind=="elite":modifier="bounty"
+    elif kind in ["battle","boss"]:modifier="bounty" if twists.randf()<0.48 else "stele_page"
    var site_id:String=SITE_IDS[title] if boss.is_empty() else boss
-   row.append({"id":site_id,"kind":kind,"title":title,"weather":weather,"links":[],"watch":WATCH[depth],"visited":false,"boss":boss})
+   row.append({"id":site_id,"kind":kind,"title":title,"weather":weather,"links":[],"watch":WATCH[depth],"visited":false,"boss":boss,"modifier":modifier})
   if depth>0 and not BOSSES.has(depth):branch+=1
   layers.append(row)
   if depth==0:continue
@@ -76,6 +88,13 @@ func _init(seed_value:int) -> void:
   for i in range(count):
    if not previous.any(func(node):return i in node.links):
     previous[rng.randi_range(0,previous.size()-1)].links.append(i)
+
+static func biome(site:Dictionary,watch:int) -> String:
+ match site.get("weather",""):
+  "storm":return "storm"
+  "moon":return "moon"
+ if watch==4 and site.get("kind","")=="boss":return "moon"
+ return "reef" if site.get("kind","")=="elite" else "clear"
 
 func _shuffle(values:Array,rng:RandomNumberGenerator) -> void:
  for i in range(values.size()-1,0,-1):

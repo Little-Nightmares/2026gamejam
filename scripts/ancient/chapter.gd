@@ -789,14 +789,20 @@ func commit_night_watch(outcome:Dictionary,used:Array) -> void:
   if err!=OK:hud.notify("勋记已记下，但检查点写入失败。")
   if outcome.result=="won" and not outcome.story and level.get_node_or_null("NightWatchLanterns")==null:WatchWorld.lantern_row(level,6)
 
-func close_night_watch() -> void:
+func close_night_watch(action:=1) -> void:
  if not is_instance_valid(watch_stage) or watch_stage.rules.mode!="ending":return
+ var previous_story:=watch_stage.rules.story
+ var previous_difficulty:=watch_stage.rules.difficulty
  commit_night_watch(watch_stage.rules.outcome,watch_stage.rules.used_oddities)
  watch_stage.close_watch()
  watch_stage=null
  hud.location.show()
  hud.prompt.show()
- if startup_mode=="watch":
+ if action==0:
+  open_night_watch.call_deferred(previous_difficulty,previous_story,watch_return)
+  return
+ if action==2 and get_parent().has_method("return_to_title"):
+  if previous_story and watch_return.is_valid():watch_return.call()
   get_parent().return_to_title.call_deferred()
   return
  current_action=""

@@ -38,6 +38,9 @@ static func map_draw(stage,map:Map,choice:int,mouse:Vector2) -> void:
   var selected:Dictionary=map.layers[map.floor+1][focus_lane]
   var info:String=selected.title+" · "+NODE_HINT[selected.kind]
   if selected.weather!="":info+=" · "+Map.WEATHER[selected.weather]
+  if selected.get("modifier","")!="":
+   var twist:Array=Map.MODIFIERS[selected.modifier]
+   stage._fit(twist[0]+" · "+twist[1],Vector2(592,94),307,12,Color("f5cc74"))
   stage._fit(info,Vector2(592,111),307,11,Color("f3cc8f"))
  for depth in range(1,map.layers.size()):
   for lane in range(map.layers[depth-1].size()):
@@ -69,6 +72,9 @@ static func map_draw(stage,map:Map,choice:int,mouse:Vector2) -> void:
    stage.center("✓" if node.visited else GLYPHS[node.kind],point_at+Vector2(0,4),13,hue)
    stage.center(node.title,at+Vector2(0,28),11,paper if reachable or node.visited else hue)
    if node.weather!="":stage.center(Map.WEATHER[node.weather],at+Vector2(0,42),10,Color("eeb784"))
+   if node.get("modifier","")!="":
+    var twist:Array=Map.MODIFIERS[node.modifier]
+    stage.center(twist[0],at+Vector2(0,54 if node.weather!="" else 42),9,Color("f5cc74"))
  stage.button(MAP_MENU,"菜单 · Esc")
  var labels:=["battle","elite","workshop","market","camp","unknown","boss"]
  for i in range(labels.size()):

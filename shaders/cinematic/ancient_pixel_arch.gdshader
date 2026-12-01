@@ -6,6 +6,7 @@ uniform int mat_mode : hint_range(0, 4) = 0;
 uniform vec4 base_color : source_color = vec4(0.28, 0.34, 0.34, 1.0);
 uniform vec4 accent_color : source_color = vec4(0.13, 0.20, 0.17, 1.0);
 uniform float wet_origin = 0.0;
+uniform float bay_wet_sheen : hint_range(0.0, 1.0) = 0.0;
 uniform float mortar_strength : hint_range(0.0, 1.0) = 1.0;
 uniform float fascia_height = 3.8;
 
@@ -98,7 +99,9 @@ void fragment() {
 	relief -= n * dot(n, relief);
 	NORMAL = normalize(mat3(VIEW_MATRIX) * (n - relief * 0.48));
 	ALBEDO = mix(base_color.rgb, accent_color.rgb, sample_pixel.z) * sample_pixel.x;
-	ROUGHNESS = sample_pixel.w;
-	SPECULAR = mat_mode == 3 ? 0.33 : 0.23;
+	float tide_wet = (1.0 - smoothstep(0.30, 1.52, world_point.y - wet_origin)) * bay_wet_sheen;
+	ALBEDO *= 1.0 - tide_wet * 0.07;
+	ROUGHNESS = mix(sample_pixel.w, max(0.29, sample_pixel.w - 0.27), tide_wet);
+	SPECULAR = mat_mode == 3 ? 0.33 : 0.23 + tide_wet * 0.19;
 	AO = clamp(0.82 + sample_pixel.y * 0.28, 0.60, 1.0);
 }

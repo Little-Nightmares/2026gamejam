@@ -1,5 +1,14 @@
 extends RefCounted
 
+const EXPLOSION=preload("res://art/cosart/night_watch_bay/vfx_pixel_explosion.png")
+const RIPPLES=[
+ preload("res://art/cosart/mg_15_stone_skipping/ripple_00.png"),
+ preload("res://art/cosart/mg_15_stone_skipping/ripple_01.png"),
+ preload("res://art/cosart/mg_15_stone_skipping/ripple_02.png"),
+ preload("res://art/cosart/mg_15_stone_skipping/ripple_03.png"),
+ preload("res://art/cosart/mg_15_stone_skipping/ripple_04.png")
+]
+const LIGHT_FISH=preload("res://art/cosart/prop_01_fish_lantern/fish_lit.png")
 const GOLD:=Color("ffe0a1")
 const FIRE:=Color("ff8d46")
 const ICE:=Color("a8f7ff")
@@ -15,6 +24,9 @@ var particles:Array=[]
 var rings:Array=[]
 var fragments:Array=[]
 var fireballs:Array=[]
+var water_columns:Array=[]
+var vapors:Array=[]
+var flash_edge:=0.0
 var flashes:Dictionary={}
 var badges:Dictionary={}
 var popups:Array=[]
@@ -76,8 +88,9 @@ func tick(stage,delta:float) -> void:
  if hit_stop>0.0:
   hit_stop=maxf(0,hit_stop-delta)
   return
+ flash_edge=maxf(0.0,flash_edge-dt*5.7)
  vignette=maxf(0.0,vignette-dt*2.9)
- for entries in [particles,rings,popups,fragments,fireballs]:
+ for entries in [particles,rings,popups,fragments,fireballs,vapors,water_columns]:
   for i in range(entries.size()-1,-1,-1):
    var item:Dictionary=entries[i]
    item.age+=dt
@@ -88,8 +101,19 @@ func tick(stage,delta:float) -> void:
   stage._play_fx(event.kind,event.data)
   if hit_stop>0:break
 
-func flight(start:Vector2,finish:Vector2,duration:float,color:Color,spread:=0.0) -> void:
- flights.append({"start":start,"finish":finish,"at":time,"duration":duration,"color":color,"spread":spread})
+func flight(start:Vector2,finish:Vector2,duration:float,color:Color,spread:=0.0,style:="light") -> void:
+ flights.append({"start":start,"finish":finish,"at":time,"duration":duration,"color":color,"spread":spread,"style":style})
+
+func electric_water(at:Vector2) -> void:
+ if silent:return
+ water_columns.append({"at":at,"age":0.0,"life":0.48})
+ for i in range(4):
+  ring(at,Color("b2e7ff"),24.0+float(i)*17.0,0.82,0.32,float(i)*0.046)
+ impact(at,Color("b4ecff"),41,132.0,86.0)
+
+func smoulder(at:Vector2,color:Color,lift:float,count:int) -> void:
+ for i in range(count):
+  vapors.append({"at":at,"color":color,"lift":lift,"age":0.0,"life":rng.randf_range(0.27,0.62),"drift":rng.randf_range(-25,22),"size":rng.randf_range(10,22)})
 
 func impact(at:Vector2,color:Color,count:int,force:float,gravity:=78.0) -> void:
  if silent:return
@@ -157,8 +181,18 @@ func draw(stage) -> void:
    stage.draw_circle(at,2.0+(14-i)*0.29,Color(shot.color,(1.0-i/15.0)*0.43))
   var head:=arc(shot.start,shot.finish,clampf(u,0,1),shot.spread)
   stage.glow(head,23,Color(shot.color,0.27))
-  stage.draw_circle(head,5.4,shot.color)
-  stage.draw_circle(head,2.8,Color("fff4d0"))
+  if shot.style=="arrow":
+   var tail:=arc(shot.start,shot.finish,maxf(0.0,u-0.075),shot.spread)
+   var along:Vector2=(head-tail).normalized()
+   stage.draw_line((head-along*16).round(),head.round(),Color("ead5a8"),2)
+   stage.draw_colored_polygon(PackedVector2Array([head+along*3,head-along*6+along.orthogonal()*2,head-along*6-along.orthogonal()*2]),Color("e9dfc7"))
+  elif shot.style=="fish":
+   var flip:float=-1.0 if shot.finish.x<shot.start.x else 1.0
+   stage.draw_texture_rect(LIGHT_FISH,Rect2(head-Vector2(11,6),Vector2(22,12)),false,Color(GOLD,0.93),false)
+   stage.draw_rect(Rect2((head+Vector2(flip*8,-2)).round(),Vector2(3,2)),Color("fff4d0"))
+  else:
+   stage.draw_circle(head,5.4,shot.color)
+   stage.draw_circle(head,2.8,Color("fff4d0"))
  for item in rings:
   var u:=float(item.age)/float(item.life)
   var radius:=lerpf(8.0,item.radius,ease(u,0.6))
@@ -179,17 +213,57 @@ func draw(stage) -> void:
   stage.draw_set_transform(at,float(item.spin)*item.age,Vector2.ONE)
   stage.draw_rect(Rect2(-item.size*0.5,item.size),Color(item.color,1.0-u))
   stage.draw_set_transform(Vector2.ZERO)
+ for column in water_columns:
+  var u:=float(column.age)/float(column.life)
+  var start:Vector2=column.at
+  var visibility:=1.0-smoothstep(0.23,0.98,u)
+  var height:=68.0*pow(1.0-u,0.62)
+  for strand in range(-6,7):
+   for i in range(13):
+    var v:=i/13.0
+    var cross:float=strand*lerpf(1.1,4.1,v*v+u*0.12)
+    var wind:=sin(i*2.26+strand*7.0+u*12.0)*3.7*v
+    var p:=(start+Vector2(cross+wind,-height*v*(1.0-float(absi(strand))*0.064))).round()
+    if absi(strand)>2 and posmod(i+strand+int(15*u),4)==0:continue
+    var tint:=Color("e7fcff") if absi(strand)<2 else Color("77c7f6")
+    stage.draw_rect(Rect2(p,Vector2(2.0 if absi(strand)>2 else 3.0,4.0)),Color(tint,visibility*(0.45+0.49*v)))
+  stage.glow(start,25.0+u*21.0,Color(ICE,visibility*0.58))
+ for puff in vapors:
+  var u:=float(puff.age)/float(puff.life)
+  var size:=Vector2(1.0,0.86)*float(puff.size)*(0.66+u)
+  var at:Vector2=puff.at+Vector2(float(puff.drift),-float(puff.lift))*u
+  stage.draw_texture_rect_region(EXPLOSION,Rect2((at-size*0.5).round(),size),Rect2(128,0,64,72),Color(puff.color,(1.0-u)*0.57))
  for ball in fireballs:
-  var u:=float(ball.age)/float(ball.life)
-  var radius:=8.0+ease(u,0.32)*40.0
-  var at:Vector2=ball.p+Vector2(0,-19)*u
-  stage.glow(at,radius*2.0,Color(FIRE,(1.0-u)*0.51))
-  for i in range(13):
-   var angle:=i*TAU/13.0+u*1.3
-   var radius_jitter:=radius*(0.35+0.48*absf(sin(i*5.7)))
-   var spark:=at+Vector2.from_angle(angle)*radius_jitter
-   var size:=lerpf(17.0,5.0,u)*(0.85+0.7*absf(sin(i*8.31)))
-   stage.draw_rect(Rect2(spark.snapped(Vector2.ONE*2)-Vector2.ONE*size*0.5,Vector2.ONE*size),Color(FIRE.lerp(GOLD,0.15+0.52*(1.0-u)),pow(1.0-u,0.63)))
+  var plume:=clampf(float(ball.age)/0.15,0.0,1.0)
+  if plume<1.0:
+   for strand in range(-5,6):
+    var height:=sin(PI*(plume*0.66+0.12))*(56.0-absf(strand)*7.2)*float(ball.scale)
+    for bead in range(9):
+     var fraction:=bead/9.0
+     var point:Vector2=ball.p+Vector2(strand*fraction*(1.6+plume*1.45),-height*fraction)
+     stage.draw_rect(Rect2(point.round(),Vector2(2+int(strand%2==0),3)),Color("dbfaff",(1.0-plume)*0.86))
+  if ball.age<0.047:continue
+  var u:=clampf((float(ball.age)-0.047)/(float(ball.life)-0.047),0.0,1.0)
+  var frame:=clampi(floori(u*3.7),0,2)
+  var swell:=lerpf(0.55,1.08,smoothstep(0.0,0.35,u))
+  var dim:=Vector2(75,84)*swell*float(ball.get("scale",1.0))
+  var at:Vector2=ball.p+Vector2(0,-13.0*u)
+  var fade:=1.0-smoothstep(0.50,1.0,u)
+  var wave_frame:=clampi(floori(u*5),0,4)
+  var wake:=Vector2(100,46)*swell*float(ball.get("scale",1.0))
+  for ring in range(2):
+   var shape:=wake*(1.0+ring*0.24)
+   stage.draw_texture_rect(RIPPLES[maxi(0,wave_frame-ring)],Rect2((ball.p-shape*0.5).round(),shape),false,Color(ICE,fade*(0.50-ring*0.14)))
+  stage.draw_texture_rect_region(EXPLOSION,Rect2((at-Vector2(dim.x*0.5,dim.y*0.88)).round(),dim),Rect2(frame*64,0,64,72),Color(1,1,1,fade))
+  if u<0.68:
+   for spout in range(5):
+    var distance:=float(spout-2)
+    var peak:=sin(PI*u/0.72)*(35-absf(distance)*9)*float(ball.get("scale",1.0))
+    var base:Vector2=ball.p+Vector2(distance*6,-3)
+    var tip:=base+Vector2(distance*peak*0.25,-peak)
+    for j in range(1,5):
+     var point:=base.lerp(tip,float(j)/5.0).round()
+     stage.draw_line(point,point+Vector2(signf(distance)*2,-3),Color(ICE,(1.0-u)*0.68),1.0)
  if not popups.is_empty():
   var stack:=popups.slice(-mini(3,popups.size()))
   for i in range(stack.size()):
@@ -207,12 +281,16 @@ func draw(stage) -> void:
    stage.draw_rect(Rect2(at-Vector2(length*0.5+12,size*0.82),Vector2(length+24,size*1.13)),Color(0.045,0.062,0.07,fade*(0.28 if current else 0.13)))
    stage.center(item.text,at+Vector2(1,3),size,Color(0.065,0.025,0.025,fade))
    stage.center(item.text,at,size,Color(GOLD,fade))
- if vignette>0:draw_vignette(stage)
+ if vignette>0 or flash_edge>0:draw_vignette(stage)
 
 func height_for(width:float,gravity:float) -> float:
  return width*(1.7 if gravity<0 else 1.0)
 
 func draw_vignette(stage) -> void:
+ if flash_edge>0.0:
+  for i in range(6):
+   var opacity:=flash_edge*0.055*(1.0-i/6.0)
+   stage.draw_rect(Rect2(4*i,4*i,960-8*i,480-8*i),Color(GOLD,opacity),false,4.0)
  for i in range(10):
   var alpha:=vignette*0.035*(1.0-i/10.0)
   stage.draw_rect(Rect2(0,i*4,960,5),Color(0.95,0.12,0.10,alpha*3))
@@ -229,5 +307,5 @@ func shatter(rect:Rect2) -> void:
   fragments.append({"p":p,"v":rect.get_center().direction_to(p)*rng.randf_range(34,185),"spin":rng.randf_range(-6,6),"color":palette[i%palette.size()],"age":0.0,"life":rng.randf_range(0.26,0.57),"size":Vector2(rng.randi_range(4,19),rng.randi_range(2,9))})
 
 
-func flare(at:Vector2) -> void:
- fireballs.append({"p":at,"age":0.0,"life":0.99})
+func flare(at:Vector2,scale:=1.0) -> void:
+ fireballs.append({"p":at,"age":0.0,"life":0.82,"scale":scale})

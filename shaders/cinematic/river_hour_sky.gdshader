@@ -11,20 +11,7 @@ uniform float watch_blood_tide = 0.0;
 uniform float watch_sky_flash = 0.0;
 uniform float visual_time = 0.0;
 
-float cloud_hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-
-float cloud_noise(vec2 p) {
-	vec2 cell = floor(p);
-	vec2 s = smoothstep(vec2(0.0), vec2(1.0), fract(p));
-	return mix(mix(cloud_hash(cell), cloud_hash(cell + vec2(1.0, 0.0)), s.x),
-		mix(cloud_hash(cell + vec2(0.0, 1.0)), cloud_hash(cell + vec2(1.0)), s.x), s.y);
-}
-
-float fbm(vec2 p) {
-	return 0.55 * cloud_noise(p) + 0.30 * cloud_noise(p * 2.15 + vec2(3.1, 1.7)) + 0.15 * cloud_noise(p * 4.7 + vec2(7.3, 4.2));
-}
+#include "res://shaders/cinematic/pixel_cloud_field.gdshaderinc"
 
 void fragment() {
 	vec2 grid = vec2(420.0, 192.0);

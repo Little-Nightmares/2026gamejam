@@ -2,6 +2,7 @@ extends RefCounted
 
 const Rules=preload("res://scripts/ancient/night_watch/nw_engine.gd")
 
+const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
 const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
 
 enum Icon { FIRE, SHIELD, HEART, BOAT, BEAD, SWORD, PIERCE, LANTERN, WIND, DRAW, STELE }
@@ -31,19 +32,30 @@ const THREAT_ART:={
  "T22":"threat_ghost_ship","T23":"threat_tidal_surge","T24":"threat_burning_ferry","T25":"threat_armored_flagship","T26":"threat_raider_squad",
  "T27":"threat_horn_skiff","T28":"threat_turtle_ironclad","T29":"threat_water_ghost","T30":"threat_boss_flagship",
 }
+static func threat_art(id:String) -> Array:
+ if D.GRID_FOES.has(id):return ["night_watch_bay",D.GRID_FOES[id]]
+ return [FOLDER,THREAT_ART[id]]
+
 static func card_art(card:Dictionary) -> Array:
  if card.id=="odd":
   return [FISH_DIR,"egg_meme_naiwa" if card.name=="奶娃惊喜" else "egg_doubao"]
+ if D.GRID_ART.has(card.id):return ["night_watch_bay",D.GRID_ART[card.id]]
  if CARD_ART.has(card.id):return CARD_ART[card.id]
  return [[FOLDER,"art_card_gate"],[FOLDER,"art_card_tea"],LAMP_ART,[FOLDER,"threat_refugee_boat"],[FOLDER,"art_card_tide"]][int(card.school)]
 
 static func plain(card:Dictionary,preview:Dictionary) -> String:
+ if D.GRID_LINES.has(card.id):return "，".join(D.GRID_LINES[card.id])
  var f:Dictionary=card.effects
  if f.has("chill"):return "湿寒卡手。打出消耗，留到回合结束扣 1 城灯。可净化。"
  if f.has("oil"):return "打出消耗，火罐会引爆手中的油污。可用烟火或暖食净化。"
  var words:PackedStringArray=[]
  if card.id in D.COUNTER_CARDS:words.append(" · ".join(SHORT_RULES[card.id]))
- if D.SPECIAL_NOTES.has(card.id):words.append(D.SPECIAL_NOTES[card.id][0])
+ var spatial:=Sea.range_text(card)
+ if card.id=="salvo":words.append("中心驱离 8，相邻四格承受六成；每击退一艘回一点体力")
+ elif card.id=="gate_cannon":words.append("清空护盾，中心驱离护盾两倍；相邻四格承受六成")
+ elif D.SPECIAL_NOTES.has(card.id):words.append(D.SPECIAL_NOTES[card.id][0])
+ if spatial.is_empty() and f.has("disperse"):words.append("单体")
+ if not spatial.is_empty():words.append(spatial+" · 双船互撞各受 8 真伤" if spatial in ["整行击退","击退 1 格"] else spatial)
  var enchant:String=card.get("enchant","")
  if D.ENCHANTS.has(enchant):words.append("【"+D.ENCHANTS[enchant][0]+"】"+D.ENCHANTS[enchant][1])
  var shipped:int=preview.get("progress",f.get("base",0))
@@ -219,13 +231,23 @@ const SHORT_RULES := {
 }
 
 static func card_lines(card:Dictionary) -> Array:
+ if D.GRID_LINES.has(card.id):return D.GRID_LINES[card.id]
  var f:Dictionary=card.effects
+ match card.id:
+  "salvo":return ["十字溅射 8 / 5","击退回 1 体力"]
+  "gate_cannon":return ["清盾 · 十字溅射","中心驱离盾×2"]
+  "formation":return ["过门 6 · 驱离 14","十字溅射"]
+  "rope":return ["过门 %d · 抽 %d"%[f.base,f.draw],"整行击退"]
+  "reverse":return ["反转潮位 · 抽 3","整行击退"]
+  "rapid":return ["过门 4 或 12","整行击退"]
+  "release":return ["潮位 −2 · 过门 −4","整行击退"]
+  "iron_hawser":return ["驱离 7 · 迟滞","击退 1 格"]
  if SHORT_RULES.has(card.id):
   var lines:Array=SHORT_RULES[card.id].duplicate()
   return lines
  var operations:Array=[]
  if f.has("disperse"):
-  var attack:="驱离 %d"%f.disperse
+  var attack:="单体驱离 %d"%f.disperse
   if f.has("vulnerable"):attack+=" 破绽%d"%f.vulnerable
   if f.has("weak"):attack+=" 迟滞1"
   operations.append(attack)

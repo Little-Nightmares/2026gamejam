@@ -1,6 +1,7 @@
 extends RefCounted
 
 const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
+const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
 const Pattern=preload("res://scripts/ancient/night_watch/nw_patterns.gd")
 
 static func apply(rules,state:Dictionary,id:String,target:Dictionary,scale:float) -> void:
@@ -127,12 +128,10 @@ static func counterplay(rules,state:Dictionary,id:String,target:Dictionary,scale
   "paired_watch":
    if not rules.pattern(state).pairs.is_empty():rules._draw(state,roundi(2*scale))
   "iron_hawser":
-   var targets:Array=[target]
-   if index>0:targets.append(state.intent[index-1])
-   for foe in targets:
-    if foe.is_empty() or int(foe.force)<=0:continue
-    foe.weak=maxi(int(foe.get("weak",0)),roundi(scale))
-    rules._disperse(state,state.intent.find(foe),roundi(7*scale))
+   if index<0:return
+   target.weak=maxi(int(target.get("weak",0)),roundi(scale))
+   rules._disperse(state,index,roundi(7*scale))
+   if state.intent.has(target):rules._sea_push(state,target,-Sea.RIGHT)
   "common_shout":
    if state.intent.any(func(foe):return D.THREATS[foe.id][1]=="民"):rules._draw(state,roundi(2*scale))
   "rescue_flare":

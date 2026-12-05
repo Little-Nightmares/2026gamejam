@@ -1,7 +1,12 @@
+<a href="https://2026gamejam.osgame.org/"><img src="https://atompie.osgame.org/api/v1/promotions/9/revisions/14/image?file_id=2963" alt="2026 开源游戏开发大赛" width="100%" /></a>
+
 # 永昌刻痕 · Marks of Yongchang
 
-> **2026 开源游戏开发大赛（OSGJ）参赛作品**  
-> 主题：**守 · 望** ｜ 文化方向：**温州永昌堡历史 × 汤和信俗** ｜ 引擎：**Godot 4.7.2 (Forward+)** ｜ 协议：**MIT License**
+![Dora SSR 1.10.2](https://img.shields.io/badge/Dora%20SSR-1.10.2-526D82?style=for-the-badge) ![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478CBF?style=for-the-badge)
+
+[![代码许可 AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-527A35?style=for-the-badge)](LICENSE) [![原创资产 CC BY 4.0](https://img.shields.io/badge/Assets-CC%20BY%204.0-647B36?style=for-the-badge)](https://creativecommons.org/licenses/by/4.0/)
+
+## 游戏介绍
 
 《永昌刻痕》是一款以温州永昌堡四百年河岸变迁为舞台的 **2.5D 像素叙事冒险 × 海湾战术卡牌肉鸽** 游戏。
 
@@ -24,91 +29,115 @@
   - **古代**：稳竹骨、系船绳、吹旺湿柴、阿秀烙麦饼、望台打白灯、青石壁凿刻水线、垂钓、踢毽子。
   - **现代**：末班渡船 `67 → 40` 人情分流推理、古水门拱洞回声调频、河岸录河声、折纸船、锯短竹架、船票打孔、跳房子、残局象棋。
   - **未来**：二楼/一楼五组鱼灯供电拓扑排查与功率分配、听水静角声/光/风平衡调优、老吴烙麦饼、扫码取餐、灯船配重、贴灯纸、喂胖狗、打水漂、遥控小灯船。
-- **原创与公有领域实录融合的声音系统**
-  - 融合原创三时代古琴/夜河配乐、118 BPM 守城双轨动态交织主题曲，以及基于 Wikimedia Commons 公有领域（Public Domain / CC0）实录重建的无缝自然暴雨循环、8 档远近分层雷暴、黑火药重炮爆炸与全套脚步/拟音音效。
+- **随场景和战况变化的声音**。古琴与夜河配乐、守城双轨混音、实录雨声和分层雷暴会随场景与战斗阶段交接。
 
----
-
-## 快速开始
-
-### 环境要求
-- **Godot Engine**：`Godot 4.7.2`（需支持 Forward+ / Vulkan 渲染）
-- **Python 3.10+**（仅在运行自动化验证或音频/资产重建脚本时需要）
-
-### 运行游戏
-1. 克隆本仓库并用 Godot 4.7.2 打开根目录下的 `project.godot`。
-2. 按 `F5` 启动主场景（`scenes/ancient/game.tscn`），进入水墨标题页：
-   - **开启新篇 / 继续旅程**：体验序章官道 → 古代 → 现代 → 未来 → 水门回望完整主线；
-   - **永昌堡 · 五更守城**：直接进入完整五更海湾卡牌肉鸽模式；
-   - **设置 / 操作说明**：支持音乐、音效、环境音独立滑条与全屏切换。
-
----
+![未来鱼灯河湾实机画面](.dora/banner.jpg)
 
 ## 操作说明
 
-### 探索与叙事模式
-| 操作 | 按键 / 方式 |
+### Windows 10/11 x64 启动与退出
+
+- **Godot 4.7.2**。获取完整仓库，用 Godot 打开根目录 `project.godot`，等待资源导入，按 `F5` 启动。原生运行使用 Forward+，需要支持 Vulkan 或 Direct3D 12 的显卡与驱动。
+- **Dora SSR 1.10.2**。使用包含 Godot 4.7.2 运行时的 [Windows x64 默认 D3D12 版](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.2)。把完整项目放在 Dora 工作区的一个子目录，先用 Godot 4.7.2 打开该目录的 `project.godot` 完成导入，再从 Dora 项目列表或桌面版的 Web IDE 运行根目录 `init.lua`。
+- 标题页选择「开始四百年旅程」或「继续旅程」进入主线，或直接选择「五更守城」。在游玩中按 `Esc` 打开菜单，返回标题后点「离开」并确认。使用 Dora 时也可从宿主工具栏停止游戏。
+
+### 探索与叙事
+
+| 操作 | 键位或方式 |
 | --- | --- |
 | 横向行走 | `A` / `D` 或 `←` / `→` |
-| 交互、进出门洞、使用楼梯或光梯 | `E` |
-| 开关提灯 | `L` |
-| 打开《永昌刻痕簿》 | `J`（翻页 `1–5` 或点击页签） |
-| 打开行囊 | `I` |
-| 继续对话 / 确认 | `Space`、`Enter` 或鼠标左键 |
-| 暂歇菜单 / 退出当前小游戏或界面 | `Esc` |
-| 手动保存检查点 | `F5` |
-| 切换人物姓名标识 | `F2` |
-| 往返原古代目标效果预览 | `0` |
+| 交互、进门、登楼或乘光梯 | `E`，需持续完成的交互按屏幕提示长按 |
+| 提灯开关 | `L` |
+| 刻痕簿、行囊、赠礼 | `J`、`I`、`G`。刻痕簿用 `1–5` 或点击页签翻页 |
+| 随身操作速查 | `H` |
+| 继续对话、选择选项 | `Space`、`Enter` 或鼠标左键。分支选项按面板提示选择 |
+| 暂歇、关闭面板或退出小游戏 | `Esc` |
+| 手动保存检查点、切换名字显示 | `F5`、`F2` |
+| 原古代目标效果预览 | `0` |
 
-### 「永昌堡 · 五更守城」常用快捷键
-| 操作 | 按键 / 方式 |
-| --- | --- |
-| 选牌 / 落点瞄准 | 数字键 `1–5` 或鼠标点击 |
-| 保留手牌 | `H` 或鼠标右键 |
-| 免费换牌 / 奖励重掷 | `T`（战斗换牌） / `R`（领赏重掷） |
-| 主动落闸收官 | `G`（达到安渡目标后可选择立即收官或继续肃清海面） |
-| 查看牌库 / 遗物详情 | `Tab`（牌库网格） / `I`（遗物传承） |
-| 结束回合 / 暂停与音量菜单 | `End` 或点击按钮 / `Esc` |
+### 永昌堡 · 五更守城
 
----
+| 阶段 | 操作 | 键位或方式 |
+| --- | --- | --- |
+| 教学 | 开始 / 跳过 | `Enter`、`Space`、`1` / `Esc`、`2` |
+| 布阵与地图 | 移动焦点、确认、选主将 | 方向键、`Enter` / `Space`、`1–4`，或鼠标点击 |
+| 战斗 | 选手牌、移动瞄准、巡选敌船、出牌 | `1–9`、方向键、`Q` / `E`、`Enter` / `Space`。支持点牌和点格 |
+| 战斗 | 保留、免费换牌、焚牌 | `H`（或右键）、`T`、`F` |
+| 战斗 | 看牌库、看遗物、打开动员 | `Tab`、`I`、`M` |
+| 战斗 | 三个装置槽、四个印记槽 | `Z` / `X` / `C`、`U` / `J` / `K` / `L` |
+| 战斗 | 解除漩涡、发动「深思蓝鲸」 | `V`、`W` |
+| 战斗 | 安渡 / 落闸、结束回合 | `G`（按当前局面触发）、`End`。也可点击对应按钮 |
+| 领赏与工坊 | 重掷、刻印、选择与翻页 | `R`、`K`，方向键与 `Enter` / `Space`。按各面板提示用数字键或 `Tab`，支持鼠标点击 |
+| 面板与结算 | 返回、重看教学、切换结算选项与确认 | `Esc`，守城暂停菜单用 `T` 重看教学，结算用 `←` / `→` 和 `Enter` / `Space` |
+
+## 开源协议
+
+| 范围 | 适用许可 | 署名 |
+| --- | --- | --- |
+| 项目原创代码、着色器和工程配置 | [GNU AGPL-3.0-only](LICENSE) | 《永昌刻痕》项目贡献者。再分发时保留版权、许可和相关声明，并遵循许可证的源码提供条款 |
+| 团队有权授权的原创非代码资产，包括美术、原创音频、游戏内容和实机封面 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | 署名《永昌刻痕》项目贡献者，保留[项目来源](https://github.com/Little-Nightmares/2026gamejam)及许可链接，注明修改 |
+
+第三方素材适用下表的原许可。AIGC 辅助内容的授权以团队依法可授予的权利为限。
+
+## 第三方素材与组件
+
+- **赛前已有内容说明**。现有 Git 履历的初始化提交为 2026 年 11 月 22 日，Godot 项目在 11 月 23 日入库，均在 11 月 21 日公布赛题之后。三时代主线、五更守城、关卡和项目资产在赛题公布后开发。赛前已公开的通用引擎、制作工具与外部录音列于下表。仓库记录未发现沿用的赛前游戏代码或关卡。
+- **第三方视听素材占比严格低于 50%**。以提交树中 `art/` 的 1,328 个 PNG、`audio/` 的 78 个 WAV、根图标与赛事实机封面合计 1,408 个视听文件计。已核对下表 13 项外部录音及其 38 个成品音频文件，约占 **2.70%**。把全部 78 个 WAV 都计为第三方的保守比例为 **5.54%**。引擎及操作系统提供的字体、导入配置、制作工具与仅作为链接引用的参考资料单独登记。
+
+| 外部录音作者与来源 | 许可 | 使用位置及处理 |
+| --- | --- | --- |
+| earthcalling · [Water over rocks as tide recedes](https://commons.wikimedia.org/wiki/File:Water_over_rocks_as_tide_recedes.ogg) | 作者释入公有领域 | `ancient_river_night`，滤波、降低响度并重建循环 |
+| Stephan · [Thunderstorm 01](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg) | 作者释入公有领域 | `rain_storm_loop`、四个雷声和爆裂混音，截取、滤波及交叉淡化 |
+| Stephan · [Thunderstorm 02](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_02_of_04.ogg) | 作者释入公有领域 | 另四个 `_2` 雷声，裁切、滤波及音量整形 |
+| The Hellcats（资料页具体录音作者未详）· [Salute Cannon / Reveille](https://commons.wikimedia.org/wiki/File:01_Salute_Cannon_Reveille.ogg) | 文件页标注 PD-USGov | `gate_slam`、`boat_crash`，剪辑并与低频和木裂层混合 |
+| Stephan · [Knocking on wood or door](https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg) | 作者释入公有领域 | `ui_hover`、`ui_interact`、`ui_pause`、`chess_tap`、`footstep_stairs`、`boat_pole`，剪辑及滤波，参与脚步分层 |
+| Gregory Weir · [Dull thud](https://commons.wikimedia.org/wiki/File:Dull_thud.ogg) | 作者释入公有领域 | `sack_thud`、`footstep_modern`、`footstep_brake`、`ferry_dock_bump`，剪辑及变调，参与脚步分层 |
+| Stephan · [Bones breaking, wood, fire, ice crackling](https://commons.wikimedia.org/wiki/File:Bones_breaking_wood_fire_ice_crackling.ogg) | 作者释入公有领域 | `paper_fire`、`gas_ignite`、`lantern_off` 与船体木裂、脚步纹理，剪辑及混合 |
+| Stephan · [Rusty metal door clasp](https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg) | 作者释入公有领域 | `gate_lift`，剪辑及滤波 |
+| Stephan · [Door handle creaking](https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg) | 作者释入公有领域 | `door_transition`、`rope_strain`，剪辑及变调 |
+| John Rose（planish）· [Turning a page](https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg) | 作者释入公有领域 | `paper_fold`，短切片及淡出 |
+| gsb1039 · [Clock chime](https://commons.wikimedia.org/wiki/File:415061_gsb1039_clock-chime-tubebells-handbells-vibes.wav) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | `ui_save`、`lantern_on`、`future_chime`，裁切与均衡 |
+| Stephan · [Gong or bell, vibrant](https://commons.wikimedia.org/wiki/File:Gong_or_bell_vibrant.ogg) | 作者释入公有领域 | `crisis_clapper`，由衍生呼吸循环裁成短音 |
+| Grzegorz Adam Hankiewicz（gradha）· [Bathtub water splashes](https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg) | 作者释入公有领域 | `audio/journey/splash.wav`，裁切及响度整形 |
+
+音效线索与当前输出哈希见 [音效清单](audio/sfx/pack_manifest.json)。录音加工见 [音效制作工具](tools/audio/)。
+
+| 字体或组件 | 作者与来源 | 许可 | 用途 |
+| --- | --- | --- | --- |
+| Noto Serif SC | [Google Inc. / Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) | [OFL 1.1](LICENSES/OFL-1.1-Noto-Serif-SC.txt) | 设备安装时优先使用，标题、叙事面板、HUD 与街区字牌 |
+| Source Han Serif SC | [Adobe](https://github.com/adobe-fonts/source-han-serif) | [OFL 1.1](LICENSES/OFL-1.1-Source-Han-Serif.txt) | 同上，宋体候选 |
+| Noto Sans SC | [Adobe / Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) | [OFL 1.1](LICENSES/OFL-1.1-Noto-Sans-SC.txt) | 小游戏与街区无衬线文字的系统候选 |
+| Noto Sans CJK SC | [Adobe 与 Google](https://github.com/notofonts/noto-cjk) | [OFL 1.1](LICENSES/OFL-1.1-Noto-Sans-CJK.txt) | 通用 UI 的系统候选 |
+| SimSun、Microsoft YaHei、STSong、Songti SC、PingFang SC、Serif、Sans-Serif | Windows / macOS 本机字体与系统通用别名 | 随操作系统授权。仓库与游戏发行资源不附带字体文件 | 由 Godot `SystemFont` 选择，无字形改动。Windows 可选装上述 OFL 字体获得一致字形 |
+| Open Sans SemiBold、Droid Sans、Noto Sans 系列及 Vazirmatn | [Godot 4.7.2 字体清单](https://github.com/godotengine/godot/blob/4.7.2-stable/thirdparty/README.md#fonts) | [Godot 4.7.2 完整版权及许可汇编](LICENSES/Godot-4.7.2-COPYRIGHT.txt)，OFL 1.1 或 Apache-2.0 | Open Sans 是项目默认主题字体，其余为引擎内置字形回退，由引擎提供 |
+| Godot 4.7.2 | [Godot Engine 贡献者](https://github.com/godotengine/godot/tree/4.7.2-stable) | [MIT](LICENSES/Godot-MIT.txt)及[组件许可证](LICENSES/Godot-4.7.2-COPYRIGHT.txt) | GDScript 运行环境、渲染、物理、输入与资源导入 |
+| Dora SSR 1.10.2 | [IppClub / Dora SSR](https://github.com/IppClub/Dora-SSR/tree/v1.10.2) | [MIT](LICENSES/Dora-SSR-MIT.txt) | Windows 宿主，使用 `GodotNode` 显示 Godot 画面并转发输入。Dora 的编辑器字体随宿主安装 |
+| Python、NumPy、Pillow、FFmpeg、Node.js 与 Sharp | [Python](https://www.python.org/)、[NumPy](https://numpy.org/)、[Pillow](https://python-pillow.org/)、[FFmpeg](https://ffmpeg.org/)、[Node.js](https://nodejs.org/)、[Sharp](https://sharp.pixelplumbing.com/) | PSF、BSD-3-Clause、HPND、LGPL/GPL（依构建）、MIT、Apache-2.0 | 开发者按需单独安装，用于资源重建、格式转换和回归 |
+| Google Gen AI SDK | [Google](https://github.com/googleapis/python-genai) | Apache-2.0 | 仅配乐生成脚本的可选开发依赖，运行游戏无需联网或凭据 |
+
+## AIGC 声明
+
+| 工具或模型 | 生成或辅助的内容 | 人工设计、修改与核对 |
+| --- | --- | --- |
+| OpenAI Codex / GPT | 辅助实现和修改 GDScript、着色器、资产制作脚本、测试及开发说明 | 团队决定剧情、玩法规则和交互，审阅修改并结合自动回归与实机试玩筛查 |
+| OpenAI ImageGen | 旅人原画试作、场景与器物的美术草图和像素化参考 | 团队筛选构图、轮廓和色阶，分帧、压色、清边、重制法线与导入。当前旅人步态按项目的 3D 骨骼烘焙管线校准 |
+| Google Gemini | 标题页视觉方案辅助 | 按实机画面复核字样、构图和交互，修改标题过渡与接入逻辑 |
+| [Google Lyria 3.5](https://ai.google.dev/gemini-api/docs/music-generation) | 河岸氛围曲、水门夜及钢琴／古琴变体、守城 118 BPM 节奏轨的器乐草稿 | 团队审批提示词，挑选成品，剪辑、去静音、交叉淡化、统一响度并实现动态混音。适用 [Gemini API 生成内容条款](https://ai.google.dev/gemini-api/terms#use-generated) |
+| [Stable Audio 3.0 TFLite 量化版](https://huggingface.co/stabilityai/stable-audio-3-optimized) | 24 项剧情、UI、动作及小游戏短音效，由团队用本机算力离线生成，无第三方网站、付费 API 或会员账号 | 团队筛选、裁切、整形端点并校验响度与触发。音效清单保留可核对的来源与输出哈希。原始文件名中的 `w8a8` 标记 INT8 量化，末尾数字标记本地推理脚本为随机种子生成的哈希值 |
+
+Stable Audio 3.0 模型权重适用 [Stability AI Community License](https://huggingface.co/stabilityai/stable-audio-3-optimized/blob/c3aa6e00d257d8f380a47487aee9bacb070d80db/LICENSE.md)。该许可允许符合条件且年收入低于 100 万美元的个人或实体免费商用。生成者在适用法律允许的范围内拥有输出，Stability AI 允许按协议分发和商用输出。仓库仅随附处理后的 WAV。
 
 ## 自动化回归与验证
 
-项目内置了完整的无头自动化验证管线，覆盖 **9 套 Godot 逻辑/剧情/UI/守城测试**、**全仓资源引用完整性检查**以及 **46 项常规音效 + 3 项雷暴音效格式校验**：
+在 Windows 的仓库根目录运行以下命令。`verify.py` 优先使用 `.runtime/godot-bin/` 中的 Godot 4.7.2，Python 用于工程检查。
 
 ```powershell
-# 1. 无头导入资源（首次拉取或修改资产后执行）
-Godot_v4.7.2-stable_win64_console.exe --headless --path . --import
-
-# 2. 运行全量回归验证
+$env:APPDATA = (Join-Path $PWD '.runtime')
+.\.runtime\godot-bin\Godot_v4.7.2-stable_win64_console.exe --headless --path . --import
 python tools/ancient/verify.py
 ```
 
-通过标准：退出码为 `0`，资源引用 `missing=0`，46+3 项音效检查 `failures=0`，9 套测试套件全部 `failures=0`。
-
----
-
-## 项目目录结构
-
-```text
-.
-├── scenes/          # 三时代可编辑主场景、室内场景、海湾战场与 HUD 预制体 (.tscn)
-├── scripts/         # 游戏核心代码
-│   ├── ancient/     # 主线剧情、三时代旅程、20+ 小游戏及 night_watch 五更守城系统
-│   ├── player/      # 旅人物理控制器与动画驱动
-│   ├── world/       # COSArt 资产装配、城市活态生态与比例规范
-│   ├── ui/          # 标题页、水墨 UI 主题、设置与交互外壳
-│   └── audio/       # 音频总线与动态混音控制
-├── shaders/         # 2.5D 法线受光、像素河面反射、胶片调色、水墨转场与雷雨着色器
-├── art/             # 游戏运行期像素美术资产、角色图集及配对法线/自发光贴图
-├── audio/           # 原创配乐、双轨守城 BGM、公有领域实录环境音与 SFX 资产清单
-├── resources/       # 旅人视觉配置与 SpriteFrames 资源 (.tres)
-├── tests/           # 9 套 Godot 无头自动化回归测试脚本
-├── tools/           # 场景烘焙、3D 转像素角色烘焙、音频处理与回归校验工具
-└── docs/            # 剧本、施工总图、机制规格书、美术/工程规范与开发日志
-```
-
----
+验收读取实际退出码、9 套回归结果、资源 `missing=0` 及 46 项基础音效与 3 项风暴音效检查。
 
 ## 项目文档导航
 
@@ -124,12 +153,3 @@ python tools/ancient/verify.py
   - [美术资产清单 v1.0.0](docs/永昌刻痕_美术资产清单_v1.0.0.xlsx) · [音乐音效清单 v1.0.0](docs/永昌刻痕_音乐音效清单_v1.0.0.xlsx)
 - **协作与记录**
   - [开发日志](docs/开发日志.md) · [废案归档索引](docs/废案归档索引.md) · [仓库协作约定](AGENTS.md)
-
----
-
-## 开源协议与素材声明
-
-- **代码与原创资产**：本项目代码与原创内容采用 **[MIT License](LICENSE)** 开源。
-- **第三方开源/公有领域音效**：雨声、雷暴、黑火药礼炮、水流与部分环境拟音素材取材自 Wikimedia Commons 公有领域（Public Domain / CC0）实录并经本地剪辑重制，处理管线与哈希校验清单见 `tools/audio/` 与 `audio/sfx/pack_manifest.json`。
-- **外部参考资料**：仓库内参考图来源与使用边界见 [参考图来源说明](docs/references/参考图来源说明.md)。
-- **仓库维护约定**：仅提交运行、制作与维护游戏所需的源码、场景、正式资产（含 `.uid`/`.import`）、测试与文档；`.godot/` 缓存、`.runtime/` 临时验收产物与离线构建包均已由 `.gitignore` 排除。

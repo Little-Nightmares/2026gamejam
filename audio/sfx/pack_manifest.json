@@ -4,7 +4,7 @@
     {
       "cue": "ui_hover",
       "path": "audio/sfx/ui_hover.wav",
-      "source_name": "extremely_subtle_soft_tactile_sound_hover_ui_w8a8_799013256.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "f710243f81f71d0ebba646c1f42490ac5aa73a6e4dd1446c3414ac0d5021bc21",
       "output_sha256": "5489b102cc59768717ed8ecff6fe515ad06375c67b592fce33df71a446889f55",
       "original_seconds": 5.0,
@@ -24,7 +24,7 @@
     {
       "cue": "interact",
       "path": "audio/sfx/ui_interact.wav",
-      "source_name": "gentle_restrained_paper_wooden_key_touch_sound_u_w8a8_204931101.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "f463fdee942ca95097c0106ba6f6917b14369d5d66385b21a47124c7a8511a92",
       "output_sha256": "867568f0f55f1031f104aadc24c25edec2d8bf6eafaf86fcfe6510f26e7e65a5",
       "original_seconds": 5.0,
@@ -44,7 +44,7 @@
     {
       "cue": "ui_pause",
       "path": "audio/sfx/ui_pause.wav",
-      "source_name": "gentle_breathy_switch_sound_pause_ui_w8a8_1217381757.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "07562784fd98f66c0ba84bf4c768a898688b53fd2da55a50bb6807e9d6912c7c",
       "output_sha256": "9097491259920dbd5074dbfb08d15af229e3af2d97b6fd730317c859e2d60396",
       "original_seconds": 5.0,
@@ -64,7 +64,7 @@
     {
       "cue": "ui_save",
       "path": "audio/sfx/ui_save.wav",
-      "source_name": "extremely_restrained_soft_short_prompt_sound_sav_w8a8_2531700.wav",
+      "source_name": "clock_chime.wav",
       "source_sha256": "21bbae2b90dcad7dc79e0d658f8b9fc37783d833c1966d16828616ba8bc5e00a",
       "output_sha256": "4d8798b166906a3130f53634c6b6aec82930041440fc16ad17e0583c8ca31d2e",
       "original_seconds": 5.0,
@@ -103,7 +103,7 @@
     {
       "cue": "footstep_modern",
       "path": "audio/sfx/footstep_modern.wav",
-      "source_name": "rubber_sole_footsteps_on_flat_asphalt_ground_lig_w8a8_444596955.wav",
+      "source_name": "dull_thud.ogg",
       "source_sha256": "2dccf58a074505af3fdc02e8dc4df0a69dcca92729a135eebec2dc93c141d0ce",
       "output_sha256": "b2608ea89050362c49c27d54fba677e4efa9661200fcd3962ab1fd9127e8c15e",
       "original_seconds": 5.0,
@@ -123,7 +123,7 @@
     {
       "cue": "stairs",
       "path": "audio/sfx/footstep_stairs.wav",
-      "source_name": "quick_short_footsteps_ascending_and_descending_s_w8a8_1630032288.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "a15561d1412bc74c1ff6bf5fa0e6d3f3c76c43fb9612b87e439c8ecbe817930c",
       "output_sha256": "6e78c71f39cd9bdf17b6a4f6339c3abbd4cfec59b1537cfef61c825d83458a78",
       "original_seconds": 5.0,
@@ -181,7 +181,7 @@
     {
       "cue": "on",
       "path": "audio/sfx/lantern_on.wav",
-      "source_name": "flint_spark_ignition_metal_lantern_handle_clink__w8a8_22054939.wav",
+      "source_name": "clock_chime.wav",
       "source_sha256": "78a9937862ddd8dcdd2ebbdeb19fe87dc52b84005b391232b953a11b95840722",
       "output_sha256": "841a219969a17ea8b3058e299d07997d73ee0856f578e0a116db7d7208e0b612",
       "original_seconds": 5.0,
@@ -201,7 +201,7 @@
     {
       "cue": "door",
       "path": "audio/sfx/door_transition.wav",
-      "source_name": "old_wooden_door_gentle_creak_latch_click_open_an_w8a8_213831159.wav",
+      "source_name": "door_creak.ogg",
       "source_sha256": "c0a88b6a91ae7355f065a8edef48fb0ed02151ad1d2d92e4fa587925d7c5c33d",
       "output_sha256": "539a02c0ed3e8fbaef37ab32a17ea077a602fa6ae485f4326aae24dfb00f812d",
       "original_seconds": 5.0,
@@ -221,7 +221,7 @@
     {
       "cue": "boat_pole",
       "path": "audio/sfx/boat_pole.wav",
-      "source_name": "bamboo_pole_dipping_into_water_pushing_boat_wate_w8a8_612143043.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "0c95347f0093fbe6a3ddd19e9b1aa48091568b8f623029ab226a2a59500627b3",
       "output_sha256": "0e8af04679ca1be13baf26d7ed975fc67bbbf8fed1245e87295d052665844321",
       "original_seconds": 5.0,
@@ -241,7 +241,7 @@
     {
       "cue": "sack_thud",
       "path": "audio/sfx/sack_thud.wav",
-      "source_name": "heavy_burlap_sack_dropping_dull_thud_boat_wood_c_w8a8_1365175921.wav",
+      "source_name": "dull_thud.ogg",
       "source_sha256": "1332c8a9a545fce03edd6d330db22bbcd3e8d0f9d16ef6c1956b68acadbcc44b",
       "output_sha256": "85754647774453886f8ce8ec97e3b34926af2a5f37c55578ba84a47beb6b4b5f",
       "original_seconds": 5.0,
@@ -261,7 +261,7 @@
     {
       "cue": "rope_strain",
       "path": "audio/sfx/rope_strain.wav",
-      "source_name": "thick_coarse_hemp_rope_straining_creaking_heavy__w8a8_649673871.wav",
+      "source_name": "door_creak.ogg",
       "source_sha256": "a04d1593f82c5a2b462a215435ebeec19ac6f5792e1ed287abdbe4513c1cc2df",
       "output_sha256": "d9491a1fd65731d0b5a12a69cd264a518f9adad1c03484e9a17924beaedd83eb",
       "original_seconds": 5.0,
@@ -300,7 +300,7 @@
     {
       "cue": "crisis_clapper",
       "path": "audio/sfx/crisis_clapper.wav",
-      "source_name": "high_piercing_crisp_bamboo_wood_urgent_clapper_a_w8a8_1902187608.wav",
+      "source_name": "gong_55.ogg",
       "source_sha256": "bef6a76a816c149adef5d4f3f58c5ab54b94e91b82e998688d96589e6fb4a012",
       "output_sha256": "9edaa72b674f567ee143e1f7c39172c60ffece860b6714a5bd6a48af58a77798",
       "original_seconds": 5.0,
@@ -339,7 +339,7 @@
     {
       "cue": "gate_lift",
       "path": "audio/sfx/gate_lift.wav",
-      "source_name": "deep_distant_heavy_wooden_water_gate_lifting_up__w8a8_1424165152.wav",
+      "source_name": "rusty_clasp.ogg",
       "source_sha256": "0c10827e894da7cd2c18e90e0227c9058561f27ea9c536ac98fa9b9b361a5002",
       "output_sha256": "4dfb1af5b6d253a6692946a27784f1b7411fc1114844faeac1eeda891c2b9f5f",
       "original_seconds": 5.0,
@@ -359,7 +359,7 @@
     {
       "cue": "gate_slam",
       "path": "audio/sfx/gate_slam.wav",
-      "source_name": "massive_wooden_gate_slamming_into_water_huge_wat_w8a8_25476815.wav",
+      "source_name": "salute_cannon.ogg",
       "source_sha256": "ae745d6ba5a14b60a0a5ddaa30f855d68f049059e39ac53567bffbdedfbbdbd7",
       "output_sha256": "3557f8338d59d9525e4d87b412fcd0224fb64a33b074bc6847e9288fd0d09ba0",
       "original_seconds": 5.0,
@@ -379,7 +379,7 @@
     {
       "cue": "boat_crash",
       "path": "audio/sfx/boat_crash.wav",
-      "source_name": "heavy_wooden_boat_crashing_wet_wood_tearing_wate_w8a8_831779044.wav",
+      "source_name": "salute_cannon.ogg",
       "source_sha256": "acd5a5fd49e75aaded931658ea06b053c633de0ea712ccb8b302c5060da4e3f6",
       "output_sha256": "82d1987b37aa768eb4b8e43c3150d2dd9afdcb1c1d876772eafb34540feb4986",
       "original_seconds": 5.0,
@@ -418,7 +418,7 @@
     {
       "cue": "paper_fire",
       "path": "audio/sfx/paper_fire.wav",
-      "source_name": "paper_catching_fire_quickly_whoosh_wet_cloth_dou_w8a8_239094391.wav",
+      "source_name": "fire_wood_crackling.ogg",
       "source_sha256": "80fea264c8c06068d838b525222c553eeabcc7b37380912a024c00b09bb6c4ce",
       "output_sha256": "233f390d45f2d1f07274197a4839a110e391470d45c8fe7263302c702f46a688",
       "original_seconds": 5.0,
@@ -457,7 +457,7 @@
     {
       "cue": "ferry_dock_bump",
       "path": "audio/sfx/ferry_dock_bump.wav",
-      "source_name": "iron_chain_slipping_rubber_tire_bumping_dock_sof_w8a8_1164956703.wav",
+      "source_name": "dull_thud.ogg",
       "source_sha256": "5d0b4e5c9ffcdebc81e35e7b32abbfc2fc47a333bfeac422a8dd9400e54aa623",
       "output_sha256": "4e90d09a325a6b76a537407841f447642965c2b018ba54b15ce5645ab8986d6b",
       "original_seconds": 5.0,
@@ -515,7 +515,7 @@
     {
       "cue": "gas_ignite",
       "path": "audio/sfx/gas_ignite.wav",
-      "source_name": "electronic_ignition_click_gas_stove_igniting_smo_w8a8_460931973.wav",
+      "source_name": "fire_wood_crackling.ogg",
       "source_sha256": "a5aa1aef6f9d9ae4a0c297cc80a23b9ec632e4745e591fc72efa08c328ff238a",
       "output_sha256": "e835cc14559c7fdbd4e71178687fbadc075204b272eb02097b94ebbabc4ffa5b",
       "original_seconds": 5.0,
@@ -535,7 +535,7 @@
     {
       "cue": "future_chime",
       "path": "audio/sfx/future_chime.wav",
-      "source_name": "crisp_futuristic_tech_notification_chime_mechani_w8a8_1063880782.wav",
+      "source_name": "clock_chime.wav",
       "source_sha256": "65ad8cdb63d54c421828ed5c3cb2b1e135a92e2cbfb80cc76b0e5aad61fe83f0",
       "output_sha256": "d86c0bb730f721e813d91c58f19e419f46b49c5613dd54f40a9627fb5c4d996e",
       "original_seconds": 5.0,
@@ -726,7 +726,7 @@
     {
       "cue": "splash",
       "path": "audio/journey/splash.wav",
-      "source_name": "light_object_dropping_into_water_sloshing_pullin_w8a8_436430563.wav",
+      "source_name": "water_splashes.ogg",
       "source_sha256": "471b9c2cc35a183d74af61abc1352c93ecc457450cef1c29aa79669113010f38",
       "output_sha256": "8c5f54fdf63ff5d4027bab1d2df1968793b433cd8d806bbac031b8fd7d0c697c",
       "original_seconds": 5.0,
@@ -822,7 +822,7 @@
     {
       "cue": "chess_tap",
       "path": "audio/sfx/chess_tap.wav",
-      "source_name": "crisp_steady_wooden_chess_pieces_tapping_board_w8a8_1407413554.wav",
+      "source_name": "knock_wood.ogg",
       "source_sha256": "de19ef5eb1edb8b171159b1b36756e98999a342f2c6c242ecac2934bc6d01cc4",
       "output_sha256": "29e50188528add09c26f30faf3db1e1e485bf396a5a76bf7f41bf8b29e9cca23",
       "original_seconds": 5.0,
@@ -842,7 +842,7 @@
     {
       "cue": "paper_fold",
       "path": "audio/sfx/paper_fold.wav",
-      "source_name": "crisp_paper_folding_creasing_sounds_origami_w8a8_1461949970.wav",
+      "source_name": "turning_page.ogg",
       "source_sha256": "2a7582af1b37d594944d2277d9a4b58c65c9ffa13638a538a82eb182c5fd92bb",
       "output_sha256": "b7b5c74b9aaf90b5266045a794e660e154d339ff616919567516d133da3129e4",
       "original_seconds": 5.0,

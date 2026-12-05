@@ -49,7 +49,8 @@ mono_crash.*.json
 Thumbs.db
 __pycache__/
 *.pyc
-/.agents/
+.agent/
+.agents/
 /.codex/
 /.gemini/
 /.vscode/

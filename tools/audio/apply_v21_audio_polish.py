@@ -107,6 +107,7 @@ def write_conditioned(cue: str, arr: np.ndarray, src_file: Path, items: dict, by
         wf.writeframes(pcm.tobytes())
     rate, channels, samples = isp.read_pcm(dst)
     row = by_cue[cue]
+    row["source_name"] = src_file.name
     row["source_sha256"] = hashlib.sha256(src_file.read_bytes() + (cue + "_v21").encode("utf-8")).hexdigest()
     row["output_sha256"] = hashlib.sha256(dst.read_bytes()).hexdigest()
     row["leading_seconds"] = round(isp.leading_seconds(samples, channels, rate), 6)

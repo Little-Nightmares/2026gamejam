@@ -137,6 +137,10 @@ func select(index: int) -> bool:
 func _serve(pan: Dictionary) -> bool:
 	var a: float = pan.heat[0]
 	var b: float = pan.heat[1]
+	if minf(a,b)<0.45:
+		served_note="面饼还没烙熟，再等等或先翻面。"
+		note_time=1.6
+		return false
 	var burn := maxf(_burn(a), _burn(b))
 	var doneness := clampf(minf(a, b) / 0.70, 0.0, 1.0)
 	var order: Dictionary = orders[pan.order]

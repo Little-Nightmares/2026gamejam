@@ -5,6 +5,8 @@ extends Resource
 @export var source_density := 2.0
 @export var hand_points: Dictionary[StringName, PackedVector2Array]
 @export var foot_contacts := Vector2(0.0, 0.5)
+@export var walk_cycle_distance := 0.0
+@export var lock_lantern_to_grip := false
 
 func lantern_anchor(clip: StringName, frame_index: int, facing: float) -> Vector2:
 	var points: PackedVector2Array = hand_points.get(clip, PackedVector2Array())

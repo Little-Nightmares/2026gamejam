@@ -13,6 +13,9 @@ uniform float watch_gale = 0.0;
 uniform float watch_blood_tide = 0.0;
 uniform float watch_sky_flash = 0.0;
 uniform float slice = 0.0;
+uniform vec3 search_origin;
+uniform vec3 search_heading = vec3(-1.0, -0.31, 0.0);
+uniform float search_energy = 0.0;
 varying vec3 world_point;
 
 void vertex() {
@@ -39,6 +42,12 @@ void fragment() {
 		lamp += watch_tints[i].rgb * source.w * exp(-3.0 * dot(offset,offset));
 	}
 	vec3 lit = lamp/(vec3(1.0)+lamp);
-	ALBEDO = moon + lit * 0.69 + vec3(0.41,0.61,0.83) * watch_sky_flash;
-	ALPHA = clamp(wisps*strand*rim*(0.28+watch_mist*0.17+watch_gale*0.08+watch_sky_flash*0.08)*(1.0-watch_dawn*0.77),0.0,0.33);
+	vec3 offset = vec3(p.x, world_point.y, p.y) - search_origin;
+	float reach = dot(offset, search_heading);
+	float spread = length(offset - reach * search_heading);
+	float beam = smoothstep(0.2, 2.5, reach) * (1.0-smoothstep(9.0, 17.0, reach));
+	beam *= 1.0 - smoothstep(max(0.1,reach*0.08), max(0.6,reach*0.22), spread);
+	beam *= search_energy * (0.62+0.38*filament);
+	ALBEDO = moon + lit * 0.69 + vec3(0.84,0.61,0.33)*beam + vec3(0.41,0.61,0.83) * watch_sky_flash;
+	ALPHA = clamp((wisps*strand+beam*0.75)*rim*(0.28+watch_mist*0.17+watch_gale*0.08+watch_sky_flash*0.08)*(1.0-watch_dawn*0.77),0.0,0.33);
 }

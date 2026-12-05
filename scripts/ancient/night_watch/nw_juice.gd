@@ -177,9 +177,9 @@ func draw(stage) -> void:
    continue
   for i in range(14,0,-1):
    var t:=clampf(u-i*0.025,0,1)
-   var at:=arc(shot.start,shot.finish,t,shot.spread)
+   var at:=arc(shot.start,shot.finish,smoothstep(0.0,1.0,t),shot.spread)
    stage.draw_circle(at,2.0+(14-i)*0.29,Color(shot.color,(1.0-i/15.0)*0.43))
-  var head:=arc(shot.start,shot.finish,clampf(u,0,1),shot.spread)
+  var head:=arc(shot.start,shot.finish,smoothstep(0.0,1.0,clampf(u,0,1)),shot.spread)
   stage.glow(head,23,Color(shot.color,0.27))
   if shot.style=="arrow":
    var tail:=arc(shot.start,shot.finish,maxf(0.0,u-0.075),shot.spread)
@@ -204,7 +204,7 @@ func draw(stage) -> void:
   stage.draw_polyline(shape,Color(item.color,(1.0-u)*0.88),2,true)
  for item in particles:
   var u:=float(item.age)/float(item.life)
-  var at:Vector2=(item.p+item.v*item.age+Vector2(0,item.g)*item.age*item.age).snapped(Vector2.ONE*2)
+  var at:Vector2=(item.p+item.v*(1.0-exp(-item.age*2.1))/2.1+Vector2(0,item.g)*item.age*item.age).snapped(Vector2.ONE*2)
   var width:=float(item.size)*(1.0-0.55*u)
   stage.draw_rect(Rect2(at,Vector2(width,height_for(width,item.g))),Color(item.color,(1.0-u)*0.9))
  for item in fragments:
@@ -280,7 +280,9 @@ func draw(stage) -> void:
    var length:float=stage.width(item.text,size)
    stage.draw_rect(Rect2(at-Vector2(length*0.5+12,size*0.82),Vector2(length+24,size*1.13)),Color(0.045,0.062,0.07,fade*(0.28 if current else 0.13)))
    stage.center(item.text,at+Vector2(1,3),size,Color(0.065,0.025,0.025,fade))
-   stage.center(item.text,at,size,Color(GOLD,fade))
+   var tint:=Color.WHITE if int(item.index)<2 else GOLD
+   if str(item.text).begins_with("城灯") or item.get("critical",false):tint=RED
+   stage.center(item.text,at,size,Color(tint,fade))
  if vignette>0 or flash_edge>0:draw_vignette(stage)
 
 func height_for(width:float,gravity:float) -> float:

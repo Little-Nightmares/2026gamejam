@@ -3,6 +3,7 @@ extends "res://scripts/ancient/minigames/resident_activity.gd"
 const Data = preload("res://scripts/ancient/future_puzzle_data.gd")
 const Echoes = preload("res://scripts/ancient/three_era_echoes.gd")
 const Sticker = preload("res://scripts/ancient/minigames/lantern_sticker_game.gd")
+const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
 const CONTINUE := Rect2(527,326,184,28)
 const CABINET_CLOSE := Rect2(510,326,188,28)
 var kind: String
@@ -52,6 +53,9 @@ func input(event: InputEvent) -> void:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(Data.ART,"ending_echo_scroll_bg",view.ART)
+	var history:=Watch.history(game.state)
+	if kind=="echoes" and history.get("result","")=="won" and history.burnt_districts.is_empty():
+		view.draw_rect(view.ART,Color(0.94,0.67,0.29,0.08+0.025*sin(age*1.6)))
 	_draw_water(view)
 	view.button(Data.BACK,"返回")
 	if kind=="cabinet":
@@ -70,8 +74,9 @@ func _cabinet(view: Stage) -> void:
 	var state = game.state
 	var carving: Dictionary = state.ancient_trace("waterline_carving",{})
 	var rows := [Data.carving_text(state),Data.archive_text(state),"数字基准 0.0 格 · 旧槽校读 %+.1f 格"%float(carving.height_offset) if not carving.is_empty() else "数字基准 0.0 格 · 旧槽偏差待考"]
+	var records:=Echoes.watch_lines(state)
 	for i in range(3):
-		var area := Rect2(60,131+i*62,649,49)
+		var area := Rect2(60,127+i*(56 if not records.is_empty() else 62),649,49)
 		view.draw_rect(area,Color(0.08,0.13,0.19,0.9))
 		view.draw_rect(area,Color("9d8358"),false,1)
 		view.text(Data.WATERLINES[i],area.position+Vector2(12,20),16,Color("e6cb90"))
@@ -81,6 +86,13 @@ func _cabinet(view: Stage) -> void:
 		for mark in range(7):
 			var x := 535+mark*23
 			view.draw_line(Vector2(x,line_y),Vector2(x,line_y-(9 if mark%3==0 else 5)),Color("c4b28d"),1)
+	if not records.is_empty():
+		for i in range(mini(2,records.size())):
+			view.text(records[i],Vector2(72,308+i*19),14,Color("ebcb8a"))
+		var fire:=Echoes.fire_inscription(state)
+		if not fire.is_empty():Echoes.fit(view,fire,Vector2(72,346),416,12,Color("ebb79b"))
+		var secret:=Echoes.secret_inscription(state)
+		if not secret.is_empty():Echoes.fit(view,secret,Vector2(72,361 if not fire.is_empty() else 346),416,12,Color("ebcb8a"))
 	view.button(CABINET_CLOSE,"收起对照卡 · Enter")
 	view.hint = "古代槽线、现代拓本与未来水尺的共同基准　 Esc 返回"
 
@@ -89,7 +101,21 @@ func _scroll(view: Stage) -> void:
 	for i in range(4):
 		view.button(tab(i),captions[i],page==i)
 	if page==0:
-		Echoes.draw_spread(view,game.state,Rect2(53,123,661,190),true)
+		var monologue:=Echoes.secret_monologue(game.state)
+		var history:=Watch.history(game.state)
+		var scorched:bool=not history.get("burnt_districts",[]).is_empty()
+		var tight:=scorched or not monologue.is_empty()
+		Echoes.draw_spread(view,game.state,Rect2(53,114,661,185 if tight else 199),true)
+		if not monologue.is_empty():
+			view.draw_rect(Rect2(55,307,459,57),Color(0.16,0.10,0.07,0.95))
+			view.draw_rect(Rect2(55,307,459,57),Color("b58c55"),false,1)
+			for i in range(monologue.size()):
+				Echoes.fit(view,monologue[i],Vector2(66,321+i*16),436,12,Color("f0d190"))
+			view.center("朱砂秘铭 · 八星破晓",Vector2(619,320),13,Color("f3bd79"))
+		elif scorched:
+			var district:String=history.burnt_districts[0]
+			var echo:="四百年前遭火的%s，今夜又映着新的灯。"%district if game.state.facts.get("future.power_on",false) else "四百年过去了，%s的焦痕还留在旧拓本上。"%district
+			Echoes.fit(view,echo,Vector2(61,343),454,13,Color("ebc58a"))
 	else:
 		_detail(view,page-1)
 	view.button(CONTINUE,"继续驻足 · Enter")
@@ -101,8 +127,9 @@ func _detail(view: Stage, era: int) -> void:
 	view.draw_rect(area,Color("ad8f58"),false,1)
 	view.text(Echoes.LABELS[era]+" · "+Echoes.SCENES[era],Vector2(70,153),20,Color("ebcc8a"))
 	var details := Echoes.lines(game.state,era)
+	var leading:=minf(21,126.0/maxi(1,details.size()-1))
 	for i in range(details.size()):
-		view.text(details[i],Vector2(71,178+i*21),14)
+		Echoes.fit(view,details[i],Vector2(71,174+i*leading),280,13,Color("ecdfc0"))
 	var illustration := Rect2(363,151,318,127)
 	match era:
 		0: view.tex("puzzle_b1","signal_lantern_tower_bg",illustration)

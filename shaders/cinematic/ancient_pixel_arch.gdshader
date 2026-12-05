@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 
-const float PPM = 12.1569;
+uniform float pixels_per_meter : hint_range(6.0, 64.0) = 12.1569;
 uniform int mat_mode : hint_range(0, 4) = 0;
 uniform vec4 base_color : source_color = vec4(0.28, 0.34, 0.34, 1.0);
 uniform vec4 accent_color : source_color = vec4(0.13, 0.20, 0.17, 1.0);
@@ -80,7 +80,7 @@ vec4 material_pixel(vec2 pixel, float height, bool horizontal_plane) {
 }
 
 vec4 triplanar_pixel(vec3 pixel, vec3 weight) {
-	float height = (pixel.y + 0.5) / PPM;
+	float height = (pixel.y + 0.5) / pixels_per_meter;
 	return material_pixel(pixel.zy, height, false) * weight.x
 		+ material_pixel(pixel.xz, height, true) * weight.y
 		+ material_pixel(pixel.xy, height, false) * weight.z;
@@ -90,7 +90,7 @@ void fragment() {
 	vec3 n = normalize(world_normal);
 	vec3 weight = pow(abs(n), vec3(5.0));
 	weight /= dot(weight, vec3(1.0));
-	vec3 pixel = floor(world_point * PPM);
+	vec3 pixel = floor(world_point * pixels_per_meter);
 	vec4 sample_pixel = triplanar_pixel(pixel, weight);
 	vec3 relief = vec3(
 		triplanar_pixel(pixel + vec3(1, 0, 0), weight).y,

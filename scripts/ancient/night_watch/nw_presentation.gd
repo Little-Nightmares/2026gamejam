@@ -32,18 +32,27 @@ const THREAT_ART:={
  "T22":"threat_ghost_ship","T23":"threat_tidal_surge","T24":"threat_burning_ferry","T25":"threat_armored_flagship","T26":"threat_raider_squad",
  "T27":"threat_horn_skiff","T28":"threat_turtle_ironclad","T29":"threat_water_ghost","T30":"threat_boss_flagship",
 }
+const ROLE_ART := {"T03": "swift", "T07": "ram", "T08": "fire", "T09": "merchant", "T13": "swift", "T14": "horn", "T15": "flagship", "T16": "flagship", "T18": "swift", "T19": "ghost", "T20": "fire", "T22": "smoke", "T24": "fire", "T25": "flagship", "T26": "ram", "T27": "horn", "T28": "turtle", "T29": "ghost", "T30": "fire", "T31": "swift", "T32": "ram", "T33": "carrier", "T34": "trebuchet", "T35": "warship", "T36": "ghost", "T37": "smoke", "T38": "swift", "T40": "merchant"}
 static func threat_art(id:String) -> Array:
+ if ROLE_ART.has(id):return ["night_watch_bay","v13_enemy_"+ROLE_ART[id]]
  if D.GRID_FOES.has(id):return ["night_watch_bay",D.GRID_FOES[id]]
  return [FOLDER,THREAT_ART[id]]
 
 static func card_art(card:Dictionary) -> Array:
+ if card.id.begins_with("odd_"):return [FISH_DIR,"egg_doubao"]
+ if card.id in ["powder_keg","guard_post"]:return ["night_watch_bay","deploy_"+card.id]
  if card.id=="odd":
   return [FISH_DIR,"egg_meme_naiwa" if card.name=="奶娃惊喜" else "egg_doubao"]
+ if card.id in ["arrow_slit","crossfire","stone_drop","deep_dive","anchor_up","flare"]:return [FOLDER,"art_card_cannon"]
+ if card.id=="lantern_boat":return ["night_watch_bay","deploy_raft"]
+ if card.id=="stake_wall":return ["night_watch_bay","deploy_stake"]
+ if card.id in ["fire_wall","ash_field","burn_boat","sparks","oil_splash"]:return [FOLDER,"threat_powder_boat"]
  if D.GRID_ART.has(card.id):return ["night_watch_bay",D.GRID_ART[card.id]]
  if CARD_ART.has(card.id):return CARD_ART[card.id]
  return [[FOLDER,"art_card_gate"],[FOLDER,"art_card_tea"],LAMP_ART,[FOLDER,"threat_refugee_boat"],[FOLDER,"art_card_tide"]][int(card.school)]
 
 static func plain(card:Dictionary,preview:Dictionary) -> String:
+ if card.has("face"):return card.face
  if D.GRID_LINES.has(card.id):return "，".join(D.GRID_LINES[card.id])
  var f:Dictionary=card.effects
  if f.has("chill"):return "湿寒卡手。打出消耗，留到回合结束扣 1 城灯。可净化。"
@@ -102,11 +111,15 @@ static func incoming(rules:Rules) -> Dictionary:
  model._resolve_threats(hits)
  var shield:=0.0
  var hit_loss:=0.0
+ var force:=0
+ var snuff:=0
  for strike in hits:
+  force+=int(strike.get("force",0))
+  snuff+=int(strike.get("snuff",0))
   shield+=float(strike.blocked)
   hit_loss+=float(strike.loss)
  var lamp_loss:=maxf(start-float(model.s.lamp),hit_loss)
- return {"blocked":roundi(shield),"leak":ceili(maxf(0,lamp_loss-0.00001))}
+ return {"force":force,"snuff":snuff,"blocked":roundi(shield),"leak":ceili(maxf(0,lamp_loss-0.00001))}
 
 static func target_delta(original:Array,after:Array,index:int,retired:bool) -> int:
  if index<0 or index>=original.size():return 0
@@ -231,6 +244,10 @@ const SHORT_RULES := {
 }
 
 static func card_lines(card:Dictionary) -> Array:
+ if card.has("face"):
+  var chunks:Array=str(card.face).split(" · ")
+  if chunks.size()>2:return [chunks[0]," · ".join(chunks.slice(1))]
+  return chunks
  if D.GRID_LINES.has(card.id):return D.GRID_LINES[card.id]
  var f:Dictionary=card.effects
  match card.id:

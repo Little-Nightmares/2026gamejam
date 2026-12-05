@@ -84,6 +84,12 @@ func input(event: InputEvent) -> void:
 					dragging_vent=false
 				mouse_down=event.pressed and hovered>=0 and not dragging_fuel and not dragging_vent
 
+func finish_on_exit() -> bool:
+	if not run.reviewing:return false
+	run.confirmed=true
+	game.state.set_ancient_trace("hearth_fire_lit",true)
+	return true
+
 func tick(delta: float) -> bool:
 	if run.reviewing:
 		if run.confirmed:game.state.set_ancient_trace("hearth_fire_lit",true)
@@ -168,7 +174,7 @@ func draw_stage(view: Stage) -> void:
 	view.draw_rect(Rect2(handle-Vector2(4,10),Vector2(8,20)),Color("d1ac78"))
 	view.draw_line(handle+Vector2(0,-7),handle+Vector2(0,7),Color("5c4330"),2)
 	view.text("风门 %d%% · 备柴 %d"%[int(vent_open*100),stock],Vector2(50,131),15)
-	view.hint="A/D 选火床　Space 吹／鼠标拉风箱　W/S / 拖风门　F / 拖动添柴"
+	view.hint="1–3/A·D 选火床 · Space/拖风箱 吹 · W/S/拖风门 · F 添柴 · T 交付 · Esc 离开"
 	run.draw(view,["护底火","分配湿柴与风门","添末柴 · 稳住火床"][run.phase])
 
 func cancel() -> void:

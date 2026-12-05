@@ -53,7 +53,7 @@ func input(event: InputEvent) -> void:
 			KEY_D, KEY_RIGHT:
 				direction = 1
 				choice_focused = 1
-			KEY_SPACE, KEY_ENTER:
+			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
 				if phase == 0:
 					_toss(Vector2(510 if direction == 1 else 295, 273))
 				elif phase == 2:
@@ -65,7 +65,7 @@ func input(event: InputEvent) -> void:
 		if phase == 0 and Stage.ART.has_point(at):
 			_toss(at)
 		elif phase == 2 or phase == 3:
-			if SIT.has_point(at):
+			if phase == 2 and SIT.has_point(at):
 				_close("sit")
 			elif LEAVE.has_point(at):
 				_close("sit" if phase == 3 else "leave")
@@ -97,7 +97,7 @@ func _close(choice: String) -> void:
 	_set_outcome(choice)
 
 func finish_on_exit() -> void:
-	if phase >= 2:
+	if phase >= 2 or piece.is_empty():
 		_set_outcome("sit" if phase == 3 else "leave")
 
 func _set_outcome(choice: String) -> void:
@@ -108,7 +108,7 @@ func _set_outcome(choice: String) -> void:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ART, "riverbank_dog_closeup_bg", view.ART)
-	view.hint = "点击石阶或按 Space 抛饼　 A/D 调方向或选收尾　 Enter 确认　 Esc 离开"
+	view.hint = "无存饼 · 点击石阶/Space 招呼胖狗 · Esc 离开" if piece.is_empty() and phase==0 else ("点石阶/Space 抛饼 · A/D 调方向 · Esc 离开" if phase==0 else "A/D 选收尾 · Space/Enter 确认 · Esc 离开")
 	var travel := smoothstep(0.22, 1.32, motion) if phase > 0 else 0.0
 	var pup := HOME.lerp(landing - Vector2(0, 42), travel)
 	pup.y -= absf(sin(age * 17.0)) * 8 * (1.0 - travel) if phase == 1 else sin(age * 8.0) * 2

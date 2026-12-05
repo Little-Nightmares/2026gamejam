@@ -15,6 +15,24 @@ static func foot_center_offset(texture: Texture2D, height: float) -> float:
 		_foot_padding[path] = float(image.get_height() - painted.end.y) / image.get_height()
 	return height * (0.5 - float(_foot_padding[path]))
 
+# A painted quad may have transparent padding below the actual feet.
+static func card_texture(node:MeshInstance3D) -> Texture2D:
+	var material:=node.material_override
+	if material is ShaderMaterial:
+		return material.get_shader_parameter("painting") as Texture2D
+	if material is StandardMaterial3D:return material.albedo_texture
+	return null
+
+static func painted_bottom(node:MeshInstance3D) -> float:
+	var quad:=node.mesh as QuadMesh
+	if quad==null:return (node.global_transform*node.mesh.get_aabb()).position.y
+	var texture:=card_texture(node)
+	var foot:=foot_center_offset(texture,quad.size.y) if texture!=null else quad.size.y*0.5
+	return (node.global_transform*Vector3(0,-foot,0)).y
+
+static func plant_card(node:MeshInstance3D,base_y:float) -> void:
+	node.global_position.y+=base_y-painted_bottom(node)
+
 static func load_tex(path: String) -> Texture2D:
 	if path == "" or not ResourceLoader.exists(path):
 		return null

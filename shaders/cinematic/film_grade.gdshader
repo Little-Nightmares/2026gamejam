@@ -3,6 +3,7 @@ shader_type canvas_item;
 // Era-dependent shadow tint, highlight spill, contrast and fine grain.
 uniform float visual_time = 0.0;
 uniform float vignette_strength = 0.22;
+uniform float watch_crisis = 0.0;
 uniform float grain_strength = 0.008;
 uniform float grade_strength = 1.0;
 uniform vec4 shadow_tint : source_color = vec4(0.045, 0.075, 0.135, 1.0);
@@ -112,6 +113,8 @@ void fragment() {
 	vec2 centered = (UV - vec2(0.5)) * vec2(1.08, 1.02);
 	float vig = smoothstep(0.38, 0.82, length(centered));
 	col *= 1.0 - vig * vignette_strength * grade_strength;
+	float emergency = smoothstep(0.10, 0.85, vig) * watch_crisis;
+	col = col * (1.0-emergency*0.50) + vec3(0.27,0.031,0.015)*emergency*0.44;
 
 	// 5. Fine 12fps cinema film grain bridging 3D lighting and pixel art
 	vec2 tex_px = floor(UV * tex_sz);

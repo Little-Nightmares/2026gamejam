@@ -5,6 +5,7 @@ const Cosart=preload("res://scripts/world/cosart_kit.gd")
 const FutureData=preload("res://scripts/ancient/future_puzzle_data.gd")
 const PuzzleData=preload("res://scripts/ancient/modern_puzzle_data.gd")
 const Act=preload("res://scripts/ancient/activities.gd")
+const EraEchoes=preload("res://scripts/ancient/three_era_echoes.gd")
 const MODERN="modern"
 const FUTURE="future"
 const FERRY="ferry_deck"
@@ -177,6 +178,81 @@ func available(id:String) -> bool:
  if id.begins_with("future.breaker"):return true
  return not facts.get(RESULT_FACT.get(id,id),false)
 
+var crisis_intro:=""
+
+func sync_crisis_music() -> void:
+ var facts:Dictionary=game.state.facts
+ var map_id:String=game.state.map_id
+ var flags:Array={MODERN:["modern.crisis","modern.crisis_resolved"],FUTURE:["future.alarm","future.power_on"]}.get(map_id,[])
+ if flags.is_empty():
+  game.sound.set_journey_suspense(false)
+  return
+ var resolved:bool=facts.get(flags[1],false)
+ var entered:bool=facts.get(flags[0],false) or crisis_intro==flags[0]
+ game.sound.set_journey_suspense(entered and not resolved,resolved)
+
+func goal_marker() -> String:
+ var facts:Dictionary=game.state.facts
+ match game.state.map_id:
+  MODERN:
+   if facts.get("modern.dawn",false):return "modern.cross"
+   if facts.get("modern.dinner",false):return "modern.dawn"
+   if facts.get("modern.branch_done",false):return "modern.dinner"
+   if game.state.choices.get("modern.ferry","")=="shore":
+    return "modern.shore_kitchen" if facts.get("modern.shore_lamps",false) else "modern.shore_lamps"
+   if facts.get("modern.crisis_resolved",false):return "modern.board"
+   if facts.get("modern.crisis",false):return "modern.crisis"
+   if facts.get("modern.started",false):
+    if not game.state.results.has("activity.saw"):return "modern.foodhall"
+    return "modern.crisis" if facts.get("modern.fold",false) or facts.get("modern.record",false) else ""
+   if facts.get("modern.pier",false):return "modern.community"
+   if facts.get("modern.watergate",false):return "modern.pier"
+   return "modern.watergate"
+  FERRY:
+   if facts.get("ferry.stern",false):return "ferry.arrive"
+   if facts.get("ferry.bench",false):return "ferry.stern"
+   return "ferry.bench" if facts.get("ferry.helm",false) else "ferry.helm"
+  FUTURE:
+   if facts.get("future.lantern_lit",false):return "ending.gaze"
+   if facts.get("future.power_on",false):return "future.farewell"
+   if facts.get("future.alarm",false):
+    var power:=FutureData.power(game.state)
+    if FutureData.exact_isolation(power.isolated):return "future.main_switch"
+    if game.state.floor_id!=1:return "future.template"
+    for branch in range(1,6):
+     if not power.measured.any(func(number):return int(number)==branch):
+      return "future.breaker%d"%branch
+    return "future.template"
+   if facts.get("future.archive_seen",false):return "future.alarm"
+   if facts.get("future.console",false):return "future.cabinet"
+   if facts.get("future.visited_street",false):return "future.console"
+   if facts.get("future.restaurant",false):return "future.street"
+   return "future.restaurant"
+ return ""
+
+func objective_location(target:Marker3D) -> Dictionary:
+ if target==null:return {}
+ var level_id:String=game.state.map_id
+ var floor_id:=floor_at(level_id,target)
+ var level_label: String=["一楼","二楼","三楼"][clampi(floor_id-1,0,2)]
+ var delta:int=floor_id-game.state.floor_id
+ return {"floor_delta":delta,"label":(level_label+" · " if delta!=0 else "")+target.label}
+
+func objective_landmark() -> Marker3D:
+ var id:=goal_marker()
+ if id.is_empty():return null
+ var target:Marker3D=game.level.marker(id)
+ if target==null or floor_at(game.state.map_id,target)==game.state.floor_id:return target
+ var best:Marker3D
+ var best_cost:=INF
+ for marker in game.level.get_node("Landmarks").get_children():
+  if marker.action!="floor" or floor_at(game.state.map_id,marker)!=game.state.floor_id:continue
+  var cost:=absf(marker.position.x-game.state.x/40.0)+absf(marker.position.x-target.position.x)
+  if cost>=best_cost:continue
+  best_cost=cost
+  best=marker
+ return best if best!=null else target
+
 func goal() -> String:
  var f:Dictionary=game.state.facts
  match game.state.map_id:
@@ -229,7 +305,7 @@ func interact(marker) -> void:
   "floor":
    change_floor(marker.id)
   "modern.cross":
-   game.travel(FUTURE,"street_entry",set_fact.bind("modern.complete"),func():game.hud.notify("三十年后 · 近未来河岸"))
+   game.travel(FUTURE,"street_entry",set_fact.bind("modern.complete"),Callable(),EraEchoes.transition_text(game.state,2))
   "ferry.arrive":
    game.sound.cue("ferry_dock_bump")
    game.travel(MODERN,"return_from_ferry",set_fact.bind("modern.branch_done"))
@@ -241,7 +317,8 @@ func interact(marker) -> void:
    game.open_modern_puzzle("archive")
   "modern.archive_box":
    if PuzzleData.collect(game,"archive_evidence","album"):
-    game.activity_reaction("周阿婆：照片背面夹着旧渡票。你看，岸上那三盏灯，年年都送最后一班船。",marker.position)
+    var testimony:=PuzzleData.album_testimony(game.state)
+    game.activity_reaction("周阿婆：照片背面夹着旧渡票。你看，岸上那三盏灯，年年都送最后一班船。" if testimony.is_empty() else testimony,marker.position)
     game.hud.notify("新线索入簿 · 老照片与旧渡票")
   "modern.crisis":
    if game.state.facts.get(id,false):
@@ -249,8 +326,10 @@ func interact(marker) -> void:
     _restore_table_resource()
     game.open_modern_puzzle("manifest")
    else:
+    crisis_intro=id
     game.speak(id,func():
      set_fact(id)
+     crisis_intro=""
      PuzzleData.ensure_board(game)
      game.open_modern_puzzle("manifest"))
   "modern.motion","modern.photos","modern.patient","modern.neighbors","modern.movers":
@@ -307,9 +386,11 @@ func interact(marker) -> void:
   "future.main_switch":
    game.open_future_puzzle("balance")
   "future.alarm":
+   crisis_intro=id
    game.sound.cue("future_alarm")
    game.speak(id,func():
     set_fact(id)
+    crisis_intro=""
     game.open_future_puzzle("topology"))
   "ending.gaze":
    game.sound.cue("gaze")

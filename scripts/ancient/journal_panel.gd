@@ -3,6 +3,7 @@ extends "res://scripts/ancient/minigames/resident_activity.gd"
 const Future = preload("res://scripts/ancient/future_puzzle_data.gd")
 const Echoes = preload("res://scripts/ancient/three_era_echoes.gd")
 const Modern = preload("res://scripts/ancient/modern_puzzle_data.gd")
+const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
 const MANIFEST := Rect2(86,269,231,37)
 const ARCHIVE := Rect2(431,269,229,37)
 const FishCatalog = preload("res://scripts/ancient/minigames/river_fish_catalog.gd")
@@ -12,7 +13,7 @@ const FRAGMENTS := ["第二刻 · 前浪才去，退浪只留三息。", "第三
 const ORDER := ["workshop", "road", "guard"]
 const IDS := ["road", "guard", "workshop"]
 const CONCLUSION := ["今夜洪峰会漫过旧年三号刻线。", "后巷西口多穿堂阴风。", "低埠头退浪间隙仅三息。"]
-const TABS := ["现场推理板", "拓片与灯语", "四百年刻痕", "风物图鉴"]
+const TABS := ["现场推理板", "拓片与灯语", "四百年刻痕", "风物图鉴", "水门守夜"]
 const SIGNAL_CODES := ["长亮　平安", "两短　涨水", "一长两短　民船未归，暂缓落闸", "三短　急落闸"]
 const INK := Color("303c34")
 const DIM := Color("65563d")
@@ -85,7 +86,7 @@ func input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_TAB, KEY_RIGHT: tab = (tab + 1) % TABS.size()
 			KEY_LEFT: tab = posmod(tab - 1, TABS.size())
-			KEY_1, KEY_2, KEY_3, KEY_4:
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
 				tab = event.physical_keycode - KEY_1
 			KEY_W, KEY_UP:
 				if modern_page() or future_page(): modern_focus = 0
@@ -106,8 +107,8 @@ func input(event: InputEvent) -> void:
 					else: _submit()
 	elif press(event):
 		var at := stage.local_point(event)
-		for i in range(4):
-			if Rect2(52 + i * 168, 72, 160, 31).has_point(at):
+		for i in range(TABS.size()):
+			if watch_tab(i).has_point(at):
 				tab = i
 				return
 		if tab == 0 and (modern_page() or future_page()):
@@ -136,10 +137,18 @@ func _panel_row(view: Stage, area: Rect2, content: String, selected := false) ->
 	view.draw_rect(area, Color("8b7755"), false, 1)
 	_line(view, content, area.position.x + 10, area.position.y + 22, RED if selected else INK, 14)
 
+func watch_tab(index:int) -> Rect2:
+	const LEFTS:=[52,190,328,480,614]
+	const WIDTHS:=[132,132,146,128,110]
+	return Rect2(LEFTS[index],72,WIDTHS[index],31)
+
+func watch_records() -> Array[String]:
+	return Echoes.watch_lines(game.state)
+
 func draw_stage(view: Stage) -> void:
 	view.tex(ART, "journal_book_bg", view.ART)
 	for i in range(TABS.size()):
-		view.button(Rect2(52 + i * 168, 72, 160, 31), TABS[i], tab == i)
+		view.button(watch_tab(i), TABS[i], tab == i)
 	match tab:
 		0:
 			if future_page(): _draw_future_tasks(view)
@@ -148,10 +157,11 @@ func draw_stage(view: Stage) -> void:
 		1: _draw_rubbings(view)
 		2: _draw_traces(view)
 		3: _draw_records(view)
+		4: _draw_watch(view)
 	if tab!=0:
-		view.hint = "1–4 / Tab 换页　 J / Esc 合簿"
+		view.hint = "1–5 / Tab 换页　 J / Esc 合簿"
 		return
-	view.hint = "1–4 / Tab 换页　 ↑↓ 选推理板　 Space / Enter 打开　 J / Esc 合簿" if modern_page() or future_page() else "1–4 / Tab 换页　 ↑↓ 选拓片　 Space 入槽　 Enter 核验　 Backspace 撤回　 J / Esc 合簿"
+	view.hint = "1–5 / Tab 换页　 ↑↓ 选推理板　 Space / Enter 打开　 J / Esc 合簿" if modern_page() or future_page() else "1–5 / Tab 换页　 ↑↓ 选拓片　 Space 入槽　 Enter 核验　 Backspace 撤回　 J / Esc 合簿"
 
 func _draw_future_tasks(view: Stage) -> void:
 	var state = game.state
@@ -263,6 +273,37 @@ func _draw_traces(view: Stage) -> void:
 		view.tex("night_watch","stele_victory_banner",Rect2(70,325,280,34))
 		view.center("守夜勋记　%d · %s"%[int(night.score),night.grade],Vector2(210,347),13,Color("f6d496"))
 	_line(view, "石阶胖狗　" + {"sit":"陪坐听风","leave":"道别离开"}.get(dog.get("choice",""),"未相遇"), 420, 323, INK, 14)
+
+func _draw_watch(view: Stage) -> void:
+	var history:=Watch.history(game.state)
+	if history.is_empty():
+		view.center("水门守夜",Vector2(382,157),27,INK)
+		view.center("守过一夜，便可在此翻看留灯、焦痕与拓印。",Vector2(382,207),15,DIM)
+		return
+	var plate:=Rect2(75,120,610,221)
+	view.tex("night_watch","stele_victory_banner",plate)
+	var burnt:Array=history.burnt_districts
+	var gold:=Color("f2cb7b")
+	if not burnt.is_empty():
+		for i in range(22):
+			var x:=plate.position.x+i*27
+			var h:=5+posmod(i*77+13,15)
+			view.draw_rect(Rect2(x,plate.end.y-h,28,h),Color(0.11,0.07,0.06,0.68))
+	var honor:=Watch.eight_star_history(game.state)
+	if not honor.is_empty():
+		var seal:=Rect2(542,136,117,28)
+		view.draw_rect(seal,Color("883f36"))
+		view.draw_rect(seal.grow(-3),Color("d89274"),false,1)
+		view.center("八星破晓",seal.get_center()+Vector2(0,6),17,Color("ffdfb4"))
+	view.text("水门守夜碑拓" if burnt.is_empty() else "水门守夜 · 焦痕残拓",Vector2(104,158),23,gold)
+	var records:=watch_records().filter(func(line):return not line.begins_with("拓印 · "))
+	for i in range(records.size()):
+		view.text(records[i],Vector2(105,196+i*19),14,Color("e9b28b") if records[i].begins_with("焦痕") else gold)
+	var grafts:Array=(honor if not honor.is_empty() else history).grafted_cards
+	if not grafts.is_empty():
+		view.text("水门拓印",Vector2(408,197),15,gold)
+		for i in range(mini(4,grafts.size())):
+			Echoes.fit(view,grafts[i],Vector2(408,221+i*20),250,14,gold)
 
 func _draw_records(view: Stage) -> void:
 	var state = game.state

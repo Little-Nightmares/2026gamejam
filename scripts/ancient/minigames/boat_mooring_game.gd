@@ -52,13 +52,13 @@ func input(event: InputEvent) -> void:
 		_review()
 		return
 	if event is InputEventMouseMotion and mouse_reel:
-		drag_value=clampf((drag_start.y-stage.local_point(event).y)/62.0,-1,1)
+		drag_value=clampf(0.85+(drag_start.y-stage.local_point(event).y)/48.0,-1,1)
 	if event is InputEventKey and not event.echo:
 		var key: int = event.physical_keycode
-		if key in [KEY_E, KEY_Q, KEY_A]:
+		if key in [KEY_E, KEY_Q, KEY_S, KEY_DOWN]:
 			keys[key] = event.pressed
 		elif event.pressed:
-			if key in [KEY_1, KEY_LEFT]:
+			if key in [KEY_1, KEY_LEFT, KEY_A]:
 				select(0)
 			elif key in [KEY_2, KEY_RIGHT, KEY_D]:
 				select(1)
@@ -70,7 +70,7 @@ func input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				drag_start=stage.local_point(event)
-				drag_value=0.32
+				drag_value=0.85
 			mouse_reel = event.pressed and Stage.ART.has_point(stage.local_point(event))
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			mouse_pay = event.pressed and Stage.ART.has_point(stage.local_point(event))
@@ -94,7 +94,7 @@ func tick(delta: float) -> bool:
 	var curl:=float(run.seed%13)*0.17
 	var push := sin(TAU*phase)*(0.54 if run.phase==0 else 0.86) 
 	if run.phase>0:push=clampf(push+sin(elapsed*(4.1 if run.phase==2 else 2.9)+curl)*0.48,-1.2,1.2)
-	var pay: bool = keys.get(KEY_Q, false) or keys.get(KEY_A, false) or mouse_pay or (mouse_reel and drag_value< -0.10)
+	var pay: bool = keys.get(KEY_Q, false) or keys.get(KEY_S, false) or keys.get(KEY_DOWN, false) or mouse_pay or (mouse_reel and drag_value< -0.10)
 	var reel: bool = (keys.get(KEY_E, false) or mouse_reel or Input.is_action_pressed("ancient_interact")) and not pay
 	var force := 0.73 * push
 	if pay:
@@ -156,9 +156,14 @@ func _settle() -> void:
 	restore(rope, trace, rest_pose)
 	clear()
 
+func accept_review_on_exit() -> bool:
+	if not run.reviewing:return false
+	run.confirmed=true
+	return true
+
 func cancel() -> void:
 	var trace: Dictionary = game.state.ancient_trace("boat_mooring", {})
-	if not is_instance_valid(rope):
+	if not is_instance_valid(rope) or not is_instance_valid(boat):
 		clear()
 		return
 	boat.transform = rest_pose
@@ -184,5 +189,5 @@ func _draw_labels(push: float, tightness: float) -> void:
 
 func draw_stage(view: Stage) -> void:
 	Closeups.mooring(view, self)
-	view.hint="1/2 选端　E 收绳　Q 放绳　鼠标左键上拖收绳、下拖松绳 / 右键放绳"
+	view.hint="1/2 或 A/D、←/→ 切桩位 · 按住 E/左键 收绳 · 按住 S/右键 放绳 · Esc 离开"
 	run.draw(view,["缓水 · 试收船首","交替浪 · 两端联动","交叉涌浪 · 留绳垂"][run.phase])

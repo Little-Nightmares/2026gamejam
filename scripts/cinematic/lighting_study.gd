@@ -476,10 +476,10 @@ func spot(title: String, at: Vector3, target: Vector3, tint: Color, energy: floa
 	return light
 
 func build_player() -> void:
-	for entry in {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "sprint": [KEY_SHIFT]}.keys():
+	for entry in {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT]}.keys():
 		if not InputMap.has_action(entry):
 			InputMap.add_action(entry)
-		var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "sprint": [KEY_SHIFT]}
+		var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT]}
 		for key in bindings[entry]:
 			var event := InputEventKey.new()
 			event.physical_keycode = key
@@ -584,7 +584,7 @@ func set_mode(value: int) -> void:
 		"03  木材、石材与干湿面",
 		"04  雾、水面与辉光",
 	][mode] + "   ·   分层像素布景" \
-		+ "\n1–4 光照   A/D 移动   Shift 疾跑   L 提灯   F 雾   H 隐藏界面   Esc 返回"
+		+ "\n1–4 光照   A/D 移动   L 提灯   F 雾   H 隐藏界面   Esc 返回"
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):

@@ -32,10 +32,12 @@ func _init(chapter) -> void:
 func input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
-			KEY_SPACE: choose(0)
+			KEY_SPACE:
+				if ready:next()
+				else:choose(0)
 			KEY_F: choose(1)
 			KEY_R: choose(2)
-			KEY_ENTER: next()
+			KEY_ENTER, KEY_KP_ENTER: next()
 			KEY_TAB: focus = 1 - focus
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := stage.local_point(event)
@@ -79,9 +81,9 @@ func tick(delta: float) -> void:
 	age += delta
 
 func draw_stage(view: Stage) -> void:
-	view.hint = "点击票据或便签核对　 Space 打孔　 F 提醒换乘　 R 告知不适用　 Enter 接下一位　 Esc 离开"
+	view.hint = "Space/Enter/点击 请下一位 · Esc 离开" if ready else "Tab/点击 对照票与规则 · Space 打孔 · F 换乘 · R 不适用 · Esc 离开"
 	var item: Array = CASES[mini(served, CASES.size() - 1)]
-	view.tagline = "旧渡口 · 18:40 末班"
+	view.tagline = "第 %d / %d 位乘客 · 18:40 末班"%[mini(served+1,CASES.size()),CASES.size()]
 	view.tex(ASSET, "ticket_window_desk", view.ART)
 	view.draw_rect(Rect2(24, 59, 720, 74), Color(0.07, 0.14, 0.21, float(served) * 0.09))
 	view.glow(Vector2(667, 118), 61, Color(1, 0.68, 0.33, float(served) * 0.045))
@@ -95,14 +97,14 @@ func draw_stage(view: Stage) -> void:
 	for i in range(3):
 		view.text(item[i + 3], Vector2(229, 192 + i * 29), 16, Color("372b29"))
 	if focus == 0:
-		view.draw_rect(TICKET_BOX, Color("d2b77f"), false, 1)
+		view.draw_rect(TICKET_BOX, Color("f1ce82"), false, 3)
 	view.part(ASSET, "rule_sticky_note", RULE_BOX, 0)
 	view.text("阿诚留的核票便签", Vector2(486, 172), 16, Color("4a3329"))
 	var rules := ["11/30 末班 18:40 · 永昌—东岸", "日票须当日、同向", "月票限当月 06:00—19:00", "联运卡走 12 路换乘，北环不通用"]
 	for i in range(rules.size()):
 		view.text(rules[i], Vector2(486, 196 + i * 23), 13, Color("4a3329"))
 	if focus == 1:
-		view.draw_rect(RULE_BOX, Color("f1ce82"), false, 1)
+		view.draw_rect(RULE_BOX, Color("f1ce82"), false, 3)
 	var tool_age := maxf(0, 1.0 - age * 2.8) if decision == 0 else 0.0
 	view.part(ASSET, "ticket_punch", Rect2(100 + tool_age * 120, 239 - tool_age * 70, 91, 67), -15 - tool_age * 16)
 	if ready:

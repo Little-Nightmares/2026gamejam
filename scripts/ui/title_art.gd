@@ -22,6 +22,7 @@ var material_bg: ShaderMaterial
 var _audio_fade: Tween
 var _open_tween: Tween
 var _parallax := Vector2.ZERO
+var _ambience_mix := 0.0
 
 # Chained Incompressible Navier-Stokes GPU SubViewports
 var _vel_adv_vp: SubViewport
@@ -75,11 +76,10 @@ func configure_for_map(map_id: String) -> void:
 	material_bg.set_shader_parameter("open_progress", 0.0)
 	_open_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_open_tween.tween_method(func(v: float): material_bg.set_shader_parameter("open_progress", v), 0.0, 1.0, 2.8)
-	title_music = _player("TitleMusic", &"Music", "res://audio/bgm/ancient_watergate_night_guqin.wav" if era == "ancient" else "res://audio/bgm/yongchang_riverbank_ambient.wav", -28)
-	title_river = _player("TitleRiver", &"Ambience", "res://audio/ambience/ancient_river_night.wav", -30)
-	_audio_fade = create_tween().set_parallel(true)
-	_audio_fade.tween_property(title_music, "volume_db", -2.0, 0.9)
-	_audio_fade.tween_property(title_river, "volume_db", -6.0, 0.9)
+	title_music = _player("TitleMusic", &"Music", "res://audio/bgm/ancient_watergate_night_guqin.wav", -80)
+	title_river = _player("TitleRiver", &"Ambience", "res://audio/ambience/ancient_river_night.wav", -80)
+	_audio_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_audio_fade.tween_method(_set_ambience_mix,0.0,1.0,1.2)
 
 func _seed_splatter_droplets() -> void:
 	_droplets.clear()
@@ -337,7 +337,8 @@ func _process(delta: float) -> void:
 	if not live: return
 	elapsed += delta
 	var norm := (get_local_mouse_position() / size.max(Vector2.ONE) - Vector2(0.5, 0.5)).clamp(Vector2(-0.5, -0.5), Vector2(0.5, 0.5))
-	_parallax = _parallax.lerp(norm * 0.032, 1.0 - exp(-delta * 4.0))
+	var pixel_bound := Vector2(12.0,12.0) / size.max(Vector2.ONE)
+	_parallax = _parallax.lerp(norm * pixel_bound, 1.0 - exp(-delta * 4.0))
 	material_bg.set_shader_parameter("parallax", _parallax)
 	_step_fluid(delta)
 	for d in _droplets:
@@ -370,8 +371,8 @@ func _draw() -> void:
 		var speed := 0.022 + fmod(k, 4.0) * 0.008
 		var prog := fposmod(k * 0.137 + elapsed * speed, 1.0)
 		var x := 0.40 + fposmod(k * 0.083 + sin(elapsed * 0.65 + k) * 0.018 + prog * 0.06, 0.54)
-		var y := 0.78 - prog * 0.66
-		var alpha := sin(prog * PI) * (0.34 if index % 3 == 0 else 0.24)
+		var y := 0.10 + prog * 0.71
+		var alpha := sin(prog * PI) * (0.29 if index % 3 == 0 else 0.15)
 		var r := 1.3 + fmod(k, 3.0) * 0.65
 		var pos := Vector2(x, y) * size - px_off * (0.35 + fmod(k, 3.0) * 0.25)
 		if index % 4 == 0:
@@ -399,13 +400,17 @@ func _draw() -> void:
 		var r_mid := center + Vector2(s * 0.45, -s * 0.26 * wing - s * 0.16)
 		draw_polyline(PackedVector2Array([l_tip, l_mid, center, r_mid, r_tip]), c, 1.6, true)
 
-func fade_out(duration: float = 0.28) -> void:
+func _set_ambience_mix(mix:float) -> void:
+	_ambience_mix = mix
+	var attenuation := linear_to_db(maxf(0.0001,mix))
+	title_music.volume_db = -5.0 + attenuation
+	title_river.volume_db = -14.0 + attenuation
+
+func fade_out(duration:float) -> void:
 	if not live: return
 	if _audio_fade: _audio_fade.kill()
-	_audio_fade = create_tween().set_parallel(true)
-	_audio_fade.tween_property(title_music, "volume_db", -36.0, duration)
-	_audio_fade.tween_property(title_river, "volume_db", -36.0, duration)
-	await _audio_fade.finished
+	_audio_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_audio_fade.tween_method(_set_ambience_mix,_ambience_mix,0.0,duration)
 
 func teardown() -> void:
 	live = false

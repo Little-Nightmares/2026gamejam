@@ -11,6 +11,7 @@ const Cosart=preload("res://scripts/world/cosart_kit.gd")
 const CityLife=preload("res://scripts/world/city_life.gd")
 const CROWD_POSES=["modern_commuter_idle","modern_commuter_idle_dye_02","modern_waiting_patient_idle","modern_schoolchild_idle"]
 const MONUMENTS=["MonumentFish","MonumentWave","MonumentDiamond","MonumentRib","MonumentTail"]
+const FERRY_PERIOD:=100.0
 const FERRY_LAYERS={"FarShore_":0.56,"BridgeLights_":1.45,"RiverGlints_":2.20}
 var game
 var scenery:Node3D
@@ -54,12 +55,19 @@ func enter(level) -> void:
    scenery.add_child(capacity_board)
    capacity_board.position=Vector3(6.8,2.08,-0.26)
   "ferry_deck":
-   for node in scenery.get_children():
-    for prefix in FERRY_LAYERS:
-     if String(node.name).begins_with(prefix):
-      node.set_meta("parallax_speed",FERRY_LAYERS[prefix])
-      node.set_meta("initial_x",node.position.x)
-      ferry_cards.append(node)
+   for prefix in FERRY_LAYERS:
+    var cards:Array=scenery.get_children().filter(func(node):return String(node.name).begins_with(prefix))
+    if cards.is_empty():continue
+    for center in [-30.0,50.0]:
+     var flank:Node3D=cards[0].duplicate()
+     flank.name=prefix+"Outer%d"%int(center)
+     flank.position.x=center
+     scenery.add_child(flank)
+     cards.append(flank)
+    for node in cards:
+     node.set_meta("parallax_speed",FERRY_LAYERS[prefix])
+     node.set_meta("initial_x",node.position.x)
+     ferry_cards.append(node)
   "future":
    circuit_on=load("res://art/cosart/prop_03_breaker_boxes/breaker_on.png")
    circuit_off=load("res://art/cosart/prop_03_breaker_boxes/breaker_off.png")
@@ -214,7 +222,7 @@ func modern(facts:Dictionary,delta:float) -> void:
 func ferry(_delta:float) -> void:
  for node in ferry_cards:
   var speed:float=node.get_meta("parallax_speed")
-  node.position.x=fposmod(float(node.get_meta("initial_x"))+30.0-elapsed*speed,60.0)-30.0
+  node.position.x=fposmod(float(node.get_meta("initial_x"))+40.0-elapsed*speed,FERRY_PERIOD)-40.0
  var bridge_shadow:=smoothstep(5,9,elapsed)*(1.0-smoothstep(12,19,elapsed))
  var cabin:=scenery.get_node_or_null("CabinWarmLight") as OmniLight3D
  if cabin:cabin.light_energy=1.4-bridge_shadow*0.48

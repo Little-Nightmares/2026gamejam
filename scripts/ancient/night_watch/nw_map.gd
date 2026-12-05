@@ -36,6 +36,13 @@ var mutator:String
 var floor:=-1
 var lane:=-1
 
+var pacts:Array=[]
+
+func stars() -> int:
+ var total:=0
+ for id in pacts:total+=int(D.PACTS[id][1])
+ return total
+
 func _init(seed_value:int) -> void:
  var rng:=RandomNumberGenerator.new()
  rng.seed=seed_value

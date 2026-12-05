@@ -9,6 +9,7 @@ const ANGLE_LIMITS := Vector2(-45,45)
 const KNOBS := [Vector2(130,289),Vector2(346,289)]
 const SCOPE := Rect2(73,116,355,115)
 const CLOSE := Rect2(496,307,207,30)
+const Echoes = preload("res://scripts/ancient/three_era_echoes.gd")
 
 var kind: String
 var carving: Dictionary
@@ -225,8 +226,7 @@ func draw_stage(view: Stage) -> void:
 
 func _draw_heritage(view: Stage) -> void:
 	view.tex(Data.ART,"heritage_plaque_closeup",view.ART)
-	var watch_line:=preload("res://scripts/ancient/night_watch/nw_rewards.gd").story_text(game.state)
-	if not watch_line.is_empty():view.bubble("夜援旧记 · "+watch_line,Vector2(230,335),true)
+	var inscriptions:=Data.watch_epigraphy(game.state)
 	var y := groove_y()
 	var groove := PackedVector2Array()
 	for i in range(32):
@@ -255,6 +255,14 @@ func _draw_heritage(view: Stage) -> void:
 	var lines := ["明代水线下方原有守门人联署。","四百年风化，文献失载，","墙上只剩半截印记。","可到近旁拱洞勘察回声。"]
 	for i in range(lines.size()):
 		view.text(lines[i],Vector2(479,205+i*23),14,ink)
+	if not inscriptions.is_empty():
+		var plate:=Rect2(59,280,418,76)
+		view.draw_rect(plate,Color("d6c9a4"))
+		view.draw_rect(plate,Color("77664f"),false,1)
+		view.text("水门守夜 · 补刻",plate.position+Vector2(10,17),14,ink)
+		for i in range(inscriptions.size()):
+			var tint:=Color("813f2f") if inscriptions[i].begins_with("史载") else (Color("885d22") if inscriptions[i].begins_with("孤城") else ink)
+			Echoes.fit(view,inscriptions[i],plate.position+Vector2(10,33+i*16),397,11,tint)
 	view.button(CLOSE,"收起拓本 · Enter")
 	view.hint = "已记录文保牌拓本　 Enter / 点击收起　 Esc 返回"
 
@@ -318,7 +326,15 @@ func _draw_archive(view: Stage) -> void:
 		var have: bool = source[0] in Data.recorded(game.state,"archive_evidence")
 		_archive_card(view,evidence_card(i),source[1],source[2] if have else "尚未取得",selected==i or (focus==0 and cursor[0]==i),links.has(source[0]),have,i)
 		_archive_card(view,question_card(i),question[1],question[2],focus==1 and cursor[1]==i,question[0] in links.values(),true)
-	view.bubble("沈安守门 · 旅人留刻 · 街坊点灯送渡" if locked else note,Vector2(384,337),locked)
+	var inscriptions:=Data.watch_epigraphy(game.state)
+	if inscriptions.is_empty():
+		view.bubble("沈安守门 · 旅人留刻 · 街坊点灯送渡" if locked else note,Vector2(384,337),locked)
+	else:
+		var strip:=Rect2(70,309,621,56)
+		view.draw_rect(strip,Color("dfc599"))
+		for i in range(inscriptions.size()):
+			Echoes.fit(view,inscriptions[i],strip.position+Vector2(9,12+i*12),599,11,Color("733e30"))
+		Echoes.fit(view,"沈安守门 · 旅人留刻 · 街坊点灯送渡" if locked else note,Vector2(79,359),600,11,ink)
 	view.hint = "点击或拖放证物连线　 Tab / ←→ 切栏　 ↑↓ 选条目　 Space 印证　 Esc 返回"
 
 func _archive_card(view: Stage, rect: Rect2, title: String, detail: String, focus_now: bool, joined: bool, known: bool, icon := -1) -> void:

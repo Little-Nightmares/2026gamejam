@@ -125,7 +125,7 @@ static func create_theme() -> Theme:
 	theme.set_stylebox("grabber_area", "HSlider", slider_fill)
 	theme.set_stylebox("grabber_area_highlight", "HSlider", slider_fill)
 
-	# Sleek hairline ProgressBar for stamina
+	# Sleek hairline progress bars
 	var prog_bg := StyleBoxFlat.new()
 	prog_bg.bg_color = Color(0.04, 0.06, 0.08, 0.55)
 	var prog_fill := StyleBoxFlat.new()

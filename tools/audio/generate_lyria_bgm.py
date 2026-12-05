@@ -110,6 +110,28 @@ VARIANTS: dict[str, dict[str, str]] = {
             "calmly back into the opening mood for seamless looping and unintrusive dialogue playback."
         ),
     },
+    "night_watch_rhythm": {
+        "raw_mp3": "night_watch_rhythm_118bpm_raw.mp3",
+        "raw_wav": "night_watch_rhythm_118bpm_decoded.wav",
+        "out_wav": "night_watch_rhythm_118bpm.wav",
+        "no_image": "1",
+        "bpm": "126",
+        "target_rms_db": "-13.0",
+        "prompt": (
+            "High-energy, ultra-catchy dark electro-industrial boss battle track at strictly 126 BPM, 4/4 time, "
+            "instrumental only, no vocals. Massive, dirty, chest-shaking distorted Reese sub-bass and bouncy, "
+            "syncopated gritty synth-bass riff that hits hard and makes your head nod immediately. Ultra-punchy, "
+            "crisp, hard-hitting four-on-the-floor electro kick, snapping industrial claps and tight snares with "
+            "deep dark cavern reverb tails, and relentless driving 16th-note metallic hats. Clear, addictive "
+            "four-stage build and drop structure: opens with an ominous rumbling distorted sub-bass swell, slams "
+            "into a super-groovy bouncing kick-and-bass drop, layers in razor-sharp syncopated acid/FM arpeggio "
+            "pulses, then explodes into a piercing, unforgettable, anthemic dark sawtooth synth lead melody "
+            "soaring over the thunderous low-end bass and pounding drums. Huge sub-bass power, cavernous dark "
+            "reverb depth, crisp modern electronic mix, maximum adrenaline and groove like a dark indie action "
+            "roguelite banger. Strictly NO traditional Asian instruments, NO Japanese koto, NO guzheng, NO "
+            "orchestral filler."
+        ),
+    },
 }
 
 
@@ -251,7 +273,41 @@ def make_seamless_crossfade_loop(stereo: np.ndarray, fade_sec: float = 4.5) -> n
     return out
 
 
+def make_bpm_seamless_loop(stereo: np.ndarray, bpm: float, fade_bars: int = 1) -> np.ndarray:
+    """Trim into steady body and snap loop length to exact 4-bar phrase multiples for BPM lock."""
+    bar_sec = 4.0 * 60.0 / bpm
+    phrase_sec = 4.0 * bar_sec
+    n = len(stereo)
+    if n > int(35.0 * SR):
+        # Skip initial 2 bars to enter steady groove, trim trailing 1 bar
+        head_cut = int(round(2.0 * bar_sec * SR))
+        tail_cut = int(round(1.0 * bar_sec * SR))
+        if n - head_cut - tail_cut > int(phrase_sec * 2 * SR):
+            stereo = stereo[head_cut : n - tail_cut]
+            n = len(stereo)
+
+    n_fade = int(round(fade_bars * bar_sec * SR))
+    avail = n - n_fade
+    phrases = max(1, int(avail // int(round(phrase_sec * SR))))
+    body_len = int(round(phrases * phrase_sec * SR))
+    if body_len + n_fade > n:
+        phrases = max(1, phrases - 1)
+        body_len = int(round(phrases * phrase_sec * SR))
+    if body_len < n_fade or body_len + n_fade > n:
+        return make_seamless_crossfade_loop(stereo, fade_sec=bar_sec)
+
+    out = stereo[:body_len].copy()
+    theta = np.linspace(0.0, 0.5 * math.pi, n_fade, endpoint=False)[:, None]
+    fade_in = np.sin(theta)
+    fade_out = np.cos(theta)
+    head = stereo[:n_fade]
+    tail = stereo[body_len : body_len + n_fade]
+    out[:n_fade] = head * fade_in + tail * fade_out
+    return out
+
+
 def postprocess_audio(variant: str) -> None:
+    cfg = VARIANTS[variant]
     raw_mp3, raw_wav, out_wav, _ = get_paths(variant)
     if not raw_mp3.exists():
         raise FileNotFoundError(f"Raw MP3 not found: {raw_mp3}")
@@ -261,12 +317,16 @@ def postprocess_audio(variant: str) -> None:
     orig_sec = len(stereo) / SR
 
     stereo = trim_silence(stereo, threshold_db=-46.0)
-    looped = make_seamless_crossfade_loop(stereo, fade_sec=4.5)
+    if "bpm" in cfg:
+        looped = make_bpm_seamless_loop(stereo, float(cfg["bpm"]))
+    else:
+        looped = make_seamless_crossfade_loop(stereo, fade_sec=4.5)
 
-    # Normalize to comfortable ambient BGM loudness: target RMS -18.5 dBFS, peak <= -2.0 dBFS
+    # Normalize to comfortable BGM loudness
+    target_db = float(cfg.get("target_rms_db", "-18.5"))
     rms = float(np.sqrt(np.mean(looped ** 2)))
     if rms > 0.0:
-        target_rms = 10.0 ** (-18.5 / 20.0)
+        target_rms = 10.0 ** (target_db / 20.0)
         looped *= target_rms / rms
 
     peak = float(np.max(np.abs(looped)))
@@ -302,7 +362,12 @@ def main() -> None:
         args.postprocess = True
 
     if args.call_api:
-        img_paths = [Path(p) for p in args.image] if args.image else DEFAULT_SCREENSHOTS
+        if args.image:
+            img_paths = [Path(p) for p in args.image]
+        elif VARIANTS[args.variant].get("no_image"):
+            img_paths = []
+        else:
+            img_paths = DEFAULT_SCREENSHOTS
         call_lyria_api(img_paths, args.variant)
     if args.postprocess:
         postprocess_audio(args.variant)

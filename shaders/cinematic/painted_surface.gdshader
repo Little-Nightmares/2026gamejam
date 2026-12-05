@@ -18,6 +18,7 @@ uniform float pom_depth = 0.0;
 uniform float rim_strength = 0.0;
 uniform float carving_strength = 0.0;
 uniform float sway_amount = 0.0;
+uniform float sway_root = 1.0;
 uniform float visual_time = 0.0;
 uniform float gray = 0.0;
 uniform float roughness = 0.85;
@@ -29,7 +30,7 @@ varying float tree_phase;
 void vertex() {
 	tree_phase = MODEL_MATRIX[3].x * 0.45 + MODEL_MATRIX[3].z * 0.27;
 	if (sway_amount > 0.001) {
-		float h = clamp(1.0 - UV.y, 0.0, 1.0);
+		float h = clamp((sway_root - UV.y) / max(sway_root, 0.01), 0.0, 1.0);
 		float w = h * h;
 		float wave = sin(visual_time * 1.25 + tree_phase + UV.y * 3.8) * 0.7
 			+ sin(visual_time * 2.15 - tree_phase + UV.x * 4.5) * 0.3;

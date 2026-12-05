@@ -23,7 +23,7 @@ func _init(chapter) -> void:
 	stage = Stage.open(chapter, self, "扫码取餐", "温控餐格 · 07", "future")
 
 func input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_SPACE, KEY_E, KEY_ENTER]:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_SPACE, KEY_E, KEY_ENTER, KEY_KP_ENTER]:
 		if phase == Phase.READY:
 			assist = true
 		elif phase == Phase.OPEN:

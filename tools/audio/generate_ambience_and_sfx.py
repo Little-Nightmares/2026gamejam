@@ -221,6 +221,79 @@ def generate_lantern_and_ui_sfx() -> None:
     print("SFX: lantern_on.wav, lantern_off.wav, door_transition.wav, ui_interact.wav")
 
 
+def generate_watch_storm() -> None:
+    """Deterministic local synthesis; no paid service or downloaded recordings.
+
+    Storm loop uses periodic FFT noise and integer-cycle modulation. Thunder
+    has a short attack and a diffuse delayed low-frequency tail, peak -6 dBFS.
+    """
+    rng = np.random.default_rng(121203)
+    for name, seconds, close in [("thunder_distant_rumble", 4.8, False),
+                                  ("thunder_crack_close", 3.6, True),
+                                  ("rain_storm_loop", 12.0, None)]:
+        n = round(seconds * SR)
+        t = np.arange(n) / SR
+        channels = []
+        for channel in range(2):
+            noise = rng.standard_normal(n)
+            if close is None:
+                rain = spectral_filter(noise, 450, 8200, 0.25)
+                water = spectral_filter(rng.standard_normal(n), 90, 740, 0.3)
+                water /= max(abs(water).max(), 1e-9)
+                rain /= max(abs(rain).max(), 1e-9)
+                signal = rain * (0.62 + 0.14*np.sin(2*np.pi*3*t/seconds+channel)) + water*0.18
+                # Tiny zero-cross seam, without audible long fades.
+                signal *= np.minimum(1, np.minimum(t,seconds-t)*400)
+            else:
+                body = spectral_filter(noise, 32, 480 if close else 230, 0.65)
+                body /= max(abs(body).max(), 1e-9)
+                envelope = (1-np.exp(-t*(65 if close else 12))) * np.exp(-t/(0.85 if close else 1.4))
+                signal = body * envelope * (0.68 + 0.24*np.sin(t*12+channel))
+                if close:
+                    crack = spectral_filter(rng.standard_normal(n), 900, 9500, 0.1)
+                    crack /= max(abs(crack).max(), 1e-9)
+                    signal += crack*np.exp(-t*28)*np.minimum(t*1000,1)*0.70
+                signal *= np.minimum(1,(seconds-t)/0.18)
+            signal[0] = signal[-1] = 0
+            channels.append(signal)
+        stereo = np.column_stack(channels)
+        stereo *= (10**((-15 if close is None else -6)/20))/max(abs(stereo).max(),1e-9)
+        write_wav(SFX_DIR / (name+".wav"), stereo)
+        print("Storm SFX:", name, seconds)
+
+
+def generate_watch_rhythm() -> None:
+    """118 BPM, eight 4/4 bars, locally synthesized replaceable drum bed."""
+    duration = 32 * 60 / 118
+    n = round(duration * SR)
+    t = np.arange(n) / SR
+    mix = np.zeros((n,2))
+    rng = np.random.default_rng(13118)
+    # Wrap each instrument tail into the beginning for an integral-bar loop.
+    for beat in range(32):
+        hit_n = round(0.48 * SR)
+        hit_t = np.arange(hit_n) / SR
+        kick_phase = 2*np.pi*(46*hit_t + 34*0.035*(1-np.exp(-hit_t/0.035)))
+        drum = np.sin(kick_phase)*np.exp(-hit_t*10)*(1-np.exp(-hit_t*600))
+        drum += 0.18*np.sin(2*np.pi*91*hit_t)*np.exp(-hit_t*22)
+        knock = rng.standard_normal(hit_n)*np.exp(-hit_t*110)*0.08
+        knock += np.sin(2*np.pi*830*hit_t)*np.exp(-hit_t*65)*0.11
+        signal = drum*(0.70 if beat%4==0 else 0.42)+knock
+        indices = (round(beat*60/118*SR)+np.arange(hit_n))%n
+        for ch in range(2):mix[indices,ch]+=signal*(1.0 if beat%2==ch else 0.90)
+        # Offbeat wood clapper, restrained to leave space for readable SFX.
+        ticks=np.sin(2*np.pi*1210*hit_t)*np.exp(-hit_t*90)*(1-np.exp(-hit_t*1200))*0.09
+        indices=(round((beat+0.5)*60/118*SR)+np.arange(hit_n))%n
+        mix[indices,beat%2]+=ticks
+    mix *= 10**(-9/20)/max(abs(mix).max(),1e-9)
+    edge=np.minimum(1,np.minimum(t,duration-t)*1200)
+    mix*=edge[:,None]
+    mix[0]=mix[-1]=0
+    path=REPO_ROOT / "audio/bgm/night_watch_rhythm_118bpm_guide.wav"
+    write_wav(path,mix)
+    print(f"WATCH_RHYTHM bpm=118 bars=8 frames={n} seconds={n/SR:.6f}")
+
+
 def main() -> None:
     generate_river_ambience()
     generate_footsteps()
@@ -228,4 +301,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--watch-rhythm" in sys.argv:generate_watch_rhythm()
+    elif "--watch-storm" in sys.argv:generate_watch_storm()
+    else:main()

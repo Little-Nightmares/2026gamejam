@@ -13,7 +13,8 @@ const STORY_GOALS := [54,104,185]
 const TIDE := [1,1,-1,-1]
 const SCHOOLS := ["军防","烟火","鱼灯","舟楫","通用"]
 const COLORS := ["824d49","957041","526f69","4c6987","77705e"]
-const START := ["stone","stone","signal","bread","ribs","rope","step","shout","shout","release"]
+const BASIC := ["stone","signal","bread","ribs","rope","shout"]
+const START := BASIC + ["lay_stake","lane_shift"]
 const STAMPS := ["阿秀","沈安","陈伯","老周"]
 const WATCH_PACKS := [[],["T02","T01","T05","T03"],["T04","T03","T26","T09"],["T03","T26","T08","T09"],["T10","T09","T01","T05"]]
 const THREAT_SLOTS := 6
@@ -83,7 +84,17 @@ const GRID_FOES := {
  "T39":"enemy_maelstrom",
  "T40":"enemy_merchant",
 }
-const CARDS := {
+const Catalog=preload("res://scripts/ancient/night_watch/nw_card_catalog.gd")
+static var SPEC:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://scripts/ancient/night_watch/card_spec_v13.json"))
+static var CARDS:Dictionary=_all_cards()
+static func _all_cards() -> Dictionary:
+ var all:Dictionary=LEGACY_CARDS.duplicate(true)
+ for id in Catalog.ROWS:
+  var row:Array=Catalog.ROWS[id]
+  all[id]=[SPEC[id].name,row[0],row[1],row[2].duplicate(true)]
+ return all
+
+const LEGACY_CARDS := {
  "lay_stake":["布设拒马", 0, 1, {"grid": "deploy"}],
  "lay_mine":["埋设浮水火雷", 1, 1, {"grid": "deploy"}],
  "lay_raft":["放流鱼灯筏", 2, 1, {"grid": "deploy"}],
@@ -263,7 +274,35 @@ const INTENTS := {
  "T30": [["ignite", "投掷火罐", 0, 3]],
 }
 const FLOOD_INTENTS := [[["wait", "暗涌 · 下回撞闸 −12", 0, 0], ["ram", "第一浪撞闸", 12, 0]], [["undertow", "暗流削弱护盾上限", 0, 0], ["ram", "第二浪撞闸", 16, 0]], [["recede", "回水 · 露出破绽", 0, 0], ["ram", "洪峰撞闸", 20, 0], ["ram", "最后一浪", 16, 0]]]
-const RELICS := {
+const COMMANDERS:=[
+ ["戚家军总旗","装置遭毁或挡船：向同航道最前敌舰补一发 4 点冷枪。"],
+ ["灶主阿秀","敌舰击沉时，将剩余灼烧传给正交相邻敌舰。"],
+ ["灯匠陈伯","首次凑成任一灯阵图样，本回合手牌费用 −1。"],
+ ["水师老周","双船互撞或触礁抽 1 张，每回合最多 2 次。"],
+]
+const PACTS:={
+ "fog":["浓雾封外海",2,"外海两列起雾，鱼灯、鱼灯筏或信号可照亮。"],
+ "march":["倭寇急行军",2,"每战首波多一艘快桨船，推进额外一格。"],
+ "fire":["赤潮火海",1,"中道开战即燃，进入或泊于其中会灼烧。"],
+ "whirl":["潮涌乱流",2,"每回合海面暗流顺时针转向。"],
+ "stand":["残灯死守",3,"开局少 4 城灯，全歼所有波次方可取胜。"],
+ "isolate":["孤城断援",2,"开局随机一枚支援印章损毁。"],
+}
+const BREAKERS:={
+ "X01":["断盾铜更","更漏上限 6，每回合多 1 更漏；无法获得护盾。",3],
+ "X02":["瓮底余火","友方装置被毁时九宫真伤 10；拒马每次挡船多损 2 耐久。",3],
+ "X03":["八格船匣","手牌上限至少 8；每打两牌，最左敌舰立即向城推进一格。",3],
+ "X04":["退潮铳膛","单体驱离 −2，命中幸存敌舰后向外海击退一格。",3],
+ "X05":["裂釉汤碗","每回合首次有城灯恢复时抽 1 张；每次恢复少 1 城灯。",3],
+ "X06":["逆潮鱼尺","刻灯点亮额外给过门；每次点亮实际新增鱼灯时潮位 +1。",3],
+ "X07":["薄底连筏","新部署装置 +4 耐久；每次部署使最前敌舰获得 2 铁甲。",3],
+ "X08":["朱绳暗扣","双船互撞双方额外 4 真伤；每次互撞消耗 1 护盾。",3],
+ "X09":["借火印","敌舰击沉多得 3 过门；每次击沉潮位 +1。",3],
+ "X10":["回风阵灯","纵列灯桥在回合末额外 +3 过门，失去 1 民心。",3],
+ "X11":["急汛舵图","每回合首次抽牌额外抽 1 张；从第二更起每战首手少 1 张。",3],
+ "X12":["湿石碑衣","每次破甲多回 1 更漏；破甲后护盾损耗 3。",3],
+}
+const BASE_RELICS := {
  "R55":["水雷工坊", "开战预埋两枚随机落点的水雷。", 3],
  "R56":["草船借箭谱", "草船每次受击另获一点体力。", 3],
  "R57":["跳弹炮膛", "单体炮击沿右邻格追加一半炮伤。", 3],
@@ -291,7 +330,7 @@ const RELICS := {
  "R23": ["宗祠灯笼","民心动员只消耗四层。",3],
  "R24": ["望台铜钟","每回合首次驱离 ×1.5。",3],
  "R25": ["老周的烟斗","免去满潮两点闸防损耗。",1],
- "R26": ["灯油桶","鱼灯阵扩大至两排四列。",3],
+ "R26": ["灯油桶","每条航道多一盏备用鱼灯；前哨与城头六灯齐亮仍可巡江。",3],
  "R27": ["倭刀残片","击破敌船额外得十枚守夜钱。",1],
  "R28": ["一坛老酒","更间额外恢复两点灯火。",1],
  "R29": ["刻碑匠的凿子","刻碑免守夜钱。",3],
@@ -325,6 +364,8 @@ const RELICS := {
  "R53": ["铜铃鱼阵", "敌方半血变招时点亮一盏鱼灯。", 3],
  "R54": ["渡口米券", "每次民心动员另得十二守夜钱。", 1],
 }
+
+static var RELICS:Dictionary=BASE_RELICS.merged(BREAKERS)
 const LEGACY := {
  "shade": ["防风琉璃灯罩", "免受场地穿堂风的每回合熄灯。"],
  "rod": ["韧竹长竿", "首个可捞浮木多得 6 安渡。"],
@@ -361,7 +402,7 @@ const EVENTS := {
 }
 const SPECIAL_NOTES := {"gate_cannon": ["清空护盾，对所有敌船造成双倍护盾的驱离。", 1, "×2"], "grow": ["加 6 护盾。本局每挡住一次冲击，这张牌再加 2 护盾。", 1, "+6"], "counter": ["护盾达到 15 时，抽两张牌，回一点体力。", 9, "+2"], "lure": ["最左威胁的敌势减半，下回合潮位升一级。", 5, "½"], "jack": ["本回合护盾上限翻倍，回合末护盾全部保留。", 1, "×2"], "salvo": ["对所有威胁驱离 8。每击退一个，回一点体力。", 5, "−8"], "red_river": ["消耗 4 城灯，本回合所有过门收益 ×2.5。", 3, "×2.5"], "united": ["每层民心立即换 3 过门。", 3, "×3"], "double_wok": ["民心翻倍，回合末额外扣 4 层。", 2, "×2"], "market_lights": ["本回合每出一张烟火牌，回 1 城灯。", 0, "+1"], "hearths": ["把手中所有暖食牌免费各打一次，原牌仍在手上。", 0, "×1"], "warm_city": ["弃掉其余手牌。每弃一张，+2 民心、+5 过门。", 3, "+5"], "triple": ["你手动打出的下一张牌连续触发三次。", 7, "×3"], "borrow_lamps": ["每盏亮灯抽一张牌，最多四张，并回 1 体力。", 9, "≤4"], "burn_lamps": ["熄灭全部鱼灯。每盏造成全场 12 驱离与 15 过门。", 5, "12"], "swim": ["重排鱼灯，再点亮一盏，立即结算灯阵图样。", 7, "+1"], "tang": ["灯阵已有图样时，得一件随机器物。", 10, "+1"], "prayer": ["本更鱼灯免受熄灯威胁，每回合末多亮一盏。", 7, "+1"], "fire_chain": ["本回合每打一张零费牌，随机让另一张手牌免费。", 4, "0"], "steal": ["夺取目标三分之一敌势，等量转为护盾和过门。", 5, "⅓"], "reverse": ["潮位反转为 5 减当前潮位，抽三张牌。", 9, "+3"], "recall": ["召回两张弃牌，本回合这两张费用各减 1。", 9, "+2"], "rapid": ["过门 +4。回合内额外抽过牌则 +12，并回 1 体力。", 3, "4/12"], "blind": ["手中加入两张其他流派的零费临时强牌。", 9, "+2"]}
 const ENCHANTS := {"speed": ["神速", "费用少 1，最低 0。"], "double": ["双响", "打出时额外触发一次。"], "crit": ["暴击", "本牌数值产出 ×1.5，四舍五入。"], "retain": ["固守", "回合结束留在手中。"]}
-const STARTERS := [["水门铁闸包", "gate_cannon", "winch", "铁索重闸", "R05", "叠盾筑闸，再把铁闸化作重炮。"], ["坊市烟火包", "red_river", "bread", "双锅齐鸣", "R06", "热食稳住城灯，攒民心再放手一搏。"], ["百鱼灯阵包", "court", "ribs", "阿囡的小灯", "R07", "用小灯铺阵，让百鱼巡街。"], ["急流舟楫包", "fire_chain", "blind", "西埠捞暗匣", "R08", "零费连锁，把暗匣里的奇牌接上。"]]
+const STARTERS := [["水门铁闸包", "gate_cannon", "winch", "铁索重闸", "R05", "叠盾筑闸，再把铁闸化作重炮。"], ["坊市烟火包", "red_river", "hearths", "双锅齐鸣", "R06", "热食稳住城灯，攒民心再放手一搏。"], ["百鱼灯阵包", "court", "beacon_run", "阿囡的小灯", "R07", "用小灯铺阵，让百鱼巡街。"], ["急流舟楫包", "fire_chain", "blind", "西埠捞暗匣", "R08", "零费连锁，把暗匣里的奇牌接上。"]]
 
 const BOSS_PHASES := {
  "T11": ["风门裂了，护好鱼灯！", [["squall","风缝 · 吹灯露出破绽",0,0],["gust","阴风倒卷",0,5]]],
@@ -378,13 +419,29 @@ const DERIVED := {
  "ember":["飞火矢",1,{"disperse":5,"scorch":2}],
  "oar":["急流桨",3,{"base":4,"draw":1}],
  "spark_lamp":["小鱼灯",2,{"light":1}],
+ # v13 补充设计：保留旧档 odd，豆包四变体使用独立 ID 与既有数值。
+ "odd":["奶娃惊喜",4,{"base":15}],
+ "odd_song":["渔歌答复",4,{"base":15}],
+ "odd_dispel":["临时驱离",4,{"disperse":10}],
+ "odd_soup":["热汤送达",4,{"warm":4}],
+ "odd_cheer":["街坊应答",4,{"morale":2}],
 }
+const ODD_VARIANTS := ["odd_song","odd_dispel","odd_soup","odd_cheer"]
 const EXHAUST := ["red_river","burn_lamps","gate_cannon"]
 const GADGETS := ["姜汤包","铁楔","鱼灯油","火折子","铜锣","捞网","药囊","爆竹","家书","莲子羹"]
 const GADGET_PRICES := [45,50,50,40,55,35,45,40,30,70]
 const GADGET_NOTES := ["+2 灯 · 清除手中湿寒","固闸 12","+2 灯 · 点一盏鱼灯","+3 灯火","+3 层民心","抽两张牌","本回合每次漏伤 −3","驱离选中目标 8","弃所选牌 · 安渡 12 × 民心","未出牌时使用 · 本回合牌费 −1"]
 
+const UPGRADES := {
+ "stone":{"base":8,"gate":11},"winch":{"base":9,"gate":17},"drum":{"base":9,"gate":13},
+ "signal":{"base":8,"disperse":12},"watch":{"base":8},"bastion":{"base":12,"gate":26},"formation":{"base":9,"disperse":18},
+ "bread":{"base":9},"ginger":{"base":8},"kitchen":{"base":9},"rice":{"base":11},"feast":{"base":12},"neighbors":{"base":8},"herbs":{"base":5},
+ "ribs":{"base":8,"light":2},"fish_lamp":{"base":11},"echo":{"base":8},"paired":{"base":9},"court":{"base":16},"star":{"base":5},"shrine":{"base":11},
+ "rope":{"base":8,"draw":3},"shortcut":{"base":5},"sails":{"base":11},"ferry":{"base":15},"step":{"base":9},"shout":{"base":5},"torch":{"base":5}
+}
+
 static func card(id:String, upgraded:=false, variant:=0) -> Dictionary:
+ if Catalog.ROWS.has(id):return Catalog.create(id,upgraded,SPEC)
  if DERIVED.has(id):
   var token:Array=DERIVED[id]
   return {"id":id,"name":token[0],"school":token[1],"effects":token[2].duplicate(),"cost":0,"free":true,"temporary":true,"upgraded":false}
@@ -405,17 +462,12 @@ static func card(id:String, upgraded:=false, variant:=0) -> Dictionary:
   "rope":effects.derive="oar"
   "fish_lamp":effects.derive="spark_lamp"
   "kitchen","neighbors","hearths","warm_city":effects.cleanse=1
- var cost:int=row[2]
- if upgraded:
-  if id=="bread":effects["base"]=9
-  elif id=="ribs":effects["light"]=2
-  elif id=="rope":effects["draw"]=3
-  elif id=="signal":effects["disperse"]=12
-  else:effects["base"]=int(effects.get("base",0))+3
+ var cost:int=int(SPEC.get(id,{}).get("cost",row[2]))
+ if upgraded:effects.merge(UPGRADES.get(id,{}),true)
  if id=="signal" and variant>0:
   effects["disperse"]=10 if variant==1 else 16
   cost+=int(variant==2)
- return {"id":id,"name":row[0],"school":row[1],"cost":cost,"effects":effects,"upgraded":upgraded,"variant":variant}
+ return {"id":id,"name":row[0],"school":row[1],"cost":cost,"effects":effects,"upgraded":upgraded,"variant":variant,"type":SPEC.get(id,{}).get("type","守夜牌")}
 
 static func name_of(id:String) -> String:
  if RELICS.has(id):return RELICS[id][0]

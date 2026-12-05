@@ -1169,14 +1169,14 @@ mesh = SubResource("QuadMesh_67iy2")
 metadata/street_asset = "com_sky_cloud_wisps_v02"
 
 [node name="DistantWatergate" type="MeshInstance3D" parent="Scenery" unique_id=733630400]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 6.740526, -14.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 6.060526, -14.1)
 material_override = SubResource("ShaderMaterial_qla12")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_2htcq")
 metadata/street_asset = "anc_road_distant_fort_wall_v01"
 
 [node name="DistantCurtainWall" type="MeshInstance3D" parent="Scenery" unique_id=1845062439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.9, 6.9278946, -13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.9, 6.3078946, -13)
 material_override = SubResource("ShaderMaterial_28k0o")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_ee54v")
@@ -1251,21 +1251,21 @@ mesh = SubResource("QuadMesh_q40p2")
 metadata/street_asset = "com_foliage_shrub_flower_v01"
 
 [node name="com_foliage_reeds_cattail_v01" type="MeshInstance3D" parent="Scenery" unique_id=1620904312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0.08817309, 4.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0.0181731, 4.17)
 material_override = SubResource("ShaderMaterial_sthtp")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_mwax3")
 metadata/street_asset = "com_foliage_reeds_cattail_v01"
 
 [node name="com_foliage_reeds_cattail_v02" type="MeshInstance3D" parent="Scenery" unique_id=1457449458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, 0.101634614, 4.11)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, 0.0216346, 4.11)
 material_override = SubResource("ShaderMaterial_3fj8g")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_0jxkp")
 metadata/street_asset = "com_foliage_reeds_cattail_v02"
 
 [node name="com_foliage_reeds_cattail_v03" type="MeshInstance3D" parent="Scenery" unique_id=1598878695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0.30911115, 4.21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.2, 0.2191112, 4.21)
 material_override = SubResource("ShaderMaterial_k3glv")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_xokwk")
@@ -1286,21 +1286,21 @@ mesh = SubResource("QuadMesh_kasos")
 metadata/street_asset = "com_water_stone_embankment_v03"
 
 [node name="anc_water_wupeng_boat_v02" type="MeshInstance3D" parent="Scenery" unique_id=871238463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0.116666675, 7.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0.0866667, 7.15)
 material_override = SubResource("ShaderMaterial_d311w")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_s1p7d")
 metadata/street_asset = "anc_water_wupeng_boat_v02"
 
 [node name="anc_water_wupeng_boat_v03" type="MeshInstance3D" parent="Scenery" unique_id=1504378948]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.8, 0.24694446, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.8, 0.2169445, 6.5)
 material_override = SubResource("ShaderMaterial_fxgll")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_1btij")
 metadata/street_asset = "anc_water_wupeng_boat_v03"
 
 [node name="com_water_lily_pads_lotus_v01" type="MeshInstance3D" parent="Scenery" unique_id=980473811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, -0.23778848, 5.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, -0.2677885, 5.03)
 material_override = SubResource("ShaderMaterial_bpfui")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_hct8w")
@@ -1318,7 +1318,7 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_fubkl")
 
 [node name="CoveredFerry" type="MeshInstance3D" parent="Scenery" unique_id=1263272463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 1.0419354, 4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0.8859354, 4.4)
 material_override = SubResource("ShaderMaterial_c8coo")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_5nimi")

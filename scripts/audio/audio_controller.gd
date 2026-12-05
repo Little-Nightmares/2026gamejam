@@ -189,7 +189,7 @@ func play_footstep(kind: StringName) -> void:
 			brake_player.play()
 		return
 	if footstep_player != null and footstep_player.stream != null:
-		footstep_player.volume_db = (-10.5 if kind == &"sprint" else -14.0) + indoor_offset
+		footstep_player.volume_db = -14.0 + indoor_offset
 		footstep_player.play()
 
 

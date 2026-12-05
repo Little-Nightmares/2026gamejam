@@ -168,7 +168,7 @@ func _gate(index: int) -> void:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ART,"rc_bay_water_bg",view.ART)
-	view.hint = "W/S 推进倒车　 A/D 转舵　 或按住鼠标左键拖控、右键倒车　 松手滑行　 R 回埠"
+	view.hint = "W/S 推进倒车　 A/D 转舵　 或按住鼠标左键拖控、右键倒车　 松手滑行　 R 回埠　 Esc 离开"
 	for i in range(ZONE_LABELS.size()):
 		var name := String(NAMES[i]) + (" ✓" if ZONE_IDS[i] in unlocked else "")
 		view.bubble(name,ZONE_LABELS[i],i==zone)

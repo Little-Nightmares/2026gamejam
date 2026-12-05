@@ -6,10 +6,10 @@
 [resource]
 script = ExtResource("1")
 frames = ExtResource("2")
+walk_cycle_distance = 112.0
+lock_lantern_to_grip = false
 hand_points = Dictionary[StringName, PackedVector2Array]({
-&"idle": PackedVector2Array(106,86,106,86,106,87,106,87),
-&"walk": PackedVector2Array(106,87,106,86,106,85,106,86,106,87,106,86,106,85,106,86),
-&"sprint": PackedVector2Array(111,87,111,86,111,85,111,86,111,87,111,86,111,85,111,86),
-&"turn": PackedVector2Array(106,86,102,86,94,86,66,86,58,86,54,86),
-&"sprint_brake": PackedVector2Array(101,86,101,86,101,86,101,86,101,86,101,86)
+&"idle": PackedVector2Array(102,97,103,96,103,95,102,96),
+&"walk": PackedVector2Array(102,101,102,101,102,99,102,98,102,97,102,97,102,98,102,99,102,100,102,100,102,99,102,98,102,98,102,99,101,100,101,101),
+&"turn": PackedVector2Array(102,97,89,99,71,100,63,100,56,99,58,97)
 })

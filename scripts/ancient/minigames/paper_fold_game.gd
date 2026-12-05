@@ -27,7 +27,8 @@ func input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_A, KEY_LEFT, KEY_1: selected = 0
 			KEY_D, KEY_RIGHT, KEY_2: selected = 1
-			KEY_SPACE, KEY_ENTER: choose(selected)
+			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
+				if not finish_on_exit():choose(selected)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := stage.local_point(event)
 		if CARD_A.has_point(point):
@@ -48,7 +49,12 @@ func tick(delta: float) -> void:
 	if sequence.size() == 4 and bend >= 1.0:
 		completed += delta
 		if completed > 1.06:
-			outcome = trace_for(sequence)
+			finish_on_exit()
+
+func finish_on_exit() -> bool:
+	if sequence.size()!=4:return false
+	if outcome.is_empty():outcome=trace_for(sequence)
+	return true
 
 static func trace_for(steps: Array) -> Dictionary:
 	var weighted := 0

@@ -4,13 +4,13 @@ const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
 const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
 const Pattern=preload("res://scripts/ancient/night_watch/nw_patterns.gd")
 
-static func apply(rules,state:Dictionary,id:String,target:Dictionary,scale:float) -> void:
+static func apply(rules,state:Dictionary,id:String,target:Dictionary,scale:float,upgraded:=false) -> void:
  match id:
   "gate_cannon":
    var strength:=roundi(float(state.gate)*2*scale)
    state.gate=0
    sweep(rules,state,strength,true)
-  "grow":rules._gate(state,roundi((6+2*int(state.get("blocks",0)))*scale))
+  "grow":rules._gate(state,roundi(((9 if upgraded else 6)+mini(40,2*int(state.get("blocks",0))))*scale))
   "counter":
    if state.gate>=15:
     rules._draw(state,roundi(2*scale))
@@ -37,7 +37,7 @@ static func apply(rules,state:Dictionary,id:String,target:Dictionary,scale:float
    var old:Array=state.hand
    state.hand=[]
    for item in old:
-    rules._discard(state,item,true)
+    rules._discard(state,item,false)
     rules._discard_relic(state)
    rules._morale(state,roundi(2*old.size()*scale))
    rules._progress(state,roundi(5*old.size()*scale))
@@ -105,18 +105,21 @@ static func sweep(rules,state:Dictionary,strength:int,enemies_only:bool) -> int:
  return retired
 
 static func energy(state:Dictionary,value:int) -> void:
- state.ap=mini(5,int(state.ap)+value)
+ state.ap=mini(6 if "X01" in state.relics else 5,int(state.ap)+value)
 
 
-static func counterplay(rules,state:Dictionary,id:String,target:Dictionary,scale:float) -> void:
+static func counterplay(rules,state:Dictionary,id:String,target:Dictionary,scale:float,upgraded:=false) -> void:
  var index:int=state.intent.find(target)
  match id:
   "horn_shot":
-   rules._disperse(state,index,roundi((18 if target.get("id")=="T27" else 9)*scale))
+   rules._disperse(state,index,roundi(((24 if upgraded else 18) if target.get("id")=="T27" else (12 if upgraded else 9))*scale))
   "powder_fuse":
    if target.get("id")=="T30":target.blast=maxi(10,roundi(16*scale))
-   rules._disperse(state,index,roundi(5*scale))
+   rules._disperse(state,index,roundi((8 if upgraded else 5)*scale))
   "borrow_plate","hot_rivet":
+   if id=="borrow_plate":
+    if target.get("siphon_round",-1)==state.round:return
+    target.siphon_round=state.round
    if index<0:return
    var amount:int=rules._strip_enemy_armor(state,target,roundi((8 if id=="borrow_plate" else 6)*scale))
    if id=="borrow_plate":rules._gate(state,amount)
@@ -124,7 +127,7 @@ static func counterplay(rules,state:Dictionary,id:String,target:Dictionary,scale
   "purify_embers":
    rules._cleanse(state,target,roundi(2*scale),roundi(4*scale))
   "line_spear":
-   rules._disperse(state,index,roundi(12*scale),true,false,true)
+   rules._disperse(state,index,roundi((16 if upgraded else 12)*scale),true,false,true)
   "paired_watch":
    if not rules.pattern(state).pairs.is_empty():rules._draw(state,roundi(2*scale))
   "iron_hawser":
@@ -140,7 +143,7 @@ static func counterplay(rules,state:Dictionary,id:String,target:Dictionary,scale
     rules._escort(state,state.intent.find(foe),scale,true)
     break
   "lamp_screen":
-   rules._gate(state,roundi(3*int(state.lights)*scale))
+   rules._gate(state,roundi((4 if upgraded else 3)*int(state.lights)*scale))
    state.ghost_screen=true
   "tailwind_sails":
    state.escort_bonus=int(state.get("escort_bonus",0))+roundi(12*scale)

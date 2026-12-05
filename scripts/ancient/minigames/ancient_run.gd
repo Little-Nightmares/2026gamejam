@@ -44,7 +44,7 @@ func command(view, event: InputEvent) -> int:
 		return 0
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode==KEY_R:return 2
-		if event.physical_keycode in [KEY_ENTER,KEY_SPACE]:return 1
+		if event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER,KEY_SPACE]:return 1
 	if _click(view,event,REPLAY):return 2
 	if _click(view,event,LEAVE):return 1
 	return 0
@@ -80,7 +80,7 @@ func draw(view, target: String, story := true) -> void:
 		if not achievement.is_empty():view.center("达成 · "+achievement,Vector2(384,264),14,view.ANCIENT)
 		view.button(REPLAY,"再来一局 · R")
 		view.button(LEAVE,"交付并返回 · Enter" if story else "返回河街 · Enter")
-		view.hint="R 再来一局　 Enter 结束　 或点击按钮"
+		view.hint="R 再来一局 · Enter/点击结束 · Esc 离开"
 		return
 	view.text("%s  %d / 3 · %s"%[STAGES[phase],phase+1,target],Vector2(250,34),14,view.ANCIENT)
 	if phase==2 and story:view.button(DELIVER,"交付当前 · T")

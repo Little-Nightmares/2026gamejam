@@ -168,6 +168,13 @@ def main():
                   f"{row['original_peak_db']:.1f} -> {row['peak_db']:.1f} dBFS")
         MANIFEST.write_text(json.dumps({"version": 1, "files": report}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     check_pack(items, report)
+    for stem, seconds in [("thunder_distant_rumble",4.8),("thunder_crack_close",3.6),("rain_storm_loop",12.0)]:
+        path=ROOT / "audio/sfx" / (stem+".wav")
+        rate, channels, samples=read_pcm(path)
+        assert rate==44100 and channels==2 and abs(len(samples)/rate/channels-seconds)<0.001
+        assert 0.01<max(map(abs,samples))<0.6 and samples[0]==samples[-1]==0
+        assert Path(str(path)+".import").exists()
+    print("STORM_SFX_RESULT files=3 failures=0")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,10 @@ var lamps:Array[OmniLight3D]=[]
 var lantern_sprites:Array[Sprite3D]=[]
 var guns:Array[Marker3D]=[]
 var braziers:Array[Marker3D]=[]
+var sentries:Array[Sprite3D]=[]
+var sentry_homes:Array[Vector3]=[]
+var tassels:Array[MeshInstance3D]=[]
+var windows:Array[StandardMaterial3D]=[]
 var banners:Array[MeshInstance3D]=[]
 var banner_material:ShaderMaterial
 var stone:ShaderMaterial
@@ -49,6 +53,7 @@ func _ready() -> void:
  _distance()
  _walls()
  _water_gate()
+ _inner_windows()
  for i in range(LANES.size()):_bastion(i,LANES[i])
  passage_boat=_sprite(fleet,BOAT,Vector3(6,0.64,0),1.56)
  passage_boat.hide()
@@ -283,6 +288,8 @@ func _bastion(i:int,z:float) -> void:
  banners.append(flag)
  var actor:=_sprite(t,[GUARD,SHEN,TRAVELER][i],Vector3(0.48,3.86,-0.49),0.93,true)
  actor.name=["Lookout","ShenAn","Traveler"][i]
+ sentries.append(actor)
+ sentry_homes.append(actor.position)
  if i==2:_bracket_lamp(t.position+Vector3(0.04,3.84,-0.98),0.48)
  for dz in [-1.32,1.32]:
   var post:=_box(t,Vector3(-1.24,0.18,dz),Vector3(0.25,1.28,0.28),timber)
@@ -307,12 +314,38 @@ func animate_banners(at:float,wind:float) -> void:
  banner_material.set_shader_parameter("wind",wind)
  for i in range(lantern_sprites.size()):
   lantern_sprites[i].modulate=Color("ffdd9b").lerp(Color(1.34,1.03,0.60),0.35+0.25*sin(at*3.7+i))
+  tassels[i].rotation.z=sin(at*4.3+i*0.84)*(0.15+wind*0.22)
+  tassels[i].position=lantern_sprites[i].position+Vector3(0,-0.34,0)
+ for i in range(sentries.size()):
+  var step:=sin(at*(0.98+i*0.09)+i*1.4)
+  sentries[i].position=sentry_homes[i]+Vector3(step*0.24,absf(sin(at*3.0+i))*0.045,step*0.42)
+  sentries[i].rotation.z=step*0.067
+  if sentries[i].hframes>1:sentries[i].frame=posmod(floori(at*4.0)+i,sentries[i].hframes)
+
+func _inner_windows() -> void:
+ for i in range(6):
+  var point:=Vector3(12.9+(i%2)*0.7,3.96, -8.8+float(i)*3.05)
+  _box(fortress,point,Vector3(1.24,1.34,1.82),timber)
+  _roof(fortress,point+Vector3(0,0.76,0),0.77,1.02,0.34)
+  for dz in [-0.42,0.42]:
+   var light:=StandardMaterial3D.new()
+   light.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+   light.albedo_color=Color("ffc166")
+   light.emission_enabled=true
+   light.emission=Color("ffb34c")
+   light.emission_energy_multiplier=0.68
+   _box(fortress,point+Vector3(-0.64,-0.10,dz),Vector3(0.064,0.39,0.54),light)
+   for rail in [-0.13,0.13]:
+    _box(fortress,point+Vector3(-0.69,-0.10,dz+rail),Vector3(0.055,0.41,0.038),timber)
+   windows.append(light)
+
 
 func _bracket_lamp(at:Vector3,height:float) -> void:
  _box(fortress,at+Vector3(0.22,height*0.41,0),Vector3(0.61,0.09,0.11),timber)
  var glow:=_sprite(fortress,LANTERN,at,height)
  glow.modulate=Color("ffdd9b")
  lantern_sprites.append(glow)
+ tassels.append(_box(fortress,at+Vector3(0,-0.34,0),Vector3(0.027,0.22,0.027),lacquer))
  var light:=OmniLight3D.new()
  light.position=at+Vector3(-0.16,0.02,0.12)
  light.light_color=Color("ffaa4c")

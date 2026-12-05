@@ -112,9 +112,6 @@ func tick(delta: float) -> bool:
 			if look >= 0.62:
 				seen = true
 				_save()
-		if Input.is_action_pressed("sprint") and exposed:
-			_draw(current,lee,"稳步踩过积水踏石，别冲。")
-			return false
 	else:
 		if current == 2 and exposed and not lee:
 			wet_push += delta

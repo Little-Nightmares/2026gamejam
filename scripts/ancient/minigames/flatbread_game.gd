@@ -372,7 +372,7 @@ func input(event:InputEvent) -> bool:
 	if settled:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.physical_keycode==KEY_R:_fresh_round()
-			if event.physical_keycode in [KEY_SPACE,KEY_ENTER]:return true
+			if event.physical_keycode in [KEY_SPACE,KEY_ENTER, KEY_KP_ENTER]:return true
 		elif event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 			var at:=stage.local_point(event)
 			if AGAIN.has_point(at):_fresh_round()
@@ -381,6 +381,7 @@ func input(event:InputEvent) -> bool:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode:
 			KEY_1,KEY_2:focus=event.physical_keycode-KEY_1
+			KEY_A,KEY_D,KEY_LEFT,KEY_RIGHT:focus=1-focus
 			KEY_Q:_load_dough(focus)
 			KEY_E,KEY_R,KEY_F:_topping(focus,[KEY_E,KEY_R,KEY_F].find(event.physical_keycode))
 			KEY_V:_topping(focus,3)
@@ -389,7 +390,7 @@ func input(event:InputEvent) -> bool:
 			KEY_W:_lift(focus)
 			KEY_G:_fan(wind_pan)
 			KEY_B:_feed_dog(focus,not pans[focus].loaded or maxf(pans[focus].heat[0],pans[focus].heat[1])<1.12)
-			KEY_ENTER:_serve_seat(focus,_candidate(pans[focus]))
+			KEY_ENTER, KEY_KP_ENTER:_serve_seat(focus,_candidate(pans[focus]))
 			KEY_T:_close_shift()
 	elif event is InputEventMouseMotion:
 		pointer=stage.local_point(event)
@@ -496,7 +497,7 @@ func draw_stage(view:Stage) -> void:
 		var at:=Vector2(minf(544,719-w*0.5),269)
 		view.draw_rect(Closeups.art_box(at,Vector2(w,24)),Color("3a2c20"))
 		view.center(served_note,at+Vector2(0,4),13)
-	view.hint="1/2 选锅　Q 下锅　E 油／R 葱／F 芝麻／V 虾　Space 翻／W 离火　Enter 递客　G 扇风　B 喂狗　鼠标拖放"
+	view.hint="A/D 选锅 · Q 下锅 · E/R/F/V 加料 · Space 翻 · W 离火 · Enter 递客 · G 扇风 · B 喂狗 · T 收摊 · Esc 离开"
 	if settled:_draw_close(view)
 
 func _draw_guest(view:Stage,i:int) -> void:

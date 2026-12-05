@@ -22,6 +22,8 @@ const Life=preload("res://scripts/ancient/life_loop.gd")
 const WatchStage=preload("res://scripts/ancient/night_watch/nw_stage.gd")
 const WatchStore=preload("res://scripts/ancient/night_watch/nw_rewards.gd")
 const WatchWorld=preload("res://scripts/ancient/night_watch/nw_world.gd")
+const EraEchoes=preload("res://scripts/ancient/three_era_echoes.gd")
+const AFTERMATH_SMOKE=preload("res://art/cosart/night_watch_bay/enemy_smoke.png")
 var watch_stage:WatchStage
 var watch_return:Callable
 var watch_checkpoint
@@ -39,6 +41,9 @@ var mode=Mode.EXPLORE
 var startup_mode="continue"
 # The title shell can hand its already opaque ink to the first chapter card.
 var startup_intro_managed := false
+var road_opened:=false
+var road_shot_age:=-1.0
+var road_walk_time:=-1.0
 var state=Save.new()
 var level:Level
 var gate_closing=false
@@ -139,6 +144,7 @@ func _ready() -> void:
    save_pending=false
    hud.notify("检查点场景无法载入，已回到官道。")
  _build_debug_teleport()
+ if startup_mode=="new" and not startup_intro_managed:begin_road_opening()
 
 func life_button(label:String,left:float,right:float,top:float,action:Callable) -> Button:
  var button:=Button.new()
@@ -232,7 +238,7 @@ func replay_chapter_intro(id:String) -> void:
  player.controllable=false
  play_chapter_intro(id,true)
 
-func play_chapter_intro(id:String,replay:bool=false,covered:bool=false) -> void:
+func play_chapter_intro(id:String,replay:bool=false,covered:bool=false,transition_line:="") -> void:
  if chapter_intro_running:return
  if not CHAPTER_TITLES.has(id) or (not replay and state.facts.get("chapter.seen."+id,false)):return
  chapter_intro_running=true
@@ -242,7 +248,7 @@ func play_chapter_intro(id:String,replay:bool=false,covered:bool=false) -> void:
  hud.close_dialogue();hud.hide_bubble();hud.prompt.text=""
  if not covered:await hud.cover_with_ink()
  sound.chapter_note()
- await hud.show_chapter_title(CHAPTER_TITLES[id][0],CHAPTER_TITLES[id][1])
+ await hud.show_chapter_title(CHAPTER_TITLES[id][0],transition_line if not transition_line.is_empty() else CHAPTER_TITLES[id][1])
  # Fade the title concurrently with the existing photographed ink reveal.
  hud.fade_chapter_title()
  await hud.reveal_from_ink()
@@ -251,12 +257,17 @@ func play_chapter_intro(id:String,replay:bool=false,covered:bool=false) -> void:
  if not replay:
   state.facts["chapter.seen."+id]=true
   save_pending=true
+ hud.clear_chapter_skip()
  chapter_intro_running=false
  if not covered:
   mode=Mode.EXPLORE
   player.controllable=true
 
 func _input(event:InputEvent) -> void:
+ var opening_press:=event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton)
+ if opening_press and road_shot_age>=0.0:end_road_shot()
+ if opening_press and chapter_intro_running and state.map_id in ["road","ancient"]:
+  hud.skip_chapter_opening()
  if is_instance_valid(watch_stage) and event is InputEventJoypadButton:
   watch_stage.input(event)
   get_viewport().set_input_as_handled()
@@ -271,13 +282,13 @@ func _input(event:InputEvent) -> void:
    get_viewport().set_input_as_handled()
 
 func configure_inputs() -> void:
- var bindings={"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"sprint":[KEY_SHIFT],"ancient_interact":[KEY_E]}
+ var bindings={"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"ancient_interact":[KEY_E]}
  for action in bindings:
   if not InputMap.has_action(action):InputMap.add_action(action)
   for code in bindings[action]:
    var event=InputEventKey.new();event.physical_keycode=code
    if not InputMap.action_has_event(action,event):InputMap.action_add_event(action,event)
-func travel(id:String,spawn:String="entry",on_arrival:Callable=Callable(),after_reveal:Callable=Callable()) -> bool:
+func travel(id:String,spawn:String="entry",on_arrival:Callable=Callable(),after_reveal:Callable=Callable(),transition_line:="") -> bool:
  if mode==Mode.TRANSITION:return false
  mode=Mode.TRANSITION
  player.controllable=false
@@ -290,13 +301,14 @@ func travel(id:String,spawn:String="entry",on_arrival:Callable=Callable(),after_
  await get_tree().process_frame
  await get_tree().process_frame
  if loaded and CHAPTER_TITLES.has(id) and not state.facts.get("chapter.seen."+id,false):
-  await play_chapter_intro(id,false,true)
+  await play_chapter_intro(id,false,true,transition_line)
  else:
   await hud.reveal_from_ink()
  mode=Mode.EXPLORE
  player.controllable=true
  if loaded:
   if after_reveal.is_valid():after_reveal.call()
+  if not transition_line.is_empty():hud.notify(transition_line)
  else:
   hud.notify("无法前往该处，仍留在原地。")
  return loaded
@@ -328,6 +340,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  ambient_bubble=false
  bubble_pages.clear();bubble_done=Callable();hud.hide_bubble(true)
  hud.clear_world_guides()
+ hud.clear_opening_landmark()
  for name_label in display_names:name_label.queue_free()
  display_names.clear();followers.clear()
  if is_instance_valid(level):
@@ -342,6 +355,8 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
   if bamboo:bamboo.cancel()
   $Viewport.remove_child(level);level.queue_free()
  level=next;$Viewport.add_child(level)
+ level.prepare_visual_edges()
+ level.prepare_riverfront()
  state.map_id=id
  var x=level.spawn_x(spawn) if exact_x<0 else exact_x
  var floor_id=journey.floor_at(id,entry) if exact_x<0 else saved_floor
@@ -370,7 +385,9 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  if id=="ancient" and state.results.has("boats"):
   for i in range(2):level.get_node("Mechanics/RescueBoat"+str(i)).position.x=float(state.results.boats[i])
  if id=="ancient":update_gate(0.0)
- if id=="ancient" and int(state.ancient_trace("night_watch",{}).get("wins",0))>0:WatchWorld.lantern_row(level,6)
+ if id=="ancient":
+  if int(state.ancient_trace("night_watch",{}).get("wins",0))>0:WatchWorld.lantern_row(level,6)
+  refresh_watch_aftermath()
  if state.step==8 and id in ["alley","dock"]:
   follower_x=float(state.results.get("follower_x",x-70))
   escort_distance=0.0
@@ -391,7 +408,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  sound.set_indoors(level.interior)
  save_pending=true
  if CHAPTER_TITLES.has(id) and not state.facts.get("chapter.seen."+id,false) and mode!=Mode.TRANSITION:
-  if hud.instant_narrative:
+  if hud.instant_narrative or id=="road":
    state.facts["chapter.seen."+id]=true
   else:
    mode=Mode.TRANSITION
@@ -406,10 +423,52 @@ func place_player(x:float,floor_id:int) -> void:
  var span:=level.walking_span(floor_id,x)
  if state.map_id in [Journey.MODERN,Journey.FERRY,Journey.FUTURE]:
   level.set_walking_floor(height,span)
+ # Edge checkpoints can be at the collision wall itself. On load keep the capsule on the path side.
+ if state.map_id in ["road","ancient",Journey.MODERN,Journey.FERRY,Journey.FUTURE]:
   x=clampf(x,span.x+32,span.y-32)
  state.floor_id=floor_id
  state.x=x
  player.teleport_to(Vector2(x,364-height*40.0))
+
+func begin_road_opening() -> void:
+ if road_opened or hud.instant_narrative or DisplayServer.get_name()=="headless" or state.map_id!="road" or state.step!=0:return
+ road_opened=true
+ road_shot_age=0.0
+ road_walk_time=0.0
+ renderer.road_opening_weight=1.0
+ hud.show_opening_location()
+ sound.cue("splash",0.0,200,0.79,-12.0)
+
+func end_road_shot() -> void:
+ road_shot_age=-1.0
+ renderer.road_opening_weight=0.0
+ hud.hide_opening_location()
+
+func _opening_frame(delta:float) -> void:
+ if hud.instant_narrative or DisplayServer.get_name()=="headless":return
+ var walking:=absf(Input.get_axis("move_left","move_right"))>0.05
+ if road_shot_age>=0.0:
+  road_shot_age+=delta
+  if walking or road_shot_age>=2.6 or mode!=Mode.EXPLORE or state.map_id!="road":
+   end_road_shot()
+  else:
+   renderer.road_opening_weight=float(Tween.interpolate_value(1.0,-1.0,minf(2.0,road_shot_age),2.0,Tween.TRANS_EXPO,Tween.EASE_OUT))
+   hud.update_opening_location(road_shot_age)
+ if road_walk_time>=0.0:
+  if walking and mode==Mode.EXPLORE:road_walk_time+=delta
+  hud.set_opening_controls(state.map_id=="road" and mode==Mode.EXPLORE,road_walk_time,delta)
+  if road_walk_time>=1.5 or state.map_id!="road":
+   road_walk_time=-1.0
+ if mode!=Mode.EXPLORE or road_shot_age>=0.0:return
+ for landmark in Story.OPENING_LANDMARKS.get(state.map_id,[]):
+  var flag:String="opening.landmark."+state.map_id+"."+str(landmark[0])
+  if state.facts.get(flag,false):continue
+  var marker:Marker3D=level.marker(landmark[0])
+  if marker==null or absf(state.x-marker.position.x*40.0)>116.0:continue
+  state.facts[flag]=true
+  save_pending=true
+  hud.show_opening_landmark(landmark[1])
+  break
 
 func advance() -> void:
  state.step=mini(17,state.step+1);save_pending=true
@@ -441,6 +500,7 @@ func nearest():
 func update_world_guides(target) -> void:
  var guides:Dictionary={}
  var focused_id:=0
+ var primary:=main_objective_marker()
  if mode==Mode.EXPLORE and not hud.title_active and not is_instance_valid(preview):
   var safe:Rect2=hud.get_viewport_rect().grow(-24.0)
   safe.position.y+=54.0
@@ -449,7 +509,8 @@ func update_world_guides(target) -> void:
    if not available_landmark(marker) or journey.floor_at(state.map_id,marker)!=state.floor_id:continue
    var distance:=absf(marker.position.x-player.position.x/40.0)
    var focused:bool=marker==target
-   if not focused and (distance<NEAR_RANGE or distance>=GUIDE_RANGE):continue
+   var next_task:bool=marker==primary
+   if not focused and not next_task and (distance<NEAR_RANGE or distance>=GUIDE_RANGE):continue
    # Lift the opened caption above the eye-level band used by storefront plaques.
    var height:=2.32+0.76*(1.0-smoothstep(NEAR_RANGE,4.0,distance))
    var anchor:Vector3=marker.global_position+Vector3(0,height,0)
@@ -458,12 +519,37 @@ func update_world_guides(target) -> void:
    if not safe.has_point(at):continue
    var action:String=marker.action
    var route:=action in ["door","floor","ancient.cross","modern.cross","ferry.arrive"]
-   var optional:bool=journey.activities.knows(action) or action in ["workshop.rubbing","guard.rubbing","road.stele","road.neighbours","modern.market","modern.foodhall","modern.patient","future.box","future.speaker","future.chair","future.late_table","future.late_pool","future.late_walk"] or action.begins_with("future.dim")
+   var optional:bool=journey.activities.knows(action) or action in ["workshop.rubbing","guard.rubbing","road.stele","road.neighbours","modern.market","modern.foodhall","modern.patient","future.box","future.speaker","future.chair","future.late_table","future.late_pool","future.late_walk"] or action.begins_with("future.dim") or action=="ancient.shop"
    var id:int=marker.get_instance_id()
-   var opacity:=1.0 if focused else 0.78*(1.0-smoothstep(NEAR_RANGE,GUIDE_RANGE,distance))
-   guides[id]={"at":at,"alpha":opacity,"focus":focused,"kind":1 if route else (2 if optional else 0),"label":marker.label}
+   var opacity:=1.0 if focused else (0.86 if next_task else 0.78*(1.0-smoothstep(NEAR_RANGE,GUIDE_RANGE,distance)))
+   guides[id]={"at":at,"alpha":opacity,"focus":focused,"kind":0 if next_task else (1 if route else (2 if optional else 0)),"label":marker.label}
    if focused:focused_id=id
+ if mode==Mode.EXPLORE:
+  var gift:=nearby_recipient()
+  if not gift.is_empty():
+   var gift_at:Vector3=gift.position
+   guides[-1]={"at":project_to_hud(gift_at+Vector3(0,1.75,0)),"alpha":0.85,"focus":false,"kind":2,"label":"顺手赠礼"}
  hud.set_world_guides(guides,focused_id)
+
+func main_objective_marker() -> Marker3D:
+ if not is_instance_valid(level):return null
+ if state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]:return journey.objective_landmark()
+ var daily:=Story.waiting_destination(state)
+ if not daily.is_empty():return level.marker(daily)
+ if state.map_id in ["alley","dock"] and state.step==8:return level.marker("exit")
+ if state.map_id=="ancient":
+  match state.step:
+   3,6,13,14:return level.marker("home")
+   5:
+    var rope:Marker3D=level.marker("rope")
+    var guard:Marker3D=level.marker("guard")
+    return rope if absf(rope.position.x-state.x/40.0)<=absf(guard.position.x-state.x/40.0) else guard
+   8:return level.marker(str(state.choices.get("route","alley")))
+   16:return level.marker("ancient.cross")
+ if state.map_id=="workshop" and state.step in [5,7,15,16]:return level.marker("exit")
+ for marker in level.get_node("Landmarks").get_children():
+  if Story.ACTION_STEPS.has(marker.action) and Story.ACTION_STEPS[marker.action]==state.step and available_landmark(marker):return marker
+ return null
 
 func road_memory_echo() -> void:
  if state.map_id!="road" or _road_echo_played:return
@@ -474,6 +560,7 @@ func road_memory_echo() -> void:
 func _process(delta:float) -> void:
  if is_instance_valid(preview) or not is_instance_valid(level):return
  state.x=player.position.x
+ if mode==Mode.EXPLORE and state.step==5 and state.facts.get("rope",false) and state.facts.get("guard",false):daily_check()
  if mode==Mode.EXPLORE and state.map_id=="ancient" and not state.facts.has("night_watch.site.teahouse"):
   var signpost:=level.get_node_or_null("Scenery/PlaqueChasi") as Node3D
   if signpost!=null and absf(state.x-signpost.global_position.x*40.0)<65:
@@ -481,6 +568,13 @@ func _process(delta:float) -> void:
  journey_visuals.frame(delta)
  var is_crisis=state.facts.get("alarm",false) and not state.facts.get("gate_closed",false)
  renderer.set_crisis_mood(is_crisis);sound.set_crisis(is_crisis)
+ var soot:=level.get_node_or_null("WatchAftermath/Embers") as Node3D
+ if soot:
+  var time:=Time.get_ticks_msec()*0.001
+  for puff in soot.get_children():
+   var age:=fposmod(time*0.38+float(puff.get_index())/4.0,1.0)
+   puff.position=Vector3(age*0.52,age*1.35,float(puff.get_index())*0.04)
+   puff.modulate.a=sin(age*PI)*0.43
  var gate_shot=gate_closing or gate_impact_remaining>0.0 or (state.step==12 and state.facts.get("gate_closed",false) and mode==Mode.DIALOGUE)
  var waterline_shot=state.map_id=="ancient" and state.step>=16 and state.x>=4200
  if gaze_active:renderer.frame_scene(84.0,17.0)
@@ -499,13 +593,14 @@ func _process(delta:float) -> void:
   var reveal:=1.0-smoothstep(1.65,2.5,journey_visuals.power_age)
   renderer.frame_scene(lerpf(state.x/40.0,94.0,reveal),4.5*reveal)
  if is_instance_valid(watch_stage):watch_stage.tick(delta)
- renderer.sync(delta);sound.duck(mode in [Mode.DIALOGUE,Mode.TRANSITION],delta)
+ _opening_frame(delta)
+ renderer.sync(delta);journey.sync_crisis_music();sound.duck(mode in [Mode.DIALOGUE,Mode.TRANSITION],delta)
  var later:bool=state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]
- hud.location.text=Catalog.MAPS[state.map_id].title
+ hud.location.text="古代 · 水门清晨" if level.has_node("WatchAftermath") else Catalog.MAPS[state.map_id].title
  if state.map_id in [Journey.MODERN,Journey.FUTURE]:hud.location.text+=" · %dF"%state.floor_id
  if state.map_id==Journey.MODERN and state.facts.get("modern.crisis",false) and not state.choices.has("modern.ferry"):
   hud.location.text+="   待登船 %d / 40"%journey.capacity()
- hud.objective.text=journey.goal() if later else (Story.GOALS[16] if state.step==17 else Story.GOALS[state.step])
+ hud.objective.text=journey.goal() if later else Story.objective(state)
  journal_button.visible=mode==Mode.EXPLORE and not is_instance_valid(preview)
  satchel_button.visible=journal_button.visible and not later
  var recipient:=nearby_recipient() if satchel_button.visible else {}
@@ -513,11 +608,22 @@ func _process(delta:float) -> void:
  if gift_button.visible:gift_button.text="G · 顺手赠礼 · "+Life.PEOPLE[recipient.id]
  if escort:escort.visible(mode==Mode.EXPLORE)
  hud.menu_hint.visible=not (mode==Mode.ACTIVITY and (watch_stage or puzzle or mooring or current_action in ["bamboo","promise"] or journey.activities.handles_pointer()))
- hud.objective.visible=mode==Mode.EXPLORE and not hud.objective.text.is_empty();hud.stamina.value=player.stamina;hud.stamina.visible=player.stamina<99.5
+ hud.objective.visible=mode==Mode.EXPLORE and not hud.objective.text.is_empty()
+ var objective_marker:Marker3D
+ if hud.objective.visible:
+  objective_marker=main_objective_marker()
+ if objective_marker:
+  var destination:=journey.goal_marker() if later else ""
+  var final_marker:Marker3D=level.marker(destination) if not destination.is_empty() else objective_marker
+  var location:Dictionary=journey.objective_location(final_marker)
+  hud.point_to_objective(project_to_hud(objective_marker.global_position).x,objective_marker.label,true,roundi(absf(objective_marker.position.x-state.x/40.0)*2.0),int(location.get("floor_delta",0)),location.get("label",""))
+ else:hud.point_to_objective(0.0,"")
  var target=nearest() if mode==Mode.EXPLORE else null
  hud.prompt.text="E · "+target.label if target else ""
  update_world_guides(target)
- if mode!=Mode.EXPLORE:hud.hide_bubble()
+ if mode!=Mode.EXPLORE:
+  hud.hide_bubble()
+  if hud.quickref_open():hud.toggle_quickref()
  var placed_labels:Array=[]
  for label in display_names:
   var actor=label.get_meta("actor")
@@ -565,11 +671,14 @@ func speak(id:String,done:Callable,extra_pages:Array=[]) -> void:
    pages.append(text.substr(0,cut));text=continuation+text.substr(cut)
   if text!="":pages.append(text)
  pages.append_array(extra_pages)
+ if id=="arrival":pages.append(Story.ARRIVAL_WATCH_HOOK)
  page_index=0;dialogue_done=done;mode=Mode.DIALOGUE;player.controllable=false
  if pages.is_empty():finish_dialogue()
  else:show_page()
 func show_page() -> void:
  var text=str(pages[page_index]);var speaker=""
+ if text==Story.ARRIVAL_WATCH_HOOK and not hud.instant_narrative:
+  sound.cue("thunder_distant_rumble",0.0,350,0.92,-3.0)
  if text.begins_with("小舟：") and text.contains("选后者时") and state.choices.get("return",0)!=1:
   next_page()
   return
@@ -614,7 +723,7 @@ func finish_dialogue() -> void:
  playing_river_recording=false
  var done=dialogue_done;dialogue_done=Callable()
  if done.is_valid():done.call()
-func bubbles(id:String,done:Callable) -> void:
+func bubbles(id:String,done:Callable,extra_pages:Array=[]) -> void:
  ambient_bubble=false
  bubble_pages=[]
  for record in source.get(id,[]):
@@ -626,6 +735,7 @@ func bubbles(id:String,done:Callable) -> void:
     if text[i] in ["。","！","？","；"]:cut=i+1
    bubble_pages.append(text.substr(0,cut));text=text.substr(cut)
   if text!="":bubble_pages.append(text)
+ bubble_pages.append_array(extra_pages)
  bubble_index=0;bubble_time=0;bubble_done=done
  bubble_at=state.x
  bubble_height=2.35
@@ -688,7 +798,7 @@ func interact(marker) -> void:
   travel(Journey.MODERN,"watergate_entry",func():
    advance()
    journey.set_fact("ancient.complete"),
-   func():hud.notify("约四百年后 · 现代永昌"))
+   Callable(),EraEchoes.transition_text(state,1))
   return
  if state.map_id in [Journey.MODERN,Journey.FUTURE,Journey.FERRY]:
   if journey.available(action):journey.interact(marker)
@@ -727,32 +837,111 @@ func interact(marker) -> void:
   else:start_bamboo()
   return
  if action=="daily.rope":
+  if not Story.available(action,state):return
   current_action=action;mode=Mode.ACTIVITY;player.controllable=false
   mooring=BoatMooringGame.new(self)
   return
  if action=="daily.guard":
-  bubbles(action,func():state.facts["guard"]=true;daily_check());return
+  if not Story.available(action,state):return
+  speak(action,func():
+   state.facts["guard"]=true
+   daily_check()
+   hud.notify("白日助人可强化今夜水门驰援"),Story.WATCH_FORESHADOW[action])
+  return
  if action=="guard.rubbing":open_puzzle("rubbing",1);return
  if action=="escape.choice":
   speak(action,func():
    mode=Mode.DIALOGUE;player.controllable=false;hud.show_page("阿秀","")
    hud.choose(["带孩子走后巷","去低埠头接应老人"],[choose_route.bind("alley"),choose_route.bind("dock")]))
   return
+ if action=="morning":
+  speak(action,advance,watch_morning_lines())
+  return
  if action in ["white","rescue","report","waterline"]:
   if action=="report" and state.facts.get("gate_closed",false):
    speak_gate_closure()
-  elif action=="waterline" and not WatchStore.story_text(state).is_empty() and not waterline_watch_echo:
+  elif action=="waterline" and not WatchStore.history(state).is_empty() and not waterline_watch_echo:
    waterline_watch_echo=true
-   speak("night_watch.waterline",func():open_puzzle("waterline"),["沈安："+WatchStore.story_text(state)])
+   var words:Array=Story.watch_salute(WatchStore.eight_star_history(state))
+   words.append("沈安："+EraEchoes.wall_inscription(state))
+   speak("night_watch.waterline",func():open_puzzle("waterline"),words)
   else:open_puzzle(action)
   return
  if action=="dinner":
   speak(action,func():travel("ancient","home_return",func():
    state.facts["alarm"]=true
-   play_crisis_warning()
-   advance()),["沈安：暴雨涨潮，海口倭哨也趁暗摸水门来了。","阿秀：先让船里的人上岸。灯还亮着，街坊就找得着路。"])
+   advance(),play_crisis_warning),["沈安：暴雨涨潮，海口倭哨也趁暗摸水门来了。","阿秀：先让船里的人上岸。灯还亮着，街坊就找得着路。"])
   return
- speak(action,advance)
+ if action=="gate.arrival":
+  sound.cue("thunder_distant_rumble")
+  flash_watchtower()
+ if action=="market":
+  speak(action,func():
+   advance()
+   hud.notify("白日助人可强化今夜水门驰援"),Story.WATCH_FORESHADOW[action])
+ else:speak(action,advance,Story.WATCH_FORESHADOW.get(action,[]))
+
+func watch_morning_lines() -> Array[String]:
+ return Story.aftermath_lines(WatchStore.history(state))
+
+func refresh_watch_aftermath() -> void:
+ if state.map_id!="ancient":return
+ var existing:=level.get_node_or_null("WatchAftermath")
+ if existing:
+  level.remove_child(existing)
+  existing.queue_free()
+ if state.step<13:return
+ var history:=WatchStore.history(state)
+ if history.is_empty():return
+ var root:=Node3D.new()
+ root.name="WatchAftermath"
+ level.add_child(root)
+ if state.step==15 and not WatchStore.eight_star_history(state).is_empty():
+  var gathering:=Node3D.new()
+  gathering.name="WaterlineSalute"
+  root.add_child(gathering)
+  Cosart.card(gathering,"ChenAtWaterline","chr_a01_chenbo","farewell",Vector3(110.7,0,0.53),Color.WHITE,1.02,0.0)
+  Cosart.card(gathering,"AxiuAtWaterline","chr_a06_axiu","offer_basket",Vector3(113.35,0,0.41),Color.WHITE,1.02,0.0)
+  Cosart.card(gathering,"ZhouAtWaterline","chr_a05_laozhou","idle",Vector3(114.42,0,0.25),Color.WHITE,1.02,0.0)
+ if history.result=="won" and history.burnt_districts.is_empty():
+  for i in range(2):
+   var row:=WatchWorld.lantern_row(root,10,"DawnFishRow%d"%i,10)
+   row.position=Vector3(-2.0+i*0.7,0.45+i*0.78,-0.15+i*0.3)
+ if not history.burnt_districts.is_empty():
+  var scorch:=Sprite3D.new()
+  scorch.name="ScorchedStone"
+  scorch.position=Vector3(106.2,0.58,2.16)
+  scorch.texture=AFTERMATH_SMOKE
+  scorch.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
+  scorch.pixel_size=0.033
+  scorch.scale=Vector3(1.75,0.58,1.0)
+  scorch.modulate=Color(0.19,0.14,0.11,0.91)
+  root.add_child(scorch)
+  var embers:=Node3D.new()
+  embers.name="Embers"
+  embers.position=scorch.position+Vector3(0,0.12,0.09)
+  root.add_child(embers)
+  for i in range(4):
+   var puff:=Sprite3D.new()
+   puff.texture=AFTERMATH_SMOKE
+   puff.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
+   puff.pixel_size=0.027
+   puff.modulate=Color(0.34,0.30,0.26,0.35)
+   embers.add_child(puff)
+
+func flash_watchtower() -> void:
+ var beacon:=level.get_node_or_null("Mechanics/WhiteSignal") as Node3D
+ if beacon==null:return
+ var light:=OmniLight3D.new()
+ light.position=beacon.position
+ light.light_color=Color("ffab56")
+ light.light_energy=2.8
+ light.omni_range=7.0
+ light.omni_attenuation=1.5
+ beacon.get_parent().add_child(light)
+ var flare:=light.create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+ flare.tween_property(light,"light_energy",0.0,0.92)
+ flare.tween_callback(light.queue_free)
 
 func nearby_recipient() -> Dictionary:
  if mode!=Mode.EXPLORE or not is_instance_valid(level) or gate_closing or gate_impact_remaining>0.0:return {}
@@ -771,6 +960,22 @@ func nearby_recipient() -> Dictionary:
 
 var waterline_watch_echo:=false
 
+func nw_guide_done() -> bool:
+ var records=watch_checkpoint if startup_mode=="watch" else state
+ if records.facts.get("nw_guide_done",false):return true
+ var settings:=ConfigFile.new()
+ return settings.load(records.path+".watch_guide.cfg")==OK and settings.get_value("onboarding","done",false)
+
+func mark_nw_guide_done() -> void:
+ var records=watch_checkpoint if startup_mode=="watch" else state
+ records.facts["nw_guide_done"]=true
+ if startup_mode!="watch":
+  save_pending=true
+ else:
+  var settings:=ConfigFile.new()
+  settings.set_value("onboarding","done",true)
+  settings.save(records.path+".watch_guide.cfg")
+
 func open_night_watch(difficulty:=1,story:=false,after:Callable=Callable()) -> void:
  if is_instance_valid(watch_stage) or state.map_id!="ancient" or gate_closing or gate_impact_remaining>0:return
  watch_return=after
@@ -787,6 +992,7 @@ func commit_night_watch(outcome:Dictionary,used:Array) -> void:
   var err:int=records.save()
   if startup_mode=="watch":state.traces=records.traces.duplicate(true)
   if err!=OK:hud.notify("勋记已记下，但检查点写入失败。")
+  refresh_watch_aftermath()
   if outcome.result=="won" and not outcome.story and level.get_node_or_null("NightWatchLanterns")==null:WatchWorld.lantern_row(level,6)
 
 func close_night_watch(action:=1) -> void:
@@ -933,7 +1139,7 @@ func begin_gate_closure() -> void:
  player.controllable=false
  update_gate(0.0)
 func daily_check() -> void:
- if state.facts.get("rope",false) and state.facts.get("guard",false):advance()
+ if state.step==5 and state.facts.get("rope",false) and state.facts.get("guard",false):advance()
  save_pending=true
 func choose_route(route:String) -> void:
  travel(route,"entry",func():
@@ -999,6 +1205,7 @@ func update_activity(delta:float) -> void:
    mode=Mode.EXPLORE;player.controllable=true
    state.facts["rope"]=true;daily_check()
    activity_reaction(BoatMooringGame.REACTIONS[trace.laozhou_comment_id],Vector3(at.x,0,0))
+   hud.notify("白日助人可强化今夜水门驰援")
  elif current_action in ["bamboo","promise"]:
   var bamboo=level.get_node("Mechanics/FishLantern")
   bamboo.tick(delta)
@@ -1010,7 +1217,9 @@ func bamboo_finished() -> void:
  var next_line:="promise" if current_action=="promise" else "bamboo.after"
  current_action=""
  mode=Mode.EXPLORE;player.controllable=true
- speak(next_line,advance)
+ speak(next_line,func():
+  advance()
+  if next_line=="bamboo.after":hud.notify("白日助人可强化今夜水门驰援"),Story.WATCH_FORESHADOW.get(next_line,[]))
 func start_bamboo() -> void:
  mode=Mode.ACTIVITY;player.controllable=false
  level.get_node("Mechanics/FishLantern").start(self)
@@ -1068,8 +1277,12 @@ func _unhandled_input(event:InputEvent) -> void:
      get_viewport().set_input_as_handled()
      return
    if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_ESCAPE or (event.physical_keycode==KEY_J and current_action=="journal") or (event.physical_keycode==KEY_I and current_action=="satchel")):
-    close_puzzle()
-   else:puzzle.input(event)
+    if puzzle.has_method("finish_on_exit") and puzzle.finish_on_exit():
+     settle_puzzle()
+    else:close_puzzle()
+   else:
+    puzzle.input(event)
+    if current_action=="white" and puzzle.done:settle_puzzle()
    get_viewport().set_input_as_handled()
    return
   if journey.activities.id!="" and (event is InputEventKey or journey.activities.handles_pointer()):
@@ -1078,6 +1291,13 @@ func _unhandled_input(event:InputEvent) -> void:
    return
   if mooring or current_action in ["bamboo","promise"]:
    if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_ESCAPE:
+    if mooring and mooring.accept_review_on_exit():
+     update_activity(0.0)
+     get_viewport().set_input_as_handled()
+     return
+    if not mooring and level.get_node("Mechanics/FishLantern").accept_review_on_exit():
+     get_viewport().set_input_as_handled()
+     return
     if mooring:
      mooring.cancel();mooring=null
     else:level.get_node("Mechanics/FishLantern").cancel()
@@ -1090,6 +1310,8 @@ func _unhandled_input(event:InputEvent) -> void:
   var key=event.physical_keycode
   if key==KEY_0:toggle_preview();get_viewport().set_input_as_handled();return
   if is_instance_valid(preview):return
+  if mode==Mode.EXPLORE and (key==KEY_H or (key==KEY_ESCAPE and hud.quickref_open())):
+   hud.toggle_quickref();get_viewport().set_input_as_handled();return
   if key==KEY_ESCAPE:
    if mode==Mode.EXPLORE:pause_menu()
    elif mode==Mode.DIALOGUE:

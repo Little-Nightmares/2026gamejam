@@ -9,7 +9,7 @@ const CityDressing=preload("res://scripts/world/city_dressing.gd")
 const CityLifeScript=preload("res://scripts/world/city_life.gd")
 const Landmark=preload("res://scripts/ancient/landmark.gd")
 const Level=preload("res://scripts/ancient/level.gd")
-const WorkshopPlaster=preload("res://shaders/cinematic/workshop_plaster.gdshader")
+const WorkshopInterior=preload("res://scripts/ancient/workshop_interior.gd")
 const AncientArchitecture=preload("res://scripts/world/ancient_arch_3d.gd")
 const PixelArchShader=preload("res://shaders/cinematic/pixel_architecture_pbr.gdshader")
 
@@ -530,8 +530,8 @@ func build_road() -> void:
  pack_hills(scenery,"com_sky_distant_hills_v02",50.5,48.0,0.22,-43.0,Color("8599a7"))
  pack_hills(scenery,"com_sky_cloud_wisps_v01",19.0,35.0,9.6,-46.0,Color(0.72,0.71,0.68,0.54))
  pack_hills(scenery,"com_sky_cloud_wisps_v02",48.0,34.0,8.6,-46.0,Color(0.63,0.65,0.65,0.48))
- pack_card(scenery,"anc_road_distant_fort_wall_v01",Vector3(19.5,0.68,-14.1),24.5,"DistantWatergate",Color("889ca3"))
- pack_card(scenery,"anc_road_distant_fort_wall_v02",Vector3(46.9,0.62,-13.0),25.5,"DistantCurtainWall",Color("849aa1"))
+ pack_card(scenery,"anc_road_distant_fort_wall_v01",Vector3(19.5,0.0,-14.1),24.5,"DistantWatergate",Color("889ca3"))
+ pack_card(scenery,"anc_road_distant_fort_wall_v02",Vector3(46.9,0.0,-13.0),25.5,"DistantCurtainWall",Color("849aa1"))
  var pavilion=node_at(scenery,"MilepostPavilion",Vector3(14.5,0.0,-2.14))
  pack_card(pavilion,"anc_road_milepost_pavilion_v01",Vector3.ZERO,5.35,"PaintedElevation")
  architecture.open_shed(pavilion,5.12,2.72,2.33)
@@ -545,18 +545,18 @@ func build_road() -> void:
   ["com_foliage_banyan_camphor_v02",56.95,0.0,-3.2,6.85],
   ["com_foliage_bamboo_grove_v01",10.02,0.0,-3.8,1.95],
   ["com_foliage_shrub_flower_v01",19.2,0.0,-2.16,2.1],
-  ["com_foliage_reeds_cattail_v01",7.7,-0.41,4.17,1.32],
-  ["com_foliage_reeds_cattail_v02",18.1,-0.40,4.11,1.11],
-  ["com_foliage_reeds_cattail_v03",29.2,-0.39,4.21,1.21],
+  ["com_foliage_reeds_cattail_v01",7.7,-0.48,4.17,1.32],
+  ["com_foliage_reeds_cattail_v02",18.1,-0.48,4.11,1.11],
+  ["com_foliage_reeds_cattail_v03",29.2,-0.48,4.21,1.21],
   ["com_water_stone_embankment_v02",14.4,-0.88,4.13,7.6],
   ["com_water_stone_embankment_v03",42.7,-0.90,4.13,7.2],
-  ["anc_water_wupeng_boat_v02",18.7,-0.39,7.15,4.56],
-  ["anc_water_wupeng_boat_v03",44.8,-0.41,6.5,4.4],
-  ["com_water_lily_pads_lotus_v01",12.1,-0.37,5.03,2.2]
+  ["anc_water_wupeng_boat_v02",18.7,-0.42,7.15,4.56],
+  ["anc_water_wupeng_boat_v03",44.8,-0.44,6.5,4.4],
+  ["com_water_lily_pads_lotus_v01",12.1,-0.40,5.03,2.2]
  ])
  CosartKit.card(scenery,"StoneSignpost","prop_00_stone_signpost","stele_world",Vector3(14.5,0.0,-0.8),Color("c8c6bc"))
  CosartKit.card(scenery,"LandingSteps","env_00_prologue_ferry","landing_steps",Vector3(51.6,-0.44,2.28),Color("c6c2b4"),0.93,1.0,false)
- CosartKit.card(scenery,"CoveredFerry","art_gap_batch3","ancient_hero_ferry_boat",Vector3(53.0,-0.34,4.4),Color("d8d0be"),0.40,1.6,false)
+ CosartKit.card(scenery,"CoveredFerry","art_gap_batch3","ancient_hero_ferry_boat",Vector3(53.0,-0.496,4.4),Color("d8d0be"),0.40,1.6,false)
  lamp(scenery,Vector3(52.5,0.95,3.5),1.5,false)
  mark(anchors,"entry",180,"","","","entry",true)
  mark(anchors,"stele",580,"官道 · 看旧指路碑","road.stele")
@@ -568,29 +568,12 @@ func build_road() -> void:
  save_scene(map,"res://scenes/ancient/levels/road.tscn");map.queue_free()
 
 func build_workshop() -> void:
- # Cozy bespoke Chen workshop interior (1120 design units = 28m) using env_01_workshop_int intact & damaged!
  var map=level("workshop",1120.0);var scenery=map.get_node("Scenery");var anchors=map.get_node("Landmarks")
- var plaster:=ShaderMaterial.new()
- plaster.shader=WorkshopPlaster
- var back_wall=MeshInstance3D.new();var bmesh=QuadMesh.new();bmesh.size=Vector2(44,12);back_wall.mesh=bmesh;back_wall.material_override=plaster;back_wall.position=Vector3(14.0,3.0,-4.0);scenery.add_child(back_wall);back_wall.name="InteriorBackdrop"
- # Centerpiece formal COSArt workshop interior (both intact and post-crisis damaged variants)
- var intact=CosartKit.card(scenery,"WorkshopIntact","env_01_workshop_int","intact",Vector3(14.0,0.0,-2.2),Color("dcd2c0"),1.35)
- var damaged=CosartKit.card(scenery,"WorkshopDamaged","env_01_workshop_int","damaged",Vector3(14.0,0.0,-2.2),Color("cfc4b4"),1.35)
- if damaged:damaged.hide()
- # Frame the eye-level work surface with adjacent rooms and timber depth.
- for fx in [5.6,22.7]:
-  var wing:=CosartKit.card(scenery,"FlankWall_%d"%int(fx),"env_01_workshop_int","intact",Vector3(fx,0.0,-3.35),Color("9a8268"),1.48,1.0,false,false,Vector4(0.0,0.0,1.0,1.0),fx>=14.0)
-  wing.scale.x=0.91
-  wing.rotation_degrees.y=-12.0 if fx<14 else 16.0
- for x in [4.5,22.4,25.1]:
-  kit.prop("WorkshopStorage","crates" if x==22.4 else "jars",Vector3(x,0.0,-0.33),0.61,Color("9c896e")).reparent(scenery)
- CosartKit.card(scenery,"WorkingStove","mg_04_brick_stove","brick_stove",Vector3(22.02,0.0,-0.42),Color("b3a18b"),0.24,1.0,false)
+ node_at(scenery,"WorkshopIntact")
+ node_at(scenery,"WorkshopDamaged").hide()
+ var interior=node_at(scenery,"WorkshopArchitecture")
+ interior.set_script(WorkshopInterior)
  CosartKit.card(scenery,"WetFirewood","mg_04_brick_stove","wet_wood",Vector3(20.75,0.0,-0.32),Color("a79981"),0.24,1.0,false)
- timber(scenery,"StorageBeam",Vector3(25.5,1.65,-1.66),Vector3(4.0,0.13,0.82),Color("554133"))
- kit.prop("EarthenJar","crocks",Vector3(24.8,1.70,-1.62),0.64,Color("9c896e")).reparent(scenery)
- kit.prop("HangingWicker","jars",Vector3(26.4,1.70,-1.71),0.45,Color("9c896e")).reparent(scenery)
- lamp(scenery,Vector3(14.2,2.58,-0.6),1.35,false)
- lamp(scenery,Vector3(21.9,1.65,-0.22),0.74,false)
  mark(anchors,"entry",180,"","","","entry",true)
  mark(anchors,"exit",140,"返回临水街","door","ancient","home_return")
  for data in [["home",480,"陈伯与阿囡","home"],["bamboo",620,"阿囡 · 扶稳竹骨","bamboo"],["dinner",760,"陈家 · 晚饭","dinner"],["morning",760,"陈家 · 战后早饭","morning"],["promise",620,"阿囡 · 鱼灯之约","promise"]]:
@@ -610,33 +593,7 @@ func build_workshop() -> void:
  var bindings=node_at(fish,"Bindings")
  for i in range(3):
   var knot=MeshInstance3D.new();var km=SphereMesh.new();km.radius=0.045;knot.mesh=km;knot.position=Vector3(-0.12+i*0.12,0.0,0.08);bindings.add_child(knot);knot.hide()
- dress_workshop(scenery)
  save_scene(map,"res://scenes/ancient/levels/workshop.tscn");map.queue_free()
-
-func dress_workshop(scenery:Node3D) -> void:
- var wall=node_at(scenery,"CourtyardScreen",Vector3(5.75,0.0,-1.91))
- pack_card(wall,"anc_workshop_courtyard_screen_wall_v01",Vector3.ZERO,4.40,"PaintedElevation")
- architecture.screen_wall(wall,4.42,1.97,0.83)
- var shed=node_at(scenery,"OpenWorkShed",Vector3(22.40,0.0,-2.77))
- pack_card(shed,"anc_workshop_open_shed_v01",Vector3.ZERO,5.20,"PaintedElevation")
- architecture.open_shed(shed,5.05,1.27,1.91,false)
- pack_details(scenery,[
-  ["com_foliage_bamboo_grove_v01",3.4,0.0,-2.40,1.23],
-  ["anc_prop_bamboo_fence_v02",1.9,0.0,-1.53,2.20],
-  ["anc_clutter_potted_bonsai_v02",4.1,0.0,-1.10,0.72],
-  ["anc_decal_wooden_plaque_v02",6.89,2.12,-1.93,0.72],
-  ["anc_decal_stone_door_drum_v01",8.6,0.0,-1.29,0.72],
-  ["anc_prop_bamboo_bundle_stack_v01",9.6,0.0,-1.69,1.75],
-  ["anc_clutter_bamboo_baskets_v01",10.6,0.0,-1.04,1.02],
-  ["anc_decal_hanging_lantern_v03",11.3,2.62,-1.92,0.65],
-  ["anc_clutter_bamboo_baskets_v02",12.35,0.0,-1.65,0.79],
-  ["anc_clutter_bamboo_baskets_v03",16.42,0.0,-1.60,0.88],
-  ["anc_prop_workshop_bench_v01",18.9,0.0,-1.84,2.57],
-  ["anc_prop_lantern_rack_v02",19.0,0.95,-2.09,2.20],
-  ["anc_decal_hanging_lantern_v04",23.83,2.04,-2.40,0.26],
-  ["anc_clutter_ceramic_jars_v02",24.5,0.0,-1.21,0.50],
-  ["anc_clutter_broom_dustpan_v01",26.3,0.0,-1.41,0.71]
- ])
 
 func build_alley_and_dock() -> void:
  # Back alley (1600 = 40m)

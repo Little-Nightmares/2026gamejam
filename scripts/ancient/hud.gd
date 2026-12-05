@@ -23,6 +23,11 @@ const INK_REVEAL_SECONDS := 0.81
 var options: Array = []
 @onready var location: Label = $Location
 @onready var objective: Label = $Objective
+var objective_arrow: Label
+var quickref:PanelContainer
+var _pin_button:Button
+var _pin_left:=0.0
+const QUICKREF_LINES:=[["A / D  ·  ← / →","沿街行走"],["E","交谈、进门或换层"],["I   /   J","随身行囊  /  永昌刻痕簿"],["暖金菱形  /  淡青点","主线目标  /  可选活动"]]
 @onready var rule: ColorRect = $Rule
 @onready var prompt_box: PanelContainer = $PromptBox
 @onready var prompt_bg: ColorRect = $PromptBox/PromptBackdrop
@@ -33,7 +38,6 @@ var options: Array = []
 @onready var bubble_box: PanelContainer = $BubbleBox
 @onready var bubble_bg: ColorRect = $BubbleBox/BubbleBackdrop
 @onready var bubble: Label = $BubbleBox/Pad/Bubble
-@onready var stamina: ProgressBar = $Stamina
 @onready var menu_hint: Label = $MenuHint
 @onready var panel: PanelContainer = $Dialogue
 @onready var dialogue_bg: ColorRect = $Dialogue/DialogueBackdrop
@@ -80,6 +84,9 @@ var title_card: Control
 var title_main: Label
 var title_sub: Label
 var title_active := false
+var _chapter_title_tween: Tween
+var _ink_transition_tween: Tween
+var _skip_opening := false
 var _light_flash: ColorRect
 var _light_tween: Tween
 # Tests may explicitly exercise real timing even with the headless driver.
@@ -89,6 +96,18 @@ func _ready() -> void:
 	theme = UiTheme.create_theme()
 	UiTheme.style_label(location, UiTheme.COLOR_GOLD, 15)
 	UiTheme.style_label(objective, UiTheme.COLOR_IVORY, 14)
+	objective_arrow = Label.new()
+	objective_arrow.position = Vector2(28, 80)
+	objective_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiTheme.style_label(objective_arrow, UiTheme.COLOR_GOLD, 12)
+	objective_arrow.hide()
+	_pin_button=Button.new()
+	_pin_button.text="指引"
+	_pin_button.position=Vector2(28,106)
+	_pin_button.focus_mode=Control.FOCUS_NONE
+	_pin_button.pressed.connect(func():_pin_left=6.0)
+	add_child(_pin_button)
+	add_child(objective_arrow)
 	UiTheme.style_label(prompt, UiTheme.COLOR_IVORY, 14)
 	UiTheme.style_label(message, UiTheme.COLOR_IVORY, 15)
 	UiTheme.style_label(bubble, UiTheme.COLOR_IVORY, 15)
@@ -153,9 +172,10 @@ func reveal_from_ink() -> void:
 func _ink_sweep(from: float, to: float, duration: float) -> void:
 	_set_ink_progress(from)
 	var seconds := 0.02 if DisplayServer.get_name() == "headless" else duration
-	var tween := create_tween()
-	tween.tween_method(_set_ink_progress, from, to, seconds)
-	await tween.finished
+	_ink_transition_tween = create_tween()
+	if _skip_opening:_ink_transition_tween.set_speed_scale(80.0)
+	_ink_transition_tween.tween_method(_set_ink_progress, from, to, seconds)
+	await _ink_transition_tween.finished
 
 func _set_ink_progress(value: float) -> void:
 	_transition_mat.set_shader_parameter("progress", value)
@@ -167,6 +187,7 @@ func _next_seed() -> float:
 func _process(delta: float) -> void:
 	_tick_text(delta)
 	_tick_guides(delta)
+	_pin_left=maxf(0.0,_pin_left-delta)
 	if bubble_box.visible:
 		bubble_box.position = bubble_box.position.lerp(_bubble_target, 1.0 - exp(-delta * 17.0))
 		_bubble_mat.set_shader_parameter("ink_color", Color(UiTheme.COLOR_INK, 0.85 * bubble_box.modulate.a))
@@ -256,7 +277,69 @@ func _tick_guides(delta: float) -> void:
 			_guides.erase(id)
 	queue_redraw()
 
+const OPENING_INK := preload("res://art/cosart/night_watch_ui/ui_ink_wash_left.png")
+var _location_ink := 0.0
+var _control_ink := 0.0
+var _landmark_text := ""
+var _landmark_tween: Tween
+
+func show_opening_location() -> void:
+	_location_ink = 0.0
+	_control_ink = 0.0
+	queue_redraw()
+
+func update_opening_location(age:float) -> void:
+	_location_ink = smoothstep(0.0,0.35,age)*(1.0-smoothstep(1.95,2.6,age))
+	queue_redraw()
+
+func hide_opening_location() -> void:
+	_location_ink = 0.0
+	queue_redraw()
+
+func set_opening_controls(active:bool,walk_time:float,delta:float) -> void:
+	var goal := (1.0-smoothstep(1.12,1.5,walk_time)) if active else 0.0
+	_control_ink = move_toward(_control_ink,goal,delta*(4.0 if active else 15.0))
+	if walk_time>=1.5 or not active: _control_ink = 0.0
+	queue_redraw()
+
+func clear_opening_landmark() -> void:
+	if _landmark_tween: _landmark_tween.kill()
+	_set_landmark_ink(0.0)
+
+func show_opening_landmark(title:String) -> void:
+	if _landmark_tween: _landmark_tween.kill()
+	_landmark_text = "·  "+title+"  ·"
+	_landmark_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_landmark_tween.tween_method(_set_landmark_ink,0.0,1.0,0.32)
+	_landmark_tween.tween_interval(1.45)
+	_landmark_tween.tween_method(_set_landmark_ink,1.0,0.0,0.43)
+
+var _landmark_ink := 0.0
+
+func _set_landmark_ink(value:float) -> void:
+	_landmark_ink = value
+	queue_redraw()
+
+func _draw_opening_captions() -> void:
+	var font := theme.default_font
+	if _location_ink>0.0:
+		var ink:=_location_ink
+		draw_texture_rect(OPENING_INK,Rect2(22,90,370,68),false,Color(0.13,0.16,0.19,0.72*ink))
+		draw_string(font,Vector2(34,122),"明 · 嘉靖三十八年",HORIZONTAL_ALIGNMENT_LEFT,-1,26,Color("f5dfbc",ink))
+		draw_string(font,Vector2(36,145),"温州 · 永昌堡外",HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("dfc592",ink))
+		draw_line(Vector2(36,152),Vector2(230,152),Color("b69869",0.62*ink))
+	if _control_ink>0.0:
+		var at:=Vector2(31,get_viewport_rect().size.y-74)
+		draw_texture_rect(OPENING_INK,Rect2(at-Vector2(10,20),Vector2(327,32)),false,Color(0.15,0.18,0.20,0.89*_control_ink))
+		draw_string(font,at,"A / D 行走 · E 交谈",HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("efdfc3",_control_ink))
+	if _landmark_ink>0.0:
+		var width:=font.get_string_size(_landmark_text,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x
+		var at:=Vector2((get_viewport_rect().size.x-width)*0.5,53)
+		draw_texture_rect(OPENING_INK,Rect2(at-Vector2(34,29),Vector2(width+68,42)),false,Color(0.11,0.15,0.17,0.78*_landmark_ink))
+		draw_string(font,at,_landmark_text,HORIZONTAL_ALIGNMENT_LEFT,-1,20,Color("efdaac",_landmark_ink))
+
 func _draw() -> void:
+	_draw_opening_captions()
 	for id in _guides:
 		var item: Dictionary = _guides[id]
 		if item.open < 0.01:
@@ -269,12 +352,12 @@ func _draw() -> void:
 func _draw_world_guide(item: Dictionary, id: int) -> void:
 	var info: Dictionary = item.data
 	var at: Vector2 = info.at
-	var tint := Color("eace94") if info.kind == 0 else (Color("c5e5e8") if info.kind == 1 else Color("d8c3a1"))
+	var tint := Color("eace94") if info.kind == 0 else (Color("c5e5e8") if info.kind == 1 else Color("9ed6cc"))
 	var breath := 0.87 + 0.13 * sin(_guide_clock * 3.2 + float(id % 17) * 0.5)
 	var strength: float = item.alpha * breath * _guide_visibility
 	var expanded := smoothstep(0.0, 1.0, item.open)
 	var mark_alpha := strength * (1.0 - 0.46 * expanded)
-	var radius := 2.0 if info.kind == 2 else 3.6
+	var radius := 2.25 if info.kind == 2 else (5.5 if info.kind==0 and _pin_left>0.0 else 3.6)
 	draw_circle(at, radius + 3.0, Color(tint, mark_alpha * 0.12), true, -1.0, true)
 	if info.kind == 2:
 		draw_circle(at, radius, Color(tint, mark_alpha * 0.72), true, -1.0, true)
@@ -520,23 +603,33 @@ func _build_title_card() -> void:
 	column.add_child(title_sub)
 	title_card.hide()
 
+func skip_chapter_opening() -> void:
+	_skip_opening = true
+	for transition in [_chapter_title_tween,_ink_transition_tween]:
+		if transition != null and transition.is_running():transition.set_speed_scale(80.0)
+
+func clear_chapter_skip() -> void:
+	_skip_opening = false
+
 func show_chapter_title(main: String, subtitle: String) -> void:
+	if _skip_opening:return
 	title_active = true
 	title_main.text = main
 	title_sub.text = subtitle
 	title_card.modulate.a = 0.0
 	title_card.show()
-	var tween := create_tween()
+	_chapter_title_tween = create_tween()
 	var fade := 0.001 if instant_narrative else 0.65
-	tween.tween_property(title_card, "modulate:a", 1.0, fade)
-	tween.tween_interval(0.001 if instant_narrative else 1.5)
-	await tween.finished
+	_chapter_title_tween.tween_property(title_card, "modulate:a", 1.0, fade)
+	_chapter_title_tween.tween_interval(0.001 if instant_narrative else 1.5)
+	await _chapter_title_tween.finished
 
 func fade_chapter_title() -> void:
 	if not title_active: return
-	var tween := create_tween()
-	tween.tween_property(title_card, "modulate:a", 0.0, 0.001 if instant_narrative else INK_REVEAL_SECONDS)
-	await tween.finished
+	_chapter_title_tween = create_tween()
+	if _skip_opening:_chapter_title_tween.set_speed_scale(80.0)
+	_chapter_title_tween.tween_property(title_card, "modulate:a", 0.0, 0.001 if instant_narrative else INK_REVEAL_SECONDS)
+	await _chapter_title_tween.finished
 	title_card.hide()
 	title_active = false
 
@@ -552,3 +645,64 @@ func light_pulse(strength := 0.045) -> void:
 	_light_flash.color.a = strength
 	_light_tween = create_tween()
 	_light_tween.tween_property(_light_flash, "color:a", 0.0, 0.28)
+
+func point_to_objective(screen_x:float,destination:String,just_offscreen:=false,distance:=0,floor_delta:=0,final_label:="") -> void:
+	var width := get_viewport_rect().size.x
+	var margin := 0.0 if just_offscreen else width*0.5
+	var direction := "←" if screen_x < -margin else ("→" if screen_x > width+margin else "")
+	_pin_button.visible=objective.visible and not destination.is_empty()
+	if floor_delta!=0:
+		direction="↑" if floor_delta>0 else "↓"
+		destination=(final_label if not final_label.is_empty() else destination)+" · 经"+destination
+	elif _pin_left>0.0 and direction.is_empty() and not destination.is_empty():
+		direction="◆"
+	objective_arrow.visible=objective.visible and not destination.is_empty() and not direction.is_empty()
+	if objective_arrow.visible:
+		objective_arrow.text=direction+"  "+destination+(" · %d步"%distance if distance>0 else "")
+
+func quickref_open() -> bool:
+	return is_instance_valid(quickref) and quickref.visible
+
+func toggle_quickref() -> void:
+	if DisplayServer.get_name()=="headless":return
+	if is_instance_valid(quickref):
+		quickref.visible=not quickref.visible
+		return
+	quickref=PanelContainer.new()
+	quickref.name="FieldQuickReference"
+	quickref.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(quickref)
+	quickref.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	quickref.offset_left=-345
+	quickref.offset_right=-26
+	quickref.offset_top=-148
+	var panel:=StyleBoxFlat.new()
+	panel.bg_color=Color("182628f5")
+	panel.border_color=Color("826446")
+	panel.set_border_width_all(2)
+	panel.content_margin_left=19
+	panel.content_margin_right=19
+	panel.content_margin_top=15
+	panel.content_margin_bottom=15
+	quickref.add_theme_stylebox_override("panel",panel)
+	var stack:=VBoxContainer.new()
+	quickref.add_child(stack)
+	var title:=Label.new()
+	title.text="永昌行路 · 速查图解"
+	UiTheme.style_label(title,UiTheme.COLOR_GOLD,20)
+	stack.add_child(title)
+	for row in QUICKREF_LINES:
+		var entry:=Label.new()
+		entry.text=row[0]+"   "+row[1]
+		UiTheme.style_label(entry,UiTheme.COLOR_IVORY,13)
+		stack.add_child(entry)
+	var tip:=Label.new()
+	tip.text="白日结缘 → 夜守水门
+送饼、扎竹骨、送鱼与勘探水痕
+可换得对应街坊的守城驰援。"
+	UiTheme.style_label(tip,UiTheme.COLOR_GOLD,13)
+	stack.add_child(tip)
+	var close:=Button.new()
+	close.text="收起 · H / Esc"
+	close.pressed.connect(toggle_quickref)
+	stack.add_child(close)

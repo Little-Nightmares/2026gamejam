@@ -3,9 +3,9 @@ extends RefCounted
 const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
 const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
 const Builds=preload("res://scripts/ancient/night_watch/nw_builds.gd")
-const DEVICES:={"lay_stake":["拒马木桩",16,"deploy_stake"],"lay_mine":["浮水火雷",1,"deploy_mine"],
+const DEVICES:={"powder_keg":["火药瓮",1,"deploy_powder_keg"],"guard_post":["哨卒",6,"deploy_guard_post"],"lay_stake":["拒马木桩",16,"deploy_stake"],"lay_mine":["浮水火雷",1,"deploy_mine"],
  "lay_raft":["巡海鱼灯筏",10,"deploy_raft"],"lay_net":["铁索拦网",1,"deploy_net"],"lay_straw":["草船借箭",18,"deploy_straw_boat"]}
-const RETARGET:=["ricochet","lane_shift","swap_wind","reroute_current"]
+const RETARGET:=["ricochet","lane_shift","swap_wind","reroute_current","stake_wall","island_hop"]
 
 static func hostile(foe:Dictionary) -> bool:
  return not foe.is_empty() and foe.force>0 and D.THREATS[foe.id][1]!="民"
@@ -18,7 +18,7 @@ static func submerged(state:Dictionary,foe:Dictionary) -> bool:
  return foe.id=="T36" and state.round%2==0 and foe.get("surfaced_round",-1)!=state.round
 
 static func empty_water(state:Dictionary,tile:Vector2i) -> bool:
- return Sea.inside(tile) and Sea.at(state.intent,tile)<0 and not state.devices.has(tile) and state.terrain.get(tile,{}).get("kind","")!="reef"
+ return Sea.inside(tile) and Sea.at(state.intent,tile)<0 and not state.devices.has(tile) and not state.terrain.has(tile) and not state.fire.has(tile)
 
 static func placement_error(state:Dictionary,card:Dictionary,tile:Vector2i,other:Vector2i) -> String:
  var kind:String=card.effects.grid
@@ -26,6 +26,10 @@ static func placement_error(state:Dictionary,card:Dictionary,tile:Vector2i,other
  if not Sea.inside(tile):return "请选择海面格。"
  var first:=ship(state,tile)
  match kind:
+  "adjacent":
+   if not empty_water(state,tile) or not empty_water(state,other) or tile.y!=other.y or absi(tile.x-other.x)!=1:return "选择同航道相邻的两个空格。"
+  "device_move":
+   if not state.devices.has(tile) or not empty_water(state,other):return "先选装置，再选完全空白海格。"
   "deploy","empty":
    if not empty_water(state,tile):return "此处需要一格空白海面。"
    if kind=="empty" and (state.terrain.has(tile) or state.fire.has(tile)):return "请选择没有暗流或火海的海格。"
@@ -47,6 +51,12 @@ static func placement_error(state:Dictionary,card:Dictionary,tile:Vector2i,other
 
 static func deploy(state:Dictionary,id:String,tile:Vector2i) -> void:
  var cap:int=DEVICES[id][1]+(6 if id=="lay_stake" and "R61" in state.relics else 0)
+ if "X07" in state.relics:
+  cap+=4
+  for unit in Sea.ordered(state.intent):
+   if hostile(unit):
+    unit.armor=int(unit.get("armor",0))+2
+    break
  state.devices[tile]={"id":id,"hp":cap,"max_hp":cap}
  state.sea_events.append({"kind":"deploy","cell":tile})
 
@@ -74,7 +84,9 @@ static func hit_area(rules,state:Dictionary,damage_by_tile:Dictionary,kind:="are
 
 static func mine(rules,state:Dictionary,tile:Vector2i,extended:=false) -> void:
  if state.devices.get(tile,{}).get("id")!="lay_mine":return
+ var strength:int=state.devices[tile].get("damage",14)
  state.devices.erase(tile)
+ rules.device_destroyed(state,tile)
  var area:=Sea.cells(tile,"blast")
  if extended:area=Sea.cells(tile,"all").filter(func(point):return absi(point.x-tile.x)<=2)
  state.sea_events.append({"kind":"blast","cell":tile,"area":area,"visual":"mine"})
@@ -83,14 +95,19 @@ static func mine(rules,state:Dictionary,tile:Vector2i,extended:=false) -> void:
   if hostile(foe):
    foe.scorch=int(foe.get("scorch",0))+4
    foe.surfaced_round=state.round
-   rules._sea_damage(state,foe,14)
-  elif foe.id=="T40":rules._sea_damage(state,foe,14)
+   rules._sea_damage(state,foe,strength)
+  elif foe.id=="T40":rules._sea_damage(state,foe,strength)
  for neighbor in area:
   if state.devices.get(neighbor,{}).get("id")=="lay_mine":mine(rules,state,neighbor,extended)
 
 static func fire_arrival(state:Dictionary,foe:Dictionary) -> void:
  if not hostile(foe) or not Sea.occupied(foe).any(func(tile):return state.fire.has(tile)):return
- var burn:=4*(2 if "R60" in state.relics else 1)*(2 if foe.id=="T35" else 1)
+ if "fire" in state.get("pacts",[]):
+  if foe.get("pact_fire_round",-1)==state.round:return
+  foe.pact_fire_round=state.round
+ var intensity:=4
+ for tile in Sea.occupied(foe):intensity=maxi(intensity,int(state.get("fire_strength",{}).get(tile,4)))
+ var burn:=intensity*(2 if "R60" in state.relics else 1)*(2 if foe.id=="T35" else 1)
  foe.scorch=int(foe.get("scorch",0))+burn
 
 static func arrivals(rules,state:Dictionary,foe:Dictionary,entered:Array) -> void:
@@ -100,9 +117,16 @@ static func arrivals(rules,state:Dictionary,foe:Dictionary,entered:Array) -> voi
   if state.fire.has(tile):triggered_fire=true
   if not hostile(foe):continue
   match state.devices.get(tile,{}).get("id",""):
+   "powder_keg":
+    state.devices.erase(tile)
+    rules.device_destroyed(state,tile)
+    foe.stun=maxi(int(foe.get("stun",0)),1)
+    rules._sea_damage(state,foe,16)
+    state.sea_events.append({"kind":"blast","cell":tile,"area":[tile],"visual":"keg"})
    "lay_mine":mine(rules,state,tile)
    "lay_net":
     state.devices.erase(tile)
+    rules.device_destroyed(state,tile)
     foe.delay=maxi(int(foe.get("delay",0)),1+int(state.get("grid_end_move",false))+int("R64" in state.relics))
     foe.vulnerable=int(foe.get("vulnerable",0))+2
     foe.lantern_round=state.round
@@ -116,10 +140,14 @@ static func stake(rules,state:Dictionary,foe:Dictionary,goal:Vector2i) -> bool:
   if device.get("id")!="lay_stake":continue
   if foe.id=="T35":
    state.devices.erase(tile)
+   rules.device_destroyed(state,tile)
    continue
-  device.hp-=8
-  if device.hp<=0:state.devices.erase(tile)
-  rules._sea_damage(state,foe,6)
+  device.hp-=int(device.get("wear",8))+2*int("X02" in state.relics)
+  if device.hp<=0:
+   state.devices.erase(tile)
+   rules.device_destroyed(state,tile)
+  else:rules.device_blocked(state,tile)
+  rules._sea_damage(state,foe,int(device.get("reflect",6)))
   state.sea_events.append({"kind":"reef","cell":tile,"from":foe.sea_cell,"visual":"stake"})
   return true
  return false
@@ -127,11 +155,11 @@ static func stake(rules,state:Dictionary,foe:Dictionary,goal:Vector2i) -> bool:
 static func round_devices(rules,state:Dictionary) -> void:
  for tile in state.devices.keys():
   var object:Dictionary=state.devices.get(tile,{})
-  if object.get("id")!="lay_raft":continue
+  if object.get("id") not in ["lay_raft","guard_post"]:continue
   for foe in Sea.ordered(state.intent):
    if not hostile(foe) or foe.get("sea_cell",Sea.NONE).y!=tile.y:continue
    state.sea_events.append({"kind":"grid_shot","cell":foe.sea_cell,"from":tile,"visual":"raft"})
-   hit(rules,state,foe,6+(3 if "R62" in state.relics else 0),"support")
+   hit(rules,state,foe,(3 if object.id=="guard_post" else 6)+(3 if "R62" in state.relics else 0),"support")
    break
  for tile in state.fire.keys():
   state.fire[tile]-=1
@@ -147,7 +175,9 @@ static func intercept(rules,state:Dictionary,card:Dictionary,action:Dictionary) 
   var object:Dictionary=state.devices[tile]
   if object.id!="lay_straw":continue
   object.hp-=int(action.force)+int(action.snuff)
-  if object.hp<=0:state.devices.erase(tile)
+  if object.hp<=0:
+   state.devices.erase(tile)
+   rules.device_destroyed(state,tile)
   var start:int=state.hand.size()
   rules._draw(state,1,true)
   for index in range(start,state.hand.size()):state.hand[index].grid_keep=true
@@ -166,19 +196,27 @@ static func cast(rules,state:Dictionary,card:Dictionary,tile:Vector2i,other:Vect
  var area:=Sea.aim_cells(tile,card.effects.grid,other)
  var target:=ship(state,tile)
  if DEVICES.has(id):
-  if empty_water(state,tile):deploy(state,id,tile)
+  if empty_water(state,tile):
+   deploy(state,id,tile)
+   if card.upgraded:
+    var cap:int={"lay_stake":24,"lay_raft":14,"lay_straw":24}.get(id,0)
+    cap=cap+4*int("X07" in state.relics) if cap>0 else state.devices[tile].max_hp
+    state.devices[tile].hp=cap;state.devices[tile].max_hp=cap
+    if id=="lay_mine":state.devices[tile].damage=18
   return
  match id:
   "mine_link":
-   for point in state.devices.keys():mine(rules,state,point,true)
+   for point in state.devices.keys():
+    if card.upgraded and state.devices[point].id=="lay_mine":state.devices[point].damage=18
+    mine(rules,state,point,true)
   "repair_grid":
    for device in state.devices.values():device.hp=device.max_hp
-   rules._gate(state,roundi(6*scale))
+   rules._gate(state,roundi((9 if card.upgraded else 6)*scale))
   "push_deploy":
    shift_devices(rules,state)
   "ricochet","column_barrage":
    var strengths:Dictionary={}
-   for i in range(area.size()):strengths[area[i]]=roundi(scale*(10 if id=="column_barrage" else 12-i*4))
+   for i in range(area.size()):strengths[area[i]]=roundi(scale*((13 if card.upgraded else 10) if id=="column_barrage" else 12-i*4))
    state.sea_events.append({"kind":"cross","cell":tile,"area":area})
    hit_area(rules,state,strengths)
   "fork_net":
@@ -188,12 +226,16 @@ static func cast(rules,state:Dictionary,card:Dictionary,tile:Vector2i,other:Vect
     foe.weak=maxi(int(foe.get("weak",0)),1)
     rules._sea_push(state,foe,Sea.RIGHT)
   "sniper","shotgun","cannon_chain":
-   var amount:=9.0 if id=="cannon_chain" else (10.0*(2 if tile.x<=1 else 1) if id=="sniper" else 8.0*(1.0+1.5*tile.x/4.0))
-   if hit(rules,state,target,roundi(amount*scale)) and id=="cannon_chain":
-    hit(rules,state,ship(state,tile+Sea.RIGHT),roundi(amount*scale),"secondary")
+   var amount:float=(12.0 if card.upgraded else 9.0) if id=="cannon_chain" else ((13.0 if card.upgraded else 10.0)*(2 if tile.x<=1 else 1) if id=="sniper" else [8.0,10.0,14.0,17.0,20.0][tile.x]+(4.0 if card.upgraded else 0.0))
+   if id=="cannon_chain":
+    for jump in range(3):
+     var point:=tile+Sea.RIGHT*jump
+     var enemy:=ship(state,point)
+     if not hostile(enemy) or not hit(rules,state,enemy,roundi(amount*scale),"single" if jump==0 else "secondary"):break
+   else:hit(rules,state,target,roundi(amount*scale))
   "pierce_line":
    var behind:=ship(state,tile+Sea.RIGHT)
-   hit(rules,state,target,roundi(6*scale))
+   hit(rules,state,target,roundi((9 if card.upgraded else 6)*scale))
    if behind!=target and hostile(behind) and not submerged(state,behind):rules._sea_damage(state,behind,roundi(12*scale))
   "burn_row":
    for point in area:state.fire[point]=2+int("R60" in state.relics)

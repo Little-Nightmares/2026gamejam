@@ -158,7 +158,7 @@ func input(event: InputEvent) -> void:
 		KEY_S, KEY_DOWN: step = Vector2i.DOWN
 		KEY_A, KEY_LEFT: step = Vector2i.LEFT
 		KEY_D, KEY_RIGHT: step = Vector2i.RIGHT
-		KEY_SPACE, KEY_ENTER: _place(cursor)
+		KEY_SPACE, KEY_ENTER, KEY_KP_ENTER: _place(cursor)
 		KEY_H: hint()
 		KEY_U, KEY_BACKSPACE: undo()
 		KEY_R: reset()

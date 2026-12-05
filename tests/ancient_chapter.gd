@@ -67,7 +67,7 @@ func bind_frame() -> void:
  for i in range(38):game.update_activity(1.0/60.0)
  press(KEY_D);press(KEY_A,false)
  for i in range(3150):game.update_activity(1.0/60.0)
- press(KEY_W);press(KEY_T);press(KEY_ENTER)
+ press(KEY_W);press(KEY_T);press(KEY_ESCAPE)
  conversation()
 
 func run() -> void:
@@ -75,11 +75,18 @@ func run() -> void:
  root.add_child(game);await process_frame;await physics_frame
  check(game.state.map_id=="road","New game starts on the authored road")
  check(game.level.get_node("GroundCollision/GroundShape")!=null,"Physics ground is authored in the scene")
+ check_road_contacts()
  var start_x=game.player.position.x
  Input.action_press("move_right")
- for i in range(12):await physics_frame
+ for i in range(24):await physics_frame
+ check(is_equal_approx(game.player.velocity.x,182.0),"The traveler reaches the single walking speed")
+ check(game.player.artwork.animation==&"walk","Sustained movement shows the walking loop")
+ check(not InputMap.has_action(&"sprint") and not game.hud.has_node("Stamina"),"Exploration has neither sprint input nor a stamina bar")
  Input.action_release("move_right")
  check(game.player.position.x>start_x,"Original physics controller moves the player on authored collision")
+ var frames:SpriteFrames=game.player.artwork.sprite_frames
+ check(frames.get_frame_count(&"idle")==4 and frames.get_frame_count(&"walk")==16 and frames.get_frame_count(&"turn")==6,
+  "The traveler loads all three walking-only clips")
  act("stele");rub()
  act("ferry")
  check(game.mode==game.Mode.TRANSITION and game.state.map_id=="road" and not game.player.controllable,"Ferry keeps the old map and locks input during cover")
@@ -116,8 +123,9 @@ func run() -> void:
  game.sound.duck(false,5.0)
  check(absf(game.sound.water.volume_db)<0.01,"Outdoors restores the normal river level")
  act("guard")
- for i in range(40):game.update_bubbles(50)
- check(game.mode==game.Mode.EXPLORE and game.puzzle==null,"The mandatory guard visit leaves the rubbing optional.")
+ check(game.state.facts.get("guard") and game.state.step==5 and game.mode==game.Mode.EXPLORE and game.puzzle==null,"The mandatory guard conversation credits the visit and leaves the rubbing optional.")
+ check("已看值房" in game.Story.objective(game.state) and game.Story.waiting_destination(game.state)=="rope","After the guard-first route, the HUD and active marker point to the mooring.")
+ check(not game.available_landmark(game.level.marker("guard")),"A completed guard visit does not ask to be repeated.")
  act("guard.rubbing");rub()
  check(game.state.ancient_trace("hydrology_rubbings",{}).size()==3,"All three surveyed sites reach the book.")
  press(KEY_J)
@@ -149,7 +157,7 @@ func run() -> void:
  var next_ink=ink_pair()
  check(next_ink[0]!=exit_ink[0] and next_ink[1]!=exit_ink[1],"The next shuffle cycle does not repeat the last clips")
  act("dinner");await finish_travel()
- check(game.state.step==7 and game.state.facts.get("alarm",false),"Dinner raises the documented alarm")
+ check(game.state.step==7 and game.state.facts.get("alarm",false) and game.player.controllable,"Guard-first dinner returns with the alarm and restores control.")
  act("escape");await finish_travel()
  check(game.state.step==8 and game.state.map_id=="alley","Route choice enters an independent horizontal alley")
  game.player.lantern_requested=true;game.player.teleport_to(Vector2(180,364));game.follower_x=100
@@ -178,7 +186,9 @@ func run() -> void:
  for i in range(3):flash(0.15)
  check(not game.puzzle.echo_good and game.state.step==10,"A wrong code stays in the signal window.")
  advance_puzzle(1.0)
- flash(0.55);flash(0.15);flash(0.15);advance_puzzle(1.0)
+ flash(0.41);flash(0.36);flash(0.15)
+ check(game.puzzle.echo_good and game.puzzle.response>0.0,"The threshold has no dead zone and starts the tower response.")
+ press(KEY_ESCAPE)
  check(game.state.step==11 and game.state.ancient_trace("white_signal",[]).size()==3,"Long short short earns the watchtower reply.")
  act("rescue")
  var hauling=game.puzzle
@@ -198,7 +208,7 @@ func run() -> void:
  advance_puzzle(9);press(KEY_SPACE);game.update_activity(0.02)
  check(game.lamps_crossed() and game.state.ancient_trace("gate_lamps_confirmed",false),"Both lamps cross and world boats are synchronized before descent.")
  check(is_instance_valid(game.watch_stage) and game.watch_stage.rules.story,"The report opens the three-watch scene before closing the gate.")
- press(KEY_ESCAPE);press(KEY_2);press(KEY_2)
+ press(KEY_ESCAPE);press(KEY_4);press(KEY_2)
  game.watch_stage.tick(2.3);press(KEY_ENTER)
  check(game.state.ancient_trace("night_watch").story.result=="retreat","The optional people-first branch returns to the original gate sequence.")
  var leaf:Node3D=game.level.get_node("Mechanics/GateLeaf")
@@ -252,5 +262,76 @@ func run() -> void:
  check(is_instance_valid(game.preview),"0 opens the original ancient preview")
  game.toggle_preview();await process_frame
  check(game.player.position.x==old_x and game.state.map_id=="dock","0 restores the new chapter without changing its state")
+ await rope_first_route()
  game.queue_free();await process_frame;await create_timer(0.25).timeout
  print("ANCIENT_CHAPTER_RESULT failures=%d"%failures);quit(1 if failures else 0)
+
+func check_road_contacts() -> void:
+ var scenery:Node3D=game.level.get_node("Scenery")
+ for name in game.level.ROAD_CONTACTS:
+  var piece:=scenery.get_node(name) as MeshInstance3D
+  var contact:float=game.Cosart.painted_bottom(piece)
+  check(absf(contact-float(game.level.ROAD_CONTACTS[name]))<0.026,"Painted base meets its plinth, path or waterline: "+str(name))
+ var frontage:Node3D=scenery.get_node("RiverfrontDepth")
+ var landscape_count:=0
+ for piece in frontage.get_children():
+  if not piece.has_meta("foreground_clearance"):continue
+  landscape_count+=1
+  check(piece.position.z>=2.2 and piece.position.z<=4.6,"Foreground props occupy the near bank.")
+  var bottom:float=game.Cosart.painted_bottom(piece)
+  check(absf(bottom-(0.0 if piece.position.z<4.12 else -0.48))<0.026,"Foreground props meet the path or waterline.")
+  for point in game.level.get_node("Landmarks").get_children():
+   if not point.spawn and not point.action.is_empty():
+    check(absf(point.position.x-piece.position.x)>=float(piece.get_meta("foreground_clearance")),"Foreground placement leaves landmarks clear.")
+ check(landscape_count>=3,"The road has several grounded foreground groups.")
+ var plank:MeshInstance3D=game.renderer.rig.get_node("Ground/WalkablePlane")
+ check(is_equal_approx(plank.position.z-plank.mesh.size.y*0.5,-17.88),"The topsoil continues underneath the far-side walls and tree roots.")
+ var post:=scenery.get_node("LandingLampPost") as MeshInstance3D
+ check(absf(game.Cosart.painted_bottom(post))<0.02,"The landing lantern is held by a ground-mounted bollard.")
+ var camera=game.renderer
+ for edge in [Vector2(-100,0),Vector2(100,0)]:
+  camera.road_opening_weight=1.0
+  var framing:float=camera.focus_clamp(edge.x,2.35)
+  var half_width:=tan(deg_to_rad(37.0*0.5))*2.0*(19.5+52.0)
+  var bounds:Vector2=game.level.visual_bounds(-52.0)
+  check(framing-half_width>=bounds.x and framing+half_width<=bounds.y,"The widened lens stays inside the scenery band on either side.")
+ camera.road_opening_weight=0.0
+ var previous_x:float=game.state.x
+ for endpoint:float in [0.0,game.level.width]:
+  game.place_player(endpoint,1)
+  check(absf(game.state.x-endpoint)==32.0,"An edge checkpoint spawns inside the path instead of intersecting the boundary wall.")
+ game.place_player(previous_x,1)
+
+func rope_first_route() -> void:
+ game.state.step=5
+ for fact in ["rope","guard","alarm","gate_closed"]:game.state.facts.erase(fact)
+ game.state.traces.get("ancient",{}).erase("boat_mooring")
+ game.travel("ancient","home_return")
+ await finish_travel()
+ act("rope")
+ press(KEY_ESCAPE)
+ check(game.state.step==5 and not game.state.facts.has("rope") and game.player.controllable,"Leaving before the rope review restores control and keeps the job available.")
+ act("rope")
+ for i in range(54):game.update_activity(1.0)
+ press(KEY_T)
+ check(game.mooring.run.reviewing,"The mooring challenge reaches its real review.")
+ press(KEY_ESCAPE)
+ check(game.state.step==5 and game.state.facts.get("rope") and game.player.controllable,"Leaving from the finished review records the rope and restores control.")
+ check("已系船绳" in game.Story.objective(game.state) and game.Story.waiting_destination(game.state)=="guard","The rope-first objective and marker point to the remaining guard.")
+ check(not game.available_landmark(game.level.marker("rope")),"The settled rope cannot reopen.")
+ act("home")
+ await finish_travel()
+ check(game.Story.waiting_destination(game.state)=="exit","The innermost objective leads back outside if the guard is still outstanding.")
+ act("exit")
+ await finish_travel()
+ game.open_journal()
+ press(KEY_ESCAPE)
+ check(game.state.step==5 and game.state.facts.get("rope"),"An indoor detour and optional journal preserve the recorded half.")
+ act("guard")
+ game.daily_check()
+ check(game.state.step==6 and game.player.controllable,"The guard completes Step 5 once even with a duplicate reconciliation check.")
+ act("home")
+ await finish_travel()
+ act("dinner")
+ await finish_travel()
+ check(game.state.step==7 and game.state.facts.get("alarm") and game.state.map_id=="ancient" and game.player.controllable,"Rope-first dinner raises the alarm and returns full control to the street.")

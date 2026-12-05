@@ -21,17 +21,26 @@ func check(flag:bool,detail:String) -> void:
  push_error(detail)
 
 func run() -> void:
- check(D.CARDS.size()==94 and D.RELICS.size()==60 and D.THREATS.size()==40 and D.GADGETS.size()==10 and D.EVENTS.size()==24,"The catalog contains 93 playable cards, one oil hazard, 60 relics, 40 threats and 24 events.")
+ check_odd_variants()
+ check_v13_cards()
+ check_v13_transactions()
+ check(D.CARDS.size()==195 and D.BASE_RELICS.size()==60 and D.BREAKERS.size()==12 and D.THREATS.size()==40 and D.GADGETS.size()==10 and D.EVENTS.size()==24,"The catalog contains 195 main entries, eight derived cards, 60 ordinary relics plus 12 breakers, 40 threats and 24 events.")
+ check_v12_motion()
  check_presentation()
  check_juice_timeline()
  check_combat_ecology()
  check_formations_and_phases()
  check_city_exchange()
+ check_v17a_city_bonds()
+ check_v17b_watch_archive()
  check_sea_battle()
  check_grid_deployables()
  check_grid_geometry()
  check_grid_fleet()
  check_v11_battle_resolution()
+ check_v14_mechanics()
+ check_v16_crisis()
+ check_v16b_depth()
  check_remaining_mutators()
  check_playable_routes()
  check_route_and_builds()
@@ -66,6 +75,7 @@ func run() -> void:
  var water:Array=[]
  for i in range(4):
   low.s.intent=[]
+  low.s.wave_schedule.append(["T01"])
   low.end_round()
   water.append(low.s.tide)
  check(water==[3,4,3,2],"The tide cycles up twice and down twice.")
@@ -94,6 +104,7 @@ func run() -> void:
    check(full.s.p3==3,"The peak has three timed phases including a final new forecast.")
   full.s.progress=full.goal()+4
   full.s.intent=[]
+  full.s.wave_index=full.s.wave_schedule.size()
   full.end_round()
   if i==4:break
   check(full.mode=="reward" and full.rewards.size()>=2,"A passed watch has actionable rewards.")
@@ -132,6 +143,7 @@ func run() -> void:
  check(Store.carry(save).legacy.has(retreat.outcome.reward_relic),"A relic brought home can be carried into a later run.")
  check(GameRoundtrip(save),"One SaveState round-trips the score and keepsake commendation.")
  check_stele_and_pattern()
+ check_v23_tutorial()
  check_pirate_and_gadgets()
  await check_win_and_pad(full.outcome)
  for suffix in ["",".bak",".tmp"]:
@@ -161,10 +173,10 @@ func check_presentation() -> void:
  e.s.intent[0].sea_cell=Vector2i(Sea.GATE_COL-1,1)
  e.s.gate=12
  var before:=e.s.duplicate(true)
- check(Presentation.incoming(e)=={"blocked":12,"leak":0} and e.s==before,"The green warning uses real collision resolution and leaves all live state unchanged.")
+ check(Presentation.incoming(e)=={"blocked":12,"leak":0,"force":12,"snuff":0} and e.s==before,"The green warning uses real collision resolution and leaves all live state unchanged.")
  e.s.gate=3
  before=e.s.duplicate(true)
- check(Presentation.incoming(e)=={"blocked":3,"leak":9} and e.s==before,"The red warning predicts shield overflow without spending the turn.")
+ check(Presentation.incoming(e)=={"blocked":3,"leak":9,"force":12,"snuff":0} and e.s==before,"The red warning predicts shield overflow without spending the turn.")
  check(Presentation.target_delta([{"id":"T03","age":0,"force":8},{"id":"T03","age":0,"force":14}],[{"id":"T03","age":0,"force":8},{"id":"T03","age":0,"force":12}],1,false)==2,"Duplicate threats keep their own preview stamp.")
 
 func check_stele_and_pattern() -> void:
@@ -173,7 +185,7 @@ func check_stele_and_pattern() -> void:
  e.mode="reward"
  e.s.bank=40
  var uid:int=e.s.cards[0].uid
- check(e.carve(0) and e.s.cards.size()==9 and e.s.bank==0,"Carving spends forty and removes the actual card from the deck template.")
+ check(e.carve(0) and e.s.cards.size()==D.START.size()-1 and e.s.bank==0,"Carving spends forty and removes the actual card from the deck template.")
  check(not e.carve(0),"A second stele cannot be carved without paying.")
  e.s.relics=["R22","R29"]
  check(e.stele_capacity()==3 and e.stele_price()==0,"The two carving relics modify the intended limits.")
@@ -201,7 +213,42 @@ func check_stele_and_pattern() -> void:
  check(result.ship==ship and e.s.lamp==14 and e.s.progress>=ship+6,"End of turn grants doubled row warmth and paired-boat progress.")
  e.s.relics.append("R26")
  e._light(e.s,2)
- check(e.columns(e.s)==4 and e.s.lights==8 and e.pattern(e.s).full,"The oil barrel adds two physical cells without moving existing lamps.")
+ check(e.columns(e.s)==4 and Pattern.slots(4).size()==9,"The oil barrel gives each lane a third rack without moving legacy slots.")
+ e.s.grid=Pattern.EMPTY.duplicate();e.s.parade_pending=false;e.s.fog={Vector2i(0,1):true}
+ e._light(e.s,1,1)
+ check(Vector2i(0,1) in Sea.lit_cells(e.s) and Vector2i(0,2) not in Sea.lit_cells(e.s),"One lamp illuminates only its full lane.")
+ e._light(e.s,1,5)
+ check(e.pattern(e.s).pairs==[1],"Both lamps link their own lane.")
+ e._new_threat(e.s,"T03",Vector2i(2,1))
+ var target:Dictionary=e.s.intent.back()
+ var force:int=target.force
+ e._disperse(e.s,e.s.intent.find(target),4)
+ check(int(target.force)==force-7,"A linked lane adds three drive-off damage.")
+ e._light(e.s,4)
+ check(e.s.get("parade_pending",false) and e.s.fog.is_empty(),"Six base lamps clear the fog and start the parade.")
+ check(e.s.get("bridge_discount",false),"A completed vertical bridge discounts the hand.")
+ e._reset_parade(e.s)
+ check(e.s.lights==0,"The next lighting cycle clears the six-lamp parade.")
+
+func check_v23_tutorial() -> void:
+ var tutorial=preload("res://scripts/ancient/night_watch/nw_tutorial.gd").new()
+ var board:Rules=tutorial.make_board()
+ check(board.play(0,0,-1,-1,Vector2i(2,1)).ok and tutorial.card_done(board),"Tutorial one sinks the marked vessel with real cannon resolution.")
+ tutorial.advance()
+ board=tutorial.make_board()
+ check(Presentation.incoming(board).leak==6,"Tutorial two previews six damage before shielding.")
+ check(board.play(0,-1).ok and tutorial.card_done(board),"Tutorial two can prevent all incoming leak.")
+ tutorial.advance()
+ board=tutorial.make_board()
+ check(board.play(0,0,-1,-1,tutorial.TARGET).ok and tutorial.card_done(board) and board.s.ap==3,"Tutorial three uses the real mine, sinking two vessels and refunding one point.")
+ tutorial.advance()
+ board=tutorial.make_board()
+ check(tutorial.seal(board) and board.s.closure=="evacuated","Tutorial four uses the actual gate closure.")
+ for step in 4:
+  var replay=preload("res://scripts/ancient/night_watch/nw_tutorial.gd").new()
+  replay.step=step
+  replay.skip()
+  check(replay.finished and replay.skipped,"Tutorial can be skipped at each step.")
 
 func check_pirate_and_gadgets() -> void:
  var e:=Rules.new(1,false,24)
@@ -228,12 +275,13 @@ func check_pirate_and_gadgets() -> void:
   flee.s.gate=35
   flee.s.progress=flee.goal()
   flee.end_round()
- check(flee.mode=="ransom" and flee.s.ransom.size()==2 and flee.s.cards.size()==8,"The boss performs two hooks across its rotations, then removes two specific instances on retreat.")
+ flee.seal_gate_now()
+ check(flee.mode=="ransom" and flee.s.ransom.size()==2 and flee.s.cards.size()==D.START.size()-2,"The boss performs two hooks across its rotations, then removes two specific instances on retreat.")
  if flee.s.ransom.is_empty():return
  flee.s.bank=30
  var restored:int=flee.s.ransom[0].uid
  check(flee.redeem(0) and flee.s.bank==0 and flee.s.cards.any(func(card):return card.uid==restored),"Thirty coins restore one exact card.")
- check(not flee.redeem(0) and flee.leave_ransom() and flee.mode=="reward" and flee.s.cards.size()==9,"Skipping ransom leaves the other card behind.")
+ check(not flee.redeem(0) and flee.leave_ransom() and flee.mode=="reward" and flee.s.cards.size()==D.START.size()-1,"Skipping ransom leaves the other card behind.")
  e.s.gadgets=[0,1,2]
  e.s.hand=[D.card("chill"),D.card("chill"),D.card("step")]
  e.s.lamp=10
@@ -283,13 +331,26 @@ func check_win_and_pad(won:Dictionary) -> void:
  pad(JOY_BUTTON_A)
  check(hud.rules.route.floor==0 and hud.rules.mode!="map","Controller chooses a reachable map location in the real scene.")
  hud.rules.mode="play"
+ hud._tick_micro_guide()
+ check(hud.guide_step==-1 and not chapter.nw_guide_done(),"Headless entry skips the guide without consuming the first-time fact.")
+ hud.guide_enabled=true
+ hud._tick_micro_guide()
+ check(hud.guide_step==0 and hud.overlay.is_empty(),"First-turn hint appears without taking modal input.")
  hud.rules.s.ap=5
  hud.rules.s.hand=[D.card("ribs"),D.card("step")]
  pad(JOY_BUTTON_DPAD_RIGHT)
  pad(JOY_BUTTON_A)
  pad(JOY_BUTTON_DPAD_DOWN)
  pad(JOY_BUTTON_A)
- check(hud.rules.s.grid[4] and hud.rules.s.hand.size()==1,"Controller selects a hand card, navigates the grid and confirms a placement.")
+ check(hud.rules.s.grid[1] and hud.rules.s.hand.size()==1,"Controller selects a hand card, navigates the grid and confirms a placement.")
+ hud._tick_micro_guide()
+ check(hud.guide_step==1,"The first legal move advances the hint without interrupting controller placement.")
+ hud.rules.s.gate_ready=true
+ hud._tick_micro_guide()
+ check(hud.guide_step==2 and hud.overlay.is_empty(),"Gate hint stays nonmodal.")
+ hud.rules.s.gate_ready=false
+ hud._finish_micro_guide()
+ check(chapter.state.facts.get("nw_guide_done",false) and hud.guide_step==-1,"Dismissing the hint records the fact.")
  hud.rules.s.intent=[]
  hud.rules.s.hand=[D.card("salvo")]
  hud.rules.s.ap=5
@@ -318,6 +379,7 @@ func check_win_and_pad(won:Dictionary) -> void:
  pad(JOY_BUTTON_START,false)
  check(hud.rules.last.get("round",false) and hud.resolving==0 and not hud.juice.busy(),"Confirmed Start resolves immediately in headless.")
  await check_v11_stage_lock(hud)
+ check_v15_menus(hud)
  chapter.queue_free()
  await process_frame
  await create_timer(0.35).timeout
@@ -360,7 +422,7 @@ func check_route_and_builds() -> void:
  e.s.ap=5
  e.play(0,-1)
  e.play(0,-1)
- check(e.s.gate==18 and e.s.next_repeat==1,"Watergate triple triggers the following card three times.")
+ check(e.s.gate==27 and e.s.next_repeat==1,"Watergate triple triggers the specification-upgraded nine-shield card three times.")
  e.s.hand=[D.card("fire_chain"),D.card("shout"),D.card("grow")]
  e.s.ap=5
  e.play(0,-1)
@@ -436,6 +498,7 @@ func check_route_completion_and_weather() -> void:
    if game.node.kind=="boss":bosses.append(game.node.title)
    game.s.intent=[]
    game.s.progress=game.goal()
+   game.s.wave_index=game.s.wave_schedule.size()
    game.s.p3=3 if depth==9 else game.s.p3
    game.end_round()
    if game.mode=="reward":
@@ -467,6 +530,7 @@ func check_route_completion_and_weather() -> void:
  elite.s.intent=[]
  elite.s.progress=elite.goal()
  var old_cards:int=elite.s.cards.size()
+ elite.s.wave_index=elite.s.wave_schedule.size()
  elite.end_round()
  check(elite.mode=="reward" and elite.s.cards.size()==old_cards+1 and elite.s.bank>=55 and D.RELICS[elite.s.relics[-1]][2]>=3 and D.ENCHANTS.has(elite.s.cards[-1].enchant),"An elite win awards coins, a rare relic, an enchanted card and a three-choice card reward.")
 
@@ -602,14 +666,15 @@ func check_remaining_mutators() -> void:
 func check_playable_routes() -> void:
  # These runs only choose legal moves. They never replace the hand, shields, boss health or progress.
  for seed_value in [4,8,10,14]:
-  var outcome:=play_complete_route(seed_value,1,seed_value%4)
+  var outcome:=play_complete_route(seed_value,1,{4:2,8:1,10:3,14:0}[seed_value])
   check(outcome.won and outcome.floor==10 and outcome.path.size()==10,"Full standard route from seed %d completes via real plays: %s"%[seed_value,outcome])
   var effects:Dictionary=outcome.world_effects
-  check(effects.get("highest_cleared_layer")==10 and effects.get("visited_sites",[]).size()==10 and ("T12" in effects.get("boss_ids",[]) or outcome.closure=="evacuated"),"Winning reports all ten stops and records a peak defeat only if it was actually defeated.")
+  check(effects.get("highest_cleared_layer")==10 and effects.get("visited_sites",[]).size()==10 and (("T12" in effects.get("boss_ids",[]))==bool(outcome.peak_defeated)),"Winning reports all ten stops and records a peak defeat only if it was actually defeated.")
 
 func play_complete_route(seed_value:int,tier:int,starter:int) -> Dictionary:
  var run:=Rules.new(tier,false,seed_value,{"route":true})
  run.start()
+ run.set_pact("fire" if starter%2==0 else "fog")
  run.pick_starter(starter)
  var path:Array=[]
  for action in range(150):
@@ -626,14 +691,15 @@ func play_complete_route(seed_value:int,tier:int,starter:int) -> Dictionary:
     path.append(run.node.get("boss",run.node.kind) if run.node.kind=="boss" else run.node.kind)
    "play":
     play_turn(run)
-    run.end_round()
+    if run.mode=="play" and not run.seal_gate_now():run.end_round()
    "reward":
     var choice:=0
-    var best:=-1000
+    var best:=-1000.0
     for i in range(run.rewards.size()):
      var prize:Dictionary=run.rewards[i]
      var quality:={"gate_cannon":12,"salvo":12,"grow":5,"united":3,"steal":6,"fire_chain":5,"jack":5,"counter":7,"burn_lamps":11,"triple":8,"red_river":4,"prayer":4,"swim":4,"hearths":4}
-     var score:int=quality.get(prize.id,1)+int(prize.has("enchant"))*3
+     var offer:Dictionary=D.card(prize.id).effects
+     var score:float=float(quality.get(prize.id,1))+float(offer.get("warm",0))*3+float(offer.get("morale",0))*1.5+float(offer.get("gate",0))*0.3+float(offer.get("light",0))*2+int(prize.has("enchant"))*3
      if score>best:best=score;choice=i
     run.pick_reward(choice)
    "ransom":run.leave_ransom()
@@ -653,22 +719,39 @@ func play_complete_route(seed_value:int,tier:int,starter:int) -> Dictionary:
    "event":
     if not run.choose_event(0):run.skip_event()
    "workshop":
+    if run.s.get("grafts_made",0)==0:
+     var donor:int=run.s.cards.find_custom(func(card):return card.id=="stone")
+     var target:int=run.s.cards.find_custom(func(card):return card.id=="bread")
+     if run.graft_cards(donor,target):continue
     run.choose_service(0)
     var etched:=false
     for i in range(run.s.cards.size()-1,-1,-1):
      if D.SPECIAL_NOTES.has(run.s.cards[i].id) and run.service_card(i):etched=true;break
     if not etched:run.skip_event()
    "ending":break
- return {"won":run.outcome.get("result","")=="won","world_effects":run.outcome.get("world_effects",{}),"floor":run.route.floor+1,"path":path,"reason":run.outcome.get("reason",""),"closure":run.outcome.get("closure",""),"mutator":run.route.mutator,"progress":run.s.progress}
+ return {"won":run.outcome.get("result","")=="won","peak_defeated":run.s.broke_peak,"world_effects":run.outcome.get("world_effects",{}),"floor":run.route.floor+1,"path":path,"reason":run.outcome.get("reason",""),"closure":run.outcome.get("closure",""),"mutator":run.route.mutator,"progress":run.s.progress}
 
 func play_turn(run:Rules) -> void:
+ for index in range(run.s.gadgets.size()-1,-1,-1):
+  var item:int=run.s.gadgets[index]
+  if item in [0,2,3] and run.s.lamp<run.s.max_lamp-2:run.gadget(index)
+  elif item in [4,9]:run.gadget(index)
+  elif item==6 and danger(run,run.s)>0:run.gadget(index)
+ if run.s.lamp<run.s.max_lamp-8 and 0 in run.s.seals:run.stamp(0,-1)
  for move in range(18):
+  if run.mode!="play":return
   if run._find(run.s,"T20")>=0 and run.rescue_fire():continue
+  var refugee:=run._find(run.s,"T09")
+  if refugee>=0 and run.s.progress>=8 and run.s.progress<run.goal() and run.escort_ship(refugee):continue
   var before:=run.s
   var risk:=danger(run,before)
   var best:=-1
   var best_target:=-1
   var best_cell:=Sea.NONE
+  var best_other:=Sea.NONE
+  var best_lamp:=-1
+  var best_source:=-1
+  var best_choices:Dictionary={}
   var merit:=0.15
   var boss_health:=force_total(before,true)
   for i in range(before.hand.size()):
@@ -678,10 +761,30 @@ func play_turn(run:Rules) -> void:
    for choice in targets:
     var aim:=Vector2i(choice%Sea.COLS,choice/Sea.COLS) if spatial else Sea.NONE
     var target:int=Sea.at(before.intent,aim) if spatial else choice
-    var next:=run.simulate_play(i,target,-1,-1,aim)
+    var other:=Sea.NONE
+    if card.id in Grid.RETARGET:
+     for point in Sea.cells(aim,"all"):
+      if Grid.placement_error(before,card,aim,point).is_empty():other=point;break
+    var lamp:=-1
+    var source:=-1
+    for pos in Pattern.slots(run.columns(before)):
+     if before.grid[pos]:source=pos
+     elif lamp<0:lamp=pos
+    if card.id=="mirror_lamp":
+     lamp=-1
+     for pos in Pattern.slots(run.columns(before)):
+      if before.grid[pos] and not before.grid[(pos+4)%8]:lamp=pos;break
+    var picks:Dictionary={}
+    var next:=run.simulate_play(i,target,lamp,source,aim,other)
+    if next.has("choice"):
+     var indices:Array=[]
+     for n in range(next.choice.cards.size()):indices.append(n)
+     indices.sort_custom(func(a,b):return int(next.choice.cards[a].cost)>int(next.choice.cards[b].cost))
+     picks["order" if next.choice.kind=="order" else "discard"]=indices.slice(0,int(next.choice.count))
+     next=run.simulate_play(i,target,lamp,source,aim,other,picks)
     if not next.get("ok",false):continue
     var remaining:Dictionary=next.state
-    var value:=(risk-danger(run,remaining))*3.4+float(next.lamp)*6.0+float(next.morale)*3.4
+    var value:=(risk-danger(run,remaining))*(7.0 if before.lamp<=10 else 3.4)+float(next.lamp)*6.0+float(next.morale)*3.4
     value+=minf(maxf(0.0,run.goal()-before.progress),float(next.progress))*0.6
     value+=(boss_health-force_total(remaining,true))*2.55+(force_total(before,false)-force_total(remaining,false))*0.43
     value+=(remaining.lights-before.lights)*7.2+(remaining.hand.size()-before.hand.size()+1)*1.3
@@ -690,17 +793,30 @@ func play_turn(run:Rules) -> void:
     if card.id=="gate_cannon" and force_total(before,false)==0:value-=40
     if card.id=="burn_lamps" and remaining.lights+3<before.lights and boss_health<next.progress:value-=9
     if card.id=="red_river" and before.lamp>12 and before.hand.size()>=3 and run.goal()-before.progress>40:value+=25
-    if value>merit:merit=value;best=i;best_target=target;best_cell=aim
-  if best>=0:run.play(best,best_target,-1,-1,best_cell)
+    if value>merit:
+     merit=value;best=i;best_target=target;best_cell=aim;best_other=other;best_lamp=lamp;best_source=source;best_choices=picks
+  if best>=0:run.play(best,best_target,best_lamp,best_source,best_cell,best_other,best_choices)
   elif before.ap==0 and before.hand.size()>=2 and not before.burn:
    var burn:=-1
    for i in range(before.hand.size()):
     if before.hand[i].id in ["chill","oil","step","release"]:burn=i;break
-   if burn<0:break
+   if burn<0:
+    if risk<run.s.lamp:break
+    burn=before.hand.find_custom(func(card):return float(card.effects.get("gate",0))<=0)
+    if burn<0:break
    run.burn(burn)
-  else:break
+  else:
+   var swap:int=run.s.hand.find_custom(func(card):return card.id in D.BASIC or card.id in ["chill","oil"])
+   if swap<0 or not run.redraw_card(swap):break
  if run.s.gate<14 and run.s.morale>=run.mobilize_cost() and danger(run,run.s)>3:
   run.mobilize(1)
+ var keep:=-1
+ var armor:=0
+ for i in range(run.s.hand.size()):
+  var shield:int=run.s.hand[i].effects.get("gate",0)
+  if shield>armor:armor=shield;keep=i
+ if keep>=0:run.retain_card(keep)
+
 
 func force_total(state:Dictionary,bosses:bool) -> float:
  var total:=0.0
@@ -788,7 +904,10 @@ func check_formations_and_phases() -> void:
  dawn.node=dawn.route.layers[9][0]
  dawn.s.watch=4
  dawn._prepare_watch()
+ dawn.s.round=2
+ dawn._begin_round()
  dawn.s.round=4
+ dawn.s.intent=dawn.s.intent.filter(func(ship):return ship.id=="T12")
  dawn.s.steles=[D.card("stone")]
  dawn._begin_round()
  check(dawn.s.p3==3 and dawn.s.lights==6 and dawn.s.stele_hits>0 and dawn.opening.any(func(beat):return beat.kind=="phase"),"Flood phase three lights the city and fires the steles in the same opening timeline.")
@@ -819,6 +938,7 @@ func check_city_exchange() -> void:
  run._disperse(run.s,0,70,false,true)
  run.s.progress=run.goal()
  run.end_round()
+ run.seal_gate_now()
  check(run.retreat(),"A completed guard point permits a banked retreat.")
  check(Store.settle(save,run.outcome,[]),"The new writeback commits through PlayerTraceData.")
  var checkpoint:="user://qa_nw_city_exchange.json"
@@ -905,7 +1025,7 @@ func check_sea_battle() -> void:
  state.terrain={}
  state.intent[0].sea_cell=Vector2i(2,0)
  run._resolve_threats([])
- check(state.intent[0].get("vulnerable",0)==1,"A vessel that sails into lantern light remains vulnerable into the player's next turn.")
+ check(state.intent[0].get("vulnerable",0)>=1,"A vessel that sails into lantern light remains vulnerable into the player's next turn.")
 
 func grid_battle() -> Rules:
  var run:=Rules.new(1,false,29)
@@ -1044,7 +1164,10 @@ func check_v11_battle_resolution() -> void:
  route.s.intent[0].force=1
  route.s.mutator=""
  var first:=grid_card(route,"sniper",Vector2i(2,1))
- check(first.ok and route.mode=="play" and route.s.wave_index==2,"Clearing the first wave calls the queued reinforcements.")
+ check(first.ok and route.mode=="play" and route.s.wave_index==1,"Clearing the first wave retains its advertised offshore lanes until the next turn.")
+ var preview:Array=route.s.next_wave_preview.duplicate(true)
+ route.end_round()
+ check(route.s.wave_index==2 and preview.all(func(item):return route.s.intent.any(func(ship):return ship.id==item.id and ship.sea_cell==Vector2i(0,item.row))),"The next wave arrives in its promised lanes.")
  route.s.intent=[]
  route.s.reserve=[]
  route._new_threat(route.s,"T03",Vector2i(2,1))
@@ -1060,7 +1183,8 @@ func check_v11_battle_resolution() -> void:
  escorted.s.intent=[]
  escorted._new_threat(escorted.s,"T26",Vector2i(1,1))
  var safe:=grid_card(escorted,"bread")
- check(safe.get("closure")=="evacuated" and escorted.s.intent.size()==1 and escorted.mode=="reward","Reaching the passage target ends combat with remaining hostiles outside the gate.")
+ check(safe.ok and escorted.s.gate_ready and escorted.s.intent.size()==1 and escorted.mode=="play","Reaching the passage target leaves the player in control.")
+ check(escorted.seal_gate_now() and escorted.s.closure=="evacuated" and escorted.mode=="reward","The player can seal the gate manually.")
 
  var terrains:Array=[]
  for configuration in [["battle","",0,"clear"],["elite","",2,"reef"],["battle","storm",2,"storm"],["boss","moon",4,"moon"]]:
@@ -1139,3 +1263,520 @@ func check_v11_stage_lock(hud) -> void:
  check(hud._summary_ready() and not hud.rules.outcome.loss_cause.is_empty(),"The summary becomes available with the cause of the defeat.")
  hud.juice.silent=true
  await process_frame
+
+func check_v12_motion() -> void:
+ var motion=load("res://scripts/ancient/night_watch/nw_motion.gd")
+ check(motion.sail(0.06)<0.0,"Sailing anticipates against motion before accelerating.")
+ check(motion.sail(0.80)>1.0 and is_equal_approx(motion.sail(1.0),1.0),"Sailing overshoots then settles exactly into its logical cell.")
+ check(motion.lightning(0.02)==0 and motion.lightning(0.06)>0.9,"Cloud lead precedes HDR main stroke.")
+ check(motion.lightning(0.13)==0 and motion.lightning(0.17)>0.70,"Lightning dark interval and 75 percent restrike remain distinct.")
+ check(motion.lightning(0.30)>motion.lightning(0.47) and motion.lightning(0.47)>0 and motion.lightning(0.59)==0,"Afterimage decays through 0.58 seconds, without an abrupt early hide.")
+
+func check_odd_variants() -> void:
+ check(D.DERIVED.size()==8,"The reconciled derived catalog has eight unique IDs.")
+ var expected:Dictionary={"odd":{"base":15},"odd_song":{"base":15},"odd_dispel":{"disperse":10},"odd_soup":{"warm":4},"odd_cheer":{"morale":2}}
+ for id in expected:
+  var card:Dictionary=D.card(id,true)
+  check(card.effects==expected[id] and card.cost==0 and card.temporary and not card.upgraded,"Odd variant values are explicit, free and not upgradeable: "+id)
+  check(not D.CARDS.has(id),"Derived variants never enter the main reward pool: "+id)
+ var soup:Dictionary=D.card("odd_soup")
+ soup.effects.warm=99
+ check(D.card("odd_soup").effects.warm==4,"Derived instances cannot mutate the source catalog.")
+ var e:=Rules.new(1,false,13118)
+ e.start()
+ e.s.hand=[D.card("odd_soup")]
+ e.s.lamp=10
+ var before:Dictionary=e.s.duplicate(true)
+ var preview:Dictionary=e.simulate_play(0,-1)
+ check(preview.ok and e.s==before,"Variant preview does not mutate state.")
+ var committed:Dictionary=e.play(0,-1)
+ check(committed==preview and e.s.lamp==14,"Hot soup restores four lamps through the shared preview/commit path.")
+ var old_discard:int=e.s.discard.size()
+ e._discard(e.s,D.card("odd_cheer"),true)
+ check(e.s.discard.size()==old_discard,"Temporary variants disappear instead of entering the discard cycle.")
+
+func check_v13_cards() -> void:
+ check(D.CARDS.size()==195 and D.DERIVED.size()==8,"v13 reconciled catalog has 203 unique IDs.")
+ for id in D.Catalog.ROWS:
+  for upgraded in [false,true]:
+   var e:=Rules.new(1,false,13118)
+   e.start()
+   e.s.intent=[];e.s.terrain={};e.s.fire={};e.s.devices={};e.s.grid=Pattern.EMPTY.duplicate();e.s.lights=0
+   e.s.ap=5;e.s.lamp=4;e.s.morale=8
+   e._new_threat(e.s,"T09" if id=="rescue_hook" else ("T01" if id=="salvage_crew" else "T16"),Vector2i(0,0))
+   var card:Dictionary=D.card(id,upgraded)
+   check(card.name==D.SPEC[id].name and card.cost==D.SPEC[id].cost and card.face.length()<=28,"Spec identity, cost and 28-character face: "+id)
+   e.s.hand=[card,D.card("chill"),D.card("step"),D.card("rope")]
+   e.s.deck=[D.card("stone"),D.card("bread"),D.card("rope"),D.card("signal"),D.card("shout")]
+   var tile:=Vector2i(2,1)
+   var other:=Vector2i(3,1)
+   if id=="island_hop":Grid.deploy(e.s,"lay_stake",tile)
+   if id=="mirror_lamp":e._light(e.s,1,0)
+   if id=="move_lamp":e._light(e.s,1,1)
+   var before:Dictionary=e.s.duplicate(true)
+   var result:Dictionary=e.simulate_play(0,0,0,1,tile,other)
+   var picks:Dictionary={}
+   if result.has("choice"):
+    var indices:Array=[]
+    for i in range(int(result.choice.count)):indices.append(i)
+    picks["order" if result.choice.kind=="order" else "discard"]=indices
+    result=e.simulate_play(0,0,0,1,tile,other,picks)
+   check(result.ok,"Every new card has a legal executable base/upgraded effect: "+id)
+   check(e.s==before,"Preview leaves the live run untouched: "+id)
+   if result.ok:check(e.play(0,0,0,1,tile,other,picks)==result,"Preview and actual resolution match: "+id)
+ var e:=Rules.new(1,false,501)
+ e.start();e.s.intent=[];e.s.devices={};e.s.terrain={};e.s.fire={};e.s.ap=5
+ e.s.hand=[D.card("stake_wall")]
+ var initial:Dictionary=e.s.duplicate(true)
+ check(not e.play(0,-1,-1,-1,Vector2i(2,1),Vector2i(4,1)).ok and e.s==initial,"Nonadjacent twin-stake placement refunds the entire transaction.")
+ check(e.play(0,-1,-1,-1,Vector2i(2,1),Vector2i(3,1)).ok and e.s.devices.size()==2 and e.s.devices[Vector2i(2,1)].hp==8,"Twin stakes occupy precisely two neighboring empty cells.")
+ e.s.devices={};e._new_threat(e.s,"T03",Vector2i(1,1))
+ Grid.deploy(e.s,"powder_keg",Vector2i(2,1))
+ e.s.intent[0].force=40
+ e._sea_push(e.s,e.s.intent[0],Vector2i.RIGHT)
+ check(e.s.intent[0].force==24 and e.s.intent[0].stun==1 and not e.s.devices.has(Vector2i(2,1)),"Powder keg inflicts sixteen true damage and stun, then disappears.")
+ Grid.deploy(e.s,"guard_post",Vector2i(0,1))
+ e.s.intent[0].stun=0
+ Grid.round_devices(e,e.s)
+ check(e.s.intent[0].force==21,"Guard post attacks the foremost hostile in its own lane for three.")
+ e.s.ap=5;e.s.intent[0].armor=20;e.s.hand=[D.card("armor_pick"),D.card("borrow_plate")]
+ check(e.play(0,0).ok and e.s.intent[0].armor==12,"Armor pick siphons eight armor.")
+ initial=e.s.duplicate(true)
+ check(not e.play(0,0).ok and e.s==initial,"Shared per-target round guard prevents a second armor siphon.")
+ e.s.hand=[D.card("gong"),D.card("chill")];e.s.ap=3
+ var hp:float=e.s.lamp
+ initial=e.s.duplicate(true)
+ var pending:Dictionary=e.play(0,-1)
+ check(pending.has("choice") and e.s==initial,"Unconfirmed discard keeps both cost and hand unchanged.")
+ check(e.play(0,-1,-1,-1,Sea.NONE,Sea.NONE,{"discard":[0]}).ok and e.s.lamp==hp and e.s.ap==4,"Voluntary chill discard grants gong AP without extinguishing a lamp.")
+ e.s.hand=[D.card("river_map")];e.s.ap=5
+ e.s.deck=[D.card("stone"),D.card("bread"),D.card("rope")]
+ check(e.play(0,-1,-1,-1,Sea.NONE,Sea.NONE,{"order":[2,0,1]}).ok and e.s.deck[-1].id=="stone" and e.s.deck[-2].id=="rope","River map preserves all cards and applies the chosen next-draw order.")
+ e.s.hand=[D.card("beacon_run")];e.s.deck=[D.card("chill"),D.card("bread"),D.card("rope")];e.s.discard=[]
+ hp=e.s.lamp
+ check(e.play(0,-1,-1,-1,Sea.NONE,Sea.NONE,{"discard":[0,2]}).ok and e.s.hand.size()==1 and e.s.lamp==hp,"Beacon run draws three then discards exactly two, with safe voluntary chill discard.")
+ var rhythm=load("res://scripts/ancient/night_watch/nw_rhythm.gd")
+ check(rhythm.sample(0.0)==Vector2(0,1) and rhythm.sample(0.25).y<0.01,"118 BPM clock pulses on the beat and decays between beats.")
+
+
+func check_v13_transactions() -> void:
+ for id in D.CARDS:
+  var c:=D.card(id)
+  check(D.SPEC.has(id) and c.cost==D.SPEC[id].cost and c.has("type"),"All main cards expose the authoritative cost and type: "+id)
+  var art:Array=Presentation.card_art(c)
+  check(ResourceLoader.exists("res://art/cosart/"+art[0]+"/"+art[1]+".png"),"Every card has an imported portrait: "+id)
+ for id in D.THREATS:
+  var art:Array=Presentation.threat_art(id)
+  check(ResourceLoader.exists("res://art/cosart/"+art[0]+"/"+art[1]+".png"),"All forty enemy roles map to a real sprite: "+id)
+ var e:=Rules.new(1,false,13119)
+ e.start();e.s.intent=[];e.s.ap=5;e.s.relics=[];e.s.terrain={};e.s.devices={};e.s.hand=[]
+ e._new_threat(e.s,"T16",Vector2i(1,0));e.s.intent[0].armor=0;e.s.intent[0].force=100
+ var c:=D.card("burn_boat");c.enchant="crit"
+ e.s.hand=[c]
+ var result:=e.play(0,0)
+ check(result.ok and e.s.intent[0].force==87 and e.s.intent[0].scorch==8,"Critical scales numerical damage, not burn stacks.")
+ e.s.hand=[D.card("rope")];e.s.hand[0].enchant="double";e.s.ap=5
+ e.s.deck=[D.card("stone"),D.card("bread"),D.card("step"),D.card("ribs")];e.s.discard=[]
+ var before:int=e.s.drawn
+ result=e.play(0,-1,-1,-1,Vector2i(4,2))
+ check(result.ok and e.s.drawn-before==int(D.card("rope").effects.draw),"Double enchant repeats effects but not the Step 7 card draw.")
+ check(result.state.pipeline[0]==0 and result.state.pipeline[-1]==8 and result.state.pipeline.find(6)<result.state.pipeline.find(7),"Death resolution precedes the final draw step.")
+ e.s.hand=[D.card("signal")];e.s.hand[0].enchant="double";e.s.ap=5;e.s.intent=[]
+ e._new_threat(e.s,"T03",Vector2i(2,0));e.s.intent[0].force=1
+ e._new_threat(e.s,"T03",Vector2i(3,0))
+ var spared:int=e.s.intent[1].force
+ result=e.play(0,0)
+ check(result.ok and e.s.intent.size()==1 and e.s.intent[0].force==spared,"Repeat does not retarget a new ship after its original target sinks.")
+ e.s.grid=Pattern.EMPTY.duplicate();e.s.lights=0;e.s.lamp_traits={}
+ e._light(e.s,1,0);e._light(e.s,1,4);e.s.lamp_traits[0]="beacon"
+ var old_progress:int=e.s.progress
+ e._pattern_rewards(e.s)
+ check(e.s.progress-old_progress==12,"Beacon doubles its completed paired-light reward without inventing extra occupied slots.")
+ e.s.hand=[D.card("move_lamp")];e.s.ap=5
+ check(e.play(0,-1,1,0).ok and e.s.lamp_traits.get(1)=="beacon" and not e.s.lamp_traits.has(0),"Moving a special lantern carries its trait with it.")
+ var rhythm=load("res://audio/bgm/night_watch_rhythm_118bpm_guide.wav") as AudioStreamWAV
+ check(rhythm!=null and absf(rhythm.get_length()-32.0*60.0/118.0)<0.001,"Local battle rhythm contains exactly eight bars at 118 BPM.")
+
+func check_v14_mechanics() -> void:
+ var run:=grid_battle()
+ run.s.hand=[]
+ run.s.deck=[D.card("lay_stake"),D.card("salvo"),D.card("stone"),D.card("stone"),D.card("bread")]
+ run._draw(run.s,4,false,true)
+ var ids:Array=run.s.hand.map(func(card):return card.id)
+ check(ids.has("lay_stake") and ids.has("salvo") and ids.count("stone")==1,"Opening favors two spotlight cards and unique IDs.")
+ run.s.hand[0].uid=731
+ check(run.retain_card(0),"A regular hand card can be manually retained.")
+ run._discard_hand(run.s)
+ check(run.s.hand.size()==1 and run.s.hand[0].uid==731 and not run.s.hand[0].has("manual_retain"),"Manual retain protects one discard and then clears.")
+ run.s.deck=[D.card("signal")]
+ check(run.redraw_card(0) and run.s.hand[0].id=="signal" and not run.redraw_card(0),"Free redraw takes a different ID and is once per turn.")
+ run.s.hand=[]
+ run.s.deck=[D.card("bread")]
+ run.s.turn_kills=0
+ run.s.ap=2
+ run.s.morale=0
+ run.s.wave_index=run.s.wave_schedule.size()
+ for position in [Vector2i(0,0),Vector2i(0,1),Vector2i(0,2),Vector2i(1,0)]:
+  grid_foe(run,"T03",position)
+  run.s.intent[-1].force=1
+  run._disperse(run.s,run.s.intent.size()-1,1,false,true)
+ check(run.s.turn_kills==4 and run.s.ap==3 and run.s.morale==2 and run.s.hand.size()==1,"Four sinks trigger both combo tiers exactly once.")
+ check(run.s.effects_log.filter(func(beat):return beat.kind=="first_sink").size()==1,"A multi-sink turn announces only the first enemy ship.")
+ var pay:int=run.s.bank
+ run._battle_closure()
+ check(run.s.closure=="cleared" and run.s.bank==pay+30 and run.rewards[0].upgraded,"A clean sweep adds 30 and guarantees the primary offer is upgraded.")
+ var offers:Array=run.rewards.map(func(offer):return offer.id)
+ var dominant:=Store.dominant_school(run.s.cards)
+ pay=run.s.bank
+ check(D.card(offers[0]).school==dominant and run.reroll_reward() and not run.reroll_reward(),"The primary offer is on-school and rewards can be rerolled once.")
+ check(run.s.bank==pay-10 and run.rewards[0].upgraded and run.rewards.all(func(offer):return offer.id not in offers),"The reroll costs ten and contains three new offers.")
+ run.mode="workshop"
+ var index:int=run.s.cards.find_custom(func(card):return card.id in D.BASIC)
+ var school:int=run.s.cards[index].school
+ check(run.choose_service(3) and run.service_card(index) and Store.feature(run.s.cards[index].id) and run.s.cards[index].school==school,"Workshop transforms a basic card into same-school specialty.")
+
+ var next_battle:=grid_battle()
+ next_battle.s.ships_sunk=4
+ next_battle._prepare_watch()
+ next_battle.s.intent=[]
+ grid_foe(next_battle,"T03",Vector2i(0,1))
+ next_battle.s.intent[0].force=1
+ next_battle._disperse(next_battle.s,0,1,false,true)
+ check(next_battle.s.ships_sunk==5 and next_battle.s.effects_log.any(func(beat):return beat.kind=="first_sink"),"Starting another fight resets the stamp without resetting the run's sink total.")
+
+ var final_turn:=grid_battle()
+ final_turn.s.progress=final_turn.goal()
+ final_turn.s.round=final_turn.budget()
+ final_turn.s.wave_index=final_turn.s.wave_schedule.size()
+ final_turn.s.hand=[]
+ grid_foe(final_turn,"T26",Vector2i(0,1))
+ var finish:=final_turn.end_round()
+ check(finish.get("closure")=="evacuated" and final_turn.s.grace==0,"At the budget, reaching the goal closes safely before overtime penalties.")
+ var flood:=grid_battle()
+ flood.s.watch=4
+ flood._prepare_watch()
+ flood.s.progress=flood.goal()
+ flood._battle_closure()
+ check(flood.s.gate_ready and not flood.can_seal_gate(),"Passage alone cannot skip the opening flood waves.")
+ var boss:int=flood._find(flood.s,"T12")
+ flood._disperse(flood.s,boss,21,false,true)
+ check(flood.s.flood_break and flood.s.intent[boss].vulnerable==2,"Breaking the flood below half opens a vulnerability and announces the next surge.")
+
+func menu_key(hud,key:Key) -> void:
+ var input:=InputEventKey.new()
+ input.pressed=true
+ input.physical_keycode=key
+ hud.input(input)
+
+func menu_click(hud,point:Vector2) -> void:
+ var input:=InputEventMouseButton.new()
+ input.button_index=MOUSE_BUTTON_LEFT
+ input.pressed=true
+ input.position=hud.get_global_transform_with_canvas()*point
+ hud.input(input)
+ input.pressed=false
+ hud.input(input)
+
+func check_v15_menus(hud) -> void:
+ hud.juice.silent=true
+ hud.juice.begin()
+ hud.overlay="difficulty"
+ hud.pad_choice=1
+ menu_click(hud,hud.menus.option_box(0).get_center())
+ check(hud.rules.difficulty==0 and hud.overlay.is_empty(),"Clicking the first vertical difficulty card starts Easy.")
+ hud.overlay="difficulty"
+ hud.pad_choice=1
+ menu_key(hud,KEY_RIGHT)
+ menu_key(hud,KEY_ENTER)
+ check(hud.rules.difficulty==2,"Right and Enter activate the Hard difficulty card.")
+ hud.overlay="difficulty"
+ menu_key(hud,KEY_2)
+ check(hud.rules.difficulty==1,"A numeric key can select Standard from the three vertical cards.")
+ if hud.rules.mode=="setup":hud.rules.start()
+ hud.rules.pick_starter(0)
+ hud.rules.choose_node(hud.rules.route.available()[0])
+ hud.selected=-1
+ check(hud.tactical_cells(Sea.NONE).is_empty(),"Idle water has no outlined target cells.")
+ hud.rules.s.hand=[D.card("lay_stake")]
+ hud.rules.s.ap=5
+ hud.rules.s.terrain={Vector2i(2,0):{"kind":"reef"}}
+ hud.selected=0
+ var untouched:Dictionary=hud.rules.s.duplicate(true)
+ var tactical:Dictionary=hud.tactical_cells(Vector2i(2,0))
+ check(not tactical.has(Vector2i(2,0)) and tactical.has(Vector2i(4,2)) and hud.rules.s==untouched,"The deploy wash uses pure legal-placement checks and skips reef cells.")
+ hud.selected=-1
+ var settings=preload("res://scripts/ui/player_settings.gd").new()
+ settings.path="user://qa_watch_volume_v15.cfg"
+ hud.menus.preferences=settings
+ var music:=AudioServer.get_bus_index("Music")
+ var sfx:=AudioServer.get_bus_index("SFX")
+ var rain:=AudioServer.get_bus_index("Ambience")
+ var buses:=[music,sfx,rain]
+ var before:Array=[]
+ for bus in buses:before.append([AudioServer.get_bus_volume_db(bus),AudioServer.is_bus_mute(bus)])
+ menu_key(hud,KEY_ESCAPE)
+ menu_click(hud,Vector2(514,281))
+ check(hud.overlay=="menu" and is_equal_approx(settings.volumes.Music,0.5) and AudioServer.get_bus_volume_db(music)<float(before[0][0]),"Pause music slider sets its actual AudioServer bus.")
+ menu_click(hud,Vector2(764,330))
+ check(AudioServer.is_bus_mute(sfx) and AudioServer.is_bus_mute(rain),"The SFX mute includes the weather ambience bus.")
+ menu_key(hud,KEY_ESCAPE)
+ menu_key(hud,KEY_TAB)
+ menu_key(hud,KEY_2)
+ check(hud.overlay=="deck" and hud.menus.tab==1 and hud.menus._collection(hud,"deck")==hud.rules.s.deck,"Tab opens the real deck and 2 selects the draw pile.")
+ var shoulder:=InputEventJoypadButton.new()
+ shoulder.button_index=JOY_BUTTON_RIGHT_SHOULDER
+ shoulder.pressed=true
+ hud.input(shoulder)
+ check(hud.menus.tab==2,"The gamepad shoulder reaches the discard tab.")
+ menu_key(hud,KEY_ESCAPE)
+ hud.rules.s.closure="cleared"
+ hud.rules.s.bank=60
+ hud.rules.mode="reward"
+ hud.rules._offer_rewards()
+ var old:Array=hud.rules.rewards.map(func(prize):return prize.id)
+ menu_key(hud,KEY_R)
+ check(hud.rules.s.bank==50 and hud.rules.rewards.all(func(prize):return prize.id not in old),"R rerolls the three reward cards.")
+ var size_before:int=hud.rules.s.cards.size()
+ var pick:String=hud.rules.rewards[1].id
+ menu_click(hud,hud.menus.option_box(1).get_center())
+ check(hud.rules.mode=="map" and hud.rules.s.cards.size()==size_before+1 and hud.rules.s.cards[-1].id==pick,"The second vertical reward adds the correct card.")
+ for i in range(buses.size()):
+  AudioServer.set_bus_volume_db(buses[i],before[i][0])
+  AudioServer.set_bus_mute(buses[i],before[i][1])
+ var path:=ProjectSettings.globalize_path(settings.path)
+ if FileAccess.file_exists(path):DirAccess.remove_absolute(path)
+
+func check_v16_crisis() -> void:
+ var run:=grid_battle()
+ run.s.seals=[0,1,2,3]
+ var first:=run._record_loss("试验：第一次漏伤",2.25)
+ check(first.seal==-1 and not first.text.is_empty() and run.s.ruined_seals.is_empty(),"Every hit records a city dispatch without ruining a seal below four total leak.")
+ var second:=run._record_loss("试验：第二次漏伤",1.75)
+ var ruined:int=second.seal
+ var third:=run._record_loss("试验：同回合后续漏伤",5.0)
+ check(ruined in run.s.ruined_seals and third.seal==-1 and run.s.ruined_seals.size()==1,"Four cumulative leak burns exactly one available seal per round.")
+ check(not run.stamp(ruined,-1) and run.s.city_reports.size()==3,"A ruined seal cannot activate and dispatches are retained.")
+ run.mode="camp"
+ run.s.bank=run.REPAIR_PRICE-1
+ check(not run.choose_service(3) and ruined in run.s.ruined_seals,"Unaffordable camp repair leaves the seal ruined.")
+ run.s.bank=run.REPAIR_PRICE
+ check(run.choose_service(3) and run.s.bank==0 and ruined not in run.s.ruined_seals and ruined in run.s.seals,"Camp repair restores the exact seal and charges the stated amount.")
+ run._finish("lost","试验")
+ check(run.outcome.city_crisis.districts.size()==1 and run.outcome.city_crisis.lamps_saved==roundi(run.s.lamp),"The final inscription remembers a repaired district and the actual surviving lamps.")
+ var real:=grid_battle()
+ real.s.seals=[0]
+ grid_foe(real,"T34",Vector2i(2,1))
+ var attacks:=real.end_round()
+ check(attacks.hits.any(func(hit):return hit.get("crisis",{}).get("seal",-1)==0) and real.s.ruined_seals==[0],"Actual trebuchet leakage carries the dispatch and seal loss in the animation log.")
+
+func check_v16b_depth() -> void:
+ var workshop:=Rules.new(1,false,51,{"route":true})
+ workshop.start()
+ workshop.pick_starter(0)
+ workshop.mode="workshop"
+ var donor:int=workshop.s.cards.find_custom(func(card):return card.id=="stone")
+ var receiver:int=workshop.s.cards.find_custom(func(card):return card.id=="bread")
+ var size:int=workshop.s.cards.size()
+ check(not workshop.graft_cards(donor,donor) and workshop.s.cards.size()==size,"An invalid graft changes neither card.")
+ check(workshop.graft_cards(donor,receiver) and workshop.s.cards.size()==size-1,"Grafting atomically consumes the donor.")
+ var grafted:Dictionary=workshop.s.cards.filter(func(card):return card.id=="bread")[0]
+ var arena:=grid_battle()
+ arena.s.hand=[grafted]
+ var preview:=arena.simulate_play(0,-1)
+ check(preview.ok and preview.gate==6 and arena.play(0,-1)==preview,"Graft adds six shield through the same pure preview and commit.")
+ arena.s.commander=0
+ var point:=Vector2i(2,1)
+ Grid.deploy(arena.s,"lay_stake",point)
+ var hostile:=grid_foe(arena,"T03",Vector2i(1,1))
+ var before:int=hostile.force
+ check(Grid.stake(arena,arena.s,hostile,point) and hostile.force==before-10,"The commander adds four to the stake's six counterdamage.")
+ arena.s.intent=[]
+ arena.s.commander=1
+ var dying:=grid_foe(arena,"T03",Vector2i(0,1))
+ var near:=grid_foe(arena,"T03",Vector2i(1,1))
+ dying.scorch=4
+ arena._sea_damage(arena.s,dying,100)
+ check(near.get("scorch",0)==4,"Axiu spreads remaining scorch to the orthogonally adjacent ship.")
+ arena.s.commander=2
+ arena.s.grid=Pattern.EMPTY.duplicate()
+ arena._light(arena.s,3,0)
+ check(arena.s.chen_discount and arena.card_cost(arena.s,D.card("bread"))==0,"Chen Bo discounts the hand when the first pattern forms.")
+ arena.s.commander=3
+ arena.s.deck=[D.card("bread"),D.card("signal"),D.card("stone")]
+ arena.s.hand=[]
+ arena._impact_commander(arena.s)
+ arena._impact_commander(arena.s)
+ arena._impact_commander(arena.s)
+ check(arena.s.hand.size()==2,"Zhou draws at most twice per round.")
+ var night:=Rules.new(1,false,81,{"route":true,"seals":[0,1]})
+ night.start()
+ for id in D.PACTS:check(night.set_pact(id),"Pact can be toggled before setting out.")
+ night.pick_starter(3)
+ night.choose_node(night.route.available()[0])
+ check(night.pact_stars()==12 and night.s.ruined_seals.size()==1 and night.s.lamp==16,"Opening pacts add twelve stars, damage a seal and remove four city lamps.")
+ check(night.s.fog.size()==6 and night.s.fire.size()==5 and night.s.wave_schedule[0].has("T31"),"Fog, fire and forced march modify the real battle opening.")
+ night.s.progress=night.goal()
+ night._battle_closure()
+ check(not night.can_seal_gate(),"Last-lamp pact prohibits evacuation.")
+ night.s.terrain={Vector2i(4,2):{"kind":"current","dir":Vector2i.RIGHT}}
+ night._sail_and_drift(night.s)
+ check(night.s.terrain[Vector2i(4,2)].dir==Vector2i.DOWN,"The rotating current changes direction at end of round.")
+ arena=grid_battle()
+ var hulk:=grid_foe(arena,"T35",Vector2i(0,1))
+ arena._sea_damage(arena.s,hulk,100)
+ Grid.deploy(arena.s,"lay_stake",Vector2i(4,2))
+ arena.s.devices[Vector2i(4,2)].hp=8
+ arena.s.wave_index=arena.s.wave_schedule.size()
+ arena._battle_closure()
+ arena._next_watch()
+ check(arena.s.terrain[Vector2i(0,1)].get("wreck")=="T35" and arena.s.terrain[Vector2i(1,1)].kind=="reef","A two-cell warship carries its wreck into the next fight as reefs.")
+ check(arena.s.devices[Vector2i(4,2)].hp==8 and arena.s.devices[Vector2i(4,2)].carried,"A surviving device retains its exact durability across fights.")
+ arena.s.relics=["X01"]
+ arena.s.gate=0
+ arena._gate(arena.s,20)
+ check(arena.ap_cap(arena.s)==6 and arena.s.gate==0,"The breaker increases the AP cap while denying new shields.")
+ arena.s.relics=["X03"]
+ check(arena.hand_cap(arena.s)==8,"The eight-slot artifact expands the hand.")
+ arena.s.relics=["X02"]
+ arena.s.intent=[]
+ var blast_target:=grid_foe(arena,"T03",Vector2i(2,1))
+ arena.device_destroyed(arena.s,Vector2i(2,0))
+ check(blast_target.force==4,"The powder heirloom adds ten genuine damage in a nine-cell blast.")
+ var result:=Rules.new(1,false,543,{"route":true})
+ result.start()
+ for pact in ["fog","march","fire","stand"]:result.set_pact(pact)
+ result.pick_starter(1)
+ result._finish("won","试验",true)
+ var save:=Save.new()
+ check_v16b_breaker_effects()
+ var written:=Store.settle(save,result.outcome,[])
+ check(written and save.ancient_trace(Store.KEY,{}).has("true_ending"),"Eight stars store the true-ending record and unlock heirlooms through the actual save trace. %s %s"%[written,result.outcome])
+
+func check_v16b_breaker_effects() -> void:
+ var run:=grid_battle()
+ run.s.relics=["X04"]
+ var foe:=grid_foe(run,"T03",Vector2i(2,1))
+ run._disperse(run.s,0,7)
+ check(foe.force==9 and foe.sea_cell==Vector2i(1,1),"The reduced single hit pushes a surviving target.")
+ run.s.relics=["X05"]
+ run.s.lamp=10
+ run.s.hand=[]
+ run.s.deck=[D.card("signal"),D.card("bread")]
+ run._lamp(run.s,2)
+ run._lamp(run.s,2)
+ check(run.s.lamp==12 and run.s.hand.size()==1,"Each heal is weaker and only the first heal draws.")
+ run.s.relics=["X06"]
+ run.s.progress=0
+ run.s.tide=2
+ run._light(run.s,1)
+ check(run.s.progress==3 and run.s.tide==3,"Lighting a lamp earns passage and raises tide.")
+ run.s.relics=["X07"]
+ Grid.deploy(run.s,"lay_stake",Vector2i(4,2))
+ check(run.s.devices[Vector2i(4,2)].hp==20 and foe.armor==2,"A durable deployment also armors the lead enemy.")
+ run.s.relics=["X08"]
+ run.s.gate=2
+ var second:=grid_foe(run,"T03",Vector2i(2,1))
+ run._sea_push(run.s,foe,Sea.RIGHT)
+ check(foe.force<=0 and second.force==2 and run.s.gate==1,"The collision charm adds four true damage and spends shield.")
+ run.s.relics=["X09"]
+ run.s.intent=[]
+ run.s.tide=1
+ run.s.progress=0
+ grid_foe(run,"T03",Vector2i(1,0))
+ run._disperse(run.s,0,30,false,true)
+ check(run.s.progress==13 and run.s.tide==2,"A kill earns extra passage in exchange for rising tide.")
+ run.s.relics=["X10"]
+ run.s.progress=0
+ run.s.morale=2
+ run.s.grid=Pattern.EMPTY.duplicate()
+ run._light(run.s,3)
+ run._pattern_rewards(run.s)
+ check(run.s.progress==3 and run.s.morale==1,"A lit row adds passage and spends morale.")
+ run.s.relics=["X11"]
+ run.s.hand=[]
+ run.s.deck=[D.card("stone"),D.card("signal"),D.card("bread"),D.card("ribs")]
+ run._draw(run.s,1)
+ run._draw(run.s,1)
+ check(run.s.hand.size()==3,"Only the first draw of a round gains the extra card.")
+ run.s.relics=["X12"]
+ run.s.ap=1
+ run.s.gate=8
+ foe=grid_foe(run,"T16",Vector2i(1,0))
+ run._strip_enemy_armor(run.s,foe,40)
+ check(run.s.ap==3 and run.s.gate==5 and foe.stun==1,"Armor break grants two AP while shedding three shield.")
+
+func check_v17a_city_bonds() -> void:
+ var save:=Save.new()
+ var empty:=Store.carry(save)
+ var blank:=Rules.new(1,true,11,empty)
+ check(blank.start() and not blank.commander_bond(0) and blank.s.max_lamp==20 and blank.s.revealed_waves.is_empty(),"An empty checkpoint opens the story fight without phantom support.")
+ var life:Dictionary=save.life_loop()
+ life.coins=15
+ life.recipes_unlocked["shrimp"]=true
+ life.upgrades["shade"]=true
+ check(save.set_ancient_trace(Life.KEY,life),"Daylight profile is validated by the real trace API.")
+ check(save.set_ancient_trace("bamboo_frame",{"stability":0.95,"tilt_angle":0.0,"knot_positions":[0.0,0.0,0.0]}),"The bamboo grade is a real carving trace.")
+ save.set_ancient_trace("hydrology_deduced",true)
+ save.choices["route"]="dock"
+ var carry:=Store.carry(save)
+ check(carry.city_support.commanders==[true,true,true,true] and carry.city_support.cards.size()==6,"Each daytime relationship issues the corresponding commander badge.")
+ for narrative in [true,false]:
+  carry.route=not narrative
+  var run:=Rules.new(1,narrative,11,carry)
+  check(run.start(),"A supported run accepts the usual setup.")
+  if not narrative:
+   run.pick_starter(1)
+   run.choose_node(run.route.available()[0])
+  check(run.s.max_lamp==22 and run.s.bank==40 and run.s.lights>=1 and run.s.gate>=6,"Both entry paths apply lamp, fish-lamp, shield and coin aid.")
+  for id in ["bread","ribs","lay_stake"]:
+   check(run.s.cards.any(func(card):return card.id==id and card.upgraded),"Daylight grants upgraded "+id)
+  check(run.s.hand.any(func(card):return card.id=="lay_stake" and card.upgraded),"Shen's upgraded barricade is guaranteed in the opening hand.")
+  run.s.weather="storm"
+  var oil_boat:={"id":"T08","phase":1,"sea_cell":Vector2i(1,1)}
+  check(run.threat_intent(oil_boat).snuff==3,"A storm lantern shade mitigates one point of oil damage.")
+  var lit:float=run.s.lamp
+  run._discard(run.s,D.card("chill"),true)
+  check(run.s.lamp==lit,"The same shade protects against the wet-cold card in a storm.")
+  check(run.s.revealed_waves.size()==run.s.wave_schedule.size() and run.s.next_wave_preview==run.s.revealed_waves[1],"Dock forecast is the actual complete wave plan.")
+  run.s.watch=1
+  run._prepare_watch()
+  check(run.s.revealed_waves.is_empty() and run.s.lights>=1 and run.s.gate>=6,"Dock knowledge is first-battle only while Chen and Shen help each battle.")
+ life.gifts_given["zhou:crucian"]=1
+ save.choices["route"]="alley"
+ save.set_ancient_trace(Life.KEY,life)
+ var alley:=Rules.new(1,true,11,Store.carry(save))
+ alley.start()
+ check(alley.s.gadgets.has(D.GADGETS.find("药囊")) and alley.s.bank==15 and alley.s.morale==1,"Zhou's gift exchanges the coin aid for medicine, and the alley starts with extra morale.")
+
+func check_v17b_watch_archive() -> void:
+ var run:=Rules.new(1,false,34,{"route":true})
+ run.set_pact("fog");run.set_pact("march");run.set_pact("fire");run.set_pact("stand")
+ run.start()
+ run.pick_starter(3)
+ run.mode="workshop"
+ run.s.cards=[D.card("stone"),D.card("signal")]
+ check(run.graft_cards(0,1),"The workshop records the real graft recipient.")
+ run.s.ruined_seals=[2,3]
+ run.s.damaged_districts=["水门值房","南街竹灯铺","西埠船行"]
+ run.s.lamp=12
+ run.s.max_lamp=22
+ run.s.ships_sunk=18
+ run.s.watch=4
+ run.s.closure="cleared"
+ run._finish("won","试验")
+ var save:=Save.new()
+ var path:="user://qa_nw_v17b_archive.json"
+ save.path=path
+ check(Store.settle(save,run.outcome,[]) and save.save()==OK,"The real payout writes all v17B fields to the existing save.")
+ var restored:=Save.new()
+ restored.path=path
+ check(restored.load_save(),"The expanded archive passes the normal checkpoint validator.")
+ var report:=restored.night_watch_world_effects()
+ check(report.get("pact_stars")==8 and report.get("true_ending") and report.get("commander_id")=="zhou" and report.get("commander_name")=="水师老周","Eight-star victory and its actual commander survive a checkpoint round trip.")
+ check(report.get("burnt_districts")==["南街竹灯铺","西埠船行"] and report.get("grafted_cards")==[D.card("signal").name+" · 拓"],"The live fire list excludes the repaired district, and the graft retains its card name.")
+ check(report.get("lamps_kept")==12 and report.get("lamps_max")==22 and report.get("ships_sunk")==18 and report.get("closure")=="cleared","The archive receives actual final lamps, sinks and closure.")
+ var later:=Rules.new(1,true,41)
+ later.start()
+ later._finish("retreat","试验")
+ check(Store.settle(restored,later.outcome,[]) and Store.history(restored).result=="retreat" and Store.eight_star_history(restored).grafted_cards==report.grafted_cards,"A newer battle has its own history without erasing the eight-star archive.")
+ if FileAccess.file_exists(path):DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

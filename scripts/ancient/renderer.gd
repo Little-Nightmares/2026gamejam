@@ -8,7 +8,7 @@ const NIGHT_CARDS=["NightSky","HighCloud","MiddleCloud","LowCloud"]
 const PROFILES={
  "road":[Color("92a8bc"),Color("c29b79"),Color("395773"),0.40,0.46,0.44,1.48,36.2],
  "ancient":[Color("9ab8d6"),Color("38566e"),Color("122238"),0.18,0.78,0.82,1.82,35.8],
- "workshop":[Color("e2cfa8"),Color.BLACK,Color.BLACK,0.38,0.0,0.0,2.08,33.6],
+ "workshop":[Color("a9b5cb"),Color.BLACK,Color.BLACK,0.36,0.0,0.0,2.08,33.6],
  "alley":[Color("94acc2"),Color("36546c"),Color("162432"),0.20,0.34,0.28,1.96,34.6],
  "dock":[Color("96aec4"),Color("445870"),Color("18283c"),0.22,0.55,0.56,1.49,35.5],
  "modern":[Color("d8b294"),Color("c8825a"),Color("263e5c"),0.26,0.42,0.46,1.92,38.4],
@@ -40,11 +40,15 @@ var t=0.0
 var materials:Array=[]
 var lamps:Array=[]
 var camera_x=4.0
+var riverfront:Node3D
 var camera_y=1.82
 var shot_x=-1.0
 var shot_height:=INF
 var shot_dolly:=0.0
+var shot_pitch:=0.0
+var camera_pitch:=0.0
 var camera_dolly:=0.0
+var road_opening_weight:=0.0
 var crisis_sources:Array[Marker3D]=[]
 var crisis_source:Marker3D
 var exterior_ground:ShaderMaterial
@@ -125,7 +129,7 @@ func setup(view:SubViewport,reflection:SubViewport,actor,display:TextureRect) ->
  profile_sky=rig.get_node("NightSky").duplicate()
  profile_sky.name="RiverHourSky"
  profile_sky.mesh=profile_sky.mesh.duplicate()
- profile_sky.mesh.size.x=180.0
+ profile_sky.mesh.size.x=216.0
  sky_surface=ShaderMaterial.new()
  sky_surface.shader=HourSky
  profile_sky.material_override=sky_surface
@@ -244,11 +248,12 @@ func _build_atmosphere_fx() -> void:
 func add_shake(amount:float) -> void:
  shake_strength=maxf(shake_strength,amount)
 
-func frame_scene(focus_x:float,fov_offset:float,height:=INF,dolly:=0.0) -> void:
+func frame_scene(focus_x:float,fov_offset:float,height:=INF,dolly:=0.0,pitch:=0.0) -> void:
  shot_x=focus_x
  target_fov_offset=fov_offset
  shot_height=height
  shot_dolly=dolly
+ shot_pitch=pitch
 
 func set_reflection_enabled(active:bool) -> void:
  mirror.render_target_update_mode=SubViewport.UPDATE_ALWAYS if active and not level.interior and level.map_id!="alley" else SubViewport.UPDATE_DISABLED
@@ -310,7 +315,8 @@ func collect(node:Node) -> void:
  for child in node.get_children():collect(child)
 
 func enter(map:Node3D) -> void:
- level=map;materials.clear();lamps.clear();lamp_base_energies.clear();crisis_sources.clear();collect(rig);collect(level)
+ level=map;riverfront=map.get_node_or_null("Scenery/RiverfrontDepth");materials.clear();lamps.clear();lamp_base_energies.clear();crisis_sources.clear();collect(rig);collect(level)
+ shadow.material_override.set_shader_parameter("opacity",0.65 if riverfront!=null else 0.56)
  _echo_remaining=0.0
  _echo_strength=0.0
  _gaze_echo=0.0
@@ -338,8 +344,10 @@ func enter(map:Node3D) -> void:
  set_reflection_enabled(true)
  rig.get_node("River").visible=not enclosed;rig.get_node("DistantRiver").visible=not enclosed
  var ground=rig.get_node("Ground/WalkablePlane")
- ground.mesh.size.y=40 if enclosed else 10.5
- ground.position.z=10 if enclosed else -1.13
+ # Keep the original front lip at z=4.12 and extend the rear ground under foliage and distant masonry.
+ ground.mesh.size.y=40.0 if enclosed else (22.0 if level.map_id=="road" else 14.5)
+ ground.position.z=10.0 if enclosed else 4.12-ground.mesh.size.y*0.5
+ _cover_span(ground,level.visual_bounds(4.12))
  ground.material_override=interior_ground if indoors else exterior_ground
  var vessel:bool=level.map_id=="ferry_deck"
  var contemporary:bool=level.map_id in ["modern","future"]
@@ -348,22 +356,48 @@ func enter(map:Node3D) -> void:
   if face!=ground:face.material_override=district_bank if contemporary else lower_bank
  var river:MeshInstance3D=rig.get_node("River")
  river.mesh=river.mesh.duplicate()
+ _cover_span(river,level.visual_bounds(4.12))
+ var far_river:=rig.get_node("DistantRiver") as MeshInstance3D
+ far_river.mesh=far_river.mesh.duplicate()
+ _cover_span(far_river,level.visual_bounds(-48.0))
+ if indoors:
+  var wall:=level.get_node_or_null("Scenery/InteriorBackdrop") as MeshInstance3D
+  if wall!=null:
+   wall.mesh=wall.mesh.duplicate()
+   _cover_span(wall,level.visual_bounds(wall.position.z))
  river.mesh.size.y=33.0 if vessel else 31.0
  river.position.z=18.4 if vessel else 19.62
  river.material_override.set_shader_parameter("quay_edge",1.9 if vessel else 4.12)
- camera_x=focus_clamp(player.position.x/40+2.4)
- camera_y=standing_y+level.floor_height*0.76
  frame_scene(-1.0,0.0);camera_dolly=0.0;shake_strength=0.0
  camera.fov=map_fov
+ camera_x=focus_clamp(player.position.x/40+2.4)
+ camera_y=standing_y+level.floor_height*0.76
  update_camera_pose(Vector3.ZERO)
  sync(0.0)
  camera.reset_physics_interpolation()
  mirror_camera.reset_physics_interpolation()
 
+func _cover_span(surface:MeshInstance3D,bounds:Vector2) -> void:
+ var half:float=surface.mesh.size.x*0.5
+ var left:=minf(surface.position.x-half,bounds.x)
+ var right:=maxf(surface.position.x+half,bounds.y)
+ surface.position.x=(left+right)*0.5
+ surface.mesh.size.x=right-left
+
 func focus_clamp(x:float,dolly:=0.0) -> float:
- var inset:=9.2*tan(deg_to_rad(map_fov*0.5))/tan(deg_to_rad(18.0))*(14.8+dolly)/14.8
- if level.width/40.0<2.0*inset:return level.width/80.0
- return clampf(x,inset,level.width/40.0-inset)
+ var aspect:=float(viewport.size.x)/maxf(1.0,viewport.size.y)
+ var width:float=level.width/40.0
+ var depth:=14.8+maxf(dolly,camera_dolly)+2.35*road_opening_weight
+ var angle:=deg_to_rad(maxf(camera.fov,map_fov+maxf(0.0,target_fov_offset)+0.85)*0.5)
+ var padding:float=0.18+shake_strength*0.075+0.52*road_opening_weight
+ var inset:=9.2*tan(deg_to_rad(map_fov*0.5))/tan(deg_to_rad(18.0))*depth/14.8
+ # Protect the rear bank and far silhouettes too, without putting the near-edge player out of frame.
+ for z in [4.12,-6.0,-22.0,-52.0]:
+  var available:float=-level.visual_bounds(z).x
+  inset=maxf(inset,aspect*tan(angle)*maxf(0.0,depth-z)-available)
+ inset+=padding
+ if width<2.0*inset:return width*0.5
+ return clampf(x,inset,width-inset)
 
 func set_hour(hour:String) -> void:
  if phase==hour:return
@@ -506,6 +540,8 @@ func set_hour(hour:String) -> void:
  exterior_ground.set_shader_parameter("slab_size",Vector2(0.54,0.46) if level.map_id=="future" else Vector2(1.04,0.58))
  if level.map_id=="workshop":
   interior_ground.set_shader_parameter("stone",Color("8c765e") if daylight else Color("756658"))
+  var workshop=level.get_node_or_null("Scenery/WorkshopArchitecture")
+  if workshop:workshop.light_for_hour(daylight)
  standing_y=style[6]
  map_fov=style[7]
 
@@ -523,16 +559,21 @@ func sync(delta:float) -> void:
   sprite.material_override.set_shader_parameter("has_normal_map",1.0)
  else:
   sprite.material_override.set_shader_parameter("has_normal_map",0.0)
- sprite.position=Vector3(p.x/40,(364-p.y)/40,0)
+ var planted_x:float=p.x+player.walk_plant_offset(p.x)
+ sprite.position=Vector3(planted_x/40,(364-p.y)/40,0)
  shadow.position=Vector3(sprite.position.x,sprite.position.y+0.012,0.04)
  var px_m:float=p.x/40.0
  var speed_x:float=absf(px_m-_prev_px)/maxf(delta,0.001) if delta>0.0 else 0.0
  _prev_px=px_m
  _move_smooth=lerpf(_move_smooth,clampf(speed_x/2.8,0.0,1.0),1.0-exp(-delta*5.0)) if delta>0.0 else 0.0
- var lamp_at=p+Vector2(player.carried_lantern.position)
+ var lamp_at=Vector2(planted_x,p.y)+Vector2(player.carried_lantern.position)
  var walk_bob:float=sin(t*10.5)*0.024*_move_smooth
+ var profile=player.active_visual_profile()
+ if profile!=null and profile.lock_lantern_to_grip and art.sprite_frames==profile.frames:
+  # The seven-by-ten lantern texture's handle sits four rows above its pivot.
+  walk_bob=-0.43*0.4
  _lamp_fade=move_toward(_lamp_fade,1.0 if player.carried_lantern.visible else 0.0,delta/0.16)
- var lamp_weight:=smoothstep(0.0,1.0,_lamp_fade)
+ var lamp_weight:=smoothstep(0.0,1.0,_lamp_fade)*(1.0-0.58*road_opening_weight)
  lamp.position=Vector3(lamp_at.x/40,(364-lamp_at.y)/40+walk_bob,0.05)
  lamp.visible=lamp_weight>0.001
  lamp.transparency=1.0-lamp_weight
@@ -550,10 +591,12 @@ func sync(delta:float) -> void:
  var focus_x=shot_x if shot_x>=0.0 else px_m+lookahead_x
  var pan_speed:=3.7 if shot_x>=0.0 else lerpf(3.0,4.3,_move_smooth)
  camera_x=lerpf(camera_x,focus_clamp(focus_x,shot_dolly),1.0-exp(-delta*pan_speed))
+ if is_instance_valid(riverfront):riverfront.follow_camera(camera_x)
  var camera_follow:=1.0-exp(-delta*3.8)
  var height:float=shot_height if is_finite(shot_height) else standing_y+sprite.position.y*0.76
  camera_y=lerpf(camera_y,height,camera_follow if is_finite(shot_height) else 1.0-exp(-delta*3.0))
  camera_dolly=lerpf(camera_dolly,shot_dolly,camera_follow)
+ camera_pitch=lerpf(camera_pitch,shot_pitch,camera_follow)
  update_cinematic_light(delta)
  shake_strength=maxf(0.0,shake_strength-delta*3.0)
  var breath_offset=Vector3(sin(t*0.73)*0.014,cos(t*0.51)*0.016,0.0)
@@ -563,8 +606,9 @@ func sync(delta:float) -> void:
  if camera.attributes is CameraAttributesPractical and not level.interior:
   var attributes:=camera.attributes as CameraAttributesPractical
   # Keep the station sharp as it moves into the old near-blur range.
-  attributes.dof_blur_near_distance=9.6+camera_dolly
-  attributes.dof_blur_far_distance=19.4+camera_dolly
+  var watch_frame:=absf(shot_pitch)>0.01
+  attributes.dof_blur_near_distance=8.0 if watch_frame else 9.6+camera_dolly
+  attributes.dof_blur_far_distance=43.0 if watch_frame else 19.4+camera_dolly
   attributes.dof_blur_amount=(base_dof_amount+0.065*cinema_focus)*(1.0-0.68*smoothstep(0.0,6.0,-camera_dolly))
  update_camera_pose(shake_offset+Vector3(0.0,-0.16*cinema_focus,0.0))
  sync_atmosphere(px_m,delta)
@@ -591,8 +635,11 @@ func sync(delta:float) -> void:
     light_source.light_energy=base_e*wave
 
 func update_camera_pose(offset:Vector3) -> void:
- camera.position=Vector3(camera_x,camera_y,14.8+camera_dolly)+offset+vessel_offset
+ var establishing_offset:=Vector3(-0.52,0.88,2.35)*road_opening_weight
+ camera.position=Vector3(camera_x,camera_y,14.8+camera_dolly)+offset+vessel_offset+establishing_offset
+ camera.rotation.x=camera_pitch-0.045*road_opening_weight
  camera.rotation.z=vessel_roll
+ mirror_camera.rotation.x=-camera.rotation.x
  mirror_camera.fov=camera.fov
  mirror_camera.position=Vector3(camera.position.x,-0.78-camera.position.y,camera.position.z)
 

@@ -45,6 +45,18 @@ func run() -> void:
   check(stream!=null and stream.get_length()>0.0 and stream.get_length()<=float(item.max_dur)+0.01,"Conditioned imported audio loads within duration limit: "+str(item.cue))
   check(FileAccess.file_exists(path+".import"),"Import sidecar exists: "+str(item.cue))
   check(stream.loop_mode==AudioStreamWAV.LOOP_DISABLED,"One-shot audio never loops: "+str(item.cue))
+ var rhythm_path:="res://audio/bgm/night_watch_rhythm_118bpm.wav"
+ var rhythm=load(rhythm_path) as AudioStreamWAV
+ check(rhythm!=null and rhythm.stereo and rhythm.get_length()>0,"User-selected battle music loads as an imported stereo waveform.")
+ check(FileAccess.file_exists(rhythm_path+".import"),"Battle rhythm import sidecar exists.")
+ for storm in ["thunder_distant_rumble","thunder_crack_close","rain_storm_loop"]:
+  var storm_path:String="res://audio/sfx/"+storm+".wav"
+  var storm_stream=load(storm_path) as AudioStreamWAV
+  check(storm_stream!=null and storm_stream.stereo and storm_stream.get_length()>=3.0,"Dedicated stereo storm asset loads: "+storm)
+  check(FileAccess.file_exists(storm_path+".import"),"Storm import sidecar: "+storm)
+ for storm in ["thunder_distant_rumble","thunder_crack_close"]:
+  game.sound.cue(storm)
+  expect(storm)
  check(game.sound.cue_pool.size()==4,"World effects have exactly four playback channels.")
  stop_pool()
  for id in ["on","gate_lift","alarm","gate_slam"]:game.sound.cue(id)

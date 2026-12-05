@@ -25,6 +25,8 @@ static func intent(card:Dictionary,state:Dictionary) -> Dictionary:
  if id!="T27" and id in FLEET and state.intent.any(func(ally):return ally.id=="T27" and ally.get("stun",0)==0):
   if force>0:force+=2
   elif flame>0:flame+=2
+ if state.get("city_shade",false) and state.get("weather","")=="storm" and step[0] in ["ignite","inferno"]:
+  flame=maxi(0,flame-1)
  if card.get("weak",0)>0:
   force=roundi(force*0.65)
   flame=roundi(flame*0.65)

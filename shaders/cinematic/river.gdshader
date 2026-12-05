@@ -13,6 +13,7 @@ uniform float watch_bay = 0.0;
 const int WATCH_LIGHT_COUNT = 12;
 uniform vec4 watch_emitters[WATCH_LIGHT_COUNT];
 uniform vec4 watch_tints[WATCH_LIGHT_COUNT];
+uniform vec4 watch_ripples[24];
 uniform float memory_echo = 0.0;
 uniform float quay_edge = 4.12;
 uniform vec4 deep : source_color = vec4(0.048, 0.105, 0.145, 1.0);
@@ -59,7 +60,23 @@ void fragment() {
 	at.x = clamp(at.x + (wave_shift / screen_grid.x), 0.002, 0.998);
 	at.y = clamp(at.y + (round(n2 * 1.2) / screen_grid.y), 0.002, 0.998);
 
-	vec3 reflected = texture(mirror_frame, at).rgb;
+ vec2 ripple_normal=vec2(0.0);
+ float ripple_foam=0.0;
+ if(watch_bay>0.5) {
+  for(int i=0;i<24;i++) {
+   vec4 r=watch_ripples[i];
+   float elapsed=visual_time-r.z;
+   if(r.w<=0.0 || elapsed<0.0 || elapsed>2.2) continue;
+   vec2 d=position_world.xz-r.xy;
+   float dist=length(d);
+   float radius=elapsed*(1.6+r.w);
+   float envelope=exp(-pow((dist-radius)*3.3,2.0))*exp(-elapsed*1.8)*r.w;
+   ripple_normal+=d/max(dist,0.02)*sin((dist-radius)*15.0)*envelope;
+   ripple_foam+=envelope*max(0.0,cos((dist-radius)*15.0));
+  }
+  at=clamp(at+ripple_normal*vec2(0.019,0.013),vec2(0.002),vec2(0.998));
+ }
+ vec3 reflected = texture(mirror_frame, at).rgb;
 	// Sample a small neighborhood + vertical column to gather warm lantern/window light into broken-gold ripples.
 	vec3 ref_l = texture(mirror_frame, vec2(clamp(at.x - 2.0 / screen_grid.x, 0.002, 0.998), at.y)).rgb;
 	vec3 ref_r = texture(mirror_frame, vec2(clamp(at.x + 2.0 / screen_grid.x, 0.002, 0.998), at.y)).rgb;
@@ -133,5 +150,6 @@ void fragment() {
 		water += shards * 0.48 * lamp_pool/(vec3(1.0)+lamp_pool);
 		water += vec3(0.15, 0.24, 0.20) * watch_dawn * (0.27 + silver * 0.73);
 	}
+ water+=vec3(0.30,0.48,0.58)*ripple_foam;
 	ALBEDO = clamp(water, vec3(0.0), vec3(1.42));
 }

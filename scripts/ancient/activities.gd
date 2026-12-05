@@ -68,6 +68,7 @@ const ResidentGames := {
 var journey
 var id := ""
 var progress := 0.0
+var push_mouse:=false
 var textures: Dictionary = {}
 var panel: Control
 var world
@@ -88,7 +89,7 @@ func enter_map(level: Node3D) -> void:
 	world.enter_map(level)
 
 func handles_pointer() -> bool:
-	return minigame != null
+	return minigame != null or id=="modern.push"
 
 func knows(action: String) -> bool:
 	return action.begins_with("activity.")
@@ -142,6 +143,7 @@ func begin(key: String) -> void:
 	if key == "wu_bread":game().sound.cue("gas_ignite")
 	id = key
 	progress = 0.0
+	push_mouse=false
 	game().mode = game().Mode.ACTIVITY
 	game().player.controllable = (id == "record")
 
@@ -211,7 +213,7 @@ func refresh() -> void:
 	game().hud.prompt.text = ""
 	panel.badge_lbl.text = "进度 %d%%" % int(progress * 100.0)
 	panel.status_lbl.text = "协力把木长桌推到河岸灯位"
-	panel.hint_lbl.text = "按住 E · 推长桌    Esc · 暂停"
+	panel.hint_lbl.text = "按住 E / 左键 · 推长桌    Esc · 取消"
 	panel.set_gauge(true, progress, 0.0, 0.0, "bar", false, Color("e6b868"))
 
 func tick(delta: float) -> void:
@@ -232,7 +234,7 @@ func tick(delta: float) -> void:
 		return
 	if id == "modern.push":
 		panel.tick_fx(delta)
-		if Input.is_action_pressed("ancient_interact"):
+		if Input.is_action_pressed("ancient_interact") or push_mouse:
 			progress = move_toward(progress, 1.0, delta / 2.4)
 			game().player.teleport_to(Vector2(2290.0 + progress * 176.0, 364))
 		if progress >= 1.0:
@@ -309,6 +311,14 @@ func restart_ancient() -> void:
 func input(event: InputEvent) -> void:
 	if minigame:
 		if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_ESCAPE:
+			if minigame.has_method("consume_escape") and minigame.consume_escape():return
+			if id=="stove" and minigame.finish_on_exit():
+				world.record(id,true)
+				finish("")
+				return
+			if id in ["saw","fold"] and minigame.finish_on_exit():
+				_settle_modern()
+				return
 			if id in ["meal", "dog"]:
 				minigame.finish_on_exit()
 				if not minigame.outcome.is_empty():
@@ -332,6 +342,9 @@ func input(event: InputEvent) -> void:
 				_settle_modern()
 			elif FutureGames.has(id):
 				_settle_future()
+		return
+	if id=="modern.push" and event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		push_mouse=event.pressed
 		return
 	if not event is InputEventKey or event.echo or not event.pressed:
 		return

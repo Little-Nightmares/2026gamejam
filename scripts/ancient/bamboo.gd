@@ -140,6 +140,7 @@ func input(event: InputEvent) -> void:
 			match key:
 				KEY_A, KEY_LEFT: selected = maxi(0, selected - 1)
 				KEY_D, KEY_RIGHT: selected = mini(2, selected + 1)
+				KEY_1, KEY_2, KEY_3: selected = key - KEY_1
 				KEY_SPACE, KEY_ENTER, KEY_KP_ENTER: _confirm()
 		elif not choosing:
 			if key == KEY_A:
@@ -220,7 +221,7 @@ func draw_stage(view: Stage) -> void:
 	Closeups.bamboo(view, self)
 	view.glow(Closeups.SUPPORTS[demand],30,Color(0.92,0.62,0.32,0.48))
 	if run.phase==2 and not choosing:view.button(Closeups.CONFIRM,"举灯试摆 · W",balance_checked)
-	view.hint="1–3 / 点击选支点　A / 左键扶稳　D / 绕线拖弧缠绳　W 试摆"
+	view.hint="1–3 / A·D / 点击选支点 · Space/Enter 确认开始 · Esc 离开" if choosing else ("W/点击 举灯试摆 · T 交付 · Esc 交付离开" if run.phase==2 else "按住 A/左键 扶稳竹骨 · 点按 D/右键 缠绳 · Esc 离开")
 	run.draw(view,["试绑 · 顺着回弹","尾节 · 换支点" if tail else "鱼身 · 换支点","横撑加固 · 举灯试摆"][run.phase])
 
 func bind_once() -> void:
@@ -260,6 +261,13 @@ func _review() -> void:
 	var score:=roundi(45*minf(1,knots_done/8.0)+35*tightness+15*float(balance_checked)+5*(1-flex))
 	run.review(game,"promise" if game.current_action=="promise" else "bamboo",score,
 		["绕线 %d 圈 · 滑绳 %d 次"%[knots_done,slips],"稳度 %d%% · %s"%[roundi(tightness*100),"已试摆" if balance_checked else "陈伯帮忙复核"]],["strong_frame"] if score>=85 else [])
+
+func accept_review_on_exit() -> bool:
+	if not active or not (run.reviewing or (not choosing and run.phase == 2)):
+		return false
+	_review()
+	_commit()
+	return true
 
 func _commit() -> void:
 	var tilt:=clampf((float(knot_x[0])+float(knot_x[1])+float(knot_x[2]))*2.6+(flex-0.40)*6,-15,15)

@@ -35,7 +35,7 @@ func fit_world_view() -> void:
 	$WorldViewport.fit(Vector2($WorldViewport.size_2d_override) * get_viewport().get_stretch_transform().get_scale())
 
 func configure_inputs() -> void:
-	var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "pause": [KEY_ESCAPE], "save_checkpoint": [KEY_F5], "toggle_lantern": [KEY_L], "toggle_fog": [KEY_F], "sprint": [KEY_SHIFT]}
+	var bindings := {"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT], "interact": [KEY_E], "pause": [KEY_ESCAPE], "save_checkpoint": [KEY_F5], "toggle_lantern": [KEY_L], "toggle_fog": [KEY_F]}
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -45,13 +45,12 @@ func configure_inputs() -> void:
 			if not InputMap.action_has_event(action, event):
 				InputMap.action_add_event(action, event)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_ancient_renderer()
 	audio.set_dialogue_ducking(ui.busy)
 	if world.current_map != null:
 		audio.update_riverbank_presence(world.player.position.x, world.current_map.width)
 	world.player.controllable = not ui.busy
-	ui.update_stamina(world.player.stamina / world.player.MAX_STAMINA, world.player.sprint_exhausted, delta)
 	var target: Node2D = world.nearest_interaction()
 	ui.prompt_label.visible = target != null and not ui.busy
 	if target != null:
@@ -185,7 +184,6 @@ func save_checkpoint(show_success: bool = true) -> void:
 
 func restart() -> void:
 	GameState.reset()
-	world.player.reset_stamina()
 	world.travel("ancient", "entry")
 	save_checkpoint(false)
 	refresh_labels()

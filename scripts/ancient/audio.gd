@@ -1,7 +1,19 @@
 extends Node
+const WatchRhythm=preload("res://scripts/ancient/night_watch/nw_rhythm.gd")
+var watch_rhythm:WatchRhythm
+var watch_music_paused:=false
 signal cue_played(id: String)
 
 const CUE_TABLE = {
+ "thunder_distant_rumble": ["res://audio/sfx/thunder_distant_rumble.wav", -0.5, &"SFX"],
+ "thunder_distant_rumble_2": ["res://audio/sfx/thunder_distant_rumble_2.wav", -0.5, &"SFX"],
+ "thunder_clap_mid": ["res://audio/sfx/thunder_clap_mid.wav", 1.5, &"SFX"],
+ "thunder_clap_mid_2": ["res://audio/sfx/thunder_clap_mid_2.wav", 1.5, &"SFX"],
+ "thunder_rolling_storm": ["res://audio/sfx/thunder_rolling_storm.wav", 0.5, &"SFX"],
+ "thunder_rolling_storm_2": ["res://audio/sfx/thunder_rolling_storm_2.wav", 0.5, &"SFX"],
+ "thunder_crack_close": ["res://audio/sfx/thunder_crack_close.wav", 1.0, &"SFX"],
+ "thunder_crack_close_2": ["res://audio/sfx/thunder_crack_close_2.wav", 1.0, &"SFX"],
+ "teammate_impact_stinger": ["res://audio/sfx/teammate_impact_stinger.wav", 1.0, &"SFX"],
  "ui_hover": ["res://audio/sfx/ui_hover.wav", -11.0, &"UI"],
  "interact": ["res://audio/sfx/ui_interact.wav", -7.0, &"UI"],
  "ui_pause": ["res://audio/sfx/ui_pause.wav", -8.0, &"UI"],
@@ -89,6 +101,11 @@ var music_filter_base_hz := 18000.0
 var music_filter_base_resonance := 0.55
 var music_filter_added := false
 var dialogue_focused := false
+const CRISIS_TRACK=preload("res://audio/bgm/teammate_suspense_loop.wav")
+var suspense:AudioStreamPlayer
+var suspense_active:=false
+var suspense_mix:=0.0
+var scene_music_db:=0.0
 const BEDS={"modern":"bridge_traffic","ferry_deck":"ferry_diesel","future":"future_harbor"}
 const SOURCES=["frying","river_lap","ferry_diesel","paper"]
 const SCENE_MUSIC={
@@ -103,6 +120,14 @@ func _ready() -> void:
  process_mode=Node.PROCESS_MODE_ALWAYS
  # Keep BGM advancing while Esc pauses the gameplay tree.
  music.process_mode=Node.PROCESS_MODE_ALWAYS
+ suspense=AudioStreamPlayer.new()
+ suspense.name="JourneySuspense"
+ suspense.bus=music.bus
+ suspense.volume_db=-80.0
+ var loop:=CRISIS_TRACK.duplicate() as AudioStreamWAV
+ loop.loop_mode=AudioStreamWAV.LOOP_FORWARD
+ suspense.stream=loop
+ add_child(suspense)
  for player in [water,effects,world_cues,ui_effects]:
   player.process_mode=Node.PROCESS_MODE_PAUSABLE
  ui_effects.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -247,6 +272,7 @@ func set_scene(map_id:String) -> void:
  if music.stream!=track:
   music.stream=track
   music.play()
+  if watch_rhythm!=null:music.stream_paused=true
 
 func play_collected(ids:Array) -> void:
  if ids==source_ids and _soundscape_key.is_empty():return
@@ -338,11 +364,22 @@ func set_indoors(indoors:bool) -> void:
 func set_crisis(active:bool) -> void:
  crisis_mode=active
 
+func set_journey_suspense(active:bool,resolved:=false) -> void:
+ if active==suspense_active:return
+ suspense_active=active
+ if active and not suspense.playing:suspense.play()
+ if not active and resolved:cue("teammate_impact_stinger",0,500,1.0,-4.0)
+
 func duck(focused:bool,delta:float) -> void:
  dialogue_focused=focused
  var music_target=1.5 if crisis_mode else 0.0
- music.volume_db=lerpf(music.volume_db,music_target,1-exp(-delta*3.5))
- var water_target=(-14.0 if indoors_mode else (-4.0 if focused else 0.0))
+ suspense_mix=move_toward(suspense_mix,float(suspense_active),delta/0.85)
+ var fade:=smoothstep(0.0,1.0,suspense_mix)
+ scene_music_db=lerpf(scene_music_db,music_target,1-exp(-delta*3.5))
+ music.volume_db=scene_music_db+linear_to_db(maxf(0.0001,1.0-fade))
+ suspense.volume_db=-6.0+linear_to_db(maxf(0.0001,fade))
+ if not suspense_active and suspense_mix==0 and suspense.playing:suspense.stop()
+ var water_target=(-26.0 if watch_rhythm!=null else (-14.0 if indoors_mode else (-4.0 if focused else 0.0)))
  water.volume_db=lerpf(water.volume_db,water_target,1-exp(-delta*3.0))
  mix_weight=move_toward(mix_weight,1.0,delta/1.3)
  district.volume_db=-5.0+linear_to_db(maxf(0.001,quiet_amount*mix_weight))-(3.0 if focused else 0.0)
@@ -350,10 +387,11 @@ func duck(focused:bool,delta:float) -> void:
  if mix_weight>=1.0 and old_district.playing:old_district.stop()
 
 func set_streams_paused(paused:bool) -> void:
- for audio_player in [music,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
+ for audio_player in [music,suspense,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
   audio_player.stream_paused=paused
 
 func _exit_tree() -> void:
+ end_watch_rhythm()
  if music_filter!=null:
   music_filter.cutoff_hz=music_filter_base_hz
   music_filter.resonance=music_filter_base_resonance
@@ -364,7 +402,25 @@ func _exit_tree() -> void:
      if AudioServer.get_bus_effect(bus,index)==music_filter:
       AudioServer.remove_bus_effect(bus,index)
       break
- for player in [music,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
+ for player in [music,suspense,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
   if is_instance_valid(player):player.stop();player.stream=null
  _cue_cache.clear()
  _cue_times.clear()
+
+func begin_watch_rhythm() -> void:
+ if watch_rhythm!=null:return
+ watch_music_paused=music.stream_paused
+ music.stream_paused=true
+ watch_rhythm=WatchRhythm.new(self)
+
+func tick_watch_rhythm(delta:float,active:bool,watch:int,ducked:bool=false) -> Vector2:
+ if watch_rhythm==null:begin_watch_rhythm()
+ if is_instance_valid(music) and not music.stream_paused:music.stream_paused=true
+ watch_rhythm.tick(delta,active,watch,ducked)
+ return Vector2(watch_rhythm.phase,watch_rhythm.pulse)
+
+func end_watch_rhythm() -> void:
+ if watch_rhythm==null:return
+ watch_rhythm.close()
+ watch_rhythm=null
+ if is_instance_valid(music):music.stream_paused=watch_music_paused

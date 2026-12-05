@@ -82,12 +82,15 @@ func input(event: InputEvent) -> void:
 				if trial_age < 0:
 					_place(IDS[selected_part], selected_slot)
 					choosing_slot = true
-			KEY_BACKSPACE:
+			KEY_BACKSPACE, KEY_DELETE:
 				if trial_age >= 0:
 					_recover()
-				elif not history.is_empty():
+				elif choosing_slot and not slots[selected_slot].is_empty():
+					history.append(slots.duplicate())
+					slots[selected_slot]=""
+				elif event.physical_keycode==KEY_BACKSPACE and not history.is_empty():
 					slots = history.pop_back()
-			KEY_ENTER:
+			KEY_ENTER, KEY_KP_ENTER:
 				if trial_age < 0:
 					_launch()
 				else:
@@ -218,7 +221,7 @@ func _simulate(dt: float) -> void:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ASSET, "test_tank_bg", view.ART)
-	view.hint = "A/D 选件或选槽　 Tab 切换　 Space 放置　 Backspace 撤回　 Enter 试漂/确认　 Esc 离开"
+	view.hint = "拖拽/Space 放入 · A/D 选件槽 · Tab 切换 · Del 取下 · Enter 试漂/确认 · R 捞起 · Esc 离开"
 	for row in range(5):
 		for mark in range(10):
 			var x := 58.0 + fposmod(mark * 68.0 + age * (46.0 + row * 4) + row * 12, 646.0)

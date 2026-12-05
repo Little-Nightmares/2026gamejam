@@ -30,6 +30,7 @@ var pointer := Vector2.ZERO
 var offset := Vector2.ZERO
 var projection: Texture2D
 var dirty := true
+var limit_note:=false
 var outcome: Dictionary = {}
 
 func _init(chapter) -> void:
@@ -125,7 +126,9 @@ func _checkpoint() -> void:
 
 func _add(point: Vector2) -> void:
 	if layout.size() >= 6:
+		limit_note=true
 		return
+	limit_note=false
 	_checkpoint()
 	layout.append({"sticker_id":brush,"pos":[0.5,0.5],"rotation":0.0,"scale":1.0,"layer_order":layout.size()})
 	selected = layout.size() - 1
@@ -243,7 +246,9 @@ static func _source_image(id: int) -> Image:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ASSET, "lantern_canvas_bg", view.ART)
-	view.hint = "1–6 选纸 · Space 贴 · Tab 选已贴 · 方向键移 · Q/E 转 · Z/X 缩放 · [ ] 图层 · Esc 离开"
+	view.tagline="已贴 %d / 6"%layout.size()
+	view.hint = "拖拽/Space 贴 · 滚轮/Q·E 旋转 · Z/X 缩放 · Delete 删除 · Enter 保存 · Esc 离开"
+	if limit_note and layout.size()>=6:view.bubble("已满 6 张，可先删除再贴或按 Enter 保存",Vector2(384,82),true)
 	if dirty:
 		projection = projection_mask(layout)
 		dirty = false

@@ -165,6 +165,11 @@ void fragment() {
 	float arch_glow = opening * emerge_t * (0.42 + 0.30 * exp(-arch_d * 40.0));
 	vec3 lantern_col = (era_theme == 2) ? vec3(0.80, 0.91, 0.92) : vec3(0.97, 0.93, 0.85);
 	col = mix(col, lantern_col, arch_glow * flicker);
+	vec2 lamp_at = arch_center + vec2(-0.037, 0.020);
+	float lamp_d = length((uv - lamp_at) * vec2(aspect, 1.0));
+	float breath = 0.58 + 0.42 * sin(TIME * 0.83);
+	float lamp_halo = exp(-lamp_d * lamp_d * 2100.0) * emerge_t * (0.075 + 0.065 * breath);
+	col = mix(col, vec3(0.97, 0.76, 0.48), lamp_halo);
 
 	// Closer ripples spread out and interrupt the reflection more strongly.
 	float wl_span = smoothstep(0.36, 0.53, uv.x) * right_margin;

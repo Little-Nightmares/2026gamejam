@@ -83,13 +83,13 @@ static func bamboo(stage, frame) -> void:
 		stage.button(CONFIRM, "压这里", true)
 	else:
 		var note := "竹骨贴合 · 点按缠绳" if frame.pressure >= 0.73 else ("绳圈留着，重新压稳" if frame.slips > 0 else "按住竹骨，等它贴合")
-		stage.bubble(note, Vector2(384, 324), frame.pressure >= 0.73)
+		stage.bubble(note, Vector2(384, 359 if frame.run.phase==2 else 324), frame.pressure >= 0.73)
 
 static func boat_point(boat) -> Vector2:
 	return Vector2(384, 203) + Vector2(48.0 * boat.velocity + 16.0 * (boat.work[0] - boat.work[1]), 53.0 * boat.distance)
 
 static func mooring(stage, boat) -> void:
-	stage.hint = "1/2 或点绳桩 选端　 E / 长按左键 收绳　 Q/A / 长按右键 放绳　 Esc 离开"
+	stage.hint = "1/2 或点绳桩 选端　 E / 长按左键 收绳　 S/Q / 长按右键 放绳　 Esc 离开"
 	stage.tagline = "看浪回摆"
 	stage.tex(MOOR, "topdown_pier_water", stage.ART)
 	for row in range(4):

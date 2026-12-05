@@ -85,3 +85,16 @@ static func ensure_board(game) -> void:
 
 static func can_archive(state) -> bool:
 	return state.facts.get("modern.watergate",false)
+
+const Echoes = preload("res://scripts/ancient/three_era_echoes.gd")
+const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
+
+static func watch_epigraphy(state) -> Array[String]:
+	var lines:Array[String]=[]
+	for inscription in [Echoes.wall_inscription(state),Echoes.fire_inscription(state),Echoes.secret_inscription(state)]:
+		if not inscription.is_empty():lines.append(inscription)
+	return lines
+
+static func album_testimony(state) -> String:
+	var burnt:Array=Watch.history(state).get("burnt_districts",[])
+	return "" if burnt.is_empty() else "周阿婆：老相册的背面还记着%s的焦石，就是文保牌上写的那处。"%("、".join(burnt))

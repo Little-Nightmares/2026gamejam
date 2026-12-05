@@ -187,7 +187,8 @@ func menu_button(id: String, text: String, callback: Callable, enabled: bool = t
 	button.focus_entered.connect(func():
 		if not button.disabled: menu_sound("ui_hover"))
 	button.pressed.connect(func():
-		if id != "resume": menu_sound("interact")
+		if id != "resume" and not (screen=="title" and id in ["new","continue","night_watch"]):
+			menu_sound("interact")
 		callback.call())
 	if screen == "title": _style_title_button(button)
 	if enabled and menu_body.get_viewport().gui_get_focus_owner() == null:
@@ -220,6 +221,20 @@ func _style_title_button(button: Button) -> void:
 	button.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.0))
 	button.mouse_entered.connect(func():
 		if not button.disabled: button.grab_focus())
+
+func _title_entry(button: Button, subtitle: String) -> void:
+	button.custom_minimum_size = Vector2(308, 49)
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var style: StyleBox = button.get_theme_stylebox(state).duplicate()
+		style.content_margin_bottom = 17
+		button.add_theme_stylebox_override(state, style)
+	var caption := Label.new()
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.position = Vector2(35, 29)
+	caption.text = subtitle
+	UiTheme.style_label(caption, Color("654d3a"), 12)
+	caption.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	button.add_child(caption)
 
 func menu_sound(id: String) -> void:
 	if id == "ui_hover":
@@ -264,19 +279,29 @@ func show_title() -> void:
 		if FileAccess.file_exists(checkpoint_path) or FileAccess.file_exists(checkpoint_path + ".bak"):
 			menu_note.text = "检查点无法读取，可开始新游戏。"
 			menu_note.show()
-	menu_button("continue", continue_text, func(): start_game("continue"), not saved.is_empty())
-	menu_button("new", "新的旅程", new_game)
-	menu_button("night_watch", "五更守城", start_watch.bind(1))
+	var resume_entry := menu_button("continue", continue_text, func(): start_game("continue"), not saved.is_empty())
+	var new_entry := menu_button("new", "开始四百年旅程", new_game)
+	_title_entry(new_entry if saved.is_empty() else resume_entry, "明嘉靖 · 现代 · 未来｜三时代因果探索")
+	_title_entry(menu_button("night_watch", "五更守城", start_watch.bind(1)), "3D 海防肉鸽挑战｜199 牌 · 四主将 · 水门拓印")
 	menu_button("settings", "声画设置", func(): open_settings("title"))
 	menu_button("controls", "操作说明", func(): open_controls("title"))
 	menu_button("quit", "离开", func(): confirm_action("离开游戏？", "", func(): get_tree().quit(), "title"))
 	focus_button("continue" if not saved.is_empty() else "new")
 
-func start_watch(difficulty:int) -> void:
-	if _starting:return
-	title_art.teardown()
-	_instantiate_game("watch")
+var replay_watch_tutorial:=false
+
+func start_watch_tutorial() -> void:
+	replay_watch_tutorial=true
+	start_game("watch",1)
+
+func enter_watch(difficulty:int) -> void:
 	game.open_night_watch(difficulty,false)
+	if replay_watch_tutorial and is_instance_valid(game.watch_stage):
+		game.watch_stage.begin_tutorial()
+	replay_watch_tutorial=false
+
+func start_watch(difficulty:int) -> void:
+	start_game("watch",difficulty)
 
 func new_game() -> void:
 	if not checkpoint().is_empty():
@@ -284,7 +309,7 @@ func new_game() -> void:
 	else:
 		start_game("new")
 
-func start_game(kind: String) -> void:
+func start_game(kind: String,watch_difficulty:=1) -> void:
 	if _starting: return
 	if kind == "continue" and checkpoint().is_empty():
 		show_title()
@@ -292,19 +317,20 @@ func start_game(kind: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		title_art.teardown()
 		_instantiate_game(kind)
+		if kind=="watch":enter_watch(watch_difficulty)
 		return
 	_starting = true
 	get_tree().paused = false
 	screen = "starting"
-	menu_sound("gaze")
-	_menu_audio.bus = &"SFX"
+	menu_sound("crisis_clapper" if kind=="watch" else "gaze")
+	title_art.fade_out(0.70)
 	var fade := create_tween().set_parallel(true)
 	fade.tween_property(_center, "modulate:a", 0.0, 0.28)
 	fade.tween_property(_center, "position:x", _center.position.x - 16, 0.28)
 	fade.tween_property(era_rail, "modulate:a", 0.0, 0.28)
 	fade.tween_property(seal, "modulate:a", 0.0, 0.28)
 	corner_hint.hide()
-	await title_art.fade_out(0.28)
+	await fade.finished
 	title_veil.show()
 	await _sweep_title_ink(0.0, 1.0, 0.42)
 	title_art.teardown()
@@ -319,9 +345,8 @@ func start_game(kind: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var id: String = game.state.map_id
-	if game.CHAPTER_TITLES.has(id) and not game.state.facts.get("chapter.seen." + id, false):
-		# Transfer opaque ink to the existing, unskippable chapter opening, so
-		# New Game does not cover/reveal twice around the first title card.
+	if kind!="watch" and id!="road" and game.CHAPTER_TITLES.has(id) and not game.state.facts.get("chapter.seen." + id, false):
+		# Transfer opaque ink to the existing chapter opening.
 		game.hud.transition_veil.show()
 		game.hud._set_ink_progress(1.0)
 		menu_root.hide()
@@ -334,6 +359,8 @@ func start_game(kind: String) -> void:
 	game.mode = game.Mode.EXPLORE
 	game.player.controllable = true
 	_starting = false
+	if kind=="new":game.begin_road_opening()
+	elif kind=="watch":enter_watch(watch_difficulty)
 
 func _sweep_title_ink(from: float, to: float, duration: float) -> void:
 	_title_ink.set_shader_parameter("progress", from)
@@ -375,10 +402,14 @@ func open_pause() -> void:
 	menu_button("resume", "继续前行", resume_game)
 	menu_button("save", "保存检查点", save_checkpoint)
 	menu_button("settings", "声画设置", func(): open_settings("pause"))
-	menu_button("controls", "操作说明", func(): open_controls("pause"))
+	menu_button("controls", "速查图解 · H", open_travel_quickref)
 	menu_button("title", "返回标题", func(): confirm_action("返回标题？", "将从最近保存的检查点继续。", return_to_title, "pause"))
 	menu_button("quit", "离开游戏", func(): confirm_action("离开游戏？", "将从最近保存的检查点继续。", func(): get_tree().quit(), "pause"))
 	focus_button("resume")
+
+func open_travel_quickref() -> void:
+	resume_game()
+	if is_instance_valid(game) and not game.hud.quickref_open():game.hud.toggle_quickref()
 
 func resume_game() -> void:
 	if not is_instance_valid(game):
@@ -490,8 +521,12 @@ func open_controls(back: String) -> void:
 	label.custom_minimum_size.x = 368
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UiTheme.style_label(label, UiTheme.COLOR_IVORY, 15)
-	label.text = "A / D 或 ← / →　行走\nShift ＋方向键　疾跑\nE　交互、进出入口与换层\nL　切换随身灯\n空格 / Enter / 点击　对话翻页\nEsc　暂歇、收起对话或退出小游戏\nF5　保存检查点\n0　古代目标效果预览往返"
+	label.text = "A / D 或 ← / →　行走\nE　交互、进出入口与换层\nL　切换随身灯\n空格 / Enter / 点击　对话翻页\nEsc　暂歇、收起对话或退出小游戏\nF5　保存检查点\n0　古代目标效果预览往返"
+	label.text+="
+I　随身行囊　　J　永昌刻痕簿
+H　探索速查｜白日助人可换守城驰援"
 	menu_body.add_child(label)
+	if back=="title":menu_button("watch_tutorial","五更守城 · 实战教学",start_watch_tutorial)
 	menu_button("back", "返回", func(): return_from(back, "controls"))
 	focus_button("back")
 

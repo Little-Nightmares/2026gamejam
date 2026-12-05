@@ -70,7 +70,9 @@ func _draw() -> void:
 	actor.draw_stage(self)
 	draw_rect(ART.grow(1), accent.darkened(0.46), false, 1)
 	draw_line(Vector2(24, 389), Vector2(744, 389), accent.darkened(0.51))
-	center(hint, Vector2(384, 410), 13, IVORY)
+	var hint_size:=13
+	while hint_size>10 and width(hint,hint_size)>720.0:hint_size-=1
+	center(hint, Vector2(384, 410), hint_size, IVORY)
 
 func tex(folder: String, stem: String, rect: Rect2, tint := Color.WHITE) -> void:
 	var texture := asset(folder, stem)

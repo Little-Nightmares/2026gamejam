@@ -10,6 +10,7 @@ const SOURCE_X := [1050.0, 1450.0, 1810.0, 2270.0]
 const MIC_AREA := Rect2(88, 241, 190, 114)
 const WALK_LEFT := Rect2(90, 367, 62, 29)
 const WALK_RIGHT := Rect2(159, 367, 62, 29)
+const CAPTURE_TIME:=1.27
 const RECORD_BOX := Rect2(565, 367, 116, 29)
 const EDIT_BOX := Rect2(431, 367, 124, 29)
 const PLAY_BOX := Rect2(438, 322, 116, 30)
@@ -29,6 +30,8 @@ var clarity := 0.0
 var ambient := 1.0
 var clipped := false
 var recording := 0.0
+var captured_flash:=0.0
+var recorded_source:=-1
 var capture_key := false
 var capture_mouse := false
 var dragging_mic := false
@@ -55,7 +58,7 @@ func input(event: InputEvent) -> void:
 			if event.pressed:
 				match key:
 					KEY_P: _toggle_preview()
-					KEY_ENTER: _save()
+					KEY_ENTER, KEY_KP_ENTER: _save()
 					KEY_1, KEY_2, KEY_3: selected = mini(clips.size() - 1, key - KEY_1)
 					KEY_TAB, KEY_W, KEY_S: _toggle_layer()
 					KEY_A, KEY_LEFT: _shift(-1)
@@ -65,7 +68,7 @@ func input(event: InputEvent) -> void:
 				capture_key = event.pressed
 			elif key in [KEY_A,KEY_D,KEY_W,KEY_S]:
 				keys[key] = event.pressed
-			elif key == KEY_ENTER and event.pressed:
+			elif key in [KEY_ENTER,KEY_KP_ENTER] and event.pressed:
 				_open_editor()
 		return
 	if not (event is InputEventMouseMotion or event is InputEventMouseButton):
@@ -113,11 +116,15 @@ func _edit_mouse(event: InputEvent, point: Vector2) -> void:
 
 func tick(delta: float) -> void:
 	age += delta
+	captured_flash=maxf(0.0,captured_flash-delta)
 	if edit:
 		return
 	distance = clampf(distance + (float(keys.get(KEY_S, false)) - float(keys.get(KEY_W, false))) * delta * 0.45, 0, 1)
 	aim = clampf(aim + (float(keys.get(KEY_D, false)) - float(keys.get(KEY_A, false))) * delta * 0.95, -1, 1)
 	source = _nearest()
+	if source!=recorded_source:
+		recording=0.0
+		recorded_source=source
 	if source < 0:
 		guide.hide_label("source")
 		game.sound.play_collected([])
@@ -138,13 +145,14 @@ func tick(delta: float) -> void:
 		recording = 0.0
 		return
 	recording += delta
-	if recording >= 1.27:
+	if recording >= CAPTURE_TIME:
 		var neighbor := clampi(source + (1 if aim >= 0 else -1), 0, SOURCE_X.size() - 1)
 		clips.append({"source_id": SOURCE_IDS[source], "source": source, "offset": game.sound.capture_offset(source),
 			"clarity": clarity, "ambient_mix": ambient, "clipped": clipped,
 			"bleed_source": neighbor, "bleed_gain": absf(aim) * 0.31 if neighbor != source else 0.0})
 		order.append(clips.size() - 1)
 		recording = 0.0
+		captured_flash=0.65
 		game.sound.cue("future_chime")
 		if clips.size() >= 3:
 			_open_editor()
@@ -304,10 +312,15 @@ func _draw_capture(view: Stage) -> void:
 	_wave(view, Rect2(324, 304, 338, 44), source, age, clarity, clipped)
 	var mic := Vector2(112 + (aim + 1.0) * 63.0, 275 + distance * 63.0)
 	view.part(ASSET, "windguard_microphone", Rect2(mic - Vector2(24, 19), Vector2(48, 48)), aim * 35.0)
-	view.text("鼠标拖麦 · W/S 远近 · A/D 朝向", Vector2(92, 348), 12, view.IVORY)
+	var gauge:=Rect2(324,350,338,5)
+	var fraction:=1.0 if captured_flash>0.0 else clampf(recording/CAPTURE_TIME,0,1)
+	view.draw_rect(gauge,Color("243635"))
+	view.draw_rect(Rect2(gauge.position,Vector2(gauge.size.x*fraction,gauge.size.y)),view.ANCIENT if captured_flash>0.0 else view.MODERN)
+	view.text("%d%%"%roundi(fraction*100),Vector2(666,355),10,view.IVORY)
+	view.text("←/→ 走动 · A/D 控麦 · W/S 远近 · 长按 E/左键录音 · Esc 离开",Vector2(91,416),13,view.IVORY)
 	view.button(WALK_LEFT, "← 走")
 	view.button(WALK_RIGHT, "走 →")
-	view.button(RECORD_BOX, "长按 E 收音", recording > 0)
+	view.button(RECORD_BOX, "E/左键收音", recording > 0)
 	view.button(EDIT_BOX, "编排 · Enter", false, clips.size() >= 2)
 	view.text("已收录 %d 段 · 收满两段后可编排" % clips.size(), Vector2(234, 385), 12, view.MODERN)
 

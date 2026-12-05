@@ -69,8 +69,8 @@ func input(event: InputEvent) -> void:
 			KEY_W, KEY_UP: _aim(Vector2.UP)
 			KEY_S, KEY_DOWN: _aim(Vector2.DOWN)
 			KEY_F: double_toggle = not double_toggle
-			KEY_SPACE, KEY_ENTER:
-				_action(cursor, event.shift_pressed or double_toggle, key == KEY_ENTER)
+			KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
+				_action(cursor, event.shift_pressed or double_toggle, key in [KEY_ENTER,KEY_KP_ENTER] or phase==Phase.DONE)
 	elif event is InputEventMouseMotion and aim_drag and phase == Phase.AIM:
 		var nearest := _hit(stage.local_point(event))
 		if nearest >= 0:
@@ -201,7 +201,7 @@ func tick(delta: float) -> void:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ART, "hopscotch_court_bg", view.ART)
-	view.hint = "鼠标点格跳／右键双脚　 方向键或 WASD 选格　 Space 单脚／Shift+Space 双脚　 R 重看"
+	view.hint = "Space/Enter 下一关 · R 重玩 · [ / ] 换关 · Esc 离开" if phase==Phase.DONE else "点击/Space 跳 · WASD/方向选格 · F 单双脚 · [ / ] 换关 · R 重看 · Esc 离开"
 	for i in range(FIELD[level].size()):
 		var at := center(i)
 		var cell := box(at, Vector2(60,38))

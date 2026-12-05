@@ -165,7 +165,7 @@ func screen_point(point: Vector3) -> Vector2:
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ART,"stone_skip_river_bg",view.ART)
-	view.hint = "1–3 选石　 W/S 调角　 按住 Space 蓄力松手　 或向后下拖再甩出　 R 再来"
+	view.hint = "1–3 选石　 W/S 调角　 按住 Space 蓄力松手　 或向后下拖再甩出　 R 再来　 Esc 离开"
 	for i in range(1,6):
 		var at := screen_point(Vector3(i * 8,0,0))
 		view.text("%d 米" % (i * 8),at + Vector2(-5,28),11,Color("bed1ce"))
@@ -185,7 +185,7 @@ func draw_stage(view: Stage) -> void:
 		var aim := angle
 		if phase == Phase.AIM and not keyboard:
 			aim = maxf(0.0, drag_shadow.y) / maxf(24.0, drag_shadow.length()) * 27
-		view.draw_line(at, at + Vector2(42, 0).rotated(-deg_to_rad(aim)), Color("d8c399"),1,true)
+		view.draw_line(at, at + Vector2(42, 0).rotated(-deg_to_rad(aim)), (Color("78d8a5") if deg_to_rad(aim)<float(MATERIALS[selected].angle) else Color("fb825f")),2,true)
 		view.part(ART,MATERIALS[selected].art,box(at,Vector2(47,30)),-aim)
 	if phase == Phase.FLIGHT:
 		view.part(ART,MATERIALS[selected].art,box(screen_point(pos),Vector2(37,21)),age*(218+absf(spin)*290))

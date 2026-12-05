@@ -67,21 +67,22 @@ func input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and not event.echo:
 		var k: int = event.physical_keycode
+		if kind=="white" and event.pressed and k in [KEY_SPACE,KEY_ENTER,KEY_KP_ENTER] and finish_on_exit():return
 		keys[k] = event.pressed
 		if k == KEY_SPACE and kind in ["white", "rescue"]:
 			_hold(false, event.pressed)
 		elif event.pressed:
 			match kind:
 				"rubbing":
-					if k == KEY_SPACE: _rub()
+					if k in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]: _rub()
 				"report":
-					if k in [KEY_SPACE, KEY_ENTER]: _drop_gate()
+					if k in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]: _drop_gate()
 				"waterline":
 					if phase == 2 and k in [KEY_A,KEY_LEFT,KEY_D,KEY_RIGHT]:
 						signature = posmod(signature + (1 if k in [KEY_D,KEY_RIGHT] else -1), 3)
 					elif phase == 2 and k in [KEY_1,KEY_2,KEY_3]:
 						signature = k - KEY_1
-					elif k in [KEY_SPACE, KEY_ENTER]:
+					elif k in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
 						_carve()
 	elif event is InputEventMouseMotion:
 		var at := stage.local_point(event)
@@ -106,6 +107,12 @@ func input(event: InputEvent) -> void:
 				"waterline":
 					_touch_wall(at)
 
+func finish_on_exit() -> bool:
+	if kind!="white" or not echo_good:return false
+	response=0.0
+	done=true
+	return true
+
 func _stone_point(at: Vector2) -> Vector2:
 	return at.clamp(Vector2(78,104),Vector2(696,309))
 
@@ -122,13 +129,10 @@ func _hold(mouse: bool, down: bool) -> void:
 	else:
 		_send_flash()
 
+const LONG_FLASH := 0.38
+
 func _send_flash() -> void:
-	if held < 0.35:
-		code.append("·")
-	elif held >= 0.45:
-		code.append("—")
-	else:
-		code.append("？")
+	code.append("—" if held >= LONG_FLASH else "·")
 	held = 0.0
 	if code.size() < 3:
 		return
@@ -174,7 +178,7 @@ func _carve() -> void:
 	match phase:
 		0:
 			if absf(height - MUD) > 15:
-				note = "标尺还偏着。找带褐色湿泥的那条边。"
+				note = "标尺偏高了，往下移。" if height < MUD else "标尺偏低了，往上移。"
 			else:
 				phase = 1
 				note = "顺着标线，逐一凿下五个落点。"
@@ -264,7 +268,7 @@ func _draw_rubbing(view: Stage) -> void:
 		view.draw_line(at+Vector2(-106,25),at+Vector2(106,25),Color(ink,0.48),1.3)
 	view.bubble(note,Vector2(365,327))
 	view.button(CONFIRM,"拓印 · Space",reveal > 0.8)
-	view.hint = "鼠标移动或 WASD / 方向键扫照　照亮后点击或 Space 拓印　 Esc 返回"
+	view.hint = "鼠标移动或 WASD / 方向键扫照　照亮后点击或 Space/Enter 拓印　 Esc 返回"
 
 func _draw_signal(view: Stage) -> void:
 	view.tex(ART,"signal_lantern_tower_bg",view.ART)
@@ -280,9 +284,9 @@ func _draw_signal(view: Stage) -> void:
 	_white_lamp(view,Vector2(416,220),lit or echo_good,1.0)
 	if echo_good:
 		_white_lamp(view,Vector2(615,155),fmod(response,0.36)>0.11,0.58)
-	view.bubble(note,Vector2(454,327),echo_good)
+	view.bubble(note,Vector2(454,370),echo_good)
 	for i in range(3):
-		var symbol := code[i] if i < code.size() else ("—" if lit and i == code.size() and held >= 0.45 else "·" if lit and i == code.size() else "□")
+		var symbol := code[i] if i < code.size() else ("—" if lit and i == code.size() and held >= LONG_FLASH else "·" if lit and i == code.size() else "□")
 		var at := Vector2(497 + i*66,270)
 		var ink := Color("fff0b9") if i < code.size() else Color("a3b1b5")
 		view.draw_rect(box(at,Vector2(50,35)),Color(0.12,0.20,0.25,0.82))
@@ -291,7 +295,14 @@ func _draw_signal(view: Stage) -> void:
 			"—": view.draw_rect(box(at,Vector2(29,4)),ink)
 			"·": view.draw_circle(at,4,ink)
 			"？": view.center(symbol,at+Vector2(0,6),21,ink)
-	view.hint = "Space / 左键点灯　短按小于 0.35 秒　长按至少 0.45 秒　松手记一拍　 Esc 返回"
+	var meter:=Rect2(489,334,210,8)
+	view.draw_rect(meter,Color("253742"))
+	view.draw_rect(Rect2(meter.position,Vector2(meter.size.x*clampf(held/0.76,0,1),8)),view.ANCIENT if held>=LONG_FLASH else view.MODERN)
+	var split:=meter.position+Vector2(meter.size.x*LONG_FLASH/0.76,0)
+	view.draw_line(split-Vector2(0,4),split+Vector2(0,12),view.IVORY,2)
+	view.text("短 ·",meter.position-Vector2(0,8),12)
+	view.text("长 —",split-Vector2(-8,8),12)
+	view.hint = "按住 Space/左键点灯 · 过刻度为长拍 · 松手记拍 · Esc 离开"
 
 func _white_lamp(view: Stage, at: Vector2, lit: bool, size: float) -> void:
 	view.glow(at,65*size,Color(0.86,0.92,1.0,0.82 if lit else 0.12))
@@ -340,6 +351,8 @@ func _draw_gate(view: Stage) -> void:
 
 func _draw_wall(view: Stage) -> void:
 	view.tex(ART,"waterline_chisel_wall",view.ART)
+	var echo:=preload("res://scripts/ancient/three_era_echoes.gd").wall_inscription(game.state)
+	if not echo.is_empty():view.bubble(echo,Vector2(380,91),true)
 	if phase == 0:
 		view.draw_line(Vector2(86,height),Vector2(637,height),Color("e5c883"),2,true)
 		for i in range(20):

@@ -122,15 +122,21 @@ func _toggle_book() -> void:
 	held=false
 	charge=0.0
 
+func consume_escape() -> bool:
+	if not book:return false
+	_toggle_book()
+	movement.clear()
+	return true
+
 func input(event:InputEvent) -> void:
 	if event is InputEventKey and not event.echo:
 		var key:int=event.physical_keycode
 		if key in [KEY_A,KEY_D,KEY_W,KEY_S,KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN]:
 			movement[key]=event.pressed
-		if book and event.pressed and key in [KEY_LEFT,KEY_RIGHT,KEY_Q,KEY_E]:
+		if book and event.pressed and key in [KEY_LEFT,KEY_RIGHT,KEY_A,KEY_D,KEY_Q,KEY_E]:
 			odd_page=not odd_page
 			return
-		if event.pressed and key in [KEY_TAB,KEY_I]:
+		if event.pressed and key in [KEY_TAB,KEY_I,KEY_B]:
 			_toggle_book()
 			return
 		if book:return
@@ -547,7 +553,7 @@ func draw_stage(view:Stage) -> void:
 		view.bubble(note,Vector2(296,345),collect_flash>0 or held)
 	view.button(BOOK,"渔获图鉴 · Tab",book)
 	if book:_draw_book(view)
-	view.hint="WASD / 鼠标瞄准　按住 Space / 左键蓄抛、松手落漂　上钩后按升松降　Q/E 换饵　Tab 图鉴　Esc 离开"
+	view.hint="图鉴 · A/D 翻页 · Esc 关闭" if book else "WASD/鼠标瞄准 · Space/左键抛竿或控鱼 · R/右键收线 · Q/E 换饵 · B 图鉴 · Esc 离开"
 
 func _draw_landing(view:Stage) -> void:
 	var t:=1-flight/(1.1 if jackpot else 0.56)

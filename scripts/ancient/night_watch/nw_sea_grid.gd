@@ -1,5 +1,7 @@
 extends RefCounted
 
+const LanternPattern=preload("res://scripts/ancient/night_watch/nw_patterns.gd")
+
 const COLS:=5
 const GATE_COL:=COLS-1
 const ROWS:=3
@@ -108,14 +110,21 @@ static func terrain(seed_value:int,biome:="clear") -> Dictionary:
 # also light the middle channel at the same distance, up to the harbor mouth.
 static func lit_cells(state:Dictionary) -> Array[Vector2i]:
  var points:Array[Vector2i]=[]
- var grid:Array=state.grid
- for col in range(4):
-  if grid[col]:points.append(Vector2i(GATE_COL-col,0))
-  if grid[col+4]:points.append(Vector2i(GATE_COL-col,2))
-  if grid[col] and grid[col+4]:points.append(Vector2i(GATE_COL-col,1))
+ var shape:=LanternPattern.scan(state.grid,4 if state.get("relics",[]).has("R26") else 3)
+ for lane in shape.lanes:
+  for col in COLS:points.append(Vector2i(col,lane))
  for tile in state.get("devices",{}):
   if state.devices[tile].id=="lay_raft" and tile not in points:points.append(tile)
  return points
+
+static func adjacent(a:Dictionary,b:Dictionary) -> bool:
+ for first in occupied(a):
+  for second in occupied(b):
+   if absi(first.x-second.x)+absi(first.y-second.y)==1:return true
+ return false
+
+static func fogged(state:Dictionary,cell:Vector2i) -> bool:
+ return state.fog.has(cell) and not state.get("fog_ignore",false) and cell not in lit_cells(state)
 
 static func ordered(board:Array) -> Array:
  var line:=board.duplicate()
@@ -127,7 +136,7 @@ static func sail_steps(foe:Dictionary,round_no:int) -> int:
  var id:String=foe.id
  if id=="T33" or (id=="T34" and front(foe)>=1):return 0
  if id=="T40" and round_no%2==0:return 0
- return 2 if id=="T38" else 1
+ return 2 if id=="T38" or foe.get("march",false) else 1
 
 static func sail_target(board:Array,devices:Dictionary,foe:Dictionary,round_no:int) -> Vector2i:
  var start:Vector2i=foe.sea_cell

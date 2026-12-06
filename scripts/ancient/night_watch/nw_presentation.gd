@@ -53,6 +53,7 @@ static func card_art(card:Dictionary) -> Array:
 
 static func plain(card:Dictionary,preview:Dictionary) -> String:
  if card.has("face"):return card.face
+ if card.effects.has("overhaul") or str(card.effects.get("grid","")).begins_with("tactic_"):return D.SPEC[card.id].description
  if D.GRID_LINES.has(card.id):return "，".join(D.GRID_LINES[card.id])
  var f:Dictionary=card.effects
  if f.has("chill"):return "湿寒卡手。打出消耗，留到回合结束扣 1 城灯。可净化。"
@@ -64,7 +65,7 @@ static func plain(card:Dictionary,preview:Dictionary) -> String:
  elif card.id=="gate_cannon":words.append("清空护盾，中心驱离护盾两倍；相邻四格承受六成")
  elif D.SPECIAL_NOTES.has(card.id):words.append(D.SPECIAL_NOTES[card.id][0])
  if spatial.is_empty() and f.has("disperse"):words.append("单体")
- if not spatial.is_empty():words.append(spatial+" · 双船互撞各受 8 真伤" if spatial in ["整行击退","击退 1 格"] else spatial)
+ if not spatial.is_empty():words.append(spatial+" · 双船互撞各受 6 真伤，被撞敌舰眩晕" if spatial in ["整行击退","击退 1 格"] else spatial)
  var enchant:String=card.get("enchant","")
  if D.ENCHANTS.has(enchant):words.append("【"+D.ENCHANTS[enchant][0]+"】"+D.ENCHANTS[enchant][1])
  var shipped:int=preview.get("progress",f.get("base",0))
@@ -248,6 +249,7 @@ static func card_lines(card:Dictionary) -> Array:
   var chunks:Array=str(card.face).split(" · ")
   if chunks.size()>2:return [chunks[0]," · ".join(chunks.slice(1))]
   return chunks
+ if card.effects.has("overhaul") or str(card.effects.get("grid","")).begins_with("tactic_"):return [D.SPEC[card.id].description]
  if D.GRID_LINES.has(card.id):return D.GRID_LINES[card.id]
  var f:Dictionary=card.effects
  match card.id:

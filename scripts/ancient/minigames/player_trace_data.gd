@@ -38,7 +38,9 @@ static func valid(data: Variant) -> bool:
 		if not run is Dictionary or not number(run.get("best"),0,100,true):return false
 		if not unique_subset(run.get("goals"),["orders","strong_frame","steady_moor","steady","big_catch","gust_chain"]):return false
 		var last: Variant = run.get("last")
-		if not last is Dictionary or not number(last.get("score"),0,run.best,true) or not number(last.get("seconds"),52,70) or not number(last.get("seed"),0,4294967295,true):return false
+		var min_sec := 0.0 if activity in ["bamboo","promise","daily.rope"] else 52.0
+		var max_sec := 600.0 if activity == "daily.rope" else 70.0
+		if not last is Dictionary or not number(last.get("score"),0,run.best,true) or not number(last.get("seconds"),min_sec,max_sec) or not number(last.get("seed"),0,4294967295,true):return false
 	if ancient.has("hearth_fire_lit") and not ancient.hearth_fire_lit is bool:
 		return false
 	if ancient.has("flatbread") and not valid_flatbread(ancient.flatbread):

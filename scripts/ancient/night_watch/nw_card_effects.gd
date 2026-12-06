@@ -114,10 +114,10 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
   "lamp_row":
    var row:=Pattern.side(lamp)
    var full:=true
-   for col in range(3):full=full and s.grid[Pattern.COLUMNS[row][col]]
+   for col in Sea.ROWS:full=full and s.grid[Pattern.COLUMNS[row][col]]
    if full:gain(r,s,15)
    else:
-    for col in range(3):
+    for col in Sea.ROWS:
      if not s.grid[Pattern.COLUMNS[row][col]]:r._light(s,1,Pattern.COLUMNS[row][col])
   "lamp_column":
    for pos in [Pattern.COLUMNS[0][Pattern.lane(lamp)],Pattern.COLUMNS[1][Pattern.lane(lamp)]]:
@@ -155,7 +155,7 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
   "wave_rider":r._draw(s,3 if s.tide>=4 else 2)
   "ferry_call":
    var opts:Array=[]
-   for lane in range(3):
+   for lane in Sea.ROWS:
     if Sea.at(s.intent,Vector2i(0,lane))<0:opts.append(Vector2i(0,lane))
    if not opts.is_empty():r._new_threat(s,"T09" if r._rand(s,2)==0 else "T40",opts[r._rand(s,opts.size())])
   "oar_double":s.oar_double=3

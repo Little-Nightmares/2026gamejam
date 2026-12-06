@@ -51,6 +51,11 @@ static func settle(state,outcome:Dictionary,used:Array) -> bool:
    previous["wins"]=mini(Life.LIMIT,int(previous.wins)+1)
    if summary.score>previous.get("victory",{}).get("score",-1):
     previous["victory"]=summary.duplicate(true)
+ var normalized_ins:Array=[]
+ for item in previous.inscriptions:
+  var mapped:String="嘉靖三十八年守夜记" if str(item)=="嘉靖三十七年水门记" else str(item)
+  if mapped not in normalized_ins:normalized_ins.append(mapped)
+ previous.inscriptions=normalized_ins
  if outcome.result=="retreat" and not "全员撤入内城" in previous.inscriptions:previous.inscriptions.append("全员撤入内城")
  if (outcome.peak or outcome.grade in ["乙","甲","传世"]) and not "嘉靖三十八年守夜记" in previous.inscriptions:
   previous.inscriptions.append("嘉靖三十八年守夜记")
@@ -101,7 +106,9 @@ static func _battle_fields(summary:Dictionary) -> Dictionary:
   "grafted_cards":summary.get("grafted_cards",[]).duplicate(),"ships_sunk":int(summary.get("ships_sunk",0)),
  }
  for key in fields:
-  if archive.has(key):fields[key]=archive[key]
+  if archive.has(key) and key!="commander_name":fields[key]=archive[key]
+ if fields.commander_id in COMMANDER_IDS:
+  fields["commander_name"]=D.COMMANDERS[COMMANDER_IDS.find(fields.commander_id)][0]
  return fields
 
 static func history(state) -> Dictionary:

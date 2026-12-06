@@ -18,8 +18,8 @@ const CURRENT=preload("res://art/cosart/night_watch_bay/sea_current_ribbon.png")
 const FISH=preload("res://art/cosart/night_watch_bay/sea_lantern_lotus.png")
 const WAVE=preload("res://art/cosart/mg_15_stone_skipping/ripple_01.png")
 const FLAME=preload("res://art/cosart/night_watch_bay/vfx_pixel_explosion.png")
-const BOARD_TOP:=81.0
-const BOARD_BOTTOM:=341.0
+const BOARD_TOP:=66.0
+const BOARD_BOTTOM:=362.0
 
 var bay
 var carrier:Node3D
@@ -59,7 +59,7 @@ func _init(scene) -> void:
  river=bay.water
  carrier=bay.fleet
  if DisplayServer.get_name()!="headless":
-  for pixel in [Vector2(149,BOARD_TOP),Vector2(703,BOARD_TOP),Vector2(135,BOARD_BOTTOM),Vector2(722,BOARD_BOTTOM)]:
+  for pixel in [Vector2(168,BOARD_TOP),Vector2(686,BOARD_TOP),Vector2(108,BOARD_BOTTOM),Vector2(748,BOARD_BOTTOM)]:
    var origin:Vector3=bay.camera.project_ray_origin(pixel)
    var ray:Vector3=bay.camera.project_ray_normal(pixel)
    rest_corners.append(origin+ray*((0.026-origin.y)/ray.y))
@@ -112,8 +112,9 @@ func _art(id:String) -> Texture2D:
 
 func _spawn(card:Dictionary,origin:Vector3) -> Sprite3D:
  var sprite:=Sprite3D.new()
- sprite.set_meta("threat_id",card.id)
- sprite.texture=_art(card.id)
+ var appearance:String="T09" if card.get("disguised",false) else card.id
+ sprite.set_meta("threat_id",appearance)
+ sprite.texture=_art(appearance)
  sprite.texture_filter=BaseMaterial3D.TEXTURE_FILTER_NEAREST
  sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_DISCARD
  sprite.alpha_scissor_threshold=0.2
@@ -157,7 +158,7 @@ func tick(delta:float,board:Array,active:bool,shield:float,state:Dictionary) -> 
   var id:=_id(card)
   var destination:=anchor(cell).lerp(anchor(cell+Sea.RIGHT),0.5) if card.id=="T35" else anchor(cell)
   visible_cells[id]=true
-  if sprites.has(id) and sprites[id].get_meta("threat_id")!=card.id:
+  if sprites.has(id) and sprites[id].get_meta("threat_id")!=("T09" if card.get("disguised",false) else card.id):
    sprites[id].queue_free()
    sprites.erase(id)
   if not sprites.has(id):
@@ -385,6 +386,22 @@ func ship_box(stage,card:Dictionary) -> Rect2:
  return Rect2(Vector2(base.x-half,minf(top.y-12,base.y-25)),Vector2(half*2,maxf(30,base.y-top.y+19)))
 
 func draw_board(stage,state:Dictionary,board:Array,cursor:Vector2i,preview:Dictionary) -> void:
+ for ship in board:
+  var tile:Vector2i=ship.get("sea_cell",Sea.NONE)
+  if not Sea.inside(tile):continue
+  var linked:int=ship.get("chained_group",-1)
+  if linked>=0 and int(ship.get("serial",-1))<linked and int(ship.get("chain_until",0))>=int(state.round):
+   for other in board:
+    if int(other.get("serial",-1))!=linked:continue
+    var start:=center(stage,tile)-Vector2(0,10)
+    var end:=center(stage,other.sea_cell)-Vector2(0,10)
+    var span:=maxi(2,roundi(start.distance_to(end)/8.0))
+    for i in range(span):
+     var a:=start.lerp(end,float(i)/span)
+     var b:=start.lerp(end,float(i+0.65)/span)
+     stage.draw_line(a,b,GOLD.darkened(0.32+0.16*sin(age*5.0+i)),2,true)
+  if ship.has("hooked_card"):
+   stage._chip(Rect2(center(stage,tile)-Vector2(46,39),Vector2(92,15)),str(ship.hooked_card.name),GOLD,10)
  var lit:=Sea.lit_cells(state)
  var area:Array=preview.get("sea_area",[]) if preview.get("ok",false) else []
  var effects:Array=preview.get("sea_events",[]) if preview.get("ok",false) else []
@@ -412,7 +429,7 @@ func draw_board(stage,state:Dictionary,board:Array,cursor:Vector2i,preview:Dicti
   stage.draw_texture_rect(WAVE,Rect2(at-size*0.5,size),false,Color(WATER,0.49*(1.0-wave)))
  for y in range(Sea.ROWS):
   var at:Vector2=stage._world_point(point(-0.07,y+0.5))
-  stage.text(["北","中","南"][y],at+Vector2(6,12),11,Color(PAPER,0.82))
+  stage.text(Sea.LANES[y],at+Vector2(6,12),11,Color(PAPER,0.82))
  for x in range(Sea.COLS):
   var at:Vector2=stage._world_point(point(x+0.5,3.0))
   stage.center(["外海","远水","中湾","近礁","门前"][x],at+Vector2(0,12),10,PAPER)
@@ -460,7 +477,7 @@ func draw_board(stage,state:Dictionary,board:Array,cursor:Vector2i,preview:Dicti
   if event.kind in ["push","advance","collision"]:_arrow(stage,center(stage,event.from),center(stage,event.cell),GOLD if event.kind!="collision" else RED)
   if event.kind in ["collision","reef"]:
    var at:=center(stage,event.cell)
-   stage._chip(Rect2(at-Vector2(42,5),Vector2(84,15)),"互撞 −8" if event.kind=="collision" else "触礁破甲 −8",RED,10)
+   stage._chip(Rect2(at-Vector2(42,5),Vector2(84,15)),"碰撞打断！" if event.kind=="collision" else "撞礁打断 · 破甲",RED,10)
 
 func _ink_cell(stage,corners:PackedVector2Array,at:Vector2,tint:Color,focused:bool,affected:bool) -> void:
  var breath:=sin(age*2.4+at.x*0.032)*1.8
@@ -594,7 +611,7 @@ func _wake_and_flags(stage,board:Array,state:Dictionary) -> void:
   if action.force>0 or action.snuff>0:stage.text(str(action.force if action.force>0 else action.snuff),badge.position+Vector2(17,15),10,RED)
   if charging:stage.text("蓄",badge.position+Vector2(-11,12),9,RED)
   var armor:int=card.get("armor",0)
-  if card.force>0:
+  if card.force>0 and not card.get("disguised",false):
    var meter:=Rect2(at+Vector2(-17,5),Vector2(46,5))
    if armor>0:
     stage.draw_rect(meter.grow(2),Color("3a5364"))
@@ -688,7 +705,7 @@ func draw_lantern_racks(stage,state:Dictionary,aiming:bool,selected:int,source:i
  # Soft golden watergate light cones cast onto lit lanes
  for row in shape.lanes:
   var start:Vector2=stage._world_point(point(0,float(row)+0.50))
-  var end:Vector2=lantern_box(stage,row).get_center()
+  var end:Vector2=lantern_box(stage,RackPattern.COLUMNS[0][row]).get_center()
   var paired:bool=row in shape.pairs
   var outer:=Color(1.0,0.72,0.32,0.10 if paired else 0.05)
   var inner:=Color(1.0,0.82,0.48,0.08 if paired else 0.04)
@@ -697,13 +714,13 @@ func draw_lantern_racks(stage,state:Dictionary,aiming:bool,selected:int,source:i
  # Slender dark-timber eaves posts behind each column (transparent, no boxy backdrop)
  for side in range(cols):
   var top_pt:=lantern_box(stage,RackPattern.COLUMNS[side][0]).get_center()+Vector2(0,-14)
-  var bot_pt:=lantern_box(stage,RackPattern.COLUMNS[side][2]).get_center()+Vector2(0,14)
+  var bot_pt:=lantern_box(stage,RackPattern.COLUMNS[side][Sea.ROWS-1]).get_center()+Vector2(0,14)
   stage.draw_line(top_pt.round(),bot_pt.round(),Color("241711",0.72),3.0)
   stage.draw_line((top_pt+Vector2(1,0)).round(),(bot_pt+Vector2(1,0)).round(),Color("6f523a",0.48),1.0)
  # Glowing golden silk cords for completed vertical columns (纵列灯桥)
  for side in shape.rows:
   var first:=lantern_box(stage,RackPattern.COLUMNS[side][0]).get_center()
-  var last:=lantern_box(stage,RackPattern.COLUMNS[side][2]).get_center()
+  var last:=lantern_box(stage,RackPattern.COLUMNS[side][Sea.ROWS-1]).get_center()
   stage.draw_line(first.round(),last.round(),Color(1.0,0.68,0.24,0.34),5.0)
   stage.draw_line(first.round(),last.round(),Color("ffe9ab",0.88),1.0)
   for k in range(3):
@@ -712,8 +729,8 @@ func draw_lantern_racks(stage,state:Dictionary,aiming:bool,selected:int,source:i
    stage.draw_circle(bp,2.2,Color("fff1c2",0.85))
  # Graceful catenary silk cord for completed row pairs (航道通明)
  for row in shape.pairs:
-  var a:=lantern_box(stage,row).get_center()
-  var b:=lantern_box(stage,row+4).get_center()
+  var a:=lantern_box(stage,RackPattern.COLUMNS[0][row]).get_center()
+  var b:=lantern_box(stage,RackPattern.COLUMNS[1][row]).get_center()
   var pts:=PackedVector2Array()
   for s_i in range(9):
    var u:=float(s_i)/8.0
@@ -755,7 +772,7 @@ func draw_lantern_racks(stage,state:Dictionary,aiming:bool,selected:int,source:i
    stage.draw_polyline(PackedVector2Array([Vector2(br.end.x-arm,br.end.y),br.end,Vector2(br.end.x,br.end.y-arm)]),b_col,1.5)
   if RackPattern.side(cell)==0:
    var lane_tag_col:=Color("ffe5a3") if RackPattern.lane(cell) in shape.lanes else Color("c9d3d6",0.72)
-   stage.text(["北","中","南"][RackPattern.lane(cell)],rect.position-Vector2(13,-16),9,lane_tag_col)
+   stage.text(Sea.LANES[RackPattern.lane(cell)],rect.position-Vector2(13,-16),9,lane_tag_col)
  if aiming:
   var label_at:=lantern_box(stage,0).position+Vector2(-2,-9)
   stage.text("城头鱼灯架 · 点击点亮",label_at,9,Color("ffe8a5"))

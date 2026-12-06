@@ -200,11 +200,13 @@ func goal_marker() -> String:
    if facts.get("modern.branch_done",false):return "modern.dinner"
    if game.state.choices.get("modern.ferry","")=="shore":
     return "modern.shore_kitchen" if facts.get("modern.shore_lamps",false) else "modern.shore_lamps"
-   if facts.get("modern.crisis_resolved",false):return "modern.board"
+   if facts.get("modern.crisis_resolved",false):
+    return "modern.board" if facts.get("modern.ticket",false) or game.state.results.has("activity.ticket") else "activity.ticket"
    if facts.get("modern.crisis",false):return "modern.crisis"
    if facts.get("modern.started",false):
-    if not game.state.results.has("activity.saw"):return "modern.foodhall"
-    return "modern.crisis" if facts.get("modern.fold",false) or facts.get("modern.record",false) else ""
+    if not game.state.results.has("activity.saw"):return "activity.saw"
+    if facts.get("modern.fold",false) or facts.get("modern.record",false):return "modern.crisis"
+    return "activity.record" if game.state.floor_id==2 else "activity.fold"
    if facts.get("modern.pier",false):return "modern.community"
    if facts.get("modern.watergate",false):return "modern.pier"
    return "modern.watergate"
@@ -222,6 +224,12 @@ func goal_marker() -> String:
     for branch in range(1,6):
      if not power.measured.any(func(number):return int(number)==branch):
       return "future.breaker%d"%branch
+    for fault in [4,5]:
+     if not power.isolated.any(func(number):return int(number)==fault):
+      return "future.breaker%d"%fault
+    for healthy in [1,2,3]:
+     if power.isolated.any(func(number):return int(number)==healthy):
+      return "future.breaker%d"%healthy
     return "future.template"
    if facts.get("future.archive_seen",false):return "future.alarm"
    if facts.get("future.console",false):return "future.cabinet"
@@ -265,8 +273,8 @@ func goal() -> String:
     return "回码头决定是否登船" if f.get("modern.ticket",false) or game.state.results.has("activity.ticket") else "去旧渡口帮阿诚核对末班船票"
    if f.get("modern.crisis",false):return "走访诉求、收集筹码，在候船牌或刻痕簿配对"
    if f.get("modern.started",false):
-    if not game.state.results.has("activity.saw"):return "到新食集帮周阿婆锯短旧竹架"
-    return "回旧渡码头看候船名单" if f.get("modern.fold",false) or f.get("modern.record",false) else "陪小舟折纸船，或帮小陆录河声"
+    if not game.state.results.has("activity.saw"):return "到新食集旁帮周阿婆锯短旧竹架"
+    return "回旧渡码头看候船名单" if f.get("modern.fold",false) or f.get("modern.record",false) else "找 1F 小舟折纸船，或上 2F 帮小陆录河声"
    if f.get("modern.pier",false):return "去社区小屋找林岚领志愿者票"
    if f.get("modern.watergate",false):return "向西走，去旧渡码头看停运告示"
    return "看看古水门的文保牌与刻痕"
@@ -277,7 +285,7 @@ func goal() -> String:
    return "去驾驶舱门边找阿诚"
   FUTURE:
    if f.get("future.lantern_lit",false):
-    return "" if game.state.trace("future","dog_feeding")!=null else "去石阶看看胖狗，或到河岸驻足"
+    return "回 1F 古水门旁驻足，回看三幕并结束旅程" if game.state.trace("future","dog_feeding")!=null else "去 1F 古水门旁驻足结束旅程（也可顺路去石阶喂胖狗）"
    if f.get("future.power_on",false):
     if not game.state.results.has("future.stickers"):return "给河岸灯架贴纸，或去栏杆边找周舟"
     return "去河岸栏杆边找周舟"
@@ -487,7 +495,8 @@ func move_to_floor(id:String) -> void:
 func finish_journey() -> void:
  set_fact("game.ended")
  game.finish_dialogue()
- game.state.save()
+ var save_err:int=game.state.save()
+ if save_err!=OK:game.hud.notify("终局进度保存失败，请检查存储空间。")
  game.mode=game.Mode.TRANSITION
  game.player.controllable=false
  game.player.set_physics_process(false)
@@ -502,3 +511,7 @@ func finish_journey() -> void:
  game.mode=game.Mode.EXPLORE
  if game.get_parent().has_method("show_credits"):
   game.get_parent().show_credits()
+ else:
+  await game.hud.reveal_from_ink()
+  game.player.set_physics_process(true)
+  game.player.controllable=true

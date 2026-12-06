@@ -5,7 +5,7 @@ const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
 const Builds=preload("res://scripts/ancient/night_watch/nw_builds.gd")
 const DEVICES:={"powder_keg":["火药瓮",1,"deploy_powder_keg"],"guard_post":["哨卒",6,"deploy_guard_post"],"lay_stake":["拒马木桩",16,"deploy_stake"],"lay_mine":["浮水火雷",1,"deploy_mine"],
  "lay_raft":["巡海鱼灯筏",10,"deploy_raft"],"lay_net":["铁索拦网",1,"deploy_net"],"lay_straw":["草船借箭",18,"deploy_straw_boat"]}
-const RETARGET:=["ricochet","lane_shift","swap_wind","reroute_current","stake_wall","island_hop"]
+const RETARGET:=["chain_link","ricochet","lane_shift","swap_wind","reroute_current","stake_wall","island_hop"]
 
 static func hostile(foe:Dictionary) -> bool:
  return not foe.is_empty() and foe.force>0 and D.THREATS[foe.id][1]!="民"
@@ -22,8 +22,14 @@ static func empty_water(state:Dictionary,tile:Vector2i) -> bool:
 
 static func placement_error(state:Dictionary,card:Dictionary,tile:Vector2i,other:Vector2i) -> String:
  var kind:String=card.effects.grid
- if kind=="global":return ""
+ if kind=="global":
+  if card.id=="mine_link" and not state.devices.values().any(func(d):return d.get("id","")=="lay_mine"):
+   return "场上没有浮水火雷。"
+  return ""
  if not Sea.inside(tile):return "请选择海面格。"
+ if kind.begins_with("tactic_"):
+  var tactics=load("res://scripts/ancient/night_watch/nw_tactics.gd")
+  return tactics.validate(state,card.id,tile,other)
  var first:=ship(state,tile)
  match kind:
   "adjacent":
@@ -88,7 +94,7 @@ static func mine(rules,state:Dictionary,tile:Vector2i,extended:=false) -> void:
  state.devices.erase(tile)
  rules.device_destroyed(state,tile)
  var area:=Sea.cells(tile,"blast")
- if extended:area=Sea.cells(tile,"all").filter(func(point):return absi(point.x-tile.x)<=2)
+ if extended:area=Sea.cells(tile,"all").filter(func(point):return absi(point.x-tile.x)<=2 and absi(point.y-tile.y)<=2)
  state.sea_events.append({"kind":"blast","cell":tile,"area":area,"visual":"mine"})
  for foe in state.intent.duplicate():
   if not state.intent.has(foe) or not Sea.occupied(foe).any(func(point):return point in area):continue
@@ -147,6 +153,7 @@ static func stake(rules,state:Dictionary,foe:Dictionary,goal:Vector2i) -> bool:
    state.devices.erase(tile)
    rules.device_destroyed(state,tile)
   else:rules.device_blocked(state,tile)
+  rules.Tactics.collision(rules,state,foe)
   rules._sea_damage(state,foe,int(device.get("reflect",6)))
   state.sea_events.append({"kind":"reef","cell":tile,"from":foe.sea_cell,"visual":"stake"})
   return true
@@ -193,6 +200,9 @@ static func intercept(rules,state:Dictionary,card:Dictionary,action:Dictionary) 
 
 static func cast(rules,state:Dictionary,card:Dictionary,tile:Vector2i,other:Vector2i,scale:float) -> void:
  var id:String=card.id
+ if str(card.effects.grid).begins_with("tactic_"):
+  rules.Tactics.cast(rules,state,id,tile,other,scale)
+  return
  var area:=Sea.aim_cells(tile,card.effects.grid,other)
  var target:=ship(state,tile)
  if DEVICES.has(id):
@@ -206,9 +216,11 @@ static func cast(rules,state:Dictionary,card:Dictionary,tile:Vector2i,other:Vect
   return
  match id:
   "mine_link":
+   if card.upgraded:
+    for point in state.devices.keys():
+     if state.devices[point].get("id","")=="lay_mine":state.devices[point].damage=18
    for point in state.devices.keys():
-    if card.upgraded and state.devices[point].id=="lay_mine":state.devices[point].damage=18
-    mine(rules,state,point,true)
+    if state.devices.has(point):mine(rules,state,point,true)
   "repair_grid":
    for device in state.devices.values():device.hp=device.max_hp
    rules._gate(state,roundi((9 if card.upgraded else 6)*scale))

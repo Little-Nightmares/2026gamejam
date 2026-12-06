@@ -1,6 +1,7 @@
 extends Node3D
 
 const ARCH=preload("res://shaders/cinematic/ancient_pixel_arch.gdshader")
+const PIXEL_FLAME=preload("res://shaders/cinematic/watch_pixel_flame.gdshader")
 const LANTERN=preload("res://art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v04.png")
 const SHEN=preload("res://art/cosart/chr_a04_shenan/patrol_with_tally.png")
 const GUARD=preload("res://art/cosart/chr_npc_citizens/ancient_canal_guard_idle.png")
@@ -8,7 +9,7 @@ const TRAVELER=preload("res://art/cosart/chr_player_traveler/traveler_idle.png")
 const BOAT=preload("res://art/cosart/night_watch/threat_refugee_boat.png")
 const FRONT:=9.15
 const GATE_Z:=-0.35
-const LANES:=[-6.10,GATE_Z,5.60]
+const LANES:=[-6.10,-2.40,1.80,5.60]
 
 @onready var camera:Camera3D=$BayCamera
 @onready var water:MeshInstance3D=$Water
@@ -27,6 +28,8 @@ var tassels:Array[MeshInstance3D]=[]
 var windows:Array[StandardMaterial3D]=[]
 var banners:Array[MeshInstance3D]=[]
 var banner_material:ShaderMaterial
+var brazier_flames:Array[ShaderMaterial]=[]
+var plaster:ShaderMaterial
 var stone:ShaderMaterial
 var capstone:ShaderMaterial
 var timber:ShaderMaterial
@@ -40,6 +43,7 @@ func _ready() -> void:
  horizon.global_transform=Transform3D(camera.global_basis,camera.global_position-camera.global_basis.z*79.0)
  stone=_material(0,Color("687780"),Color("293e47"))
  capstone=_material(0,Color("8a9090"),Color("3b4f53"))
+ plaster=_material(1,Color("cbc7bc"),Color("7c8385"))
  timber=_material(2,Color("524334"),Color("2e2423"))
  lacquer=_material(2,Color("795043"),Color("44282c"))
  tile=_material(3,Color("394752"),Color("252f43"))
@@ -105,25 +109,32 @@ func _box(parent:Node3D,at:Vector3,extent:Vector3,material:Material) -> MeshInst
  return part
 
 func _walls() -> void:
- for segment in [Vector2(-15.2,-2.22),Vector2(1.52,13.4)]:
+ # 明嘉靖温州永昌堡特征：大罗山花岗岩块石斜垒收分城墙 + 顶部连续雉堞垛口与射孔
+ for segment in [Vector2(-15.2,-2.28),Vector2(1.58,13.4)]:
   var length:float=segment.y-segment.x
   var midpoint:float=(segment.x+segment.y)*0.5
-  _box(fortress,Vector3(FRONT+2.80,1.30,midpoint),Vector3(5.1,4.0,length),stone)
-  _box(fortress,Vector3(FRONT+2.24,0.15,midpoint),Vector3(6.30,0.62,length+0.14),capstone)
-  _box(fortress,Vector3(FRONT+2.65,0.82,midpoint),Vector3(5.84,0.32,length+0.05),stone)
-  _box(fortress,Vector3(FRONT+2.67,3.27,midpoint),Vector3(5.8,0.31,length),capstone)
-  _box(fortress,Vector3(FRONT+0.20,3.52,midpoint),Vector3(0.53,0.33,length),stone)
-  for i in range(int(length/0.82)):
-   var z:float=segment.x+0.42+i*0.82
-   _box(fortress,Vector3(FRONT+0.22,3.86,z),Vector3(0.68,0.59,0.51),stone)
-   _box(fortress,Vector3(FRONT+0.22,4.16,z),Vector3(0.72,0.10,0.55),capstone)
-  for i in range(int(length/1.9)):
-   var z:float=segment.x+0.72+i*1.9
-   _box(fortress,Vector3(FRONT+0.18,1.47,z),Vector3(0.45,2.22,0.42),stone)
-   _box(fortress,Vector3(FRONT+0.14,0.43,z),Vector3(0.87,0.20,0.73),capstone)
+  # 底层宽厚花岗岩条石基座与收分石裙（防沿海软土沉降与海浪拍击）
+  _box(fortress,Vector3(FRONT+2.05,0.22,midpoint),Vector3(6.75,0.78,length+0.18),capstone)
+  _box(fortress,Vector3(FRONT+2.42,0.92,midpoint),Vector3(6.05,0.92,length+0.08),stone)
+  _box(fortress,Vector3(FRONT+2.82,2.10,midpoint),Vector3(5.25,2.45,length),stone)
+  # 顶部花岗岩压顶条石与马道走台
+  _box(fortress,Vector3(FRONT+2.68,3.34,midpoint),Vector3(5.65,0.28,length+0.06),capstone)
+  _box(fortress,Vector3(FRONT+0.20,3.55,midpoint),Vector3(0.55,0.28,length),stone)
+  # 连续明代城堞垛口（每垛带中央箭孔凹槽与压顶石）
+  for i in range(int(length/0.86)):
+   var z:float=segment.x+0.44+i*0.86
+   _box(fortress,Vector3(FRONT+0.22,3.88,z-0.16),Vector3(0.64,0.58,0.20),stone)
+   _box(fortress,Vector3(FRONT+0.22,3.88,z+0.16),Vector3(0.64,0.58,0.20),stone)
+   _box(fortress,Vector3(FRONT+0.22,3.72,z),Vector3(0.62,0.26,0.16),stone)
+   _box(fortress,Vector3(FRONT+0.22,4.19,z),Vector3(0.70,0.10,0.58),capstone)
+  # 外壁花岗岩扶壁石柱
+  for i in range(int(length/2.1)):
+   var z:float=segment.x+0.78+i*2.1
+   _box(fortress,Vector3(FRONT+0.06,1.45,z),Vector3(0.46,2.28,0.44),stone)
+   _box(fortress,Vector3(FRONT-0.02,0.46,z),Vector3(0.88,0.26,0.74),capstone)
  for z in [-7.8,-4.0,3.6,7.5,10.3]:
   _bracket_lamp(Vector3(FRONT-0.14,2.78,z),0.85)
- # Distant curtain walls on the city side let the strong silhouette fall behind the waterfront.
+ # 城内远景城墙与栈桥护栏
  _box(fortress,Vector3(15.52,1.35,-0.38),Vector3(2.1,2.95,30),stone)
  _box(fortress,Vector3(15.52,2.90,-0.38),Vector3(2.36,0.25,30),capstone)
  for z in [-9.4,-4.2,3.8,7.4,10.8]:
@@ -137,45 +148,78 @@ func _walls() -> void:
   _box(fortress,pole+Vector3(-0.005,1.08,0.27),Vector3(0.07,0.04,0.60),ridge)
 
 func _water_gate() -> void:
+ # 还原明嘉靖永昌堡水门：花岗岩拱券水洞 + 两侧深凿石闸槽 + 铁包木水闸 + 上架石桥城台 + 江南粉墙黛瓦重檐敌楼
  var root:=Node3D.new()
  root.name="DoubleEavedWatergate"
  root.position=Vector3(FRONT+0.53,0,GATE_Z)
  fortress.add_child(root)
+ # 1) 拱洞暗腔与两侧厚重花岗岩门墩 + 阶梯式分水石墩 + 竖向石闸槽
+ var vault_dark:=StandardMaterial3D.new()
+ vault_dark.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ vault_dark.albedo_color=Color("0e171f")
+ _box(root,Vector3(1.55,1.45,0),Vector3(1.85,2.72,2.45),vault_dark)
  for side in [-1,1]:
-  _box(root,Vector3(0.62,1.40,side*1.57),Vector3(3.0,3.03,0.76),stone)
-  _box(root,Vector3(-0.76,0.86,side*1.42),Vector3(0.61,2.12,0.43),capstone)
+  _box(root,Vector3(0.65,1.48,side*1.66),Vector3(3.25,3.18,0.88),stone)
+  # 门洞外缘花岗岩闸槽立柱（嵌木闸用）
+  _box(root,Vector3(-0.78,1.12,side*1.44),Vector3(0.68,2.42,0.48),capstone)
+  _box(root,Vector3(-0.56,1.15,side*1.18),Vector3(0.18,2.30,0.14),iron)
+  # 临水分水阶梯石基
   for step in range(4):
-   _box(root,Vector3(-0.78-step*0.13,0.13+0.13*step,side*(1.23+0.11*step)),Vector3(0.77,0.22,0.39),stone)
- for i in range(15):
-  var a:float=PI*i/14.0
+   _box(root,Vector3(-0.82-step*0.14,0.14+0.14*step,side*(1.26+0.12*step)),Vector3(0.84,0.24,0.44),stone)
+ # 2) 辐射状花岗岩半圆拱券石（17 块券石 + 顶部突出锁心石）
+ for i in range(17):
+  var a:float=PI*i/16.0
   var z:=cos(a)
   var y:=sin(a)
-  _box(root,Vector3(-0.73,1.37+y*1.32,z*1.32),Vector3(0.62,0.38,0.39),capstone).rotation.x=-a
- _box(root,Vector3(0.62,3.00,0),Vector3(3.30,0.66,4.18),stone)
- _box(root,Vector3(0.63,3.39,0),Vector3(3.61,0.22,4.46),capstone)
- gate_leaf=_box(root,Vector3(0.72,2.86,0),Vector3(0.18,2.28,2.24),timber)
+  var is_key:bool=(i==8)
+  var v_size:=Vector3(0.76,0.48,0.42) if is_key else Vector3(0.68,0.38,0.36)
+  _box(root,Vector3(-0.74,1.38+y*1.36,z*1.36),v_size,capstone).rotation.x=-a
+ # 3) 上架石桥与城台压顶 + 拱门正上方嵌墙花岗岩石匾（替代悬空斜牌）
+ _box(root,Vector3(0.62,3.04,0),Vector3(3.48,0.72,4.42),stone)
+ _box(root,Vector3(0.62,3.44,0),Vector3(3.76,0.24,4.68),capstone)
+ _box(root,Vector3(-1.08,3.06,0),Vector3(0.18,0.52,1.62),capstone)
+ _box(root,Vector3(-1.14,3.06,0),Vector3(0.08,0.42,1.48),timber)
+ # 4) 重型铁箍木水闸（横枋 + 铁钉木板）
+ gate_leaf=_box(root,Vector3(0.45,2.86,0),Vector3(0.20,2.36,2.34),timber)
  gate_leaf.name="SlidingGate"
- for z in [-0.85,-0.43,0.0,0.43,0.85]:
-  _box(gate_leaf,Vector3(-0.11,0,z),Vector3(0.07,2.26,0.09),iron)
- _box(root,Vector3(0.53,3.94,0),Vector3(3.23,0.99,3.75),lacquer)
- for z in [-1.72,-1.06,-0.38,0.38,1.06,1.72]:
-  _box(root,Vector3(-1.07,4.05,z),Vector3(0.18,1.28,0.15),timber)
-  _box(root,Vector3(-1.018,4.17,z+0.18),Vector3(0.06,0.47,0.26),iron)
- _roof(root,Vector3(0.53,4.50,0),2.35,2.51,1.44)
- _box(root,Vector3(0.54,5.26,0),Vector3(2.14,1.12,2.91),lacquer)
- for z in [-1.18,-0.42,0.42,1.18]:
-  _box(root,Vector3(-0.60,5.31,z),Vector3(0.12,0.53,0.31),iron)
- _roof(root,Vector3(0.54,5.86,0),1.66,1.91,1.01)
- for z in [-1.81,1.81]:_bracket_lamp(root.position+Vector3(-1.07,3.79,z),1.18)
+ for z in [-0.90,-0.45,0.0,0.45,0.90]:
+  _box(gate_leaf,Vector3(-0.12,0,z),Vector3(0.07,2.32,0.09),iron)
+ for y_bar in [-0.75,0.0,0.75]:
+  _box(gate_leaf,Vector3(-0.12,y_bar,0),Vector3(0.08,0.12,2.32),iron)
+ # 5) 下层砖木城楼（江南粉墙 + 深木柱枋 + 暖光格栅箭窗）
+ _box(root,Vector3(0.54,4.02,0),Vector3(3.26,1.06,3.88),plaster)
+ _box(root,Vector3(0.54,3.58,0),Vector3(3.34,0.22,3.96),stone)
+ var win_glow:=StandardMaterial3D.new()
+ win_glow.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ win_glow.albedo_color=Color("ffc86b")
+ win_glow.emission_enabled=true
+ win_glow.emission=Color("ffae42")
+ win_glow.emission_energy_multiplier=0.85
+ for z in [-1.84,-1.14,-0.42,0.42,1.14,1.84]:
+  _box(root,Vector3(-1.10,4.06,z),Vector3(0.18,1.22,0.16),timber)
+ for z in [-1.48,-0.78,0.0,0.78,1.48]:
+  _box(root,Vector3(-1.08,4.08,z),Vector3(0.08,0.46,0.34),win_glow)
+  _box(root,Vector3(-1.12,4.08,z),Vector3(0.04,0.48,0.04),timber)
+  _box(root,Vector3(-1.12,4.08,z),Vector3(0.04,0.04,0.36),timber)
+ # 6) 重檐歇山顶（下檐 + 上层瞭望楼阁 + 上檐翘角）
+ _roof(root,Vector3(0.54,4.58,0),2.46,2.64,1.42)
+ _box(root,Vector3(0.56,5.32,0),Vector3(2.16,1.08,2.92),plaster)
+ for z in [-1.36,-0.68,0.0,0.68,1.36]:
+  _box(root,Vector3(-0.54,5.32,z),Vector3(0.14,1.10,0.13),timber)
+ for z in [-1.02,-0.34,0.34,1.02]:
+  _box(root,Vector3(-0.54,5.34,z),Vector3(0.08,0.44,0.30),win_glow)
+ _roof(root,Vector3(0.56,5.90,0),1.72,1.98,1.04)
+ for z in [-1.86,1.86]:_bracket_lamp(root.position+Vector3(-1.12,3.78,z),1.16)
+ # 石匾刻字贴合门楣（不再歪斜悬空）
  var plaque:=Label3D.new()
  plaque.text="永昌水门"
- plaque.font_size=64
- plaque.pixel_size=0.0088
- plaque.outline_size=13
- plaque.outline_modulate=Color("2d2422")
- plaque.modulate=Color("ffe0a0")
- plaque.billboard=BaseMaterial3D.BILLBOARD_ENABLED
- plaque.position=Vector3(-1.20,4.07,1.68)
+ plaque.font_size=56
+ plaque.pixel_size=0.0076
+ plaque.outline_size=11
+ plaque.outline_modulate=Color("221a18")
+ plaque.modulate=Color("f5d38c")
+ plaque.rotation_degrees=Vector3(0,-90,0)
+ plaque.position=Vector3(-1.20,3.06,0.0)
  root.add_child(plaque)
 
 func _roof(parent:Node3D,at:Vector3,span:float,depth:float,rise:float) -> void:
@@ -217,7 +261,7 @@ func _beam(parent:Node3D,a:Vector3,b:Vector3,thickness:float,material:Material) 
 func _bastion(i:int,z:float) -> void:
  var front:=FRONT-0.58 if i!=1 else FRONT-0.64
  var t:=Node3D.new()
- t.name=["NorthBattery","CentralBattery","SouthBattery"][i]
+ t.name=["NorthBattery","MidNorthBattery","MidSouthBattery","SouthBattery"][i]
  t.position=Vector3(front,0,z+(1.09 if i==1 else 0.0))
  fortress.add_child(t)
  if i!=1:
@@ -266,13 +310,26 @@ func _bastion(i:int,z:float) -> void:
  coals.position=Vector3(-1.10,3.61,0.66)
  t.add_child(coals)
  braziers.append(coals)
- _box(coals,Vector3(0,-0.13,0),Vector3(0.28,0.13,0.28),iron)
- _box(coals,Vector3(0,-0.045,0),Vector3(0.40,0.075,0.32),iron)
- var ember:=StandardMaterial3D.new()
- ember.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
- ember.albedo_color=Color("ff8c38")
- for ember_index in range(5):
-  _box(coals,Vector3(sin(ember_index*4.1)*0.11,0.018+0.035*(ember_index%3),cos(ember_index*4.1)*0.08),Vector3(0.044,0.10,0.047),ember)
+ _box(coals,Vector3(0,-0.13,0),Vector3(0.32,0.14,0.32),iron)
+ _box(coals,Vector3(0,-0.045,0),Vector3(0.44,0.08,0.38),iron)
+ var coal_bed:=StandardMaterial3D.new()
+ coal_bed.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+ coal_bed.albedo_color=Color("d9541a")
+ _box(coals,Vector3(0,0.01,0),Vector3(0.32,0.04,0.28),coal_bed)
+ var bf_quad:=MeshInstance3D.new()
+ var bf_plane:=QuadMesh.new()
+ bf_plane.size=Vector2(0.48,0.62)
+ bf_quad.mesh=bf_plane
+ var bf_mat:=ShaderMaterial.new()
+ bf_mat.shader=PIXEL_FLAME
+ bf_mat.set_shader_parameter("seed",float(i)*2.7+1.3)
+ bf_mat.set_shader_parameter("intensity",0.92)
+ bf_mat.set_shader_parameter("pixel_steps",14.0)
+ bf_quad.material_override=bf_mat
+ bf_quad.position=Vector3(0,0.28,0)
+ bf_quad.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ coals.add_child(bf_quad)
+ brazier_flames.append(bf_mat)
  var pole_at:=Vector3(0.22,4.28,0.90 if i!=1 else 1.23)
  _box(t,pole_at,Vector3(0.085,1.55,0.085),timber)
  var flag:=MeshInstance3D.new()
@@ -286,8 +343,8 @@ func _bastion(i:int,z:float) -> void:
  flag.extra_cull_margin=0.45
  t.add_child(flag)
  banners.append(flag)
- var actor:=_sprite(t,[GUARD,SHEN,TRAVELER][i],Vector3(0.48,3.86,-0.49),0.93,true)
- actor.name=["Lookout","ShenAn","Traveler"][i]
+ var actor:=_sprite(t,[GUARD,SHEN,GUARD,TRAVELER][i],Vector3(0.48,3.86,-0.49),0.93,true)
+ actor.name=["Lookout","ShenAn","MidLookout","Traveler"][i]
  sentries.append(actor)
  sentry_homes.append(actor.position)
  if i==2:_bracket_lamp(t.position+Vector3(0.04,3.84,-0.98),0.48)
@@ -312,6 +369,8 @@ func _sprite(parent:Node3D,texture:Texture2D,at:Vector3,height:float,first_frame
 func animate_banners(at:float,wind:float) -> void:
  banner_material.set_shader_parameter("watch_time",at)
  banner_material.set_shader_parameter("wind",wind)
+ for bf in brazier_flames:
+  bf.set_shader_parameter("flame_time",at)
  for i in range(lantern_sprites.size()):
   lantern_sprites[i].modulate=Color("ffdd9b").lerp(Color(1.34,1.03,0.60),0.35+0.25*sin(at*3.7+i))
   tassels[i].rotation.z=sin(at*4.3+i*0.84)*(0.15+wind*0.22)
@@ -323,10 +382,16 @@ func animate_banners(at:float,wind:float) -> void:
   if sentries[i].hframes>1:sentries[i].frame=posmod(floori(at*4.0)+i,sentries[i].hframes)
 
 func _inner_windows() -> void:
+ # 城内江南白墙黛瓦马头墙民居剪影
  for i in range(6):
   var point:=Vector3(12.9+(i%2)*0.7,3.96, -8.8+float(i)*3.05)
-  _box(fortress,point,Vector3(1.24,1.34,1.82),timber)
-  _roof(fortress,point+Vector3(0,0.76,0),0.77,1.02,0.34)
+  _box(fortress,point,Vector3(1.28,1.38,1.86),plaster)
+  _box(fortress,point+Vector3(0,-0.62,0),Vector3(1.34,0.22,1.92),stone)
+  # 阶梯式江南马头墙山墙剪影
+  for side in [-1,1]:
+   _box(fortress,point+Vector3(0,0.42,side*0.95),Vector3(1.36,0.92,0.12),plaster)
+   _box(fortress,point+Vector3(0,0.92,side*0.95),Vector3(1.42,0.09,0.16),ridge)
+  _roof(fortress,point+Vector3(0,0.78,0),0.80,1.02,0.36)
   for dz in [-0.42,0.42]:
    var light:=StandardMaterial3D.new()
    light.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED

@@ -15,6 +15,7 @@ const WATERLINE:=Vector3(8.55,0.06,0.52)
 const FISH_TEX=preload("res://art/cosart/prop_01_fish_lantern/fish_lit.png")
 const STREET_LANTERN=preload("res://art/cosart/pack_street_ancient/xs_decals/anc_decal_hanging_lantern_v04.png")
 const FIRE_FRAMES=preload("res://art/cosart/night_watch_bay/vfx_pixel_explosion.png")
+const PIXEL_FLAME=preload("res://shaders/cinematic/watch_pixel_flame.gdshader")
 var pointer_offset:=Vector2.ZERO
 var parallax:=Vector2.ZERO
 var searchlight:SpotLight3D
@@ -147,10 +148,10 @@ func _init(chapter,stage:Control) -> void:
   storm_audio=AudioStreamPlayer.new()
   storm_audio.stream=load("res://audio/sfx/rain_storm_loop.wav")
   storm_audio.bus=&"Ambience" if AudioServer.get_bus_index(&"Ambience")>=0 else &"Master"
-  storm_audio.volume_db=-2.5
+  storm_audio.volume_db=-13.5
   stage.add_child(storm_audio)
   storm_audio.play()
- for i in range(3):
+ for i in Sea.ROWS:
   var lamp:=OmniLight3D.new()
   lamp.light_color=Color("ffbe66")
   lamp.light_energy=0.0
@@ -416,7 +417,7 @@ func tick(delta:float,state:Dictionary,result:String) -> void:
   _light_water(state)
   _tick_ripples(delta,state)
   if not storm_audio.playing and dawn<0.85:storm_audio.play()
-  storm_audio.volume_db=lerpf(storm_audio.volume_db,-3.5+float(state.watch)*0.25-dawn*24.0,1.0-exp(-delta*1.2))
+  storm_audio.volume_db=lerpf(storm_audio.volume_db,-13.5+float(state.watch)*0.15-dawn*24.0,1.0-exp(-delta*1.2))
   for i in range(mist_planes.size()):mist_planes[i].position.y=river.position.y+0.24+0.38*i
   var environment:Environment=bay.get_node("WorldEnvironment").environment
   environment.ambient_light_color=Color("657ca8").lerp(Color("9baeb7"),mist*0.48).lerp(Color("b0dfc4"),dawn)
@@ -487,13 +488,27 @@ func _make_crisis_props() -> void:
  searchlight.light_energy=0.65
  searchlight.position=Vector3(8.3,4.16,-1.92)
  night_fx.add_child(searchlight)
- for at in [Vector3(8.35,3.10,2.05),Vector3(8.78,3.48,5.7),Vector3(9.05,4.1,-4.73),Vector3(11.4,4.6,2.7),Vector3(9.03,3.6,7.96),Vector3(10.1,4.0,-1.85)]:
-  var flame:=_atlas_sprite(0,at,0.025)
+ for idx in range(6):
+  var at:Vector3=[Vector3(8.35,3.10,2.05),Vector3(8.78,3.48,5.7),Vector3(9.05,4.1,-4.73),Vector3(11.4,4.6,2.7),Vector3(9.03,3.6,7.96),Vector3(10.1,4.0,-1.85)][idx]
+  var flame_quad:=MeshInstance3D.new()
+  var fplane:=QuadMesh.new()
+  fplane.size=Vector2(1.05,1.38)
+  flame_quad.mesh=fplane
+  var fmat:=ShaderMaterial.new()
+  fmat.shader=PIXEL_FLAME
+  fmat.set_shader_parameter("seed",float(idx)*3.1+0.7)
+  fmat.set_shader_parameter("intensity",0.95)
+  fmat.set_shader_parameter("pixel_steps",18.0)
+  flame_quad.material_override=fmat
+  flame_quad.position=at+Vector3(0,0.35,0)
+  flame_quad.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  flame_quad.visible=false
+  night_fx.add_child(flame_quad)
   var smoke:Array[Sprite3D]=[]
-  for j in range(5):smoke.append(_atlas_sprite(2,at,0.030))
-  var lamp:=_light_at(at,2.4)
-  lamp.light_color=Color("ff5624")
-  damage_plumes.append({"at":at,"flame":flame,"smoke":smoke,"lamp":lamp})
+  for j in range(4):smoke.append(_atlas_sprite(2,at,0.022))
+  var lamp:=_light_at(at,2.6)
+  lamp.light_color=Color("ff6828")
+  damage_plumes.append({"at":at,"flame":flame_quad,"mat":fmat,"smoke":smoke,"lamp":lamp})
 
 func _tick_crisis_props(delta:float,level:int,result:String) -> void:
  var active_level:=0 if result=="won" else level
@@ -521,23 +536,22 @@ func _tick_crisis_props(delta:float,level:int,result:String) -> void:
   var plume:Dictionary=damage_plumes[i]
   var active:=i<active_level*2
   var at:Vector3=plume.at
-  var flame:Sprite3D=plume.flame
+  var flame:MeshInstance3D=plume.flame
   flame.visible=active
-  plume.lamp.light_energy=(1.1+sin(age*15.4+i)*0.34) if active else 0.0
+  plume.lamp.light_energy=(1.15+sin(age*12.4+i)*0.26) if active else 0.0
   if not active:
    for puff in plume.smoke:puff.hide()
    continue
-  flame.frame=posmod(floori(age*8.0)+i,2)
-  flame.position=at+Vector3(sin(age*8.7+i)*0.13,0.08*sin(age*7.8+i),0)
-  flame.rotation.z=sin(age*5.7+i)*0.16
-  flame.scale=Vector3.ONE*(0.85+sin(age*6.9+i)*0.15)
+  var fmat:ShaderMaterial=plume.mat
+  fmat.set_shader_parameter("flame_time",age)
+  fmat.set_shader_parameter("intensity",0.88+sin(age*5.4+i)*0.12)
   for j in range(plume.smoke.size()):
    var puff:Sprite3D=plume.smoke[j]
-   var step:=fposmod(age*(0.34+gale*0.11)+j*0.21+i*0.187,1.0)
+   var step:=fposmod(age*(0.30+gale*0.10)+j*0.25+i*0.187,1.0)
    puff.show()
-   puff.position=at+Vector3(-step*1.75,0.65+step*2.08,step*0.51+sin(j+i)*0.21)
-   puff.scale=Vector3.ONE*(0.47+step*1.25)
-   puff.modulate=Color(0.12,0.105,0.13,sin(step*PI)*0.64)
+   puff.position=at+Vector3(-step*1.55,0.72+step*1.95,step*0.42+sin(j+i)*0.18)
+   puff.scale=Vector3.ONE*(0.38+step*1.05)
+   puff.modulate=Color(0.11,0.12,0.16,sin(step*PI)*0.42)
 
 func close() -> void:
  canvas.hide()
@@ -676,7 +690,7 @@ func _light_water(state:Dictionary) -> void:
  var sources:Array[Vector4]=[]
  var tints:Array[Vector4]=[]
  _emitter(sources,tints,pools[0].position,3.2,1.12*wall_warmth,Color("ffaa4c"))
- for lane in range(3):
+ for lane in Sea.ROWS:
   _emitter(sources,tints,pools[lane+1].position,2.45,0.62*wall_warmth,Color("ff8c38"))
  var surface:Array[Dictionary]=[]
  for tile in state.get("fire",{}):
@@ -740,7 +754,7 @@ func _tick_weather(delta:float,state:Dictionary,result:String) -> void:
    var roll:=fposmod(age*0.73+float(storm_index)*0.37,1.0)
    var pick:="cloud_fork" if roll<0.34 else ("mid" if roll<0.74 else "close")
    lightning(Vector3.INF,pick)
-   bolt_timer=(5.2 if intense else 8.6)+fposmod(age*1.37+float(storm_index)*1.9,4.4)
+   bolt_timer=(14.0 if intense else 20.0)+fposmod(age*1.37+float(storm_index)*1.9,6.0)
  sheet_age+=delta
  bolt_age+=delta
  sheet_energy=(1.0-smoothstep(0.04,0.34,sheet_age))*(0.62 if weather=="storm" else 0.44)

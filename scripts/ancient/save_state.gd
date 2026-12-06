@@ -100,7 +100,32 @@ func load_save(_max_step:int=17,_maps:Dictionary={}) -> bool:
  map_id=data.map;x=clampf(float(data.x),40,float(Catalog.MAPS[map_id].width)-40);step=int(data.step)
  floor_id=int(data.get("floor",1))
  facts=data.facts;choices=data.choices;results=data.results;traces=data.get("traces",{})
+ _normalize_legacy_aliases()
  return true
+
+func _normalize_legacy_aliases() -> void:
+ var ancient:Variant=traces.get("ancient")
+ if not ancient is Dictionary:return
+ var carving:Variant=ancient.get("waterline_carving")
+ if carving is Dictionary and carving.get("inscription")=="丙寅水记":
+  carving["inscription"]="己未水记"
+ var nw:Variant=ancient.get("night_watch")
+ if nw is Dictionary:
+  _dedup_inscriptions(nw.get("inscriptions"))
+  var effects:Variant=nw.get("world_effects")
+  if effects is Dictionary:
+   _dedup_inscriptions(effects.get("inscriptions"))
+   if effects.get("commander_name","")=="戚家军总旗":
+    effects["commander_name"]="水门旗手"
+
+static func _dedup_inscriptions(entries:Variant) -> void:
+ if not entries is Array:return
+ var seen:Array=[]
+ for item in entries:
+  var mapped:String="嘉靖三十八年守夜记" if str(item)=="嘉靖三十七年水门记" else str(item)
+  if mapped not in seen:seen.append(mapped)
+ entries.clear()
+ entries.append_array(seen)
 func save() -> Error:
  if not PlayerTraceData.valid(traces):return ERR_INVALID_DATA
  var file=FileAccess.open(path+".tmp",FileAccess.WRITE)

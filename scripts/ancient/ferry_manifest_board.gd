@@ -143,13 +143,14 @@ func draw_stage(view: Stage) -> void:
 	for i in range(5):
 		var row: Array = Data.GUESTS[i]
 		var known: bool = row[0] in requests
-		var status := " · 保留席位" if i==0 else (" · 已安顿" if data.matches.has(row[0]) else "")
+		var status := " · 保留席位" if i==0 else (" · 已安顿" if data.matches.has(row[0]) else " · %d人" % int(Data.SEATS[row[0]]))
 		draw_card(view,guest_card(i),row[1]+status,row[2] if known else "去码头听本人说",focus==0 and guest==i,known or i==0,data.matches.has(row[0]))
+	const OPTION_HINTS := {"ginger":"1F 新食集旁姜茶摊", "panorama":"2F 东侧露台观景位（可安顿大组）", "cart":"1F 码头东侧手推车", "table":"1F 河岸推长桌并点齐 3 盏灯（可安顿大组）"}
 	for i in range(4):
 		var row: Array = Data.OPTIONS[i]
 		var known: bool = row[0] in resources
 		var matched: String = data.matches.find_key(row[0]) if row[0] in data.matches.values() else ""
-		var detail: String = row[2] if known else "在老街现场取得"
+		var detail: String = row[2] if known else OPTION_HINTS.get(row[0],"在老街现场取得")
 		if not matched.is_empty():
 			for person in Data.GUESTS:
 				if person[0]==matched:

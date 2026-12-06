@@ -1,6 +1,6 @@
 extends RefCounted
 # User preferences are separate from story checkpoints.
-const BUS_BASE={"Master":0.0,"Music":-6.0,"Ambience":-10.5,"SFX":0.0,"UI":0.0}
+const BUS_BASE={"Master":0.0,"Music":0.0,"Ambience":-14.0,"SFX":-4.5,"UI":-3.5}
 var path="user://player_settings.cfg"
 var volumes:Dictionary={"Master":1.0,"Music":1.0,"Ambience":1.0,"SFX":1.0,"UI":1.0}
 var fullscreen=false

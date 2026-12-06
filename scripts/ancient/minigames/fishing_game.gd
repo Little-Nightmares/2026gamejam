@@ -9,6 +9,7 @@ const WATER := Rect2(44, 126, 680, 209)
 const BOOK := Rect2(552, 339, 170, 25)
 const SWEEP := 1.07
 const FISH := ["river_shrimp", "crucian", "silver_carp", "grass_carp", "snakehead", "mandarin", "river_eel", "gold_carp"]
+const LEFT_FACING := ["river_shrimp", "crucian", "grass_carp", "mandarin"]
 
 enum Phase {SWING, DROP, REEL}
 var phase := Phase.SWING
@@ -223,7 +224,9 @@ func _draw_item(view: Stage,item: Dictionary,at: Vector2,tint := Color.WHITE) ->
 	var id: String = item.id
 	var stem: String = "river_relic_chest" if id == "chest" else Catalog.entry(id)[1]
 	var span := lerpf(30,64,float(item.size)/100.0)
-	view.part(ART,stem,box(at,Vector2(span,span*0.72)),0,tint,float(item.speed)<0.0)
+	var moving_left := float(item.speed) < 0.0
+	var flip := (not moving_left) if id in LEFT_FACING else moving_left
+	view.part(ART,stem,box(at,Vector2(span,span*0.72)),0,tint,flip)
 
 func draw_stage(view: Stage) -> void:
 	view.tex(ART,"fishing_pier_stage_bg",view.ART)

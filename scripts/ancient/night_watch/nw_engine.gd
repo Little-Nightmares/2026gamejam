@@ -8,6 +8,7 @@ const Pattern = preload("res://scripts/ancient/night_watch/nw_patterns.gd")
 const DefenseMap=preload("res://scripts/ancient/night_watch/nw_map.gd")
 const Enemy=preload("res://scripts/ancient/night_watch/nw_enemy.gd")
 const Grid=preload("res://scripts/ancient/night_watch/nw_grid_rules.gd")
+const Tactics=preload("res://scripts/ancient/night_watch/nw_tactics.gd")
 const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
 const Builds=preload("res://scripts/ancient/night_watch/nw_builds.gd")
 const REPAIR_PRICE:=25
@@ -243,6 +244,8 @@ func pick_starter(index:int) -> bool:
  second.starter=true
  _add_card(s,first)
  _add_card(s,second)
+ for id in [["chain_link","deflect_bow"],["ignite_barrel","force_tide"],["peek_tide","lure_dark"],["sluice_flush","invert_tide","meld_card"]][index]:
+  _add_card(s,D.card(id))
  var schools:Array=[0,1,2,3]
  schools.erase(index)
  _scramble(s,schools)
@@ -607,13 +610,27 @@ func _reset_parade(state:Dictionary) -> void:
 
 func _lane_patterns_changed(state:Dictionary,before:Dictionary) -> void:
  var after:=pattern(state)
+ for foe in state.intent.duplicate():
+  var lane:int=foe.get("sea_cell",Sea.NONE).y
+  if lane not in after.lanes or lane in before.lanes:continue
+  if foe.id=="T09":_sea_arrival(state,foe)
+  else:_wake_lit_lane(state,foe)
  _pattern_commander(state,before)
  for side in after.rows:
-  if side not in before.rows:
+  if side not in before.rows and side not in state.get("triggered_bridges",[]):
+   state.triggered_bridges=state.get("triggered_bridges",[])+[side]
    if not state.get("bridge_discount",false):
     state.bridge_discount=true
    else:_morale(state,2)
-   state.effects_log.append({"kind":"pattern","label":"纵列灯桥 · 手牌减费"})
+   _draw(state,2)
+   state.effects_log.append({"kind":"pattern","label":"纵列灯桥 · 抽二减费"})
+ for square in after.squares:
+  if square in before.get("squares",[]) or square in state.get("triggered_squares",[]):continue
+  state.triggered_squares=state.get("triggered_squares",[])+[square]
+  state.fog.clear()
+  state.effects_log.append({"kind":"pattern","label":"聚光震敌 · 真伤 6 · 驱雾"})
+  for foe in state.intent.duplicate():
+   if Grid.hostile(foe):_sea_damage(state,foe,6)
  if not after.full or before.full or state.get("parade_pending",false):return
  state.parade_pending=true
  state.parade_count=int(state.get("parade_count",0))+1
@@ -672,6 +689,7 @@ func _draw(state:Dictionary,count:int,extra:=false,spotlight:=false) -> void:
    _recycle(state)
   if state.deck.is_empty():return
   var card:Dictionary=state.deck.pop_at(_draw_index(state,spotlight))
+  if state.get("battle_meld",{}).has(card.get("uid",-1)):card.effects=state.battle_meld[card.uid].duplicate(true)
   if card.id=="chill" and _has(state,"egg_meme_naiwa") and not state.naiwa:
    state.naiwa=true
    card=D.card("odd")
@@ -695,19 +713,70 @@ func _draw_index(state:Dictionary,spotlight:bool) -> int:
  var feature_count:int=held.filter(func(id):return RewardRules.feature(id)).size()
  var needs_attack:bool=spotlight and state.intent.any(func(foe):return foe.get("force",0)>0 and foe.get("id","") not in ["T09","T20","T40"]) and not state.hand.any(func(card):return _affordable_attack(state,card))
  var zero_count:int=state.hand.filter(func(card):return card_cost(state,card)==0).size()
+ var high_count:int=state.hand.filter(func(card):return card_cost(state,card)>=2).size()
  var best:=-1
  var rank:=-1
  for i in range(state.deck.size()-1,-1,-1):
   var id:String=state.deck[i].id
   var score:=int(id not in held)*2+int(spotlight and feature_count<2 and RewardRules.feature(id))
   if needs_attack and _affordable_attack(state,state.deck[i]):score+=4
-  if zero_count>=2 and card_cost(state,state.deck[i])>0:score+=2
+  var cost:=card_cost(state,state.deck[i])
+  if zero_count>=2 and cost>0:score+=4
+  if high_count>=2 and cost<=1:score+=4
   if score>rank:best=i;rank=score
-  if score==(9 if needs_attack else (5 if zero_count>=2 else 3)):break
  return best
 
 func _affordable_attack(state:Dictionary,card:Dictionary) -> bool:
  return card_cost(state,card)<=int(state.ap) and "attack" in D.Catalog.pool_roles(card)
+
+func _tactical_roles(card:Dictionary) -> Array[String]:
+ return D.Catalog.tactical_roles(card)
+
+func _fits_role(state:Dictionary,card:Dictionary,roles:Array) -> bool:
+ return card_cost(state,card)<=int(state.ap) and _tactical_roles(card).any(func(role):return role in roles)
+
+func _take_role(state:Dictionary,roles:Array) -> bool:
+ var held:Array=state.hand.map(func(card):return card.id)
+ for pile in [state.deck,state.discard]:
+  var index:int=pile.rfind_custom(func(card):return card.id not in held and _fits_role(state,card,roles))
+  if index<0:index=pile.rfind_custom(func(card):return _fits_role(state,card,roles))
+  if index>=0:
+   var drawn:Dictionary=pile.pop_at(index)
+   if state.get("battle_meld",{}).has(drawn.get("uid",-1)):drawn.effects=state.battle_meld[drawn.uid].duplicate(true)
+   state.hand.append(drawn)
+   return true
+ return false
+
+func _draw_hand(state:Dictionary,count:int) -> void:
+ while count>0 and int(state.get("ordered_draws",0))>0:
+  var before:int=state.hand.size()
+  _draw(state,1)
+  if state.hand.size()==before:break
+  count-=1
+ var offence:=["offense","control"]
+ var defence:=["defense","control"]
+ var enemy:bool=state.intent.any(func(foe):return Grid.hostile(foe)) or state.wave_schedule.slice(int(state.get("wave_index",0))).any(func(wave):
+  return wave.any(func(id):return int(D.THREATS[id][2])>0 and D.THREATS[id][1]!="民"))
+ var incoming:bool=state.intent.any(func(foe):
+  var forecast:=threat_intent(foe)
+  return forecast.force>0 or forecast.snuff>0)
+ var wanted:Array=[]
+ if enemy:wanted.append(offence)
+ if incoming:wanted.append(defence)
+ elif enemy:wanted.append(["utility","offense"])
+ for roles in wanted:
+  if count>0 and not state.hand.any(func(card):return _fits_role(state,card,roles)) and _take_role(state,roles):count-=1
+ _draw(state,count,false,true)
+ var has_offence:bool=state.hand.any(func(card):return _fits_role(state,card,offence))
+ var has_defence:bool=state.hand.any(func(card):return _fits_role(state,card,defence))
+ if enemy and not has_offence and int(state.get("no_offense_turns",0))>0:
+  state.hand.append(D.card("emergency_shot"))
+  has_offence=true
+ if not has_defence and (incoming or int(state.get("no_defense_turns",0))>0):
+  state.hand.append(D.card("emergency_fence"))
+  has_defence=true
+ state.no_offense_turns=0 if has_offence or not enemy else int(state.get("no_offense_turns",0))+1
+ state.no_defense_turns=0 if has_defence else int(state.get("no_defense_turns",0))+1
 
 func retain_card(index:int) -> bool:
  if mode!="play" or index<0 or index>=s.hand.size() or s.hand[index].get("temporary",false):return false
@@ -717,21 +786,44 @@ func retain_card(index:int) -> bool:
  if not was_marked:marked.manual_retain=true
  return true
 
-func redraw_card(index:int) -> bool:
- if mode!="play" or s.get("redraw_used",false) or index<0 or index>=s.hand.size():return false
- if s.get("no_draw",0)>0:return false
- var id:String=s.hand[index].id
- if not (s.deck+s.discard).any(func(card):return card.id!=id):return false
- if not s.deck.any(func(card):return card.id!=id):
-  s.discard.append_array(s.deck)
-  s.ordered_draws=0
-  _recycle(s)
- var held:Array=s.hand.map(func(card):return card.id)
- var pick:int=s.deck.rfind_custom(func(card):return card.id!=id and card.id not in held)
- if int(s.get("ordered_draws",0))>0 or pick<0:pick=s.deck.rfind_custom(func(card):return card.id!=id)
- if pick>=s.deck.size()-int(s.get("ordered_draws",0)):s.ordered_draws-=1
+func redraw_options(index:int) -> Array:
+ if mode!="play" or s.get("redraw_used",false) or s.get("no_draw",0)>0 or index<0 or index>=s.hand.size():return []
+ var removed:Dictionary=s.hand[index]
+ var old_roles:=_tactical_roles(removed)
+ var offers:Array=[]
+ var different:=false
+ for pile in ["deck","discard"]:
+  for i in range(s[pile].size()-1,-1,-1):
+   var card:Dictionary=s[pile][i]
+   if card.id==removed.id:continue
+   var adds_role:=_tactical_roles(card).any(func(role):return role not in old_roles)
+   if offers.size()>=3:
+    if different or not adds_role:continue
+    offers.pop_back()
+   offers.append({"pile":pile,"index":i,"card":card})
+   different=different or adds_role
+   if offers.size()==3 and different:return offers
+ return offers
+
+func redraw_card(index:int,option:=0) -> bool:
+ var offers:=redraw_options(index)
+ if option<0 or option>=offers.size():return false
+ var chosen:Dictionary=offers[option]
+ var bottom:Array=[]
+ for pile in ["deck","discard"]:
+  var entries:=offers.filter(func(entry):return entry.pile==pile)
+  entries.sort_custom(func(a,b):return a.index>b.index)
+  for entry in entries:
+   if pile=="deck" and entry.index>=s.deck.size()-int(s.ordered_draws):
+    s.ordered_draws=maxi(0,int(s.ordered_draws)-1)
+   var candidate:Dictionary=s[pile].pop_at(entry.index)
+   if entry!=chosen:bottom.push_front(candidate)
+ for card in bottom:s.deck.push_front(card)
  _discard(s,s.hand.pop_at(index),false)
- s.hand.insert(index,s.deck.pop_at(pick))
+ var replacement:Dictionary=chosen.card
+ var uid:int=replacement.get("uid",-1)
+ if s.get("battle_meld",{}).has(uid):replacement.effects=s.battle_meld[uid].duplicate(true)
+ s.hand.insert(index,replacement)
  s.redraw_used=true
  s.drawn=int(s.get("drawn",0))+1
  return true
@@ -803,7 +895,10 @@ func _new_threat(state:Dictionary,id:String,arrival:=Sea.NONE) -> void:
  state.threat_serial=int(state.get("threat_serial",0))+1
  var plates:int=Enemy.ARMOR.get(id,0)
  if state.get("mutator","")=="market" and id in Enemy.FLEET:plates+=6
- state.intent.append({"sea_cell":tile,"hull":12 if id=="T40" else (8 if id in ["T09","T20"] else 0),"id":id,"force":limit,"armor":plates,"phase":0,"age":0,"delay":0,"vulnerable":2 if _has(state,"R48") and id in Enemy.FLEET else 0,"serial":state.threat_serial,"march":has_pact(state,"march") and id=="T31"})
+ state.intent.append({"sea_cell":tile,"hull":12 if id=="T40" else (8 if id in ["T09","T20"] else 0),"id":id,"force":limit,"armor":plates,"phase":0,"age":0,"delay":0,"vulnerable":2 if _has(state,"R48") and id in Enemy.FLEET else 0,"serial":state.threat_serial,"march":has_pact(state,"march") and id=="T31","disguised":id=="T43"})
+ var spawned:Dictionary=state.intent.back()
+ if id=="T44" and not state.hand.is_empty():Tactics.hook(self,state,spawned)
+ if id=="T43" and tile in Sea.lit_cells(state):_wake_lit_lane(state,spawned)
 
 func _deploy_reserve(state:Dictionary) -> void:
  while not state.reserve.is_empty() and state.intent.size()<D.THREAT_SLOTS and Sea.entry(state.intent,state.reserve[0])!=Sea.NONE:
@@ -812,9 +907,12 @@ func _deploy_reserve(state:Dictionary) -> void:
 
 
 func _prepare_watch() -> void:
+ s.wall_engraved=false
  Extended.begin_battle(s)
  mode="play"
  s.round=0
+ s.battle_meld={}
+ Tactics.fill_chamber(self,s)
  s.reserve=[]
  s.sea_events=[]
  s.devices={}
@@ -830,6 +928,12 @@ func _prepare_watch() -> void:
  s.flood_break=false
  s.sinks_at_battle_start=s.ships_sunk
  s.wave_schedule=_make_waves()
+ if route and table_watch()>=2 and node.get("kind","")!="boss":
+  s.wave_schedule[-1].append("T43" if table_watch()==2 else "T44")
+  if table_watch()==2:s.wave_schedule[0].append("T41")
+  if table_watch()==3:s.wave_schedule[0].append("T42")
+ if table_watch()==2 and (not route or node.get("kind","")=="boss"):
+  s.wave_schedule[0].append_array(["T43","T41"])
  if has_pact(s,"march"):s.wave_schedule[0].append("T31")
  if has_pact(s,"fog"):
   for lane in range(Sea.ROWS):
@@ -941,7 +1045,7 @@ func _plan_wave() -> void:
 
 func _wave_entries(index:int) -> Array:
  var entries:Array=[]
- var lane_order:=[1,0,2]
+ var lane_order:=[1,2,0,3]
  if index>0:
   _scramble(s,lane_order)
   if s.wave_schedule[index].has("T12"):
@@ -1014,6 +1118,10 @@ func _begin_round() -> void:
  s.effects_log=[]
  s.round+=1
  s.turn_kills=0
+ s.bet_used=false
+ s.bet_power=false
+ s.triggered_bridges=[]
+ s.triggered_squares=[]
  s.zhou_draws=0
  _reset_parade(s)
  s.bridge_discount=false
@@ -1080,8 +1188,10 @@ func _begin_round() -> void:
   previous=_visual_snapshot(s)
   _progress(s,int(s.lights)*(10 if s.p3==3 else 2)*(2 if pattern(s).full else 1))
   opening.append(_visual_beat("pattern","鱼灯引渡",previous,s))
- _draw(s,maxi(0,5+last_stand+(int(s.short_hand)-int(_has(s,"X11") and s.get("cleared_depth",0)>0) if s.round==1 else 0)-s.hand.size()),false,true)
+ _draw_hand(s,maxi(0,5+last_stand+(int(s.short_hand)-int(_has(s,"X11") and s.get("cleared_depth",0)>0) if s.round==1 else 0)-s.hand.size()))
  s.drawn=0
+ for foe in s.intent:
+  if foe.id=="T44" and foe.age==0:Tactics.hook(self,s,foe)
  _trigger_steles()
  opening.append_array(s.effects_log)
  s.effects_log=[]
@@ -1123,6 +1233,7 @@ func _disperse(state:Dictionary,index:int,strength:int,bonuses:=true,ignore_armo
  if index<0 or index>=state.intent.size():return false
  var target:Dictionary=state.intent[index]
  if target.force<=0:return false
+ var linked:=Tactics.partner(state,target)
  var gun:bool=_has(state,"X04") and bonuses and kind=="single" and not ignore_armor
  if gun:strength=maxi(0,strength-2)
  if target.id=="T40":
@@ -1142,16 +1253,25 @@ func _disperse(state:Dictionary,index:int,strength:int,bonuses:=true,ignore_armo
    state.first_disperse=false
   strength-=2 if _active(state,"T14") else 0
  if not ignore_armor and strength>0:
-  if target.get("sea_cell",Sea.NONE).y in pattern(state).pairs:strength+=3
+  var lamps:=Pattern.lane_lights(state.grid,columns(state),target.get("sea_cell",Sea.NONE).y)
+  if lamps>0:strength=roundi(strength*(2.0 if lamps>=2 else 1.5))
   strength+=int(target.get("oil_bonus",0))
   if state.get("glow_net",0)>0 and state.devices.get(target.get("sea_cell",Sea.NONE),{}).get("id")=="lay_raft":strength+=int(state.glow_net)
   if state.get("mutator","")=="fire":
    target.scorch=int(target.get("scorch",0))+2
+  if target.id=="T42" and kind in ["single","secondary"] and not target.get("collision_open",false) and int(target.get("stun",0))==0:strength=maxi(1,roundi(strength*0.2))
   if target.get("vulnerable",0)>0:strength=roundi(strength*1.5)
   if target.id=="T22":strength=mini(10,strength)
   if not ignore_cover and Enemy.covered(state,index):strength=floori(float(strength)*0.5)
   strength-=_strip_enemy_armor(state,target,strength)
- target.force-=maxi(0,strength)
+ var damage:=maxi(0,strength)
+ if state.get("capture_overkill",false) and damage>int(target.force):
+  state.splash_damage.append({"lane":target.sea_cell.y,"amount":damage-int(target.force)})
+ target.force-=damage
+ if damage>0 and not linked.is_empty() and not state.get("chain_resolving",false):
+  state.chain_resolving=true
+  _sea_damage(state,linked,roundi(damage*0.8))
+  state.erase("chain_resolving")
  if target.force>0:
   _shift_boss(state,target)
   if gun:_sea_push(state,target,Vector2i.LEFT)
@@ -1168,6 +1288,8 @@ func _finish_enemy_death(state:Dictionary,target:Dictionary,rebound:Dictionary,r
  var blast:Array=Sea.protected_neighbors(state.intent,index,"blast") if target.id=="T30" else []
  var row:Array=D.THREATS[target.id]
  state.intent.remove_at(index)
+ Tactics.return_hook(state,target)
+ Tactics.detonate(self,state,target)
  if target.id in Depth.WRECKS and target.has("sea_cell"):
   if not state.has("wreck_log"):state.wreck_log={}
   for at in Sea.occupied(target):state.wreck_log[at]=target.id
@@ -1254,7 +1376,13 @@ func _shift_boss(state:Dictionary,target:Dictionary) -> void:
 func _escort(state:Dictionary,index:int,scale:=1.0,free:=false) -> bool:
  var fee:=roundi((6+(2 if _active(state,"T10") and state.lights<3 else 0))*scale)
  var passage_fee:=roundi(8*scale)
- if index<0 or index>=state.intent.size() or state.intent[index].id!="T09":return false
+ if index<0 or index>=state.intent.size():return false
+ if state.intent[index].get("disguised",false):
+  _lamp(state,-4)
+  state.intent.remove_at(index)
+  state.effects_log.append({"kind":"pattern","label":"伪装暗哨 · 误救城灯 −4"})
+  return true
+ if state.intent[index].id!="T09":return false
  if free:pass
  elif int(state.progress)>=passage_fee:_progress(state,-passage_fee)
  elif float(state.lamp)>fee:_lamp(state,-fee)
@@ -1325,6 +1453,13 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
  if card.id=="triple":repeat=1
  next.next_repeat=1
  var power:=1.5 if card.get("enchant","")=="crit" else 1.0
+ if next.get("bet_power",false):
+  power*=1.5
+  next.bet_power=false
+ var inscription:String=card.get("wall_trait","")
+ if inscription=="lit_double" and Sea.inside(sea_cell) and sea_cell in Sea.lit_cells(next):repeat+=1
+ if inscription=="bet_crit" and next.get("bet_used",false):power*=1.8
+ if inscription=="tide_read":Tactics.reveal(self,next,1)
  if next.get("prepared",false) and next.played==0:
   power*=1.5
   beats.append({"kind":"enchant","label":"蓄势 ×1.5"})
@@ -1347,7 +1482,13 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
   var draw_before:int=next.pending_draw
   next.defer_death=true
   var previous:=_visual_snapshot(next)
+  var prior_events:int=next.sea_events.size()
+  next.splash_damage=[]
+  next.capture_overkill=inscription=="splash_kill"
   result=_card_effect(next,card,f,factor,target,cell if i==0 else -1,power,sea_cell,sea_other)
+  if inscription=="collision_draw" and next.sea_events.slice(prior_events).any(func(event):return event.kind in ["collision","reef"]):
+   _draw(next,1)
+   Builds.energy(next,1)
   if i>0:next.pending_draw=draw_before
   if i==0 and card.has("grafts"):
    Depth.apply_grafts(self,next,card,sea_cell,target,power)
@@ -1356,6 +1497,11 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
   next.pipeline.append(6)
   for casualty in next.pending_deaths:_finish_enemy_death(next,casualty.target,casualty.rebound,casualty.power)
   next.pending_deaths=[]
+  next.erase("capture_overkill")
+  for splash in next.splash_damage:
+   for ship in next.intent.duplicate():
+    if Grid.hostile(ship) and absi(ship.sea_cell.y-splash.lane)==1:_sea_damage(next,ship,splash.amount)
+  next.erase("splash_damage")
   if result.get("escort_failed",false):return {"ok":false,"reason":"护送需要 8 安渡或足够灯火。"}
   if i==0:first=result
   else:
@@ -1375,7 +1521,8 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
  _draw(next,int(next.pending_draw))
  for key in ["defer_draw","pending_draw","defer_death","pending_deaths"]:next.erase(key)
  if f.has("derive") and next.hand.size()<hand_cap(next):next.hand.append(D.card(f.derive))
- Extended.choices(self,next,card)
+ if card.id=="meld_card":Tactics.transfer(next)
+ else:Extended.choices(self,next,card)
  if next.has("choice_request"):
   return {"ok":false,"reason":"请选择牌序或弃牌。","choice":next.choice_request}
  next.erase("choice_input")
@@ -1419,6 +1566,14 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
   "morale":int(next.morale)-int(s.morale),"patterns":pattern(next),"beats":beats,"first":first,"sea_events":next.sea_events.duplicate(true),"sea_area":preview_cells}
 
 func _card_effect(state:Dictionary,card:Dictionary,source:Dictionary,factor:int,target:Dictionary,cell:int,power:float,sea_cell:=Sea.NONE,sea_other:=Sea.NONE) -> Dictionary:
+ match source.get("overhaul",""):
+  "peek":Tactics.reveal(self,state,2)
+  "invert":
+   Tactics.reveal(self,state,1)
+   state.chamber.push_back(state.chamber.pop_front())
+   state.chamber_seen=maxi(1,int(state.chamber_seen)-1)
+   if state.chamber[0]=="thunder":Tactics.pop(self,state)
+  "advance":Tactics.pop(self,state)
  var f:=_scaled(source,power) if power!=1.0 else source
  state.pipeline=state.get("pipeline",[])
  state.pipeline.append(3)
@@ -1595,6 +1750,10 @@ func _sea_intent(card:Dictionary,advance:Dictionary) -> Dictionary:
  var action:=Enemy.intent(card,s)
  var cell:Vector2i=card.get("sea_cell",Sea.NONE)
  var destination:Vector2i=advance.get(cell,cell)
+ if action.action=="skip":return action
+ if card.get("disguised",false):return Enemy._act("sail","流民小舟 · 循灯求渡")
+ if card.id=="T41":
+  return Enemy._act("sail","火桶逼近水门") if destination.x<Sea.GATE_COL else Enemy._act("crash","近门爆桶",0,10)
  if Sea.inside(cell) and card.id in Sea.SHORE_RAM and action.force>0 and destination.x+int(card.id=="T35")<Sea.GATE_COL:
   return {"action":"sail","label":"逼近水门" if destination!=cell else "前路受阻","force":0,"snuff":0,"amount":0}
  if card.id=="T09" and Sea.inside(cell) and (destination!=cell or not card.get("stalled",false)):
@@ -1651,6 +1810,7 @@ func _resolve_threats(log:Array) -> void:
   if card.get("delay",0)>0:card.delay-=1
   if card.get("weak",0)>0:card.weak-=1
   if action.action=="eddy":s.eddy_next=true
+  if Tactics.redirect(self,s,card,action):continue
   Enemy.apply(self,s,card,action,summons)
   if action.action=="resupply":Grid.resupply(self,s,card)
   if action.action=="raid":
@@ -1688,6 +1848,7 @@ func _resolve_threats(log:Array) -> void:
    _sea_damage(s,card,burning)
   if s.intent.has(card) and card.get("vulnerable",0)>0 and card.get("lantern_round",-1)!=s.round and action.action not in ["recede","squall","inferno","smolder"]:card.vulnerable-=1
   if s.intent.has(card) and (action.action=="crash" or card.age>=D.THREATS[id][6]):
+   Tactics.return_hook(s,card)
    if id==D.PIRATE:_pirate_escape()
    s.intent.erase(card)
  for id in summons:
@@ -1701,7 +1862,7 @@ func _resolve_threats(log:Array) -> void:
   if not _has(s,"R40"):
    _lamp(s,-1)
    s.damage+=1
-   log.append({"id":"T10","blocked":0.0,"loss":1.0,"storm":true,"crisis":_record_loss("雷暴夜 · 天雷震灯",1.0)})
+   log.append({"id":"storm","source":"雷暴天雷","blocked":0.0,"loss":1.0,"storm":true,"crisis":_record_loss("雷暴夜 · 天雷震灯",1.0)})
 
  Grid.round_devices(self,s)
  Extended.end_round(self,s)
@@ -1754,13 +1915,17 @@ func end_round() -> Dictionary:
  var field:=_ship_field()
  s.effects_log=[]
  s.sea_events=[]
+ _changing_watch(s)
+ Tactics.pop(self,s)
  _resolve_threats(log)
  var movement:Array=s.sea_events.duplicate(true)
  round_beats.append_array(s.effects_log)
  s.effects_log=[]
  var ship:=ship_value(field) if s.lamp>0 else 0
  if s.lamp<=0:
-  var cause:String=D.THREATS[log[-1].id][0] if not log.is_empty() else "穿堂风"
+  var cause:String="穿堂风"
+  if not log.is_empty():
+   cause=str(log[-1].get("source","")) if log[-1].has("source") else (D.THREATS[log[-1].id][0] if D.THREATS.has(log[-1].id) else "雷暴天雷")
   _finish("lost",cause+"熄了最后一盏灯。")
  else:
   var previous:=_visual_snapshot(s)
@@ -1812,7 +1977,9 @@ func end_round() -> Dictionary:
  return last
 
 func _resolve_player_action() -> void:
- if mode=="play":_battle_closure()
+ if mode!="play":return
+ if s.lamp<=0.0:_finish("lost","最后一盏城灯熄了。")
+ else:_battle_closure()
 
 func _gate_unlocked() -> bool:
  if s.wave_schedule.is_empty() or D.THREATS[s.wave_schedule[0][0]][1]!="主":return true
@@ -2223,7 +2390,9 @@ func _sea_push(state:Dictionary,foe:Dictionary,direction:Vector2i,sailing:=false
   state.sea_events.append({"kind":"collision","from":origin,"cell":tile})
   _impact_commander(state)
   if _has(state,"X08"):_gate(state,-1)
-  var damage:=(14 if _has(state,"R59") else 8)+extra+4*int(_has(state,"X08"))
+  Tactics.collision(self,state,other)
+  if foe.id=="T41":Tactics.detonate(self,state,foe)
+  var damage:=(14 if _has(state,"R59") else 6)+extra+4*int(_has(state,"X08"))
   _sea_damage(state,other,damage)
   _sea_damage(state,foe,damage)
   return "collision"
@@ -2232,10 +2401,16 @@ func _sea_push(state:Dictionary,foe:Dictionary,direction:Vector2i,sailing:=false
  state.sea_events.append({"kind":"advance" if sailing else "push","from":origin,"cell":goal,"serial":foe.get("serial",-1)})
  if not sailing and entered.any(func(tile):return state.terrain.get(tile,{}).get("kind")=="reef"):
   _impact_commander(state)
+  Tactics.collision(self,state,foe)
   _strip_enemy_armor(state,foe,6)
   state.sea_events.append({"kind":"reef","cell":goal,"from":origin,"serial":foe.get("serial",-1)})
-  _sea_damage(state,foe,16 if _has(state,"R58") else 8)
+  _sea_damage(state,foe,22 if _has(state,"R58") else 14)
  if state.intent.has(foe):_sea_arrival(state,foe,entered)
+ var linked:=Tactics.partner(state,foe)
+ if not sailing and not linked.is_empty() and not state.get("chain_resolving",false):
+  state.chain_resolving=true
+  _sea_push(state,linked,direction)
+  state.erase("chain_resolving")
  return "moved"
 
 func _sea_damage(state:Dictionary,foe:Dictionary,amount:int) -> void:
@@ -2252,6 +2427,13 @@ func _sea_damage(state:Dictionary,foe:Dictionary,amount:int) -> void:
 
 func _sea_arrival(state:Dictionary,foe:Dictionary,entered:Array=[]) -> void:
  var cell:Vector2i=foe.sea_cell
+ if foe.get("disguised",false):
+  if cell in Sea.lit_cells(state):_wake_lit_lane(state,foe)
+  elif cell.x==Sea.GATE_COL:
+   _lamp(state,-4)
+   state.intent.erase(foe)
+   state.effects_log.append({"kind":"pattern","label":"伪装暗哨入闸 · 城灯 −4"})
+   return
  Grid.arrivals(self,state,foe,entered)
  if not state.intent.has(foe):return
  if foe.id=="T40" and cell.x==Sea.GATE_COL:
@@ -2273,9 +2455,54 @@ func _sea_arrival(state:Dictionary,foe:Dictionary,entered:Array=[]) -> void:
   if _escort(state,state.intent.find(foe),1.0,true):
    state.effects_log.append(_visual_beat("boat","灯下民舟过门" if lit else "民舟抵闸",before,state))
    state.sea_events.append({"kind":"escort","cell":cell})
- elif lit and foe.force>0 and D.THREATS[foe.id][1]!="民":
-  foe.vulnerable=int(foe.get("vulnerable",0))+1
-  foe.lantern_round=state.round
+
+
+func _wake_lit_lane(state:Dictionary,foe:Dictionary) -> void:
+ if not foe.get("disguised",false):return
+ foe.disguised=false
+ foe.stun=maxi(1,int(foe.get("stun",0)))
+ foe.vulnerable=int(foe.get("vulnerable",0))+1
+ foe.lantern_round=state.round
+ state.effects_log.append({"kind":"pattern","label":"鱼灯照破伪装"})
+
+func can_engrave() -> bool:
+ return mode=="reward" and not s.get("wall_engraved",false) and not s.cards.is_empty()
+
+func engraving_options() -> Array:
+ var offers:Array=Tactics.INSCRIPTIONS.keys()
+ _scramble({"seed":int(s.seed)+int(s.rounds_total)*7919},offers)
+ return offers.slice(0,3)
+
+func engrave(index:int,option:int) -> bool:
+ if not can_engrave() or index<0 or index>=s.cards.size() or option<0 or option>=3:return false
+ s.cards[index].wall_trait=engraving_options()[option]
+ s.wall_engraved=true
+ return true
+
+func wager(choice:int) -> bool:
+ if mode!="play" or not Tactics.bet(self,s,choice):return false
+ _resolve_player_action()
+ return true
+
+func _changing_watch(state:Dictionary) -> void:
+ if table_watch()==1 or (table_watch()==2 and _active(state,"T11")):
+  _trim_lamps(state,maxi(0,int(state.lights)-1))
+  state.effects_log.append({"kind":"pattern","label":"穿巷风门 · 吹灯、轻舟横漂"})
+  for foe in Sea.ordered(state.intent):
+   if Grid.hostile(foe) and foe.force<=18:_sea_push(state,foe,Vector2i.DOWN if foe.sea_cell.y<Sea.ROWS-1 else Vector2i.UP,true)
+ elif table_watch()==3 and (_active(state,D.PIRATE) or _active(state,"T24")) and int(state.round)%2==0:
+  Tactics.reveal(self,state,1)
+  if state.chamber.size()>1:state.chamber[1]="surge"
+  state.effects_log.append({"kind":"pattern","label":"黑帆篡潮 · 后续潮信改为急潮"})
+ elif table_watch()==4:
+  state.effects_log.append({"kind":"pattern","label":"百年洪峰 · 海面向水门平移"})
+  var reefs:=Tactics.shift_water(state,1)
+  if reefs>0:
+   var block:=minf(float(state.gate),float(reefs*6))
+   _gate(state,-block)
+   _lamp(state,-maxf(0.0,float(reefs*6)-block))
+  for foe in Sea.ordered(state.intent):
+   if foe.has("sea_cell"):_sea_push(state,foe,Sea.RIGHT,true)
 
 func _sail_and_drift(state:Dictionary) -> void:
  state.grid_end_move=true
@@ -2308,7 +2535,7 @@ func _sail_and_drift(state:Dictionary) -> void:
   for point in Sea.occupied(foe):
    if state.terrain.get(point,{}).get("kind")!="current":continue
    foe.surfaced_round=state.round
-   _sea_push(state,foe,state.terrain[point].dir)
+   _sea_push(state,foe,state.terrain[point].dir,true)
    break
  state.erase("grid_end_move")
 
@@ -2328,6 +2555,7 @@ func unavailable_reason(card:Dictionary) -> String:
    elif Grid.empty_water(s,point):found=true;break
   if not found:return "没有合法空格"
   if card.effects.grid=="device_move" and s.devices.is_empty():return "场上没有装置"
+ if card.id=="mine_link" and not s.devices.values().any(func(d):return d.get("id","")=="lay_mine"):return "场上没有浮水火雷"
  if card.id=="mirror_lamp":
   for pos in Pattern.slots(columns(s)):
    if Pattern.opposite(pos)>=0 and s.grid[pos] and not s.grid[Pattern.opposite(pos)]:return ""

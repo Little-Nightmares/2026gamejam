@@ -1336,6 +1336,7 @@ func _unhandled_input(event:InputEvent) -> void:
    elif mode==Mode.DIALOGUE:
     dialogue_done=Callable()
     gaze_active=false
+    journey.crisis_intro=""
     finish_dialogue()
    elif mode==Mode.ACTIVITY:
     current_action="";mode=Mode.EXPLORE;player.controllable=true

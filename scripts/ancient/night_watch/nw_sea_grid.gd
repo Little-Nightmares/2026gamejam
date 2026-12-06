@@ -4,14 +4,15 @@ const LanternPattern=preload("res://scripts/ancient/night_watch/nw_patterns.gd")
 
 const COLS:=5
 const GATE_COL:=COLS-1
-const ROWS:=3
+const ROWS:=4
+const LANES:=["北","中北","中南","南"]
 const NONE:=Vector2i(-1,-1)
 const RIGHT:=Vector2i(1,0)
 const CARD_RANGES:={"salvo":"cross","gate_cannon":"cross","formation":"cross",
  "release":"lane","reverse":"lane","rope":"lane","rapid":"lane",
  "iron_hawser":"push","burn_lamps":"all"}
-const SHORE_RAM:=["T01","T03","T13","T17","T18","T26","T27","T28","T31","T32","T35","T36","T37","T39"]
-const ENTRY:=[Vector2i(0,1),Vector2i(0,0),Vector2i(0,2)]
+const SHORE_RAM:=["T01","T03","T13","T17","T18","T26","T27","T28","T31","T32","T35","T36","T37","T39","T42","T43","T44"]
+const ENTRY:=[Vector2i(0,1),Vector2i(0,0),Vector2i(0,2),Vector2i(0,3)]
 
 static func inside(cell:Vector2i) -> bool:
  return cell.x>=0 and cell.x<COLS and cell.y>=0 and cell.y<ROWS
@@ -52,6 +53,11 @@ static func aim_cells(center:Vector2i,pattern:String,other:=NONE) -> Array[Vecto
  var area:Array[Vector2i]=[]
  if not inside(center):return area
  match pattern:
+  "tactic_pair":
+   area.append(center)
+   if inside(other):area.append(other)
+  "tactic_blast":return cells(center,"blast")
+  "tactic_lane":return cells(center,"lane")
   "column":
    for row in range(ROWS):area.append(Vector2i(center.x,row))
   "fan":
@@ -98,12 +104,14 @@ static func terrain(seed_value:int,biome:="clear") -> Dictionary:
  var rng:=RandomNumberGenerator.new()
  rng.seed=seed_value
  var land:Dictionary={}
- var options:=[Vector2i(1,0),Vector2i(2,0),Vector2i(2,1),Vector2i(1,2),Vector2i(2,2),Vector2i(3,0),Vector2i(3,1),Vector2i(3,2)]
+ var options:Array[Vector2i]=[]
+ for row in ROWS:
+  for col in range(1,GATE_COL):options.append(Vector2i(col,row))
  var count:=5 if biome=="reef" else (4 if biome=="storm" else 3)
  var reefs:=3 if biome=="reef" else (2 if biome=="moon" else 1)
  for i in range(count):
   var cell:Vector2i=options.pop_at(rng.randi_range(0,options.size()-1))
-  land[cell]={"kind":"reef"} if i<reefs else {"kind":"current","dir":RIGHT if i%2==0 else Vector2i(0,-1 if cell.y==2 else 1)}
+  land[cell]={"kind":"reef"} if i<reefs else {"kind":"current","dir":RIGHT if i%2==0 else Vector2i(0,-1 if cell.y==ROWS-1 else 1)}
  return land
 
 # The two rows of the city lantern array feed opposite channels. Paired lamps

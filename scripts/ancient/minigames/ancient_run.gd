@@ -60,14 +60,15 @@ func review(game, id: String, points: int, results: Array, goals: Array) -> void
 	if not goals.is_empty():
 		achievement={"orders":"熟客称赞","strong_frame":"试摆稳固","steady_moor":"两端稳靠","steady":"火床平稳","big_catch":"今日大鱼","gust_chain":"风口连段"}.get(goals[0],"")
 	if not saved:
-		saved=true
 		var records: Dictionary = game.state.ancient_trace("minigame_runs",{}).duplicate(true)
 		var prior: Dictionary = records.get(id,{})
 		var earned: Array = prior.get("goals",[]).duplicate()
 		for goal in goals:
 			if goal not in earned:earned.append(goal)
 		records[id]={"best":maxi(score,int(prior.get("best",0))),"last":{"score":score,"seconds":elapsed,"seed":seed},"goals":earned}
-		if game.state.set_ancient_trace("minigame_runs",records):game.save_pending=true
+		if game.state.set_ancient_trace("minigame_runs",records):
+			saved=true
+			game.save_pending=true
 	game.sound.cue("future_chime" if score>=75 else "paper_fold",0.03)
 
 func draw(view, target: String, story := true) -> void:

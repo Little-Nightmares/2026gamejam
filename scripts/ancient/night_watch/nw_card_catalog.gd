@@ -16,6 +16,16 @@ static func pool_roles(card:Dictionary) -> Array[String]:
  if effects.get("grid","")=="deploy" or card.id in ["stake_wall","stake_line"]:
   roles.append("device")
  return roles
+static func tactical_roles(card:Dictionary) -> Array[String]:
+ var effects:Dictionary=card.effects
+ var existing:=pool_roles(card)
+ var roles:Array[String]=[]
+ if "attack" in existing or card.id in ["emergency_shot","ignite_barrel","deflect_bow","force_tide"]:roles.append("offense")
+ if "move" in existing or effects.has("delay") or effects.has("stun") or card.id in ["chain_link","deflect_bow","sluice_flush","lure_dark","fork_net","lay_net","lure_fleet","iron_hawser"]:roles.append("control")
+ if "shield" in existing or effects.has("warm") or card.id in ["lay_stake","lay_net","lay_straw","stake_line","stake_wall","smoke_screen","emergency_fence"]:roles.append("defense")
+ if effects.has("base") or effects.has("draw") or effects.has("morale") or "lantern" in existing or roles.is_empty() or card.id in ["peek_tide","force_tide","invert_tide"]:roles.append("utility")
+ return roles
+
 ## Supplementary effects from the complete specification. No generic +3 upgrade fallback.
 const ROWS := {
  "stake_wall":[0,2,{"v13":"stake_wall","grid":"adjacent","hp":8},{"hp":16},"相邻空格各放耐8拒马"],

@@ -26,6 +26,8 @@ var preferences
 var restore_levels:Dictionary={}
 var volume_drag:=-1
 
+const ENGRAVE:=Rect2(439,376,125,25)
+
 func sync(stage,mode:String) -> void:
  if current==mode:return
  current=mode
@@ -303,6 +305,7 @@ func _draw_options(stage,mode:String) -> void:
   stage._chip(Rect2(r.position+Vector2(10,r.size.y-20),Vector2(22,14)),str(i+1),OLD,9)
  if mode=="reward":
   stage.button(PREV,"刻碑 · K")
+  stage.button(ENGRAVE,"城墙拓印 · I",false,stage.rules.can_engrave())
   stage.button(Rect2(258,376,175,25),"换一批 · 10 钱 / R" if not s.get("reward_rerolled",false) else "本战已重掷",false,stage.rules.can_reroll_reward())
   stage.button(CLOSE,"跳过领赏 · 0")
  elif mode=="setup" or mode=="shop" or service:
@@ -465,6 +468,7 @@ func pointer(stage,mode:String,event:InputEventMouseButton) -> bool:
    if _tab_box(i).has_point(at):tab=i;page=0;focus=0;return true
  if CLOSE.has_point(at) and mode not in ["menu","confirm","difficulty","mobilize"]:
   _close(stage,mode)
+ elif mode=="reward" and ENGRAVE.has_point(at):stage._open_engraving()
  elif mode=="reward" and PREV.has_point(at):stage._open_carve()
  elif mode=="reward" and Rect2(258,376,175,25).has_point(at):stage._reroll_reward()
  elif mode not in ["menu","confirm","difficulty","mobilize"] and PREV.has_point(at):_flip(stage,mode,-1)
@@ -488,6 +492,7 @@ func key_input(stage,mode:String,key:int,pad:=false) -> bool:
   else:_close(stage,mode)
   return true
  if mode=="reward":
+  if not pad and key==KEY_I:stage._open_engraving();return true
   if key==(JOY_BUTTON_X if pad else KEY_R):stage._reroll_reward();return true
   if key==(JOY_BUTTON_Y if pad else KEY_K):stage._open_carve();return true
   if key==(JOY_BUTTON_BACK if pad else KEY_0):_close(stage,mode);return true

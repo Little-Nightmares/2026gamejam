@@ -83,6 +83,7 @@ const GRID_FOES := {
  "T38":"enemy_raid",
  "T39":"enemy_maelstrom",
  "T40":"enemy_merchant",
+ "T41":"enemy_boarder","T42":"enemy_warship","T43":"enemy_merchant","T44":"enemy_raid",
 }
 const Catalog=preload("res://scripts/ancient/night_watch/nw_card_catalog.gd")
 static var SPEC:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://scripts/ancient/night_watch/card_spec_v13.json"))
@@ -95,6 +96,15 @@ static func _all_cards() -> Dictionary:
  return all
 
 const LEGACY_CARDS := {
+ "chain_link":["铁索连环",0,1,{"grid":"tactic_pair"}],
+ "deflect_bow":["借刀偏舵",0,1,{"grid":"tactic_unit"}],
+ "sluice_flush":["开闸泄洪",3,2,{"grid":"tactic_lane"}],
+ "lure_dark":["灭灯诱礁",2,0,{"grid":"tactic_lane"}],
+ "ignite_barrel":["引线点爆",1,1,{"grid":"tactic_blast"}],
+ "meld_card":["拆木熔铸",4,1,{"overhaul":"meld"}],
+ "peek_tide":["观潮镜",2,0,{"overhaul":"peek","draw":1}],
+ "invert_tide":["逆潮令",3,1,{"overhaul":"invert"}],
+ "force_tide":["催潮鼓",4,1,{"overhaul":"advance"}],
  "lay_stake":["布设拒马", 0, 1, {"grid": "deploy"}],
  "lay_mine":["埋设浮水火雷", 1, 1, {"grid": "deploy"}],
  "lay_raft":["放流鱼灯筏", 2, 1, {"grid": "deploy"}],
@@ -191,6 +201,10 @@ const LEGACY_CARDS := {
  "tailwind_sails": ["护航顺帆", 3, 1, {"special": "tailwind_sails", "flat": 6}],
 }
 const THREATS := {
+ "T41":["火药连环桶船","敌",8,0,0,0,99,"近门造成 10 城灯损失；沉没或撞击引爆九宫 16 真伤。",12,7],
+ "T42":["铁首重冲船","敌",26,0,0,0,99,"正面直伤减免八成；碰撞、眩晕、火海和偏舵可破局。",18,13],
+ "T43":["伪装暗哨船","敌",12,0,0,0,99,"暗航道伪装民船；亮灯即现形眩晕，放行损失 4 城灯。",12,8],
+ "T44":["飞钩夺牌艇","敌",14,0,0,0,99,"挂走最贵手牌；击沉或打断后原牌 0 费归还。",13,8],
  "T31":["斜行风帆艇", "敌", 16, 0, 0, 0, 99, "斜行换道；抵达门前撞闸。", 13, 7],
  "T32":["跳帮轻舟", "敌", 15, 0, 0, 0, 99, "跳过拒马和铁网；抵达门前撞闸。", 13, 7],
  "T33":["载舟大船", "敌", 26, 0, 0, 0, 99, "停在远海，从上下空格放出抢滩快船。", 13, 7],
@@ -233,6 +247,10 @@ const THREATS := {
  "T30": ["火攻连环船", "敌", 16, 0, 0, 0, 4, "投火罐。击退时九宫殉爆，周围八格敌舰各受 10 无视铁甲的驱离。", 14, 9],
 }
 const INTENTS := {
+ "T41":[["ram","近门爆桶",0,10]],
+ "T42":[["ram","铁首冲撞",13,0]],
+ "T43":[["ram","暗哨突袭",8,0]],
+ "T44":[["ram","飞钩撞闸",7,0]],
  "T31":[["ram", "斜帆逼近", 7, 0]],
  "T32":[["ram", "越桩跳帮", 8, 0]],
  "T33":[["resupply", "邻格放出快艇", 0, 0]],
@@ -330,7 +348,7 @@ const BASE_RELICS := {
  "R23": ["宗祠灯笼","民心动员只消耗四层。",3],
  "R24": ["望台铜钟","每回合首次驱离 ×1.5。",3],
  "R25": ["老周的系缆木楔","免去满潮两点闸防损耗。",1],
- "R26": ["灯油桶","每条航道多一盏备用鱼灯；前哨与城头六灯齐亮仍可巡江。",3],
+ "R26": ["灯油桶","每条航道多一盏备用鱼灯；四条航道各有至少两盏灯时可巡江。",3],
  "R27": ["倭刀残片","击破敌船额外得十枚守夜钱。",1],
  "R28": ["一坛老酒","更间额外恢复两点灯火。",1],
  "R29": ["刻碑匠的凿子","刻碑免守夜钱。",3],
@@ -416,6 +434,8 @@ const FORMATIONS := {
 }
 const COUNTER_CARDS := ["horn_shot","powder_fuse","borrow_plate","purify_embers","line_spear","paired_watch","iron_hawser","common_shout","rescue_flare","hot_rivet","lamp_screen","tailwind_sails"]
 const DERIVED := {
+ "emergency_shot":["应急火铳",0,{"disperse":5}],
+ "emergency_fence":["应急木栅",0,{"gate":6}],
  "ember":["飞火矢",1,{"disperse":5,"scorch":2}],
  "oar":["急流桨",3,{"base":4,"draw":1}],
  "spark_lamp":["小鱼灯",2,{"light":1}],

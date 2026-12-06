@@ -5,14 +5,14 @@ var watch_music_paused:=false
 signal cue_played(id: String)
 
 const CUE_TABLE = {
- "thunder_distant_rumble": ["res://audio/sfx/thunder_distant_rumble.wav", -0.5, &"SFX"],
- "thunder_distant_rumble_2": ["res://audio/sfx/thunder_distant_rumble_2.wav", -0.5, &"SFX"],
- "thunder_clap_mid": ["res://audio/sfx/thunder_clap_mid.wav", 1.5, &"SFX"],
- "thunder_clap_mid_2": ["res://audio/sfx/thunder_clap_mid_2.wav", 1.5, &"SFX"],
- "thunder_rolling_storm": ["res://audio/sfx/thunder_rolling_storm.wav", 0.5, &"SFX"],
- "thunder_rolling_storm_2": ["res://audio/sfx/thunder_rolling_storm_2.wav", 0.5, &"SFX"],
- "thunder_crack_close": ["res://audio/sfx/thunder_crack_close.wav", 1.0, &"SFX"],
- "thunder_crack_close_2": ["res://audio/sfx/thunder_crack_close_2.wav", 1.0, &"SFX"],
+ "thunder_distant_rumble": ["res://audio/sfx/thunder_distant_rumble.wav", -9.5, &"SFX"],
+ "thunder_distant_rumble_2": ["res://audio/sfx/thunder_distant_rumble_2.wav", -9.5, &"SFX"],
+ "thunder_clap_mid": ["res://audio/sfx/thunder_clap_mid.wav", -7.5, &"SFX"],
+ "thunder_clap_mid_2": ["res://audio/sfx/thunder_clap_mid_2.wav", -7.5, &"SFX"],
+ "thunder_rolling_storm": ["res://audio/sfx/thunder_rolling_storm.wav", -8.5, &"SFX"],
+ "thunder_rolling_storm_2": ["res://audio/sfx/thunder_rolling_storm_2.wav", -8.5, &"SFX"],
+ "thunder_crack_close": ["res://audio/sfx/thunder_crack_close.wav", -8.0, &"SFX"],
+ "thunder_crack_close_2": ["res://audio/sfx/thunder_crack_close_2.wav", -8.0, &"SFX"],
  "teammate_impact_stinger": ["res://audio/sfx/teammate_impact_stinger.wav", 1.0, &"SFX"],
  "ui_hover": ["res://audio/sfx/ui_hover.wav", -11.0, &"UI"],
  "interact": ["res://audio/sfx/ui_interact.wav", -7.0, &"UI"],
@@ -394,7 +394,7 @@ func duck(focused:bool,delta:float) -> void:
  var rain_wanted:=crisis_mode and watch_rhythm==null
  crisis_rain_mix=move_toward(crisis_rain_mix,float(rain_wanted),delta/1.1)
  if rain_wanted and not crisis_rain.playing:crisis_rain.play()
- var rain_base:=-17.0 if indoors_mode else (-11.0 if focused else -7.5)
+ var rain_base:=-22.0 if indoors_mode else (-17.5 if focused else -15.0)
  crisis_rain.volume_db=rain_base+linear_to_db(maxf(0.0001,crisis_rain_mix))
  if not rain_wanted and crisis_rain_mix<=0.001 and crisis_rain.playing:crisis_rain.stop()
  var water_target=(-26.0 if watch_rhythm!=null else (-14.0 if indoors_mode else (-4.0 if focused else 0.0)))

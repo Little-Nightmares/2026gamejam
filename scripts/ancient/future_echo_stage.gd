@@ -118,7 +118,7 @@ func _scroll(view: Stage) -> void:
 			Echoes.fit(view,echo,Vector2(61,343),454,13,Color("ebc58a"))
 	else:
 		_detail(view,page-1)
-	view.button(CONTINUE,"继续驻足 · Enter")
+	view.button(CONTINUE,"查看旅程收束 · Enter")
 	view.hint = "←→ / Tab / 点击页签翻页　 Enter 接回终局选择　 Esc 返回河岸"
 
 func _detail(view: Stage, era: int) -> void:

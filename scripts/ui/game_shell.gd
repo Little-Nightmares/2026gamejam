@@ -400,7 +400,8 @@ func open_pause() -> void:
 	screen = "pause"
 	clear_menu("旅 程 暂 歇", "", "永昌刻痕")
 	menu_button("resume", "继续前行", resume_game)
-	menu_button("save", "保存检查点", save_checkpoint)
+	if game.startup_mode != "watch":
+		menu_button("save", "保存检查点", save_checkpoint)
 	menu_button("settings", "声画设置", func(): open_settings("pause"))
 	menu_button("controls", "速查图解 · H", open_travel_quickref)
 	menu_button("title", "返回标题", func(): confirm_action("返回标题？", "将从最近保存的检查点继续。", return_to_title, "pause"))
@@ -422,6 +423,10 @@ func resume_game() -> void:
 
 func save_checkpoint() -> void:
 	if not is_instance_valid(game):
+		return
+	if game.startup_mode == "watch":
+		menu_note.text = "独立守城模式不覆盖主线检查点，守城战果已自动归档。"
+		menu_note.show()
 		return
 	var error = game.state.save()
 	if error == OK: menu_sound("ui_save")

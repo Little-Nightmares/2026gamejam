@@ -193,12 +193,14 @@ func tick(delta: float) -> void:
 	if not active:
 		return
 	if run.reviewing:return
+	if choosing:
+		elapsed += delta
+		return
 	if run.tick(delta,game):
 		wraps=0
 		demand=run.rng.randi_range(0,2)
 	if run.phase==1 and run.elapsed>=32.0 and not tail:
 		tail=true
-		wraps=0
 		demand=(demand+1)%3
 		run.flash=0.4
 	if run.phase>0:

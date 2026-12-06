@@ -181,8 +181,15 @@ func _recover() -> void:
 	game.sound.cue("splash", 0.03)
 
 func _confirm() -> void:
-	if trial_age >= 0.15:
+	if tipped:
+		hint = "小满：船侧翻了！先捞起调整配重再试漂。"
+		game.sound.cue("ui_pause", 0.01, 120, 0.72, -2)
+		return
+	if trial_age >= 1.45:
 		outcome = tuning.duplicate(true)
+	elif trial_age >= 0.0:
+		hint = "小满：再看一秒，稳过侧流才能确认！"
+		game.sound.cue("ui_pause", 0.01, 120, 0.78, -3)
 
 func tick(delta: float) -> void:
 	age += delta

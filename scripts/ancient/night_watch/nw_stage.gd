@@ -33,6 +33,8 @@ const BANK:=Rect2(174,54,565,264)
 const MENU:=Rect2(866,17,78,27)
 const END_TURN:=Rect2(799,426,148,50)
 const SEAL_GATE:=Rect2(799,325,148,27)
+const CHAMBER_HIT:=Rect2(248,80,380,18)
+const WAGER:=Rect2(19,336,122,21)
 const REDRAW:=Rect2(19,452,122,21)
 const BOOK:=Rect2(19,404,122,21)
 const CARVE:=Rect2(251,289,127,23)
@@ -89,6 +91,8 @@ var trailing_hold:=0.0
 var last_seen_lamp:=20.0
 var turn_phase:=TurnPhase.PLAYER_INPUT
 var intro_left:=0.0
+var redraw_index:=-1
+var wall_mother:=-1
 var opening_seed:=0
 var opening_carry:Dictionary={}
 var run_seconds:=0.0
@@ -104,6 +108,8 @@ var combo_left:=0.0
 var combo_second_left:=0.0
 var turn_banner_text:=""
 var turn_banner_left:=0.0
+var last_card_click_ms:=0
+var last_card_click_idx:=-1
 var hand_lift:Array[float]=[]
 var hand_velocity:Array[float]=[]
 var preview_data:Dictionary={}
@@ -397,7 +403,7 @@ func _aim_sea(cell:Vector2i) -> void:
 
 func _step_sea(dx:int,dy:int) -> void:
  var current:=sea_cursor if Sea.inside(sea_cursor) else Vector2i(1,1)
- _aim_sea(Vector2i(clampi(current.x+dx,0,Sea.GATE_COL),clampi(current.y+dy,0,2)))
+ _aim_sea(Vector2i(clampi(current.x+dx,0,Sea.GATE_COL),clampi(current.y+dy,0,Sea.ROWS-1)))
 
 func _area_selected() -> bool:
  return selected>=0 and selected<rules.s.hand.size() and (Sea.CARD_RANGES.get(rules.s.hand[selected].id,"") in ["cross","lane"] or (rules.s.hand[selected].effects.has("grid") and rules.s.hand[selected].effects.grid!="global"))
@@ -470,6 +476,14 @@ func _draw() -> void:
  if rules.mode=="ending" and _summary_ready() and tutorial==null:
   _ending()
   return
+ if rules.mode=="ending" and not _presentation_locked() and tutorial==null:
+  var end_result:String=rules.outcome.get("result","")
+  if end_result=="lost":
+   _draw_defeat_cg(smoothstep(0.0,0.85,summary_time),0.0)
+   return
+  if end_result=="won":
+   _draw_victory_cg(smoothstep(0.0,0.85,summary_time),0.0)
+   return
  if overlay=="city_support":
   _draw_city_support()
   return
@@ -488,6 +502,7 @@ func _draw() -> void:
  draw_set_transform(Vector2.ZERO)
  if rules.mode=="play" or _presentation_locked():
   _intents(rules.s)
+  _chamber(s)
   world.sea.draw_lantern_racks(self,s,_lamp_selected(),lamp_cell,lamp_source)
  _hand(s)
  if rules.mode=="play" and not _presentation_locked() and overlay.is_empty():
@@ -824,7 +839,8 @@ func _hand(s:Dictionary) -> void:
  button(BOOK,"牌库 · Tab")
  button(BURN,"燃灯 · F",false,not s.burn)
  if rules.mode=="play":
-  button(REDRAW,"换牌 · T",false,not s.get("redraw_used",false))
+  button(REDRAW,"调度 · T",false,not s.get("redraw_used",false))
+  if tutorial==null:button(WAGER,"挑灯加注 · B",false,not s.get("bet_used",false) and s.lamp>2)
   if not _presentation_locked() and rules.can_seal_gate():
    var pulse:=0.83+0.17*sin(beat_phase*TAU)
    _lacquer(SEAL_GATE,true,Color(1.0,0.92,pulse))
@@ -873,15 +889,15 @@ func _use_gadget(index:int) -> void:
  else:message=D.GADGET_NOTES[item]
 
 
-func _fit_art(folder:String,stem:String,r:Rect2) -> void:
+func _fit_art(folder:String,stem:String,r:Rect2,tint:=Color.WHITE) -> void:
  var texture:=asset(folder,stem)
  var is_sheet:=stem=="vfx_pixel_explosion"
  var dim:=Vector2(64,72) if is_sheet else texture.get_size()
  var scale_to:=minf(r.size.x/dim.x,r.size.y/dim.y)
  var drawn:=dim*scale_to
  var painted:=Rect2(r.get_center()-drawn*0.5,drawn)
- if is_sheet:draw_texture_rect_region(texture,painted,Rect2(64,0,64,72))
- else:draw_texture_rect(texture,painted,false)
+ if is_sheet:draw_texture_rect_region(texture,painted,Rect2(64,0,64,72),tint)
+ else:draw_texture_rect(texture,painted,false,tint)
 
 func _render_hand_card(card:Dictionary,index:int,active:bool) -> void:
  var rect:=_drawn_hand_rect(index)
@@ -902,23 +918,27 @@ func _render_hand_card(card:Dictionary,index:int,active:bool) -> void:
    draw_line(Vector2(x,rect.position.y+9),Vector2(x-7,rect.position.y+26),Color(ink,sin(across*PI)*0.65),2)
 
 func _card(card:Dictionary,r:Rect2,i:int,hot:bool,transform:Transform2D,cost_override:=-1) -> void:
- _prop("card_scroll_frame",r)
+ var price:=rules.card_cost(rules.s,card) if cost_override<0 else cost_override
+ var low_ap:bool=cost_override<0 and rules.mode=="play" and price>int(rules.s.ap)
+ var blocked:bool=cost_override<0 and rules.mode=="play" and (low_ap or not rules.unavailable_reason(card).is_empty())
+ _prop("card_scroll_frame",r,Color(0.56,0.57,0.60,0.82) if blocked else Color.WHITE)
  if r.size.y<70:return
- var tone:Color=[CINNABAR,WOOD,INDIGO,Color("e8aa48"),INK][card.school]
+ var tone:Color=Color(0.34,0.35,0.38) if blocked else [CINNABAR,WOOD,INDIGO,Color("e8aa48"),INK][card.school]
  var tab:=Rect2(r.position+Vector2(24,7),Vector2(r.size.x-33,14))
  draw_rect(tab,tone)
- draw_line(tab.position,tab.position+Vector2(tab.size.x,0),OLD_PAPER)
- var price:=rules.card_cost(rules.s,card) if cost_override<0 else cost_override
- center(str(price),r.position+Vector2(r.size.x*(12.0/112),17),15,INK)
- text(D.SCHOOLS[card.school],r.position+Vector2(27,18),9,PAPER if card.school!=3 else INK)
+ draw_line(tab.position,tab.position+Vector2(tab.size.x,0),Color(0.58,0.58,0.60) if blocked else OLD_PAPER)
+ var cost_color:Color=RED if low_ap else (Color(0.42,0.43,0.46) if blocked else INK)
+ center(str(price),r.position+Vector2(r.size.x*(12.0/112),17),15,cost_color)
+ text(D.SCHOOLS[card.school],r.position+Vector2(27,18),9,Color(0.76,0.77,0.79) if blocked else (PAPER if card.school!=3 else INK))
 
  var name:String=card.name+("+" if card.upgraded else "")+(" · 拓" if card.has("grafts") else "")
- _fit(name,r.position+Vector2(13,36),r.size.x-25,14,INK)
+ var ink_color:Color=Color(0.32,0.33,0.36) if blocked else INK
+ _fit(name,r.position+Vector2(13,36),r.size.x-25,14,ink_color)
  var portrait:=Rect2(r.position+Vector2(12,41),Vector2(r.size.x-24,maxf(10,r.size.y-83)))
- draw_rect(portrait,Color(OLD_PAPER,0.52))
+ draw_rect(portrait,Color(0.30,0.31,0.34,0.65) if blocked else Color(OLD_PAPER,0.52))
  draw_line(portrait.position,portrait.position+Vector2(portrait.size.x,0),Color(WOOD,0.28))
  var picture:=P.card_art(card)
- _fit_art(picture[0],picture[1],portrait.grow(-1))
+ _fit_art(picture[0],picture[1],portrait.grow(-1),Color(0.52,0.53,0.56,0.78) if blocked else Color.WHITE)
  var enchant:String=card.get("enchant","")
  var tag:String=D.ENCHANTS[enchant][0] if D.ENCHANTS.has(enchant) else ("零费衍生" if card.id in D.DERIVED else "")
  if card.effects.get("exhaust",false):tag+=" · 消耗" if not tag.is_empty() else "消耗"
@@ -929,7 +949,7 @@ func _card(card:Dictionary,r:Rect2,i:int,hot:bool,transform:Transform2D,cost_ove
   _lacquer(seal,false,Color.WHITE)
   center(tag,seal.get_center()+Vector2(0,3),9,ACCENT)
  elif r.size.x>=91:text(str(i+1),Vector2(r.end.x-17,r.position.y+18),8,PAPER if card.school!=3 else INK)
- if not rules.unavailable_reason(card).is_empty():draw_rect(portrait,Color(DARK,0.42))
+ if blocked:draw_rect(r.grow(-2),Color(0.11,0.12,0.14,0.32))
  var lines:=P.card_lines(card)
  for line in range(lines.size()):
   var phrase:String=lines[line]
@@ -937,7 +957,7 @@ func _card(card:Dictionary,r:Rect2,i:int,hot:bool,transform:Transform2D,cost_ove
   var squeeze:=minf(1.0,(r.size.x-25)/maxf(1.0,width(phrase,size)))
   var baseline:=Vector2(r.get_center().x,r.end.y-29+line*14)
   draw_set_transform_matrix(transform*Transform2D(0.0,Vector2(squeeze,1.0),0.0,baseline))
-  center(phrase,Vector2.ZERO,size,INK)
+  center(phrase,Vector2.ZERO,size,ink_color)
  draw_set_transform_matrix(transform)
  if hot:
   for corner in [r.position+Vector2(4,6),Vector2(r.end.x-8,r.position.y+6),Vector2(r.position.x+5,r.end.y-12),r.end-Vector2(9,12)]:
@@ -947,9 +967,21 @@ func _card(card:Dictionary,r:Rect2,i:int,hot:bool,transform:Transform2D,cost_ove
  if card.get("manual_retain",false):
   _chip(Rect2(r.end.x-28,r.position.y+5,18,15),"留",ACCENT)
 
+func _chamber(s:Dictionary) -> void:
+ var chamber:Array=s.get("chamber",[])
+ if chamber.is_empty():return
+ var labels:Dictionary=rules.Tactics.LABELS
+ var totals:=PackedStringArray()
+ var order:=PackedStringArray()
+ for id in labels:
+  if chamber.count(id)>0:totals.append("%s×%d"%[labels[id],chamber.count(id)])
+ for i in chamber.size():order.append(labels[chamber[i]] if i<int(s.get("chamber_seen",0)) else "?")
+ _chip(CHAMBER_HIT,"潮信筒  "+" · ".join(totals)+"   |   "+" / ".join(order),ACCENT,10)
+
 func _card_effect(card:Dictionary) -> String:
  var mark:String=rules.Depth.text(card)
- return P.plain(card,{})+(" · 拓印 "+mark if not mark.is_empty() else "")
+ var engraving:String=rules.Tactics.INSCRIPTIONS.get(card.get("wall_trait",""),[""])[0]
+ return P.plain(card,{})+(" · 拓印 "+mark if not mark.is_empty() else "")+(" · "+engraving if not engraving.is_empty() else "")
 
 func _tooltips(s:Dictionary) -> void:
  if MORALE_HIT.has_point(_status_pointer(mouse_at)):
@@ -979,30 +1011,39 @@ func _tooltips(s:Dictionary) -> void:
   var words:=""
   if index>=0:
    var vessel:Dictionary=s.intent[index]
-   var info:Array=D.THREATS[vessel.id]
+   var disguised:bool=vessel.get("disguised",false)
+   var info:Array=D.THREATS["T09" if disguised else vessel.id]
    var intent:=rules.threat_intent(vessel)
    words=info[0]+" · "+intent.label+"\n"+str(info[7])
-   if vessel.id in ["T09","T20"]:words+="　点击 / G / A 救援。"
+   if disguised or vessel.id in ["T09","T20"]:words+="　点击 / G / A 救援。"
   elif s.devices.has(sea_cursor):
    var device:Dictionary=s.devices[sea_cursor]
-   words="%s · 耐久 %d / %d　%s"%[Grid.DEVICES[device.id][0],device.hp,device.max_hp,"，".join(D.GRID_LINES[device.id])]
+   var lines:Array=D.GRID_LINES.get(device.id,["敌舰踏入真伤16 · 眩晕1"] if device.id=="powder_keg" else (["回合末射击同航道前排敌舰"] if device.id=="guard_post" else []))
+   words="%s · 耐久 %d / %d　%s"%[Grid.DEVICES[device.id][0],device.hp,device.max_hp,"，".join(lines)]
   elif s.fire.has(sea_cursor):words="火海 · 剩 %d 回合，敌舰进入会灼烧。"%s.fire[sea_cursor]
   elif s.fog.has(sea_cursor):words="海雾 · 雾中单体炮伤减半。"
-  elif land.get("kind")=="reef":words="暗礁 · 被推入时先拆 6 铁甲，再受 8 真伤。"
-  elif land.get("kind")=="current":words="暗流 · 回合末沿水纹箭头推移 1 格，可能撞船。"
-  elif sea_cursor in Sea.lit_cells(s):words="鱼灯航道 · 民船免费过门，敌船进入获得 1 层破绽。"
+  elif land.get("kind")=="reef":words="暗礁 · 被推入时先拆 6 铁甲，再受 14 真伤并眩晕。"
+  elif land.get("kind")=="current":words="暗流 · 回合末沿水纹箭头顺流推移 1 格。"
+  elif sea_cursor in Sea.lit_cells(s):words="鱼灯航道 · 民船免费过门，伪装暗哨现形。敌舰在此受伤 ×1.5，双灯 ×2。"
   if not words.is_empty():
    _help(words.replace("\n","　"),Rect2(734,265,212,62))
    return
  for cell in Pattern.slots(rules.columns(s)):
   if _lamp_box(cell).grow(4).has_point(mouse_at):
-   var lane_name:String=["北","中","南"][Pattern.lane(cell)]
+   var lane_name:String=Sea.LANES[Pattern.lane(cell)]
    var slot_name:String=["前哨","城头","外墩"][Pattern.side(cell)]
-   var rack_words:="%s航道 · %s鱼灯（%s）　点亮后照亮整条航道：民船免费过门，敌船入道获 1 层破绽。同排双灯成「航道通明」，同列三灯成「纵列灯桥」。"%[lane_name,slot_name,"已点亮" if s.grid[cell] else "空架"]
+   var rack_words:="%s航道 · %s鱼灯（%s）　点亮后照亮整条航道：民船免费过门，暗哨现形。炮伤单灯 ×1.5、双灯 ×2。同排双灯成「航道通明」，同列四灯抽二减费，四灯方阵聚光清雾。"%[lane_name,slot_name,"已点亮" if s.grid[cell] else "空架"]
    _help(rack_words,Rect2(676,265,270,66))
    return
  if Rect2(424,18,152,36).has_point(mouse_at):
-  _help("过门进度 · 护送百姓与船只通过水门。攒满目标后可按 G 提前落闸稳赢，或全歼敌舰赢大捷。",Rect2(414,56,246,58))
+  var gate_note:="过门进度 · 护送百姓与船只通过水门。攒满目标可落闸稳赢，或全歼敌舰赢大捷。"
+  if rules.has_pact(s,"stand"):gate_note="残灯死守军令 · 不可提前落闸，须全歼所有敌舰方可取胜。"
+  elif rules.can_seal_gate():gate_note="过门已达标！可点击落闸或按 G 稳赢收官，也可全歼敌舰赢大捷。"
+  elif int(s.progress)>=rules.goal():gate_note="过门已达标 · 尚需等待后续首领波次抵近后方可落闸，或直接全歼敌舰。"
+  _help(gate_note,Rect2(414,56,248,58))
+  return
+ if CHAMBER_HIT.has_point(mouse_at):
+  _help("每回合结束触发首格：急潮推敌、平水抽牌并过门 +4、天雷真伤 8、退潮推敌离闸。问号表示顺序未知。",Rect2(249,101,321,55))
   return
  if TIDE_HIT.has_point(mouse_at):
   var tide_words:="涨潮时船走得快，落潮会让敌船搁浅。"
@@ -1152,6 +1193,26 @@ func _modal() -> void:
   _draw_carve()
   return
  match modal:
+  "tide_bet":
+   title="挑灯加注"
+   desc="本回合限一次。加注先付 2 城灯，吉为平水、天雷、退潮，凶为急潮。"
+   options=["稳胆续费 · 1 更漏、抽 1、下张牌 ×1.5","豪赌猜吉 · 中则回 3 城灯、得 2 更漏，吉潮收益翻倍","豪赌猜凶 · 中则回 3 城灯、得 2 更漏，猜错也抽 1"]
+  "redraw_offer":
+   title="水门调度"
+   desc="选 1 张入手，余牌置底。每回合可调度一次。"
+   for offer in rules.redraw_options(redraw_index):
+    options.append("%d 更漏 · %s　%s"%[rules.card_cost(rules.s,offer.card),offer.card.name,_card_effect(offer.card)])
+  "wall_mother":
+   title="城墙拓印 · 选母牌"
+   desc="每战可刻一次。选择母牌后，再从三个词条中选一个。"
+   for card in rules.s.cards.slice(choose_page*3,choose_page*3+3):
+    options.append(str(card.name)+"　"+_card_effect(card))
+  "wall_inscription":
+   title="城墙拓印 · 选词条"
+   desc="刻到「%s」，新词条会覆盖该牌已有的城墙拓印。"%rules.s.cards[wall_mother].name
+   for id in rules.engraving_options():
+    var entry:Array=rules.Tactics.INSCRIPTIONS[id]
+    options.append(entry[0]+"　"+entry[1])
   "ransom":
    title="黑帆远去 · 赎回手牌"
    desc="每张 30 守夜钱。选择离去后，留下的牌从本局牌库移除。现有 %d 钱。"%s.bank
@@ -1177,6 +1238,8 @@ func _modal() -> void:
  if modal in ["event","ransom"]:
   button(CARVE,"刻碑 · K",show_controls and pad_choice==options.size()+int(_has_back(modal)))
  if modal=="tools":button(CARVE,"翻页 · Y")
+ if modal in ["tide_bet","redraw_offer","wall_mother","wall_inscription"]:button(BACK,"返回 · Esc / 0")
+ if modal=="wall_mother":button(FLIP,"翻页 · Tab")
  if not message.is_empty():text(message,Vector2(251,309),11,Color("f5bb9b"))
 
 func _draw_carve() -> void:
@@ -1236,10 +1299,85 @@ func _intro() -> void:
  else:center("暴雨将至，民船仍在水上。",Vector2(480,270),12,Color(PAPER,ink_alpha))
  center("点击 / Enter / A 跳过",Vector2(480,328),11,Color(OLD_PAPER,ink_alpha))
 
+func _draw_defeat_cg(reveal:float,dim_for_summary:float) -> void:
+ var full:=Rect2(Vector2.ZERO,EXTENT)
+ draw_rect(full,Color(0.02,0.03,0.05,clampf(reveal*1.15,0.0,1.0)))
+ var zoom:=1.0+0.042*smoothstep(0.0,4.2,summary_time)
+ var cg_size:=EXTENT*zoom
+ var cg_rect:=Rect2((EXTENT-cg_size)*0.5,cg_size)
+ var art:Texture2D=asset(ART_DIR,"defeat_cg_watergate_dark")
+ if art:
+  draw_texture_rect(art,cg_rect,false,Color(1.0,1.0,1.0,reveal))
+ # Subtle drifting rain & dying fish-lantern embers
+ var t:=summary_time
+ for i in range(26):
+  var phase:=fposmod(t*1.65+float(i)*0.37,1.0)
+  var rx:=fposmod(float(i)*97.0-phase*140.0,EXTENT.x+120.0)-40.0
+  var ry:=phase*(EXTENT.y+60.0)-30.0
+  draw_line(Vector2(rx,ry),Vector2(rx-8.0,ry+22.0),Color(0.68,0.78,0.86,0.16*reveal),1.0)
+ for j in range(10):
+  var ep:=fposmod(t*0.42+float(j)*0.29,1.0)
+  var ex:=185.0+float(j)*14.0+sin(t*2.1+float(j))*10.0
+  var ey:=392.0-ep*150.0
+  var ea:=(1.0-ep)*smoothstep(0.0,0.18,ep)*0.72*reveal
+  draw_rect(Rect2(Vector2(ex,ey),Vector2(2,2)),Color(1.0,0.56,0.22,ea))
+ # Cinematic letterbox & dark vignette
+ draw_rect(Rect2(0,0,EXTENT.x,34),Color(0.02,0.03,0.05,0.72*reveal))
+ draw_rect(Rect2(0,EXTENT.y-92,EXTENT.x,92),Color(0.02,0.03,0.05,0.78*reveal))
+ if dim_for_summary>0.0:
+  draw_rect(full,Color(0.02,0.03,0.05,dim_for_summary))
+  return
+ var title_a:=smoothstep(0.40,1.10,summary_time)
+ var sub_a:=smoothstep(0.95,1.55,summary_time)
+ draw_line(Vector2(304,394),Vector2(656,394),Color(0.84,0.42,0.26,0.52*title_a),1.0)
+ center("城 灯 一 盏 盏 熄 去",Vector2(480,425),24,Color(1.0,0.82,0.62,title_a))
+ var reason:String=str(rules.outcome.get("reason",""))
+ var sub:String="永昌水门失守 · "+reason if not reason.is_empty() else "永昌水门失守，黑帆压境……"
+ center(sub,Vector2(480,450),13,Color(0.86,0.81,0.72,sub_a))
+ if summary_time>=1.10:
+  center("点击 / Enter / Space 查看战报",Vector2(480,470),10,Color(OLD_PAPER,0.68*smoothstep(1.10,1.45,summary_time)))
+
+func _draw_victory_cg(reveal:float,dim_for_summary:float) -> void:
+ var full:=Rect2(Vector2.ZERO,EXTENT)
+ draw_rect(full,Color(0.04,0.05,0.07,clampf(reveal*1.15,0.0,1.0)))
+ var zoom:=1.0+0.042*smoothstep(0.0,4.2,summary_time)
+ var cg_size:=EXTENT*zoom
+ var cg_rect:=Rect2((EXTENT-cg_size)*0.5,cg_size)
+ var art:Texture2D=asset(ART_DIR,"victory_cg_watergate_dawn")
+ if art:
+  draw_texture_rect(art,cg_rect,false,Color(1.0,1.0,1.0,reveal))
+ # Warm dawn sunbeams & rising golden lantern sparkles
+ var t:=summary_time
+ for j in range(16):
+  var gp:=fposmod(t*0.34+float(j)*0.23,1.0)
+  var gx:=140.0+fposmod(float(j)*61.0,680.0)+sin(t*1.6+float(j))*12.0
+  var gy:=410.0-gp*220.0
+  var ga:=(1.0-gp)*smoothstep(0.0,0.22,gp)*0.78*reveal
+  draw_rect(Rect2(Vector2(gx,gy),Vector2(2,2)),Color(1.0,0.84,0.44,ga))
+ draw_rect(Rect2(0,0,EXTENT.x,32),Color(0.03,0.04,0.06,0.58*reveal))
+ draw_rect(Rect2(0,EXTENT.y-92,EXTENT.x,92),Color(0.03,0.04,0.06,0.74*reveal))
+ if dim_for_summary>0.0:
+  draw_rect(full,Color(0.03,0.04,0.06,dim_for_summary))
+  return
+ var title_a:=smoothstep(0.40,1.10,summary_time)
+ var sub_a:=smoothstep(0.95,1.55,summary_time)
+ draw_line(Vector2(304,394),Vector2(656,394),Color(0.95,0.74,0.40,0.62*title_a),1.0)
+ var heading:String="水 门 报 晓" if rules.outcome.get("story",false) else "五 更 破 晓"
+ center(heading,Vector2(480,425),24,Color(1.0,0.92,0.72,title_a))
+ var sub:String="海面肃清 · 民船齐渡，守望灯长明" if rules.outcome.get("closure","")=="cleared" else "天亮了，民船安渡 · 永昌水门完好如初"
+ center(sub,Vector2(480,450),13,Color(0.92,0.87,0.76,sub_a))
+ if summary_time>=1.10:
+  center("点击 / Enter / Space 查看战报",Vector2(480,470),10,Color(OLD_PAPER,0.72*smoothstep(1.10,1.45,summary_time)))
+
 func _ending() -> void:
  var outcome:Dictionary=rules.outcome
+ if outcome.result=="lost":
+  _draw_defeat_cg(1.0,0.46)
+ elif outcome.result=="won":
+  _draw_victory_cg(1.0,0.40)
  var page:=Rect2(195,84,570,318)
- glow(page.get_center(),208,Color(1.0,0.63,0.26,0.21))
+ var glow_tint:=Color(0.82,0.28,0.18,0.22) if outcome.result=="lost" else Color(1.0,0.63,0.26,0.21)
+ glow(page.get_center(),208,glow_tint)
  tex(ART_DIR,"stele_victory_banner",page)
  var title:String={"won":"五更破晓","retreat":"弃城 · 守成","lost":"灯灭失守","exit":"更鼓未远"}[outcome.result]
  if outcome.story and outcome.result=="won":title="水门报晓"
@@ -1310,6 +1448,28 @@ func _select_option(i:int) -> void:
  var modal:=overlay if not overlay.is_empty() else rules.mode
  message=""
  match modal:
+  "tide_bet":
+   if i>=0 and i<3:
+    var before:=rules.s.duplicate(true)
+    if rules.wager(i):
+     _cancel_aim()
+     _ambient_beats(before)
+   _back()
+  "redraw_offer":
+   if i>=0 and i<rules.redraw_options(redraw_index).size() and rules.redraw_card(redraw_index,i):
+    _select_hand(-1)
+    game.sound.cue("interact",0.03,80,1.22)
+   _back()
+  "wall_mother":
+   if i<0:_back();return
+   wall_mother=choose_page*3+i
+   if wall_mother>=rules.s.cards.size():return
+   overlay="wall_inscription"
+   choose_page=0
+   pad_choice=0
+  "wall_inscription":
+   if i>=0 and rules.engrave(wall_mother,i):_back()
+   else:overlay="wall_mother";pad_choice=0
   "difficulty":
    if i<0 or i>2:return
    rules=EngineRules.new(i,false,opening_seed,opening_carry)
@@ -1469,10 +1629,25 @@ func _retain_hand(index:int) -> void:
 
 func _redraw_hand(index:int) -> void:
  if _presentation_locked() or not overlay.is_empty():return
- if rules.redraw_card(index):
-  _select_hand(-1)
-  game.sound.cue("interact",0.03,80,1.22)
- else:message="先选一张手牌。每回合免费换一次，需有不同可抽牌。"
+ if rules.redraw_options(index).is_empty():
+  message="先选一张手牌。每回合免费换一次，需有不同可抽牌。"
+  return
+ redraw_index=index
+ overlay="redraw_offer"
+ choose_page=0
+ pad_choice=0
+
+func _open_wager() -> void:
+ if _presentation_locked() or tutorial!=null or not overlay.is_empty() or rules.s.get("bet_used",false) or rules.s.lamp<=2:return
+ overlay="tide_bet"
+ choose_page=0
+ pad_choice=0
+
+func _open_engraving() -> void:
+ if not rules.can_engrave():return
+ overlay="wall_mother"
+ choose_page=0
+ pad_choice=0
 
 func _end_turn() -> void:
  if rules.mode!="play" or _presentation_locked() or tutorial!=null:return
@@ -1488,7 +1663,7 @@ func _choose_target(i:int) -> void:
  if selected>=0 and not _lamp_selected():_act_card(selected,target)
 
 func _can_escort() -> bool:
- return rules.mode=="play" and target>=0 and target<rules.s.intent.size() and rules.s.intent[target].id in ["T09","T20"]
+ return rules.mode=="play" and target>=0 and target<rules.s.intent.size() and (rules.s.intent[target].id in ["T09","T20"] or rules.s.intent[target].get("disguised",false))
 
 func _escort() -> void:
  var before:=rules.s.duplicate(true)
@@ -1565,7 +1740,7 @@ func _step_cell(dx:int,dy:int) -> void:
  if lamp_cell<0:return
  var count:=3 if rules.columns(rules.s)>=4 else 2
  var side:=posmod(Pattern.side(lamp_cell)+dx,count)
- var row:=posmod(Pattern.lane(lamp_cell)+dy,3)
+ var row:=posmod(Pattern.lane(lamp_cell)+dy,Sea.ROWS)
  lamp_cell=Pattern.COLUMNS[side][row]
 
 func _toggle_menu() -> void:
@@ -1593,7 +1768,7 @@ func _carving_allowed(which:String) -> bool:
  return which in ["reward","shop","event","ransom"]
 
 func _has_back(which:String) -> bool:
- return which in ["card_choice","setup","event","shop","ransom","carve","tools","workshop","camp","market"]
+ return which in ["tide_bet","redraw_offer","wall_mother","wall_inscription","card_choice","setup","event","shop","ransom","carve","tools","workshop","camp","market"]
 
 func _option_count(which:String) -> int:
  match which:
@@ -1602,7 +1777,9 @@ func _option_count(which:String) -> int:
    return rules.s.cards.size() if not rules.node_task.is_empty() else {"workshop":5,"camp":4,"market":5}[which]
   "setup":return rules.unlocked_legacy.size()
   "reward","shop":return rules.rewards.size()
-  "carve":return rules.s.cards.size()
+  "wall_mother","carve":return rules.s.cards.size()
+  "redraw_offer":return rules.redraw_options(redraw_index).size()
+  "tide_bet","wall_inscription":return 3
   "ransom":return rules.s.ransom.size()
   "city_support":return 1
   "confirm":return 2
@@ -1642,7 +1819,8 @@ func _next_page(which:String,step:=1) -> void:
  pad_choice=0
 
 func _summary_ready() -> bool:
- return not _presentation_locked() and (summary_time>=2.0 or rules.outcome.get("result","")=="exit")
+ var wait:=2.8 if rules.outcome.get("result","") in ["lost","won"] else 2.0
+ return not _presentation_locked() and (summary_time>=wait or rules.outcome.get("result","")=="exit")
 
 func _finish_if_ready(action:=1) -> void:
  if _summary_ready():game.close_night_watch(action)
@@ -1815,6 +1993,13 @@ func input(event:InputEvent) -> void:
  var modal:=overlay if not overlay.is_empty() else rules.mode
  if event is InputEventMouseButton:
   mouse_at=local_point(event)
+  if event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and dragging:
+   if modal=="play" and not _presentation_locked():_drop_at_pointer()
+   else:
+    dragging=false
+    release_at=Vector2.INF
+    sea_origin=Sea.NONE
+   return
   if modal in MenuView.MODES and intro_left<=0.0 and not _presentation_locked() and not (event.button_index==MOUSE_BUTTON_LEFT and MENU.has_point(mouse_at)):
    show_controls=false
    menus.pointer(self,modal,event)
@@ -1841,6 +2026,10 @@ func input(event:InputEvent) -> void:
   if click or key in [KEY_SPACE,KEY_ENTER,KEY_END]:juice.accelerate()
   return
  if rules.mode=="ending":
+  if not _summary_ready():
+   if rules.outcome.get("result","") in ["lost","won"] and summary_time>=1.10 and (click or key in [KEY_ENTER,KEY_SPACE]):
+    summary_time=2.8
+   return
   if key in [KEY_LEFT,KEY_RIGHT]:summary_choice=posmod(summary_choice+(1 if key==KEY_RIGHT else -1),3)
   if click:
    for i in range(SUMMARY_BUTTONS.size()):
@@ -1889,6 +2078,7 @@ func input(event:InputEvent) -> void:
   if key>=KEY_1 and key<=KEY_3:_select_option(key-KEY_1)
   if key==KEY_0 and _has_back(which):_select_option(-1)
   if key==KEY_K and _carving_allowed(which):_open_carve()
+  if key==KEY_I and rules.can_engrave() and overlay.is_empty():_open_engraving()
   if key in [KEY_TAB,KEY_LEFT,KEY_RIGHT]:_next_page(which,-1 if key==KEY_LEFT else 1)
   if click:
    if which=="city_support" and CITY_AID_CONTINUE.has_point(mouse_at):_back();return
@@ -1897,14 +2087,17 @@ func input(event:InputEvent) -> void:
    if CARVE.has_point(mouse_at):
     if _carving_allowed(which):_open_carve();return
     if which in ["carve","tools"]:_next_page(which);return
-   if FLIP.has_point(mouse_at) and which in ["card_choice","setup","shop","workshop","camp","market"]:_next_page(which);return
+   if FLIP.has_point(mouse_at) and which in ["wall_mother","card_choice","setup","shop","workshop","camp","market"]:_next_page(which);return
    for i in range(_visible_options(which)):
     if _choose_box(i).has_point(mouse_at):_select_option(i);return
   return
  match key:
-  KEY_TAB:overlay="deck"
-  KEY_I:overlay="relics"
-  KEY_M:_open_mobilize()
+  KEY_TAB:
+   dragging=false;release_at=Vector2.INF;overlay="deck"
+  KEY_I:
+   dragging=false;release_at=Vector2.INF;overlay="relics"
+  KEY_M:
+   dragging=false;release_at=Vector2.INF;_open_mobilize()
   KEY_SPACE,KEY_ENTER:_play_selected()
   KEY_END:_request_end_turn()
   KEY_Q,KEY_E:_turn_target(1 if key==KEY_E else -1)
@@ -1917,16 +2110,18 @@ func input(event:InputEvent) -> void:
    _burn_card(selected if selected>=0 else hover)
   KEY_V:_clear_vortex()
   KEY_G:
-   if rules.can_seal_gate():_seal_gate()
-   elif _can_escort():_escort()
+   if _can_escort():_escort()
+   elif rules.can_seal_gate():_seal_gate()
   KEY_H:_retain_hand(selected if selected>=0 else hover)
   KEY_T:_redraw_hand(selected if selected>=0 else hover)
+  KEY_B:_open_wager()
   KEY_W:_whale_round()
   KEY_Z,KEY_X,KEY_C:_use_gadget([KEY_Z,KEY_X,KEY_C].find(key))
   KEY_U,KEY_J,KEY_K,KEY_L:_use_seal([KEY_U,KEY_J,KEY_K,KEY_L].find(key))
  if key>=KEY_1 and key<=KEY_9:_select_hand(key-KEY_1)
  if not click:return
  if SEAL_GATE.has_point(mouse_at) and rules.can_seal_gate():_seal_gate();return
+ if WAGER.has_point(mouse_at):_open_wager();return
  if REDRAW.has_point(mouse_at):_redraw_hand(selected if selected>=0 else hover);return
  if END_TURN.has_point(mouse_at):_end_turn();return
  if BOOK.has_point(mouse_at):overlay="deck";return
@@ -1959,7 +2154,21 @@ func input(event:InputEvent) -> void:
   return
  var card:=_hand_at(mouse_at)
  if card>=0:
-  if selected==card:
+  var hand_card:Dictionary=rules.s.hand[card]
+  var card_price:int=rules.card_cost(rules.s,hand_card)
+  var block_reason:String=rules.unavailable_reason(hand_card)
+  if card_price>int(rules.s.ap) or not block_reason.is_empty():
+   message="更漏不足！需要 %d 点，当前剩余 %d 点"%[card_price,int(rules.s.ap)] if card_price>int(rules.s.ap) else block_reason
+   juice.pulse("ap",Vector2(72,421))
+   juice.impact(_drawn_hand_rect(card).get_center(),Juice.RED,6,26,-10)
+   game.sound.cue("ui_pause",0.01,100,0.72,-1)
+   return
+  var now_ms:=Time.get_ticks_msec()
+  var is_double_click:bool=(card==last_card_click_idx and now_ms-last_card_click_ms<=350)
+  last_card_click_ms=now_ms
+  last_card_click_idx=card
+  if is_double_click and selected==card:
+   last_card_click_idx=-1
    if _free_target_card():
     _play_selected()
     return
@@ -1972,7 +2181,7 @@ func input(event:InputEvent) -> void:
      _act_card(selected,foes[0])
      return
    message="请点击海面上的敌船或目标格释放"
-  else:
+  elif selected!=card:
    _select_hand(card)
   press_at=mouse_at
   dragging=true
@@ -2536,7 +2745,7 @@ func _drop_at_pointer() -> void:
  release_at=Vector2.INF
 
 func view_neutral(slot:int) -> bool:
- return slot>=0 and slot<rules.s.intent.size() and rules.s.intent[slot].id in ["T09","T20","T40"]
+ return slot>=0 and slot<rules.s.intent.size() and (rules.s.intent[slot].id in ["T09","T20","T40"] or rules.s.intent[slot].get("disguised",false))
 
 
 func begin_tutorial() -> void:

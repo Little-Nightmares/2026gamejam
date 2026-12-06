@@ -428,11 +428,20 @@ func draw_board(stage,state:Dictionary,board:Array,cursor:Vector2i,preview:Dicti
   var size:=Vector2(26,9)*(0.65+wave*0.8)
   stage.draw_texture_rect(WAVE,Rect2(at-size*0.5,size),false,Color(WATER,0.49*(1.0-wave)))
  for y in range(Sea.ROWS):
-  var at:Vector2=stage._world_point(point(-0.07,y+0.5))
-  stage.text(Sea.LANES[y],at+Vector2(6,12),11,Color(PAPER,0.82))
+  var at:Vector2=stage._world_point(point(0.05,y+0.5))
+  var lx:float=maxf(at.x+4.0,152.0)
+  var ly:float=at.y-(8.0 if y==Sea.ROWS-1 else 0.0)
+  var label:String=Sea.LANES[y]
+  var lw:float=float(stage.width(label,10))+10.0
+  stage.draw_rect(Rect2(lx-4.0,ly-1.0,lw,14.0),Color(0.05,0.08,0.12,0.52))
+  stage.text(label,Vector2(lx,ly+10.0),10,Color(PAPER,0.88))
  for x in range(Sea.COLS):
-  var at:Vector2=stage._world_point(point(x+0.5,3.0))
-  stage.center(["外海","远水","中湾","近礁","门前"][x],at+Vector2(0,12),10,PAPER)
+  var at:Vector2=stage._world_point(point(x+0.5,float(Sea.ROWS)))
+  var col_y:float=minf(at.y+8.0,342.0)
+  var label:String=["外海","远水","中湾","近礁","门前"][x]
+  var lw:float=float(stage.width(label,10))+10.0
+  stage.draw_rect(Rect2(at.x-lw*0.5,col_y-10.0,lw,13.0),Color(0.05,0.08,0.12,0.48))
+  stage.center(label,Vector2(at.x,col_y),10,Color(PAPER,0.86))
  _wake_and_flags(stage,board,state)
  for spark in shot_embers:
   var u:=clampf(1.0-(float(spark.until)-age)/0.24,0,1)
@@ -685,7 +694,7 @@ func draw_wave_preview(stage,state:Dictionary,pointer:Vector2) -> void:
   if label.grow(3).has_point(pointer) or picture.has_point(pointer):
    var hint:=Rect2(label.position+Vector2(0,21),Vector2(286,33))
    stage._notice(hint)
-   stage._fit("外海增援 · "+str(D.THREATS[item.id][0])+" · 航道 "+"北中南"[lane],hint.position+Vector2(8,13),263,10,GOLD)
+   stage._fit("外海增援 · "+str(D.THREATS[item.id][0])+" · 航道 "+Sea.LANES[clampi(lane,0,Sea.LANES.size()-1)],hint.position+Vector2(8,13),263,10,GOLD)
    stage._fit(str(item.intent)+" · "+str(D.THREATS[item.id][7]),hint.position+Vector2(8,26),263,9,PAPER)
 
 const RackPattern=preload("res://scripts/ancient/night_watch/nw_patterns.gd")

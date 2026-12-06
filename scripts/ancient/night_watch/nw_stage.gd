@@ -413,7 +413,8 @@ func _choose_box(i:int) -> Rect2:
 
 func _lacquer(rect:Rect2,lit:=false,tint:=Color.WHITE) -> void:
  var mesh:=asset(UI_DIR,"ui_npc_seal")
- draw_texture_rect_region(mesh,rect,Rect2(0,37,84,24),tint)
+ var draw_tint:=tint if lit else Color(tint.r*0.76,tint.g*0.79,tint.b*0.86,tint.a*0.84)
+ draw_texture_rect_region(mesh,rect,Rect2(0,37,84,24),draw_tint)
  if lit:
   draw_line(rect.position+Vector2(8,2),Vector2(rect.end.x-8,rect.position.y+2),ACCENT)
   draw_line(Vector2(rect.position.x+12,rect.end.y-4),rect.end-Vector2(12,4),Color(ACCENT,0.42))
@@ -575,7 +576,7 @@ func _delta_readout(field:String,at:Vector2,tint:Color) -> void:
  _chip(r,label,tint if amount>0 else RED,11)
 
 func _top(s:Dictionary) -> void:
- _prop("top_water_ruler",Rect2(242,7,476,56))
+ _prop("top_water_ruler",Rect2(242,7,476,56),Color(0.86,0.89,0.94,0.92))
  var watch:=rules.table_watch()
  var title:String=(("剧情 "+D.NUMERALS[s.watch]+"更") if rules.story else (D.NUMERALS[s.watch]+"更"))+" · "+D.WATCHES[watch]
  _fit(title if tutorial==null else "水门演练",Vector2(270,35),139,16,PAPER)
@@ -601,13 +602,14 @@ func _top(s:Dictionary) -> void:
  if rules.route:
   var tune:Array=rules.DefenseMap.MUTATORS[rules.route.mutator]
   _chip(Rect2(407,60,146,18),"夜局 · "+tune[0],ACCENT)
- _pulsed_icon(P.Icon.STELE,Rect2(581,62,16,16),"relic",ACCENT)
  var relic:=D.name_of(s.legacy) if not s.legacy.is_empty() else ""
  if not s.relics.is_empty():relic=D.name_of(s.relics[-1])+" +%d"%s.relics.size()
  if juice.badge_amount("relic")>0 and not recent_relic.is_empty():relic=recent_relic
  var breakers:Array=s.relics.filter(func(id):return D.BREAKERS.has(id))
  if not breakers.is_empty():relic="破局 · "+D.name_of(breakers[-1])
- if not relic.is_empty():_fit(relic,Vector2(600,74),106,10,OLD_PAPER)
+ if not relic.is_empty():
+  _pulsed_icon(P.Icon.STELE,Rect2(581,62,16,16),"relic",ACCENT)
+  _fit(relic,Vector2(600,74),106,10,OLD_PAPER)
  if tutorial==null:button(MENU,"菜单 · Esc")
 
 func _oil_bar(rect:Rect2,value:float,hue:Color) -> void:
@@ -621,7 +623,7 @@ func _oil_bar(rect:Rect2,value:float,hue:Color) -> void:
   draw_line(rect.position+Vector2(x,rect.size.y-2),rect.position+Vector2(x,rect.size.y-1),Color(INK,0.33))
 
 func _status(s:Dictionary) -> void:
- _prop("ink_wash_left",Rect2(0,48,152,232 if s.steles.is_empty() else 286))
+ _prop("ink_wash_left",Rect2(0,48,152,232 if s.steles.is_empty() else 286),Color(0.80,0.84,0.92,0.94))
  var loss:=juice.vignette
  var lp:=Vector2(10+roundf(sin(juice.time*104)*loss*5),56)
  _prop("lantern_hp_badge",Rect2(lp,Vector2(36,36)),Color.WHITE.lerp(Juice.RED,loss))
@@ -834,8 +836,8 @@ func _wrap(label:String,at:Vector2,bound:float,font_size:int,tint:Color,max_line
 
 func _hand(s:Dictionary) -> void:
  _prop("hourglass_ap_badge",Rect2(16,359,112,44).grow(beat_pulse*0.6))
- text("更漏",Vector2(64,373),8,OLD_PAPER)
- center("%d/%d"%[s.ap,rules.ap_cap(s)],Vector2(96,390),22,ACCENT)
+ text("更漏",Vector2(62,377),8,OLD_PAPER)
+ center("%d/%d"%[s.ap,rules.ap_cap(s)],Vector2(96,392),21,ACCENT)
  button(BOOK,"牌库 · Tab")
  button(BURN,"燃灯 · F",false,not s.burn)
  if rules.mode=="play":
@@ -845,7 +847,9 @@ func _hand(s:Dictionary) -> void:
    var pulse:=0.83+0.17*sin(beat_phase*TAU)
    _lacquer(SEAL_GATE,true,Color(1.0,0.92,pulse))
    center("落闸收官 · G / A",SEAL_GATE.get_center()+Vector2(0,4),14,ACCENT)
- text("抽牌 %d   弃牌 %d"%[s.deck.size(),s.discard.size()],Vector2(148,467),9,Color(PAPER,0.74))
+ var pile_txt:String="抽牌 %d   弃牌 %d"%[s.deck.size(),s.discard.size()]
+ draw_rect(Rect2(144,457,width(pile_txt,9)+8,13),Color(0.05,0.08,0.12,0.55))
+ text(pile_txt,Vector2(148,467),9,Color(PAPER,0.84))
  var active:=selected if selected>=0 else hover
  for i in range(s.hand.size()):
   if i!=active:_render_hand_card(s.hand[i],i,false)
@@ -1132,7 +1136,7 @@ func _draw_dock_forecast(s:Dictionary) -> void:
  var x:=160.0
  for wave in range(int(s.wave_index),s.revealed_waves.size()):
   var entries:Array=s.revealed_waves[wave]
-  var brief:Array=entries.map(func(entry):return "%s·%s"%["北中南".substr(entry.row,1),D.THREATS[entry.id][0]])
+  var brief:Array=entries.map(func(entry):return "%s·%s"%[Sea.LANES[clampi(int(entry.row),0,Sea.LANES.size()-1)],D.THREATS[entry.id][0]])
   var label:="低埠望潮 · %d 波  %s"%[wave+1,"／".join(brief)]
   var chip:=Rect2(x,68,width(label,9)+17,17)
   _chip(chip,label,BLUE,9)

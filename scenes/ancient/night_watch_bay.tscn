@@ -22,7 +22,7 @@ glow_hdr_threshold = 0.90
 shader = ExtResource("2")
 shader_parameter/sky_sheen = 0.56
 shader_parameter/watch_bay = 1.0
-shader_parameter/quay_edge = -9.0
+shader_parameter/quay_edge = -11.5
 shader_parameter/deep = Color(0.036, 0.079, 0.128, 1)
 shader_parameter/far_deep = Color(0.019, 0.043, 0.077, 1)
 

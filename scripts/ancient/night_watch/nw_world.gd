@@ -420,14 +420,14 @@ func tick(delta:float,state:Dictionary,result:String) -> void:
   storm_audio.volume_db=lerpf(storm_audio.volume_db,-13.5+float(state.watch)*0.15-dawn*24.0,1.0-exp(-delta*1.2))
   for i in range(mist_planes.size()):mist_planes[i].position.y=river.position.y+0.24+0.38*i
   var environment:Environment=bay.get_node("WorldEnvironment").environment
-  environment.ambient_light_color=Color("657ca8").lerp(Color("9baeb7"),mist*0.48).lerp(Color("b0dfc4"),dawn)
-  environment.ambient_light_energy=0.21+mist*0.016+dawn*0.39
+  environment.ambient_light_color=Color("3c537e").lerp(Color("7d95a6"),mist*0.48).lerp(Color("b0dfc4"),dawn)
+  environment.ambient_light_energy=0.145+mist*0.015+dawn*0.42
   environment.fog_enabled=mist>0.02
-  environment.fog_light_color=Color("758f91")
-  environment.fog_density=mist*0.003
+  environment.fog_light_color=Color("4b6779")
+  environment.fog_density=mist*0.0036
   var moon:DirectionalLight3D=bay.get_node("Moonlight")
-  moon.light_color=Color("a1c7ef").lerp(Color("e5b7ab"),blood_tide*0.77).lerp(Color("ffe8b1"),dawn)
-  moon.light_energy=1.03-mist*0.19-gale*0.32+dawn*0.56
+  moon.light_color=Color("7aa7dd").lerp(Color("e5a99c"),blood_tide*0.77).lerp(Color("ffe8b1"),dawn)
+  moon.light_energy=0.74-mist*0.16-gale*0.24+dawn*0.72
   bay.horizon.material_override.set_shader_parameter("watch_cloud",(float(state.watch)+0.7)/4.7)
   for surface in [river.material_override,bay.horizon.material_override]+mist_slices:
    surface.set_shader_parameter("watch_mist",mist)
@@ -453,19 +453,19 @@ func tick(delta:float,state:Dictionary,result:String) -> void:
   var level:=warmth if result!="lost" else 1.0-smoothstep(i*0.12,0.65+i*0.12,dim_time)
   if not lit:level=0.0
   flames[i].visible=lit
-  flames[i].light_energy=1.46*(0.07+0.93*level)*(0.95+sin(age*4.8+i)*0.05+beat_pulse*0.09)
+  flames[i].light_energy=1.92*(0.08+0.92*level)*(0.95+sin(age*4.8+i)*0.05+beat_pulse*0.09)
   if visual and i<halos.size():
    halos[i].global_position=bay.lantern_sprites[i].global_position+Vector3(0,0.04,0.15)
-   halos[i].material_override.set_shader_parameter("intensity",0.62*level)
+   halos[i].material_override.set_shader_parameter("intensity",0.82*level)
  if visual:
   for i in range(pools.size()):
    var pulse:=0.94+sin(age*4.4+i*1.03)*0.065
-   pools[i].light_energy=(1.42 if i==0 else 0.96)*wall_warmth*(pulse+beat_pulse*0.07)
+   pools[i].light_energy=(1.95 if i==0 else 1.32)*wall_warmth*(pulse+beat_pulse*0.07)
  var shape:=RackPattern.scan(state.grid,4 if "R26" in state.relics else 3)
  for i in range(fish.size()):
   fish[i].global_position=sea.point(4.8,float(i)+0.5)+Vector3.UP*1.42
   var lit:bool=i in shape.lanes and result!="lost"
-  fish[i].light_energy=(1.85 if i in shape.pairs else 0.90)*(1.0+0.09*sin(age*3.1+i)) if lit else 0.0
+  fish[i].light_energy=(2.40 if i in shape.pairs else 1.30)*(1.0+0.09*sin(age*3.1+i)) if lit else 0.0
 
 func _atlas_sprite(frame:int,at:Vector3,pixel:float) -> Sprite3D:
  var sprite:=Sprite3D.new()
@@ -482,10 +482,10 @@ func _atlas_sprite(frame:int,at:Vector3,pixel:float) -> Sprite3D:
 
 func _make_crisis_props() -> void:
  searchlight=SpotLight3D.new()
- searchlight.light_color=Color("ffd296")
- searchlight.spot_angle=17.0
- searchlight.spot_range=19.0
- searchlight.light_energy=0.65
+ searchlight.light_color=Color("f6c27a")
+ searchlight.spot_angle=24.0
+ searchlight.spot_range=18.0
+ searchlight.light_energy=0.22
  searchlight.position=Vector3(8.3,4.16,-1.92)
  night_fx.add_child(searchlight)
  for idx in range(6):
@@ -516,7 +516,7 @@ func _tick_crisis_props(delta:float,level:int,result:String) -> void:
  var watch_angle:=sin(age*0.54)*0.34-0.13
  var heading:=Vector3(-1.0,-0.31,sin(watch_angle)).normalized()
  searchlight.look_at(searchlight.position+heading)
- searchlight.light_energy=(0.78+sin(age*1.9)*0.10)*(1.0-dawn*0.85)*(1.0-ruin_heat*0.35)
+ searchlight.light_energy=(0.24+sin(age*1.9)*0.04)*(1.0-dawn*0.85)*(1.0-ruin_heat*0.35)
  sea.spot_origin=searchlight.position
  sea.spot_heading=heading
  for sheet in mist_slices:

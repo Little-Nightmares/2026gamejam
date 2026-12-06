@@ -42,7 +42,7 @@ void fragment() {
 	// Align water pixels to the 186x69 Codixel street scale (~12.5 pixels per meter).
 	vec2 cell_id = floor(position_world.xz * vec2(12.5, 11.0));
 	float z_from_edge = max(position_world.z - quay_edge, 0.0);
-	float row_idx = floor(z_from_edge * 11.0);
+	float row_idx = floor((position_world.z - quay_edge) * 11.0);
 	float shore_shadow = 1.0 - smoothstep(0.0, 3.0, row_idx + 0.35);
 	float shore_glints = smoothstep(0.8, 4.0, row_idx + 0.35);
 	float depth_t = clamp(z_from_edge / 6.5, 0.0, 1.0);

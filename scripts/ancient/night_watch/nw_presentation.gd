@@ -109,6 +109,7 @@ static func incoming(rules:Rules) -> Dictionary:
  var hits:Array=[]
  if model.s.tide>=4 and not "R25" in model.s.relics:model._gate(model.s,-2)
  var start:float=model.s.lamp
+ model._changing_watch(model.s)
  model._resolve_threats(hits)
  var shield:=0.0
  var hit_loss:=0.0

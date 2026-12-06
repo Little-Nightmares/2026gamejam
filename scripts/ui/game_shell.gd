@@ -447,6 +447,7 @@ func return_to_title() -> void:
 
 func show_credits() -> void:
 	screen = "credits"
+	get_tree().paused = true
 	menu_root.show()
 	clear_menu("永 昌 刻 痕", "感谢游玩", "制作人员")
 	menu_note.text = "《永昌刻痕》项目组\n\n使用 Godot Engine 制作"

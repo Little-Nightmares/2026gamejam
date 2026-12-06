@@ -87,7 +87,7 @@ static func cells(center:Vector2i,pattern:String) -> Array[Vector2i]:
   for y in range(ROWS):
    var point:=Vector2i(x,y)
    var d:=point-center
-   if (pattern=="blast" and absi(d.x)<=1 and absi(d.y)<=1) or (pattern=="cross" and d.length_squared()<=1) or (pattern=="lane" and d.y==0) or (pattern=="all") or d==Vector2i.ZERO:
+   if (pattern=="blast" and absi(d.x)<=1 and absi(d.y)<=1) or (pattern=="cross" and d.length_squared()<=1) or (pattern=="lane" and d.y==0) or (pattern=="column" and d.x==0) or (pattern=="all") or d==Vector2i.ZERO:
     points.append(point)
  points.erase(center)
  points.push_front(center)

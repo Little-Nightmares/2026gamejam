@@ -202,7 +202,12 @@ func goal_marker() -> String:
     return "modern.shore_kitchen" if facts.get("modern.shore_lamps",false) else "modern.shore_lamps"
    if facts.get("modern.crisis_resolved",false):
     return "modern.board" if facts.get("modern.ticket",false) or game.state.results.has("activity.ticket") else "activity.ticket"
-   if facts.get("modern.crisis",false):return "modern.crisis"
+   if facts.get("modern.crisis",false):
+    if facts.get("modern.manifest_seen",false):
+     var owned:Array=PuzzleData.recorded(game.state,"crisis_options")
+     for pair in [["panorama","modern.panorama"],["table","modern.push"],["ginger","modern.ginger"],["cart","modern.cart"]]:
+      if pair[0] not in owned:return pair[1]
+    return "modern.crisis"
    if facts.get("modern.started",false):
     if not game.state.results.has("activity.saw"):return "activity.saw"
     if facts.get("modern.fold",false) or facts.get("modern.record",false):return "modern.crisis"
@@ -220,7 +225,7 @@ func goal_marker() -> String:
    if facts.get("future.alarm",false):
     var power:=FutureData.power(game.state)
     if FutureData.exact_isolation(power.isolated):return "future.main_switch"
-    if game.state.floor_id!=1:return "future.template"
+    if game.state.floor_id!=1 and not facts.get("future.template_seen",false):return "future.template"
     for branch in range(1,6):
      if not power.measured.any(func(number):return int(number)==branch):
       return "future.breaker%d"%branch
@@ -271,7 +276,7 @@ func goal() -> String:
    if game.state.choices.get("modern.ferry","")=="shore":return "去岸边长桌看看周师傅和周阿婆"
    if f.get("modern.crisis_resolved",false):
     return "回码头决定是否登船" if f.get("modern.ticket",false) or game.state.results.has("activity.ticket") else "去旧渡口帮阿诚核对末班船票"
-   if f.get("modern.crisis",false):return "走访诉求、收集筹码，在候船牌或刻痕簿配对"
+   if f.get("modern.crisis",false):return "将待登船降至 40 人以内：收集筹码并在候船牌配对"
    if f.get("modern.started",false):
     if not game.state.results.has("activity.saw"):return "到新食集旁帮周阿婆锯短旧竹架"
     return "回旧渡码头看候船名单" if f.get("modern.fold",false) or f.get("modern.record",false) else "找 1F 小舟折纸船，或上 2F 帮小陆录河声"
@@ -388,6 +393,7 @@ func interact(marker) -> void:
   "future.dim1","future.dim2","future.dim3":
    game.open_future_puzzle("quiet",int(id.right(1))+2)
   "future.template":
+   set_fact("future.template_seen")
    game.open_future_puzzle("topology")
   "future.breaker1","future.breaker2","future.breaker3","future.breaker4","future.breaker5":
    game.open_future_puzzle("meter",int(id.right(1)))
@@ -398,6 +404,7 @@ func interact(marker) -> void:
    game.sound.cue("future_alarm")
    game.speak(id,func():
     set_fact(id)
+    set_fact("future.template_seen")
     crisis_intro=""
     game.open_future_puzzle("topology"))
   "ending.gaze":
@@ -508,10 +515,10 @@ func finish_journey() -> void:
  tween.tween_method(func(p:Vector2):game.player.teleport_to(p),at,Vector2(4500,at.y),seconds)
  await tween.finished
  await game.hud.cover_with_ink()
- game.mode=game.Mode.EXPLORE
  if game.get_parent().has_method("show_credits"):
   game.get_parent().show_credits()
  else:
+  game.mode=game.Mode.EXPLORE
   await game.hud.reveal_from_ink()
   game.player.set_physics_process(true)
   game.player.controllable=true

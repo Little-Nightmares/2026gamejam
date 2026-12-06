@@ -667,8 +667,9 @@ func point_to_objective(screen_x:float,destination:String,just_offscreen:=false,
 	var direction := "←" if screen_x < -margin else ("→" if screen_x > width+margin else "")
 	_pin_button.visible=objective.visible and not destination.is_empty()
 	if floor_delta!=0:
-		direction="↑" if floor_delta>0 else "↓"
-		destination=(final_label if not final_label.is_empty() else destination)+" · 经"+destination
+		var vert := "↑" if floor_delta>0 else "↓"
+		direction=(direction+vert) if not direction.is_empty() else vert
+		destination="经"+destination+"去"+(final_label if not final_label.is_empty() else ("上层" if floor_delta>0 else "下层"))
 	elif _pin_left>0.0 and direction.is_empty() and not destination.is_empty():
 		direction="◆"
 	objective_arrow.visible=objective.visible and not destination.is_empty() and not direction.is_empty()

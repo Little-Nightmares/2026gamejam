@@ -57,7 +57,7 @@ const CITY_AID_CONTINUE:=Rect2(355,341,250,26)
 const FIRST_SINK_SECONDS:=0.85
 var first_sink_left:=0.0
 const GUIDE_COPY:=[
- "单击手牌再点海格，或直接拖牌 · 留意水面四角水墨落点",
+ "保住城灯、护送民船过门即可取胜 · 单击或拖牌到海格出牌",
  "盯紧左侧来袭预警 · 漏伤 ≥4 会烧毁街坊印章",
  "过门已达标！可按 G 落闸稳赢，或全歼敌舰赢大捷赏金",
 ]
@@ -464,6 +464,8 @@ func _update_view_data() -> void:
  preview_data=rules.simulate_play(index,target,lamp_cell if rules.requires_lamp(card) else -1,lamp_source,sea_origin if retarget else sea_cursor,sea_cursor if retarget else Sea.NONE)
  if preview_data.get("ok",false):
   var preview_rules=EngineRules.new(rules.difficulty,rules.story,int(rules.s.seed))
+  preview_rules.route=rules.route
+  preview_rules.node=rules.node
   preview_rules.s=preview_data.state.duplicate(true)
   incoming=P.incoming(preview_rules)
  else:incoming=P.incoming(rules)
@@ -526,14 +528,14 @@ func _draw() -> void:
    _chip(Rect2(386,135,188,18),"连沉 ×2 · 更漏 +1",ACCENT,11)
  elif turn_banner_left>0.0 and rules.mode=="play" and overlay.is_empty() and not _presentation_locked():
   var alpha:=smoothstep(0.0,0.18,turn_banner_left)*smoothstep(0.0,0.16,1.25-turn_banner_left)
-  var tb:=Rect2(318,86,324,28)
+  var tb:=Rect2(318,104,324,24)
   _lacquer(tb,true,Color(ACCENT,alpha*0.85))
-  center(turn_banner_text,Vector2(480,104),14,Color(ACCENT,alpha))
+  center(turn_banner_text,Vector2(480,120),13,Color(ACCENT,alpha))
  elif gate_notice_left>0.0 and rules.mode=="play" and overlay.is_empty() and not _presentation_locked():
   var caption:="民船已达标！可落闸收官，或全歼敌舰赢大捷"
   if not rules.can_seal_gate():caption="民船已达标！再挡一波，或击溃旗舰后落闸"
-  _lacquer(Rect2(264,81,432,23),true)
-  center(caption,Vector2(480,97),13,ACCENT)
+  _lacquer(Rect2(264,104,432,22),true)
+  center(caption,Vector2(480,119),13,ACCENT)
  if _presentation_locked():
   if not closure_caption.is_empty():
    var banner:=Rect2(288,124,384,64)
@@ -580,7 +582,7 @@ func _top(s:Dictionary) -> void:
  var watch:=rules.table_watch()
  var title:String=(("剧情 "+D.NUMERALS[s.watch]+"更") if rules.story else (D.NUMERALS[s.watch]+"更"))+" · "+D.WATCHES[watch]
  _fit(title if tutorial==null else "水门演练",Vector2(270,35),139,16,PAPER)
- text("更漏 %d / %d"%[s.round,rules.budget()+int(s.grace)],Vector2(272,46),9,OLD_PAPER)
+ text("第 %d / %d 回合"%[s.round,rules.budget()+int(s.grace)],Vector2(272,46),9,OLD_PAPER)
  if rules.mode=="play" and overlay.is_empty() and not s.get("revealed_waves",[]).is_empty():
   _draw_dock_forecast(s)
  if tutorial==null and not s.wave_schedule.is_empty():
@@ -955,13 +957,35 @@ func _card(card:Dictionary,r:Rect2,i:int,hot:bool,transform:Transform2D,cost_ove
  elif r.size.x>=91:text(str(i+1),Vector2(r.end.x-17,r.position.y+18),8,PAPER if card.school!=3 else INK)
  if blocked:draw_rect(r.grow(-2),Color(0.11,0.12,0.14,0.32))
  var lines:=P.card_lines(card)
- for line in range(lines.size()):
-  var phrase:String=lines[line]
-  var size:=clampi(roundi((r.size.x-9)/7.6),12,14)
-  var squeeze:=minf(1.0,(r.size.x-25)/maxf(1.0,width(phrase,size)))
-  var baseline:=Vector2(r.get_center().x,r.end.y-29+line*14)
-  draw_set_transform_matrix(transform*Transform2D(0.0,Vector2(squeeze,1.0),0.0,baseline))
-  center(phrase,Vector2.ZERO,size,ink_color)
+ var wrapped:Array[String]=[]
+ var box_w:float=maxf(40.0,r.size.x-22.0)
+ var fsize:int=11 if lines.size()<=2 else 10
+ for raw_line in lines:
+  var cur:String=""
+  for ch in str(raw_line):
+   if not cur.is_empty() and width(cur+ch,fsize)>box_w:
+    wrapped.append(cur)
+    cur=ch
+   else:cur+=ch
+  if not cur.is_empty():wrapped.append(cur)
+ if wrapped.size()>3:
+  fsize=9
+  wrapped.clear()
+  for raw_line in lines:
+   var cur:String=""
+   for ch in str(raw_line):
+    if not cur.is_empty() and width(cur+ch,fsize)>box_w:
+     wrapped.append(cur)
+     cur=ch
+    else:cur+=ch
+   if not cur.is_empty():wrapped.append(cur)
+  if wrapped.size()>3:
+   wrapped=wrapped.slice(0,3)
+   if wrapped[2].length()>1:wrapped[2]=wrapped[2].substr(0,wrapped[2].length()-1)+"…"
+ var step_y:float=float(fsize+2)
+ var start_y:float=r.end.y-(29.0 if wrapped.size()<=2 else 34.0)
+ for idx in range(wrapped.size()):
+  center(wrapped[idx],Vector2(r.get_center().x,start_y+float(idx)*step_y),fsize,ink_color)
  draw_set_transform_matrix(transform)
  if hot:
   for corner in [r.position+Vector2(4,6),Vector2(r.end.x-8,r.position.y+6),Vector2(r.position.x+5,r.end.y-12),r.end-Vector2(9,12)]:
@@ -976,11 +1000,16 @@ func _chamber(s:Dictionary) -> void:
  if chamber.is_empty():return
  var labels:Dictionary=rules.Tactics.LABELS
  var totals:=PackedStringArray()
- var order:=PackedStringArray()
  for id in labels:
   if chamber.count(id)>0:totals.append("%s×%d"%[labels[id],chamber.count(id)])
- for i in chamber.size():order.append(labels[chamber[i]] if i<int(s.get("chamber_seen",0)) else "?")
- _chip(CHAMBER_HIT,"潮信筒  "+" · ".join(totals)+"   |   "+" / ".join(order),ACCENT,10)
+ var seen:int=mini(chamber.size(),int(s.get("chamber_seen",0)))
+ var next_text:String="下格：未窥（剩 %d）"%chamber.size()
+ if seen>0:
+  var known:=PackedStringArray()
+  for i in range(seen):known.append(labels[chamber[i]])
+  var left:int=chamber.size()-seen
+  next_text="下格："+"→".join(known)+("（余%d未知）"%left if left>0 else "")
+ _chip(CHAMBER_HIT,"潮信筒  "+" · ".join(totals)+"  ｜  "+next_text,ACCENT,10)
 
 func _card_effect(card:Dictionary) -> String:
  var mark:String=rules.Depth.text(card)
@@ -1549,6 +1578,7 @@ func _act_card(index:int,goal_index:int) -> void:
  if retarget and not Sea.inside(sea_origin):
   var valid:=Sea.inside(sea_cursor)
   if card.id in ["swap_wind","lane_shift"]:valid=valid and Sea.at(rules.s.intent,sea_cursor)>=0
+  if card.id=="chain_link":valid=valid and Grid.hostile(Grid.ship(rules.s,sea_cursor))
   if card.id=="stake_wall":valid=Grid.empty_water(rules.s,sea_cursor)
   if card.id=="island_hop":valid=rules.s.devices.has(sea_cursor)
   if card.id=="reroute_current":valid=valid and rules.s.terrain.get(sea_cursor,{}).get("kind")=="current"
@@ -1556,7 +1586,15 @@ func _act_card(index:int,goal_index:int) -> void:
    message="请选择起始海格。"
    return
   sea_origin=sea_cursor
-  message="再选另一艘船。" if card.id=="swap_wind" else "再选一格标定方向。"
+  match card.id:
+   "chain_link":message="再选一艘相邻或同列敌舰。"
+   "swap_wind":message="再选另一艘船。"
+   "lane_shift":message="再选相邻的上方或下方航道。"
+   "ricochet":message="再选相邻斜角海格定弹道。"
+   "reroute_current":message="再选相邻一格标定暗流方向。"
+   "island_hop":message="再选一格空白海面移置装置。"
+   "stake_wall":message="再选同航道相邻空格连建木桩。"
+   _:message="再选一格标定方向。"
   return
  var result:=rules.play(index,goal_index,lamp_cell,lamp_source,sea_origin if retarget else sea_cursor,sea_cursor if retarget else Sea.NONE,pending_choices)
  if not result.ok:

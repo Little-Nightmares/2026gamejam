@@ -120,10 +120,11 @@ func _spawn(card:Dictionary,origin:Vector3) -> Sprite3D:
  sprite.alpha_scissor_threshold=0.2
  sprite.billboard=BaseMaterial3D.BILLBOARD_FIXED_Y
  sprite.pixel_size=(6.63 if card.id=="T35" else 2.60)/maxf(sprite.texture.get_width(),sprite.texture.get_height())
- sprite.shaded=true
+ sprite.shaded=false
  if card.id=="T35":sprite.scale.y=0.74
- sprite.flip_h=card.id in ["T03","T07","T13","T14","T15","T16","T18","T25","T26","T27","T30"]
- sprite.modulate=Color("cfc09e") if D.THREATS[card.id][1]=="水" else Color("f3debd")
+ var art_stem:String=str(P.threat_art(appearance)[1])
+ sprite.flip_h=(not art_stem.begins_with("v13_enemy_")) and (card.id in ["T03","T07","T13","T14","T15","T16","T18","T25","T26","T27","T30"])
+ sprite.modulate=Color("c5dce6") if D.THREATS[card.id][1]=="水" else Color("f2eadc")
  sprite.position=origin
  carrier.add_child(sprite)
  return sprite

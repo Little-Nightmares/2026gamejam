@@ -118,7 +118,18 @@ func _trigger_steles() -> void:
    var light_cell:=-1
    for pos in Pattern.slots(columns(s)):
     if not s.grid[pos]:light_cell=pos;break
-   if card.id not in D.Catalog.LAMPS or light_cell>=0:Extended.apply(self,s,card,target,target.get("sea_cell",Vector2i(2,1)),Sea.NONE,light_cell,scale)
+   var ext_target:Dictionary=target
+   if card.id=="salvage_crew":
+    ext_target={}
+    for threat in Sea.ordered(s.intent):
+     if threat.get("id","")=="T05":ext_target=threat;break
+   elif card.id=="rescue_hook":
+    ext_target={}
+    for threat in Sea.ordered(s.intent):
+     if threat.get("id","") in ["T09","T20","T40"]:ext_target=threat;break
+   var ext_cell:Vector2i=ext_target.get("sea_cell",Vector2i(2,1))
+   if (card.id not in D.Catalog.LAMPS or light_cell>=0) and Extended.validate(self,s,card,ext_target,ext_cell,light_cell).is_empty():
+    Extended.apply(self,s,card,ext_target,ext_cell,Sea.NONE,light_cell,scale)
   if f.has("special") and not spatial:
    if f.special in D.COUNTER_CARDS:Builds.counterplay(self,s,f.special,target,scale)
    else:Builds.apply(self,s,f.special,target,scale)
@@ -732,8 +743,36 @@ func _affordable_attack(state:Dictionary,card:Dictionary) -> bool:
 func _tactical_roles(card:Dictionary) -> Array[String]:
  return D.Catalog.tactical_roles(card)
 
+func _card_playable_now(state:Dictionary,card:Dictionary) -> bool:
+ if card_cost(state,card)>int(state.ap):return false
+ if card.id=="last_light" and float(state.lamp)>5.0:return false
+ if card.id=="mine_link" and not state.devices.values().any(func(d):return d.get("id","")=="lay_mine"):return false
+ if card.id=="meld_card" and not Tactics.can_transfer(state.hand).is_empty():return false
+ if card.id=="mirror_lamp":
+  var ok:=false
+  for pos in Pattern.slots(columns(state)):
+   if Pattern.opposite(pos)>=0 and state.grid[pos] and not state.grid[Pattern.opposite(pos)]:ok=true;break
+  if not ok:return false
+ if card.id=="lure_dark":
+  var ok:=false
+  for lane in range(Sea.ROWS):
+   if Tactics.validate(state,"lure_dark",Vector2i(0,lane),Sea.NONE).is_empty():ok=true;break
+  if not ok:return false
+ if card.id=="ignite_barrel":
+  var ok:bool=not state.fire.is_empty() or state.intent.any(func(foe):return foe.get("id","") in ["T30","T41"])
+  if not ok:return false
+ if card.id=="chain_link":
+  var foes:Array=state.intent.filter(func(foe):return Grid.hostile(foe))
+  var ok:=false
+  for a in foes:
+   for b in foes:
+    if a!=b and (Sea.adjacent(a,b) or a.sea_cell.x==b.sea_cell.x):ok=true;break
+   if ok:break
+  if not ok:return false
+ return true
+
 func _fits_role(state:Dictionary,card:Dictionary,roles:Array) -> bool:
- return card_cost(state,card)<=int(state.ap) and _tactical_roles(card).any(func(role):return role in roles)
+ return _card_playable_now(state,card) and _tactical_roles(card).any(func(role):return role in roles)
 
 func _take_role(state:Dictionary,roles:Array) -> bool:
  var held:Array=state.hand.map(func(card):return card.id)
@@ -1070,7 +1109,7 @@ func _arrive_wave() -> void:
   s.reserve.erase("T12")
   if s.p3==3:
    _progress(s,10*int(s.lights)*(2 if pattern(s).full else 1))
-   _light(s,columns(s)*2)
+   _light(s,Pattern.slots(columns(s)).size())
    s.effects_log.append({"kind":"phase","label":"破晓 · 全城鱼灯、刻痕齐鸣"})
  for entry in s.next_wave_preview:
   var cell:=Vector2i(0,entry.row)
@@ -1188,7 +1227,9 @@ func _begin_round() -> void:
   previous=_visual_snapshot(s)
   _progress(s,int(s.lights)*(10 if s.p3==3 else 2)*(2 if pattern(s).full else 1))
   opening.append(_visual_beat("pattern","鱼灯引渡",previous,s))
- _draw_hand(s,maxi(0,5+last_stand+(int(s.short_hand)-int(_has(s,"X11") and s.get("cleared_depth",0)>0) if s.round==1 else 0)-s.hand.size()))
+ var carried_draw:int=int(s.get("next_turn_draw",0))
+ s.next_turn_draw=0
+ _draw_hand(s,maxi(0,5+last_stand+carried_draw+(int(s.short_hand)-int(_has(s,"X11") and s.get("cleared_depth",0)>0) if s.round==1 else 0)-s.hand.size()))
  s.drawn=0
  for foe in s.intent:
   if foe.id=="T44" and foe.age==0:Tactics.hook(self,s,foe)
@@ -1449,6 +1490,9 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
  elif requires_target(card) and not _valid_target(f,target):return {"ok":false,"reason":"请选择可以处理的威胁。"}
  var invalid:=Extended.validate(self,next,card,target,sea_cell,cell)
  if not invalid.is_empty():return {"ok":false,"reason":invalid}
+ if card.id=="meld_card":
+  var meld_err:=Tactics.can_transfer(next.hand,card_idx)
+  if not meld_err.is_empty():return {"ok":false,"reason":meld_err}
  var repeat:=int(next.get("next_repeat",1))+int(card.get("enchant","")=="double")
  if card.id=="triple":repeat=1
  next.next_repeat=1
@@ -1470,6 +1514,7 @@ func simulate_play(card_idx:int,target_idx:int,cell:=-1,source:=-1,sea_cell:=Sea
  next.pipeline.append_array([1,2])
  if f.has("lamp_cost"):_lamp(next,-int(f.lamp_cost))
  next.next_discount=0
+ next.bridge_discount=false
  if card.school==0:next.mil_discount=0
  if card.school==3:next.boat_discount=0
  Extended.before(self,next,card)
@@ -1916,7 +1961,7 @@ func end_round() -> Dictionary:
  s.effects_log=[]
  s.sea_events=[]
  _changing_watch(s)
- Tactics.pop(self,s)
+ Tactics.pop(self,s,1,true)
  _resolve_threats(log)
  var movement:Array=s.sea_events.duplicate(true)
  round_beats.append_array(s.effects_log)
@@ -2556,6 +2601,9 @@ func unavailable_reason(card:Dictionary) -> String:
   if not found:return "没有合法空格"
   if card.effects.grid=="device_move" and s.devices.is_empty():return "场上没有装置"
  if card.id=="mine_link" and not s.devices.values().any(func(d):return d.get("id","")=="lay_mine"):return "场上没有浮水火雷"
+ if card.id=="meld_card":
+  var meld_err:=Tactics.can_transfer(s.hand,s.hand.find(card))
+  if not meld_err.is_empty():return meld_err
  if card.id=="mirror_lamp":
   for pos in Pattern.slots(columns(s)):
    if Pattern.opposite(pos)>=0 and s.grid[pos] and not s.grid[Pattern.opposite(pos)]:return ""

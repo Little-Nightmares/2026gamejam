@@ -112,6 +112,7 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
   "cheer":s.no_draw=1
   "banner":gain(r,s,amount*maxi(0,int(s.escorts)-int(s.get("battle_escorts",0))))
   "lamp_row":
+   if lamp<0 or lamp not in Pattern.slots(r.columns(s)):return
    var row:=Pattern.side(lamp)
    var full:=true
    for col in Sea.ROWS:full=full and s.grid[Pattern.COLUMNS[row][col]]
@@ -120,9 +121,12 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
     for col in Sea.ROWS:
      if not s.grid[Pattern.COLUMNS[row][col]]:r._light(s,1,Pattern.COLUMNS[row][col])
   "lamp_column":
+   if lamp<0 or lamp not in Pattern.slots(r.columns(s)):return
    for pos in [Pattern.COLUMNS[0][Pattern.lane(lamp)],Pattern.COLUMNS[1][Pattern.lane(lamp)]]:
     if not s.grid[pos]:r._light(s,1,pos)
-  "mirror_lamp":r._light(s,1,Pattern.opposite(lamp))
+  "mirror_lamp":
+   if lamp<0 or Pattern.opposite(lamp)<0:return
+   r._light(s,1,Pattern.opposite(lamp))
   "lamp_wave":
    for pos in Pattern.slots(r.columns(s)):
     if s.grid[pos]:damage(r,s,front(s,Pattern.lane(pos)),hit,false,"support")
@@ -134,6 +138,7 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
   "long_lamp":s.long_lamp=1
   "echo_chain":s.echo_chain=4
   "beacon","fire_fish","heritage_lamp":
+   if lamp<0 or lamp not in Pattern.slots(r.columns(s)):return
    if not s.grid[lamp]:r._light(s,1,lamp);s.lamp_traits[lamp]=id
   "tide_lamp":gain(r,s,floori(float(f.high)*power) if s.tide>=4 else amount)
   "dark_pact":
@@ -150,7 +155,7 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
     if not s.intent.has(t):break
     r._sea_push(s,t,Sea.RIGHT if id=="harpoon" else -Sea.RIGHT,false,2 if id=="ram_prow" and not "R59" in s.relics else 0)
   "salvage_crew":
-   if s.intent.has(t):s.intent.erase(t);gain(r,s,amount);r._draw(s,1)
+   if not t.is_empty() and s.intent.has(t) and t.get("id","")=="T05":s.intent.erase(t);gain(r,s,amount);r._draw(s,1)
   "current_ride":s.boat_discount=1
   "wave_rider":r._draw(s,3 if s.tide>=4 else 2)
   "ferry_call":
@@ -167,9 +172,10 @@ static func apply(r,s:Dictionary,c:Dictionary,t:Dictionary,tile:Vector2i,other:V
    if s.devices.has(tile) and Grid.empty_water(s,other):s.devices[other]=s.devices[tile];s.devices.erase(tile);s.sea_events.append({"kind":"deploy","cell":other})
   "trade_wind":s.all_discount=1
   "rescue_hook":
-   if t.id=="T09":r._escort(s,s.intent.find(t),1.0,true)
-   elif t.id=="T40":r._sea_arrival(s,t,[Vector2i(Sea.GATE_COL,t.sea_cell.y)]);t.sea_cell.x=Sea.GATE_COL;r._sea_arrival(s,t)
-   elif s.intent.has(t):s.intent.erase(t);gain(r,s,45);s.bank+=30;s.escorts+=1;r._draw(s,1)
+   var tid:String=t.get("id","")
+   if tid=="T09":r._escort(s,s.intent.find(t),1.0,true)
+   elif tid=="T40":r._sea_arrival(s,t,[Vector2i(Sea.GATE_COL,t.sea_cell.y)]);t.sea_cell.x=Sea.GATE_COL;r._sea_arrival(s,t)
+   elif tid=="T20" and s.intent.has(t):s.intent.erase(t);gain(r,s,45);s.bank+=30;s.escorts+=1;r._draw(s,1)
   "deep_dive":damage(r,s,t,hit,true)
   "river_map":
    var cards:Array=[]

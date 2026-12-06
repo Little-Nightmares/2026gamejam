@@ -917,7 +917,7 @@ func check_formations_and_phases() -> void:
  dawn.s.intent=dawn.s.intent.filter(func(ship):return ship.id=="T12")
  dawn.s.steles=[D.card("stone")]
  dawn._begin_round()
- check(dawn.s.p3==3 and dawn.s.lights==6 and dawn.s.stele_hits>0 and dawn.opening.any(func(beat):return beat.kind=="phase"),"Flood phase three lights the city and fires the steles in the same opening timeline.")
+ check(dawn.s.p3==3 and dawn.s.lights==Pattern.slots(dawn.columns(dawn.s)).size() and dawn.s.stele_hits>0 and dawn.opening.any(func(beat):return beat.kind=="phase"),"Flood phase three lights the city and fires the steles in the same opening timeline.")
  check(D.COUNTER_CARDS.size()==12 and D.COUNTER_CARDS.all(func(id):return Presentation.SHORT_RULES[id].size()==2),"Each counter card has two lines of plain Chinese text.")
 
 func check_city_exchange() -> void:

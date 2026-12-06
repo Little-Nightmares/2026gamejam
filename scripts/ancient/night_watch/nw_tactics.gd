@@ -24,18 +24,19 @@ static func reveal(r,state:Dictionary,count:int) -> void:
  if state.get("chamber",[]).is_empty():fill_chamber(r,state)
  state.chamber_seen=mini(state.chamber.size(),maxi(count,int(state.chamber_seen)))
 
-static func pop(r,state:Dictionary,multiplier:=1) -> String:
+static func pop(r,state:Dictionary,multiplier:=1,end_of_turn:=false) -> String:
  if state.get("chamber",[]).is_empty():fill_chamber(r,state)
  var tide:String=state.chamber.pop_front()
  state.chamber_seen=maxi(0,int(state.chamber_seen)-1)
- state.effects_log.append({"kind":"pattern","label":"潮信 · "+str(LABELS[tide])})
+ state.effects_log.append({"kind":"pattern","label":"潮信 · "+str(LABELS[tide])+("（下回合 +%d 抽）"%multiplier if tide=="calm" and end_of_turn else "")})
  var fleet:=Sea.ordered(state.intent).filter(func(foe):return Grid.hostile(foe))
  match tide:
   "surge":
    state.tide=mini(5,int(state.tide)+1)
    for foe in fleet:r._sea_push(state,foe,Sea.RIGHT,true)
   "calm":
-   r._draw(state,multiplier)
+   if end_of_turn:state.next_turn_draw=int(state.get("next_turn_draw",0))+multiplier
+   else:r._draw(state,multiplier)
    r._progress(state,4*multiplier)
   "thunder":
    if not fleet.is_empty():
@@ -47,7 +48,7 @@ static func pop(r,state:Dictionary,multiplier:=1) -> String:
    fleet.reverse()
    for foe in fleet:
     for step in multiplier:
-     if r._sea_push(state,foe,-Sea.RIGHT,true)!="moved":break
+     if r._sea_push(state,foe,-Sea.RIGHT,false)!="moved":break
  if state.chamber.is_empty():fill_chamber(r,state)
  return tide
 
@@ -210,6 +211,16 @@ static func shift_water(state:Dictionary,amount:int,lane:=-1,fire_only:=false) -
    elif layer=="terrain" and next.x>=Sea.COLS and item.kind=="reef":hit+=1
   state[layer]=moved
  return hit
+
+static func can_transfer(hand:Array,omit_index:=-1) -> String:
+ var remaining:Array=[]
+ for i in range(hand.size()):
+  if i!=omit_index:remaining.append(hand[i])
+ if remaining.size()<2:return "需要至少 2 张其他手牌。"
+ for card in remaining:
+  for candidate in TRANSFERS:
+   if card.effects.has(candidate):return ""
+ return "手牌中缺少可拆解的数值词条。"
 
 static func transfer(state:Dictionary) -> void:
  var hand:Array=state.hand

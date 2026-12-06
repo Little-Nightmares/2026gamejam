@@ -491,10 +491,13 @@ func available_landmark(marker) -> bool:
 
 func nearest():
  var best=null
+ var primary:=main_objective_marker()
  var distance:=NEAR_RANGE*40.0
  for marker in level.get_node("Landmarks").get_children():
   if not available_landmark(marker):continue
   var d:=absf(marker.position.x*40.0-player.position.x)
+  if d>=NEAR_RANGE*40.0:continue
+  if marker==primary:return marker
   if d<distance:
    best=marker
    distance=d

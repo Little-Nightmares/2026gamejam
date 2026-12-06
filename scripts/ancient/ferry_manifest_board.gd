@@ -15,6 +15,7 @@ var note := "走访候船人，找齐筹码，再为他们配对。"
 
 func _init(chapter) -> void:
 	open(chapter,"人情分流推理板","","modern")
+	game.journey.set_fact("modern.manifest_seen")
 	Data.ensure_board(game)
 	data = Data.board(game.state)
 	headcount = data.boarding
@@ -134,7 +135,8 @@ func draw_stage(view: Stage) -> void:
 	view.tex(Data.ART,"ferry_manifest_board_bg",view.ART)
 	view.button(Data.BACK,"返回")
 	var safe: bool = data.boarding <= Data.LIMIT
-	view.center("待登船  %d / %d" % [ceili(headcount),Data.LIMIT],Vector2(384,101),23,Color("c4e3b4") if safe else Color("efd1a0"))
+	view.center("待登船  %d / %d" % [ceili(headcount),Data.LIMIT],Vector2(384,96),22,Color("c4e3b4") if safe else Color("efd1a0"))
+	view.center("已达核载，可去验票登船" if safe else "降到 40 人以内即可继续（不必集齐全部）",Vector2(384,113),11,Color("c4e3b4") if safe else Color("d8c59e"))
 	view.text("原名单 67 人",Vector2(64,101),13,Color("dbc795"))
 	view.text("候船人群　%d / 5 份诉求" % Data.recorded(game.state,"crisis_requests").size(),Vector2(59,126),15,Color("f0d7ad"))
 	view.text("街区筹码　%d / 4 已取得" % Data.recorded(game.state,"crisis_options").size(),Vector2(400,126),15,Color("f0d7ad"))
@@ -156,17 +158,20 @@ func draw_stage(view: Stage) -> void:
 				if person[0]==matched:
 					detail = "已安顿 %s　−%d" % [person[1],int(Data.SEATS[matched])]
 					break
-		draw_card(view,option_card(i),row[1],detail,selected==i or (focus==1 and option==i),known,not matched.is_empty())
+		var card_title: String = row[1] + ("" if known else " · 待收集")
+		draw_card(view,option_card(i),card_title,detail,selected==i or (focus==1 and option==i),known,not matched.is_empty(),selected==i)
 	if drag and selected>=0 and Stage.ART.has_point(pointer):
 		view.bubble(Data.OPTIONS[selected][1],pointer+Vector2(0,-19),true)
 	view.bubble(note,Vector2(384,345),good and feedback>0)
 	view.hint = "点击筹码和人群或拖放　 Tab / ←→ 切栏　 ↑↓ 选项　 Space 配对　 Esc 返回"
 
-func draw_card(view: Stage, rect: Rect2, title: String, detail: String, active: bool, known: bool, settled: bool) -> void:
+func draw_card(view: Stage, rect: Rect2, title: String, detail: String, active: bool, known: bool, settled: bool, picked := false) -> void:
 	var ink := Color("2c3b2b") if settled else (Color("503822") if known else Color("b2a58d"))
 	var page := Color("a8b197") if settled else (Color("d5bd93") if known else Color("574b3e"))
 	view.draw_rect(Rect2(rect.position+Vector2(2,2),rect.size),Color(0.11,0.10,0.08,0.69))
 	view.draw_rect(rect,page)
-	view.draw_rect(rect,Color("f9d581") if active else (Color("857351") if known else Color("71624d")),false,2 if active else 1)
+	var gold_border := active and (known or picked) and not settled
+	var border_col := Color("f9d581") if gold_border else (Color("b8a88a") if active else (Color("857351") if known else Color("71624d")))
+	view.draw_rect(rect,border_col,false,2 if gold_border else 1)
 	view.text(title,rect.position+Vector2(11,15),14,ink)
 	view.text(detail,rect.position+Vector2(11,30),11,ink)

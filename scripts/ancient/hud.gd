@@ -642,9 +642,24 @@ func light_pulse(strength := 0.045) -> void:
 		_light_flash.color = Color(1.0, 0.88, 0.67, 0.0)
 		add_child(_light_flash)
 	if _light_tween: _light_tween.kill()
-	_light_flash.color.a = strength
+	_light_flash.color = Color(1.0, 0.88, 0.67, strength)
 	_light_tween = create_tween()
 	_light_tween.tween_property(_light_flash, "color:a", 0.0, 0.28)
+
+func lightning_flash(strength := 0.22) -> void:
+	if _light_flash == null:
+		_light_flash = ColorRect.new()
+		_light_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_light_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_light_flash.z_index = 19
+		add_child(_light_flash)
+	if is_instance_valid(_light_tween):
+		_light_tween.kill()
+	_light_flash.color = Color(0.84, 0.91, 1.0, strength)
+	_light_tween = create_tween()
+	_light_tween.tween_property(_light_flash, "color:a", strength * 0.25, 0.07)
+	_light_tween.tween_property(_light_flash, "color:a", strength * 0.85, 0.05)
+	_light_tween.tween_property(_light_flash, "color:a", 0.0, 0.36)
 
 func point_to_objective(screen_x:float,destination:String,just_offscreen:=false,distance:=0,floor_delta:=0,final_label:="") -> void:
 	var width := get_viewport_rect().size.x

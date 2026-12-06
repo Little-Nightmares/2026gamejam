@@ -83,7 +83,7 @@ func tick(delta: float) -> void:
 func draw_stage(view: Stage) -> void:
 	view.hint = "Space/Enter/点击 请下一位 · Esc 离开" if ready else "Tab/点击 对照票与规则 · Space 打孔 · F 换乘 · R 不适用 · Esc 离开"
 	var item: Array = CASES[mini(served, CASES.size() - 1)]
-	view.tagline = "第 %d / %d 位乘客 · 18:40 末班"%[mini(served+1,CASES.size()),CASES.size()]
+	view.tagline = "第 %d / %d 位乘客 · 18:40 常规末班"%[mini(served+1,CASES.size()),CASES.size()]
 	view.tex(ASSET, "ticket_window_desk", view.ART)
 	view.draw_rect(Rect2(24, 59, 720, 74), Color(0.07, 0.14, 0.21, float(served) * 0.09))
 	view.glow(Vector2(667, 118), 61, Color(1, 0.68, 0.33, float(served) * 0.045))
@@ -100,7 +100,7 @@ func draw_stage(view: Stage) -> void:
 		view.draw_rect(TICKET_BOX, Color("f1ce82"), false, 3)
 	view.part(ASSET, "rule_sticky_note", RULE_BOX, 0)
 	view.text("阿诚留的核票便签", Vector2(486, 172), 16, Color("4a3329"))
-	var rules := ["11/30 末班 18:40 · 永昌—东岸", "日票须当日、同向", "月票限当月 06:00—19:00", "联运卡走 12 路换乘，北环不通用"]
+	var rules := ["11/30 常规末班 18:40 · 永昌—东岸", "日票须当日、同向", "月票限当月 06:00—19:00", "联运卡走 12 路换乘，北环不通用"]
 	for i in range(rules.size()):
 		view.text(rules[i], Vector2(486, 196 + i * 23), 13, Color("4a3329"))
 	if focus == 1:
@@ -108,7 +108,7 @@ func draw_stage(view: Stage) -> void:
 	var tool_age := maxf(0, 1.0 - age * 2.8) if decision == 0 else 0.0
 	view.part(ASSET, "ticket_punch", Rect2(100 + tool_age * 120, 239 - tool_age * 70, 91, 67), -15 - tool_age * 16)
 	if ready:
-		view.button(Rect2(269, 309, 230, 39), "收好票据 · 请下一位" if served + 1 < CASES.size() else "窗灯点亮 · 末班开船", true)
+		view.button(Rect2(269, 309, 230, 39), "收好票据 · 请下一位" if served + 1 < CASES.size() else "收好票据 · 核验完成", true)
 	else:
 		for i in range(3):
 			view.button(ACTIONS[i], ["打孔放行 · Space", "提醒换乘 · F", "告知不适用 · R"][i])

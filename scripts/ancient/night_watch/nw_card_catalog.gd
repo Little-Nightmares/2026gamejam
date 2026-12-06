@@ -1,4 +1,21 @@
 extends RefCounted
+
+const DIRECT_ATTACKS := ["gate_cannon","salvo","lure","steal","burn_lamps","lamp_wave","dark_pact","ram_prow","fire_wall","ash_field","oil_splash","horn_shot","powder_fuse","line_spear","iron_hawser","ricochet","column_barrage"]
+
+static func pool_roles(card:Dictionary) -> Array[String]:
+ var effects:Dictionary=card.effects
+ var roles:Array[String]=[]
+ if int(effects.get("disperse",0))>0 or int(effects.get("damage",0))>0 or int(effects.get("scorch",0))>0 or card.id in DIRECT_ATTACKS:
+  roles.append("attack")
+ if effects.has("gate") or effects.has("fortify") or card.id in ["iron_wedge","wall_repair","bulwark","morale_wall","last_stand","lamp_shield"]:
+  roles.append("shield")
+ if card.id in ["harpoon","tow_line","ram_prow","formation","vortex_pull","lane_shift","swap_wind","surge_push","push_deploy","reroute_current","island_hop"] or effects.has("push") or effects.has("pull"):
+  roles.append("move")
+ if effects.has("light") or effects.has("move_light") or card.id in LAMPS:
+  roles.append("lantern")
+ if effects.get("grid","")=="deploy" or card.id in ["stake_wall","stake_line"]:
+  roles.append("device")
+ return roles
 ## Supplementary effects from the complete specification. No generic +3 upgrade fallback.
 const ROWS := {
  "stake_wall":[0,2,{"v13":"stake_wall","grid":"adjacent","hp":8},{"hp":16},"相邻空格各放耐8拒马"],

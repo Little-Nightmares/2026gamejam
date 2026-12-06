@@ -2,7 +2,7 @@ extends RefCounted
 ## Dual-player smooth crossfade BGM controller synced to teammate's 118 BPM original theme.
 const BPM:=118.0
 const BEATS:=32
-const TRACK:="res://audio/bgm/teammate_boss_climax_loop.wav"
+const TRACK:="res://audio/bgm/night_watch_ambient_battle.wav"
 const SUSPENSE_TRACK:="res://audio/bgm/teammate_suspense_loop.wav"
 var battle_player:AudioStreamPlayer
 var suspense_player:AudioStreamPlayer
@@ -39,8 +39,8 @@ func tick(delta:float,in_battle:bool,watch:int,ducked:bool=false) -> void:
  var target_mix:=1.0 if in_battle else 0.0
  mix=move_toward(mix,target_mix,delta/0.85)
  if not silent:
-  _drive_player(battle_player,mix,(-3.5+clampi(watch,0,4)*0.65)-(4.5 if ducked else 0.0))
-  _drive_player(suspense_player,1.0-mix,-5.0-(3.5 if ducked else 0.0))
+  _drive_player(battle_player,mix,(1.5+clampi(watch,0,4)*0.45)-(4.0 if ducked else 0.0))
+  _drive_player(suspense_player,1.0-mix,-1.0-(3.0 if ducked else 0.0))
  if not in_battle:
   pulse=0.0
   return

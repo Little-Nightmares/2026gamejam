@@ -327,7 +327,7 @@ func device_blocked(state:Dictionary,tile:Vector2i) -> void:
  for unit in Sea.ordered(state.intent):
   if Grid.hostile(unit) and unit.sea_cell.y==tile.y:
    Grid.hit(self,state,unit,4,"secondary")
-   state.effects_log.append({"kind":"relic","label":"戚家军总旗 · 冷枪 4"})
+   state.effects_log.append({"kind":"relic","label":"水门旗手 · 补铳 4"})
    return
 
 func device_destroyed(state:Dictionary,tile:Vector2i) -> void:
@@ -693,14 +693,21 @@ func _draw_index(state:Dictionary,spotlight:bool) -> int:
  if int(state.get("ordered_draws",0))>0:return state.deck.size()-1
  var held:Array=state.hand.map(func(card):return card.id)
  var feature_count:int=held.filter(func(id):return RewardRules.feature(id)).size()
+ var needs_attack:bool=spotlight and state.intent.any(func(foe):return foe.get("force",0)>0 and foe.get("id","") not in ["T09","T20","T40"]) and not state.hand.any(func(card):return _affordable_attack(state,card))
+ var zero_count:int=state.hand.filter(func(card):return card_cost(state,card)==0).size()
  var best:=-1
  var rank:=-1
  for i in range(state.deck.size()-1,-1,-1):
   var id:String=state.deck[i].id
   var score:=int(id not in held)*2+int(spotlight and feature_count<2 and RewardRules.feature(id))
+  if needs_attack and _affordable_attack(state,state.deck[i]):score+=4
+  if zero_count>=2 and card_cost(state,state.deck[i])>0:score+=2
   if score>rank:best=i;rank=score
-  if score==3:break
+  if score==(9 if needs_attack else (5 if zero_count>=2 else 3)):break
  return best
+
+func _affordable_attack(state:Dictionary,card:Dictionary) -> bool:
+ return card_cost(state,card)<=int(state.ap) and "attack" in D.Catalog.pool_roles(card)
 
 func retain_card(index:int) -> bool:
  if mode!="play" or index<0 or index>=s.hand.size() or s.hand[index].get("temporary",false):return false
@@ -1949,8 +1956,7 @@ func _shop(kind:String,prepaid:=false) -> void:
  match kind:
   "card":
    var cards:Array=D.CARDS.keys().filter(func(id):return id not in ["chill","oil"] and (not story or not D.SPECIAL_NOTES.has(id)))
-   _scramble(s,cards)
-   for id in cards.slice(0,3):rewards.append({"kind":"card","id":id})
+   for id in RewardRules.shop_cards(cards,func(size):return _rand(s,size)):rewards.append({"kind":"card","id":id})
   "gadget":
    for i in range(D.GADGETS.size()):rewards.append({"kind":"gadget","id":i})
   "relic":

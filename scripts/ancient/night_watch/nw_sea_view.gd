@@ -365,7 +365,7 @@ func _fly_shots(delta:float) -> void:
   shot.time+=delta
   var bolt:MeshInstance3D=shot.mesh
   if shot.time<0:continue
-  var t:=smoothstep(0.0,1.0,clampf(float(shot.time)/0.28,0,1))
+  var t:=smoothstep(0.0,1.0,clampf(float(shot.time)/Motion.SHOT_DURATION,0,1))
   bolt.show()
   bolt.position=(shot.origin as Vector3).lerp(shot.goal,t)+Vector3.UP*2.6*4.0*t*(1.0-t)
   if shot.time>=shot.trail and t<0.98 and delta>0:
@@ -624,9 +624,18 @@ func _wake_and_flags(stage,board:Array,state:Dictionary) -> void:
   if Grid.submerged(state,card):tags.append("潜水")
   if card.id=="T35":tags.append("双格")
   if int(card.get("scorch",0))>0:tags.append("灼烧 %d"%card.scorch)
-  if not tags.is_empty():stage.center(" · ".join(tags),at+Vector2(7,21),9,PAPER)
-  if stage.preview_data.get("ok",false) and not stage.preview_data.state.intent.any(func(foe):return _id(foe)==_id(card)):
-   stage._chip(Rect2(at+Vector2(-24,23),Vector2(48,14)),"斩杀 ×",RED,10)
+  var aimed:bool=stage.selected>=0 and stage.target==index and not stage.view_neutral(index)
+  if aimed and stage.preview_data.get("ok",false):
+   var foe_index:int=stage.preview_data.state.intent.find_custom(func(foe):return _id(foe)==_id(card))
+   var remaining:int=0 if foe_index<0 else int(stage.preview_data.state.intent[foe_index].force)
+   var hit_label:="可击沉" if foe_index<0 else ("预计驱离 %d"%maxi(0,int(card.force)-remaining))
+   var aim:=at+Vector2(0,22)
+   stage.draw_arc(aim,8,0,TAU,20,RED,2,true)
+   stage.draw_line(aim-Vector2(11,0),aim+Vector2(11,0),RED,1.5,true)
+   stage.draw_line(aim-Vector2(0,11),aim+Vector2(0,11),RED,1.5,true)
+   stage._chip(Rect2(aim+Vector2(-44,12),Vector2(88,16)),hit_label,RED,10)
+  elif not tags.is_empty() and (card.get("sea_cell",Sea.NONE)==stage.sea_cursor or "眩晕" in tags or "定身" in tags):
+   stage.center(" · ".join(tags),at+Vector2(7,21),9,PAPER)
 
 func _arrow(stage,origin:Vector2,goal:Vector2,tint:Color) -> void:
  var v:=(goal-origin).normalized()

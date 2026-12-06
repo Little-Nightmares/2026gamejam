@@ -243,10 +243,12 @@ func _draw_traces(view: Stage) -> void:
 	var future: Dictionary = state.trace("future", "flatbread", {})
 	var dog: Dictionary = state.trace("future", "dog_feeding", {})
 	var ferry: String = state.choices.get("modern.ferry", "")
-	_line(view, "明季水门", 83, 140, INK, 21)
+	_line(view, "嘉靖水门", 83, 140, INK, 21)
 	_line(view, "三处拓片　%d / 3" % collected.size(), 83, 175)
 	_line(view, "护送　" + {"alley":"后巷","dock":"低埠头"}.get(route,"未选"), 83, 204)
-	_line(view, "水线刻痕　" + String(carving.get("inscription","未落款")), 83, 233)
+	var carving_label := String(carving.get("inscription","未落款"))
+	if carving_label == "丙寅水记": carving_label = "己未水记"
+	_line(view, "水线刻痕　" + carving_label, 83, 233)
 	if not carving.is_empty():
 		_line(view, "凿点 %d / 5　偏差 %+d" % [int(carving.points), int(carving.height_offset)], 83, 259, DIM, 14)
 	if not (modern_page() and state.trace("modern","archive_solved",false)):

@@ -118,8 +118,11 @@ static func place_gait(node: MeshInstance3D, gait: Dictionary, ground: float, di
 	if not move_source or not idle_source:
 		return
 	var cycle: float = height * (0.53 if "wheelchair" in move_source.resource_path or "delegate" in move_source.resource_path else 64.0 / 192.0)
+	var porter := "ancient_river_porter" in move_source.resource_path
+	if porter:cycle=height*0.48
 	var frame := floori(fposmod(distance, cycle) / cycle * ATLAS_COLUMNS * ATLAS_ROWS) if moving and atlas else -1
-	node.position.y = ground + (height * 0.375 if frame >= 0 else Cosart.foot_center_offset(idle_source, height))
+	# The porter source and every gait cell share the same 168/192 sole.
+	node.position.y = ground + (height * 0.375 if porter or frame >= 0 else Cosart.foot_center_offset(idle_source, height))
 	node.scale.x = absf(node.scale.x)
 	var mat_dir := node.material_override as ShaderMaterial
 	if mat_dir:

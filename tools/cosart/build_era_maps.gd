@@ -525,7 +525,8 @@ func build_future() -> void:
  var wu_eave:=CosartKit.add_point_light(scn,"WuTimberBounce",Vector3(11.82,4.78,-0.66),Color("f4bd87"),0.75,3.1,false)
  wu_eave.light_volumetric_fog_energy=0.07
  CityDressing.batch2_prop(scn,"FutureMicroPod","future_shared_micro_pod",Vector3(56.5,3.85,-0.68),0.38,false,1.6)
- CosartKit.npc(act,"LaoWu","chr_c01_laowu","cook_flatbread",Vector3(12.2,3.85,0.08),"老吴",2.10,false)
+ # Use the deck datum and the lossless sprite's visible sole when rebaking.
+ CosartKit.npc(act,"LaoWu","chr_c01_laowu","cook_flatbread",Vector3(12.2,street.position.y,0.08),"老吴",2.10,false)
  for idx in range(3):
   var px:=34.0+idx*16.0
   CosartKit.card(scn,"LightPole_%d"%(idx+1),"prop_03_light_poles","light_pole_0%d"%(idx+1),Vector3(px,3.85,-0.85),Color("dce2e4"),0.42,2.0,false)
@@ -841,6 +842,12 @@ func run() -> void:
  reference=Study.new();root.add_child(reference);await process_frame
  reference.set_process(false);reference.set_process_unhandled_input(false)
  kit=Street.new();root.add_child(kit);kit.configure()
+ if "--modern-only" in OS.get_cmdline_user_args():
+  build_modern()
+  kit.queue_free();reference.queue_free();await process_frame
+  print("ERA_MAPS_BUILD ok=",not build_failed)
+  quit(1 if build_failed else 0)
+  return
  if not future_only:
   build_modern()
   build_ferry_deck()

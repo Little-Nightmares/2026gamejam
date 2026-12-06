@@ -595,7 +595,7 @@ func build_workshop() -> void:
   var knot=MeshInstance3D.new();var km=SphereMesh.new();km.radius=0.045;knot.mesh=km;knot.position=Vector3(-0.12+i*0.12,0.0,0.08);bindings.add_child(knot);knot.hide()
  save_scene(map,"res://scenes/ancient/levels/workshop.tscn");map.queue_free()
 
-func build_alley_and_dock() -> void:
+func build_alley_and_dock(alley_only := false) -> void:
  # Back alley (1600 = 40m)
  var alley=level("alley",1600.0);var ascn=alley.get_node("Scenery");var aanc=alley.get_node("Landmarks")
  backgrounds(ascn,1600.0)
@@ -638,13 +638,21 @@ func build_alley_and_dock() -> void:
  ])
  CityDressing.catenary_lanterns(ascn,"AlleyLanternString",Vector3(7.0,3.8,-1.2),Vector3(33.0,3.8,-1.2),6,0.55,Color("ff8c42"))
  kit.prop("AlleyJars","jars",Vector3(14.5,0.0,-1.05),0.68,Color("b8b09a")).reparent(ascn)
- kit.prop("AlleyCrates","crates",Vector3(24.5,0.0,-1.05),0.68,Color("b8b09a")).reparent(ascn)
+ kit.prop("AlleyCrates","crates",Vector3(24.5,0.0,-0.58),0.68,Color("b8b09a")).reparent(ascn)
+ CosartKit.npc(ascn,"AlleyVendor","chr_npc_citizens","ancient_river_porter_idle",Vector3(23.85,0,-0.37),"后巷摊主",2.02,false)
+ pack_card(ascn,"anc_decal_hanging_lantern_v02",Vector3(27.0,1.60,-0.25),0.42,"AlleyShelterShade")
+ CosartKit.add_point_light(ascn,"AlleyShelterLamp",Vector3(27.0,1.80,-0.1),Color("ffc475"),2.05,5.4,false)
+ ascn.get_node("AlleyShelterLamp").visible=false
  for alx in [9.0,19.0,28.5,36.0]:
   CosartKit.add_point_light(ascn,"AlleyPool_%d"%int(alx),Vector3(alx,2.8,0.6),Color("ffbf78"),1.85,9.5,false)
  mark(aanc,"entry",180,"","","","entry",true)
  mark(aanc,"back",120,"返回临水街","door","ancient","alley_entry")
  mark(aanc,"exit",1480,"巷东高处出口","door","ancient","alley_return")
+ mark(aanc,"tide_notch",452,"墙缝旧记号","alley.notch")
+ mark(aanc,"vendor",970,"搭手挪货箱","alley.vendor")
+ mark(aanc,"shelter_lamp",1080,"檐下避风灯","alley.lamp")
  save_scene(alley,"res://scenes/ancient/levels/alley.tscn");alley.queue_free()
+ if alley_only:return
 
  # Low dock (1440 = 36m)
  var dock=level("dock",1440.0);var dscn=dock.get_node("Scenery");var danc=dock.get_node("Landmarks")
@@ -698,6 +706,12 @@ func run() -> void:
  reference=Study.new();root.add_child(reference);await process_frame
  reference.set_process(false);reference.set_process_unhandled_input(false)
  kit=Street.new();root.add_child(kit);kit.configure()
+ if "--alley-only" in OS.get_cmdline_user_args():
+  build_alley_and_dock(true)
+  kit.queue_free();reference.queue_free();await process_frame
+  print("ANCIENT_BUILD ok=",not build_failed)
+  quit(1 if build_failed else 0)
+  return
  var target_only:bool="--riverbank-road" in OS.get_cmdline_user_args()
  if not target_only:bake_environment()
  build_riverbank()

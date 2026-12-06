@@ -24,6 +24,7 @@ var active := false
 var choosing := true
 var selected := 1
 var wraps := 0
+var bound_counts: Array[int] = [0, 0, 0]
 var held := false
 var pressure := 0.0
 var tightness := 0.0
@@ -102,6 +103,7 @@ func start(chapter) -> void:
 	choosing = true
 	selected = 1
 	wraps = 0
+	bound_counts = [0, 0, 0]
 	slips = 0
 	pressure = 0.0
 	tightness = 0.0
@@ -149,8 +151,14 @@ func input(event: InputEvent) -> void:
 				bind_once()
 			elif event.pressed and key in [KEY_1,KEY_2,KEY_3]:
 				selected=key-KEY_1
+			elif event.pressed and key == KEY_LEFT:
+				selected = maxi(0, selected - 1)
+			elif event.pressed and key == KEY_RIGHT:
+				selected = mini(2, selected + 1)
 			elif event.pressed and key==KEY_W and run.phase==2:
 				_test_balance()
+			elif event.pressed and key in [KEY_ENTER, KEY_KP_ENTER] and run.phase==2 and balance_checked:
+				_review()
 	elif event is InputEventMouseButton:
 		if choosing and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var point := stage.local_point(event)
@@ -163,9 +171,12 @@ func input(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				var point:=stage.local_point(event)
 				if event.pressed and run.phase==2 and Closeups.CONFIRM.has_point(point):
-					_test_balance()
+					if balance_checked:
+						_review()
+					else:
+						_test_balance()
 					return
-				var target:=Closeups.nearest(point,Closeups.SUPPORTS,26)
+				var target:=Closeups.nearest(point,Closeups.SUPPORTS,54)
 				if event.pressed and target>=0:selected=target
 				mouse_down=event.pressed and Stage.ART.has_point(point)
 				if mouse_down:
@@ -219,15 +230,29 @@ func tick(delta: float) -> void:
 	brace.rotation.z = PI * 0.5 + bindings.rotation.z
 func draw_stage(view: Stage) -> void:
 	Closeups.bamboo(view, self)
-	view.glow(Closeups.SUPPORTS[demand],30,Color(0.92,0.62,0.32,0.48))
-	if run.phase==2 and not choosing:view.button(Closeups.CONFIRM,"举灯试摆 · W",balance_checked)
-	view.hint="1–3 / A·D / 点击选支点 · Space/Enter 确认开始 · Esc 离开" if choosing else ("W/点击 举灯试摆 · T 交付 · Esc 交付离开" if run.phase==2 else "按住 A/左键 扶稳竹骨 · 点按 D/右键 缠绳 · Esc 离开")
-	run.draw(view,["试绑 · 顺着回弹","尾节 · 换支点" if tail else "鱼身 · 换支点","横撑加固 · 举灯试摆"][run.phase])
+	var dem_pt: Vector2 = Closeups.SUPPORTS[demand]
+	view.glow(dem_pt, 32, Color(0.96, 0.68, 0.34, 0.55))
+	if not choosing and selected != demand:
+		view.draw_arc(dem_pt, 20.0 + sin(elapsed * 6.0) * 3.0, 0.0, TAU, 24, Color("ffe39c"), 2.0)
+		view.center("按 %d / 点此换支点" % (demand + 1), dem_pt + Vector2(0, -28), 11, Color("ffe39c"))
+	if run.phase==2 and not choosing:
+		view.button(Closeups.CONFIRM, "交付鱼灯 · Enter / T" if balance_checked else "举灯试摆 · W", false)
+	view.hint="1–3 / A·D / 点击选支点 · Space/Enter 确认开始 · Esc 离开" if choosing else (("点击「交付鱼灯」或按 Enter / T 完成结算 · Esc 交付离开" if balance_checked else "按 W 或点击「举灯试摆」验收 · T 直接交付 · Esc 离开") if run.phase==2 else "1–3/←→/点击 换支点 · 按住 A/左键 扶稳 · 点按 D/右键 缠绳（满 3 圈自动进阶） · Esc 离开")
+	var goal_text := ""
+	if choosing:
+		goal_text = "选择支点并确认开始"
+	elif run.phase == 0:
+		goal_text = "试绑 · 缠满 3 圈（%d/3）" % mini(wraps, 3)
+	elif run.phase == 1:
+		goal_text = "换支点加固 · 缠满 3 圈（%d/3）" % mini(wraps, 3)
+	else:
+		goal_text = "试摆已稳 · 点击交付" if balance_checked else "横撑完成 · 请举灯试摆"
+	run.draw(view, goal_text)
 
 func bind_once() -> void:
 	if not active or choosing or run.reviewing or wrap_wait>0:return
-	wrap_wait=0.43
-	if not (key_down or mouse_down) or pressure<0.68 or flex>0.58:
+	wrap_wait=0.38
+	if not (key_down or mouse_down) or pressure<0.62 or flex>0.72:
 		_slide()
 		run.flash=0.24
 		return
@@ -240,6 +265,7 @@ func bind_once() -> void:
 			_slide()
 		return
 	wraps+=1
+	bound_counts[selected] = mini(3, bound_counts[selected] + 1)
 	tightness=clampf(tightness+0.15+0.06*(1-flex),0,1)
 	knots_done+=1
 	knot_x[run.phase]=SUPPORTS[selected]
@@ -248,7 +274,14 @@ func bind_once() -> void:
 	var coil: Node3D=bindings.get_child(wraps-1)
 	coil.position=Vector3(SUPPORTS[selected]+(wraps-2)*0.047,-0.055,0.19)
 	coil.show()
-	if run.phase>0 and wraps==1:demand=(demand+1+run.rng.randi_range(0,1))%3
+	if wraps>=3 and run.phase<2:
+		run.phase+=1
+		wraps=0
+		demand=(demand+1)%3
+		run.flash=0.48
+		game.sound.cue("future_chime",0.03)
+	elif run.phase>0 and wraps==1:
+		demand=(demand+1+run.rng.randi_range(0,1))%3
 
 func _test_balance() -> void:
 	if balance_checked:return

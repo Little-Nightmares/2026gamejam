@@ -178,6 +178,7 @@ func terrace_shell(building: Node3D, width: float, depth: float, is_market: bool
 	block(GRIT,Vector3(0,DECK_Y-0.13,-2.49),Vector3(width+0.24,0.26,5.89))
 	block(CEMENT,Vector3(0,DECK_Y-0.17,0.47),Vector3(width+0.28,0.15,0.23))
 	rail(width-0.24,DECK_Y,-0.62,0.74)
+	rail(width-0.24,DECK_Y,0.42,0.74)
 	for i in 9:
 		var x := lerpf(-width*0.5,width*0.5,float(i)/8.0)
 		block(DARK_STEEL,Vector3(x,1.62,front+0.115),Vector3(0.068,3.14,0.12))
@@ -196,6 +197,7 @@ func corridor(building: Node3D, length: float, forward_z: float) -> void:
 	block(CEMENT,Vector3(0,-0.126,forward_z-1.12),Vector3(length,0.253,2.47))
 	block(SHEET,Vector3(0,-0.14,forward_z+0.11),Vector3(length,0.10,0.12))
 	rail(length-0.13,0,forward_z-0.85,0.72)
+	rail(length-0.13,0,forward_z-0.06,0.72)
 	finish(building)
 
 
@@ -224,21 +226,23 @@ func approach(building: Node3D, run: float, rise: float) -> void:
 	for i in 8:
 		var x := -run*0.5+(i+0.5)*run/8.0
 		var y := rise*(i+0.5)/8.0
-		timber(CEMENT,Vector3(x-run/16.0,y-rise/16.0,-1.37),
-			Vector3(x+run/16.0,y+rise/16.0,-1.37),2.39,0.20)
-		block(SHEET,Vector3(x,y+0.29,-0.86),Vector3(0.07,0.58,0.073))
-	timber(SHEET,Vector3(-run*0.5,0.59,-0.86),Vector3(run*0.5,rise+0.59,-0.86),0.065,0.074)
+		timber(CEMENT,Vector3(x-run/16.0,y-rise/16.0,-0.66),
+			Vector3(x+run/16.0,y+rise/16.0,-0.66),2.36,0.20)
+		for z:float in [-0.86,0.46]:
+			block(SHEET,Vector3(x,y+0.29,z),Vector3(0.07,0.58,0.073))
+	for z:float in [-0.86,0.46]:
+		timber(SHEET,Vector3(-run*0.5,0.59,z),Vector3(run*0.5,rise+0.59,z),0.065,0.074)
 	finish(building)
 
 
 func bridge_platform(building: Node3D, length: float) -> void:
 	surfaces.clear()
-	block(CEMENT,Vector3(0,-0.115,-1.44),Vector3(length,0.23,3.35))
+	block(CEMENT,Vector3(0,-0.115,-1.22),Vector3(length,0.23,3.44))
 	for x: float in [-length*0.39,length*0.39]:
 		for z: float in [-0.69,-2.86]:
 			block(CEMENT,Vector3(x,-1.26,z),Vector3(0.43,2.42,0.50))
 			block(GRIT,Vector3(x,-2.31,z),Vector3(0.68,0.28,0.68))
-	for z: float in [-0.76,-2.91]:
+	for z: float in [0.43,-2.91]:
 		for h: float in [-0.37,0.56]:
 			block(SHEET,Vector3(0,h,z),Vector3(length+0.08,0.105,0.14))
 		for i in 6:

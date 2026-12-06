@@ -416,7 +416,7 @@ func tick(delta:float,state:Dictionary,result:String) -> void:
   _light_water(state)
   _tick_ripples(delta,state)
   if not storm_audio.playing and dawn<0.85:storm_audio.play()
-  storm_audio.volume_db=lerpf(storm_audio.volume_db,-2.5+float(state.watch)*0.6+gale*2.2-dawn*24.0,1.0-exp(-delta*1.8))
+  storm_audio.volume_db=lerpf(storm_audio.volume_db,-3.5+float(state.watch)*0.25-dawn*24.0,1.0-exp(-delta*1.2))
   for i in range(mist_planes.size()):mist_planes[i].position.y=river.position.y+0.24+0.38*i
   var environment:Environment=bay.get_node("WorldEnvironment").environment
   environment.ambient_light_color=Color("657ca8").lerp(Color("9baeb7"),mist*0.48).lerp(Color("b0dfc4"),dawn)

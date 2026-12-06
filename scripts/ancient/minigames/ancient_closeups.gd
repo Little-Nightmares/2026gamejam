@@ -75,25 +75,27 @@ static func bamboo(stage, frame) -> void:
 		stage.glow(at, 18, Color(1, 0.72, 0.33, 0.53 if chosen else 0.15))
 		stage.draw_arc(at, 10, 0, TAU, 32, stage.ANCIENT if chosen else Color("ac9172"), 2, true)
 		stage.bubble(["左支点", "中支点", "右支点"][i], at + Vector2(0, 55), chosen)
-	if frame.wraps > 0:
-		var at: Vector2 = SUPPORTS[frame.selected]
-		var slack: float = (1.0 - float(frame.tightness)) * 13 + sin(frame.elapsed * 22.0) * (1.0 - frame.pressure) * 5
-		stage.part(BAMBOO, "cord_turn_%d" % frame.wraps, art_box(at + Vector2(0, slack), Vector2(99, 104)), motion)
+	for i in range(3):
+		var turns: int = frame.bound_counts[i] if i < frame.bound_counts.size() else 0
+		if turns > 0:
+			var at: Vector2 = SUPPORTS[i]
+			var slack: float = (1.0 - float(frame.tightness)) * 10.0 + (sin(frame.elapsed * 22.0) * (1.0 - frame.pressure) * 4.0 if i == frame.selected else 0.0)
+			stage.part(BAMBOO, "cord_turn_%d" % turns, art_box(at + Vector2(0, slack), Vector2(99, 104)), motion)
 	if frame.choosing:
 		stage.button(CONFIRM, "压这里", true)
 	else:
-		var note := "竹骨贴合 · 点按缠绳" if frame.pressure >= 0.73 else ("绳圈留着，重新压稳" if frame.slips > 0 else "按住竹骨，等它贴合")
-		stage.bubble(note, Vector2(384, 359 if frame.run.phase==2 else 324), frame.pressure >= 0.73)
+		var note := "竹骨贴合 · 点按缠绳" if frame.pressure >= 0.62 else ("绳圈留着，重新压稳" if frame.slips > 0 else "按住竹骨，等它贴合")
+		stage.bubble(note, Vector2(384, 359 if frame.run.phase==2 else 324), frame.pressure >= 0.62)
 
 static func boat_point(boat) -> Vector2:
-	return Vector2(384, 203) + Vector2(48.0 * boat.velocity + 16.0 * (boat.work[0] - boat.work[1]), 53.0 * boat.distance)
+	return Vector2(384, 203) + Vector2(-65.0 * boat.yaw, 64.0 * boat.distance)
 
 static func mooring(stage, boat) -> void:
 	stage.hint = "1/2 或点绳桩 选端　 E / 长按左键 收绳　 S/Q / 长按右键 放绳　 Esc 离开"
 	stage.tagline = "看浪回摆"
 	stage.tex(MOOR, "topdown_pier_water", stage.ART)
 	for row in range(4):
-		var phase := fposmod(float(boat.elapsed) / 4.2 + row * 0.21, 1.0)
+		var phase := fposmod(float(boat.elapsed) / 3.3 + row * 0.21, 1.0)
 		var y := lerpf(358, 164, phase)
 		var fade := sin(PI * phase)
 		for run in range(7):
@@ -114,7 +116,7 @@ static func mooring(stage, boat) -> void:
 			points.append(POSTS[i].lerp(end, t) + Vector2(slack + shake, 0))
 		stage.draw_polyline(points, Color("36302a"), 7, true)
 		stage.draw_polyline(points, (Color("efcc90") if boat.selected == i else Color("c1a575")).lerp(Color("d75742"), smoothstep(0.55, 1, strain)), 3.4, true)
-		stage.bubble(("船头" if i == 0 else "船尾") + (" · 已绕桩" if boat.rope.tied[i] else " · 待系"), POSTS[i] - Vector2(0, 23), boat.selected == i)
+		stage.bubble(("船头" if i == 0 else "船尾") + (" · 已调好" if boat.rope.tied[i] else ""), POSTS[i] - Vector2(0, 23), boat.selected == i)
 	stage.bubble(boat.advice, Vector2(384, 137), true)
 
 static func stove(stage, fire) -> void:

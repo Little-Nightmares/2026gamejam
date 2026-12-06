@@ -144,13 +144,8 @@ func run() -> void:
  click(book.card(1).get_center())
  press(KEY_ENTER);press(KEY_J)
  check(game.mode==game.Mode.EXPLORE and game.state.ancient_trace("hydrology_deduced",false),"Correct order persists and closing restores movement.")
- act("rope");press(KEY_E)
- for i in range(720):
-  if not game.mooring:break
-  game.update_activity(1.0/60.0)
- press(KEY_E,false)
- for i in range(2460):game.update_activity(1.0/60.0)
- press(KEY_T);press(KEY_ENTER);game.update_activity(0.01)
+ act("rope")
+ finish_mooring()
  for i in range(40):game.update_bubbles(50)
  check(game.state.step==6,"Both daily observations precede dinner")
  game.travel("workshop");await finish_travel()
@@ -302,6 +297,18 @@ func check_road_contacts() -> void:
   check(absf(game.state.x-endpoint)==32.0,"An edge checkpoint spawns inside the path instead of intersecting the boundary wall.")
  game.place_player(previous_x,1)
 
+func finish_mooring() -> void:
+ for end in range(2):
+  if not game.mooring:return
+  press(KEY_1 if end==0 else KEY_2)
+  var key := KEY_E if end==0 else KEY_S
+  press(key)
+  for i in range(180):
+   if game.mooring.ready(end):break
+   game.update_activity(1.0/60.0)
+  press(key,false)
+  game.update_activity(1.0/60.0)
+
 func rope_first_route() -> void:
  game.state.step=5
  for fact in ["rope","guard","alarm","gate_closed"]:game.state.facts.erase(fact)
@@ -310,13 +317,10 @@ func rope_first_route() -> void:
  await finish_travel()
  act("rope")
  press(KEY_ESCAPE)
- check(game.state.step==5 and not game.state.facts.has("rope") and game.player.controllable,"Leaving before the rope review restores control and keeps the job available.")
+ check(game.state.step==5 and not game.state.facts.has("rope") and game.player.controllable,"Leaving before both ropes are tuned restores control and keeps the job available.")
  act("rope")
- for i in range(54):game.update_activity(1.0)
- press(KEY_T)
- check(game.mooring.run.reviewing,"The mooring challenge reaches its real review.")
- press(KEY_ESCAPE)
- check(game.state.step==5 and game.state.facts.get("rope") and game.player.controllable,"Leaving from the finished review records the rope and restores control.")
+ finish_mooring()
+ check(game.state.step==5 and game.state.facts.get("rope") and game.player.controllable,"Correctly tuning both lines automatically records the rope and restores control.")
  check("已系船绳" in game.Story.objective(game.state) and game.Story.waiting_destination(game.state)=="guard","The rope-first objective and marker point to the remaining guard.")
  check(not game.available_landmark(game.level.marker("rope")),"The settled rope cannot reopen.")
  act("home")

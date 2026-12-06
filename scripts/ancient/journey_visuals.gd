@@ -172,7 +172,9 @@ func modern(facts:Dictionary,delta:float) -> void:
    lamp.visible=facts.get("modern.lamp%d"%index,false)
    lamp.position.x=table_x+(index-2)*1.3
  var glow:=scenery.get_node_or_null("LongTableGlow") as OmniLight3D
- if glow:glow.light_energy=float(laid)*0.39
+ if glow:
+  glow.position.x=table_x
+  glow.light_energy=float(laid)*0.39
  var actors:=scenery.get_parent().get_node("Actors")
  var child:=actors.get_node_or_null("XiaoZhou") as Node3D
  if child:

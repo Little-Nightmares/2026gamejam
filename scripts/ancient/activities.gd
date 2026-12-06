@@ -234,10 +234,20 @@ func tick(delta: float) -> void:
 		return
 	if id == "modern.push":
 		panel.tick_fx(delta)
-		if Input.is_action_pressed("ancient_interact") or push_mouse:
+		var pushing := Input.is_action_pressed("ancient_interact") or push_mouse
+		if pushing:
+			var prev_step := int(progress * 3.0)
 			progress = move_toward(progress, 1.0, delta / 2.4)
-			game().player.teleport_to(Vector2(2290.0 + progress * 176.0, 364))
+			game().player.artwork.flip_h = false
+			if game().player.artwork.animation != &"walk" or not game().player.artwork.is_playing():
+				game().player.artwork.play(&"walk")
+			game().player.teleport_to(Vector2(2260.0 + progress * 240.0, 364))
+			if int(progress * 3.0) > prev_step and progress < 1.0:
+				game().sound.cue("chair_move", 0.08, 300)
+		elif game().player.artwork.animation != &"idle":
+			game().player.artwork.play(&"idle")
 		if progress >= 1.0:
+			game().player.artwork.play(&"idle")
 			game().sound.cue("chair_move")
 			journey.set_fact("modern.push")
 			finish("长桌就位，把三盏灯摆上。")

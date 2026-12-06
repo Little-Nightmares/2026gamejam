@@ -8,7 +8,7 @@ const BREADS := {"bread_plain":"原味麦饼","bread_crisp":"焦脆麦饼","brea
 const PEOPLE := {"axiu":"阿秀","shen":"沈安","anan":"阿囡","zhou":"老周头"}
 const TOOLS := {
 	"rod":["韧竹长竿",16,2,"缓冲竿线牵扯，收线略快。","mg_11_fishing_kit","bamboo_fishing_rod"],
-	"float":["加宽浮标",20,3,"每一竿都带着更宽的控鱼框。","mg_11_fishing_kit","red_white_bobber"],
+	"float":["加宽浮标",20,3,"放钩时更容易碰到附近的鱼。","mg_11_fishing_kit","red_white_bobber"],
 	"magnet":["沉箱磁坠",24,4,"古箱更容易现身，也更容易捞稳。","mg_11_fishing_kit","river_relic_chest"],
 	"spatula":["熟铁好铲",17,3,"好借力，金黄翻面的火候更宽裕。","mg_01_pancake_griddle","iron_spatula"],
 	"shade":["防风琉璃灯罩",18,6,"护住后巷提灯，阵风损耗减半。","prop_03_museum_cabinet","restored_fish_lantern"],
@@ -81,10 +81,11 @@ static func _earn(data:Dictionary,coins:int,goodwill:int) -> void:
 	data.goodwill=mini(LIMIT,int(data.goodwill)+goodwill)
 
 static func catch_landed(game,id:String,length:int,relic:String) -> bool:
-	if id not in Fish.IDS and not Fish.EGGS.has(id):return false
+	if id.is_empty() and relic.is_empty():return false
+	if not id.is_empty() and id not in Fish.IDS and not Fish.EGGS.has(id):return false
 	if not relic.is_empty() and not Fish.RELICS.has(relic):return false
 	var data:=snapshot(game)
-	_add(data,id,length>=70 and PRICES.has(id))
+	if not id.is_empty():_add(data,id,length>=70 and PRICES.has(id))
 	if not relic.is_empty():
 		_add(data,relic)
 		_earn(data,{"coin":8,"pendant":5,"glass":6}[relic],0)

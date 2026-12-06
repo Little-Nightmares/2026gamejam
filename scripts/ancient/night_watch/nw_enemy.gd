@@ -17,7 +17,7 @@ static func intent(card:Dictionary,state:Dictionary) -> Dictionary:
  var step:Array=row[posmod(clock,row.size())]
  var force:int=step[2]
  var flame:int=step[3]
- if id=="T23" and state.tide>=4:force*=2
+ if id=="T23" and state.tide>=4:force=mini(10,force+4)
  if id=="T10" and state.lights>=3:flame=0
  if id=="T11" and (state.legacy=="shade" or state.windbreak or state.get("city_shade",false)):flame=maxi(0,flame-1)
  if force>0:

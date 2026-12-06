@@ -462,34 +462,23 @@ func move_to_floor(id:String) -> void:
  game.mode=game.Mode.TRANSITION
  game.player.controllable=false
  var x:float=marker.position.x*40.0
- var y:float=364-marker.position.y*40.0
- var from:Vector2=game.player.position
+ var next_height:float=marker.position.y
  game.player.set_physics_process(false)
- var cabin:Node3D
- var window:Node3D
- var cabin_base_y:=0.0
- var glass_base_y:=0.0
+ await game.hud.cover_with_ink()
  if game.state.map_id==FUTURE:
   var side:="West" if id.begins_with("future.west") else "East"
-  cabin=game.level.get_node_or_null("Scenery/"+side+"ElevCabin")
-  window=game.level.get_node_or_null("Scenery/"+side+"ElevCabinGlass")
+  var cabin=game.level.get_node_or_null("Scenery/"+side+"ElevCabin")
+  var window=game.level.get_node_or_null("Scenery/"+side+"ElevCabinGlass")
   if cabin and window:
-   cabin_base_y=cabin.get_meta("mesh_offset",cabin.position.y-3.85)
-   glass_base_y=window.get_meta("mesh_offset",window.position.y-3.85)
+   var cabin_base_y:float=cabin.get_meta("mesh_offset",cabin.position.y-3.85)
+   var glass_base_y:float=window.get_meta("mesh_offset",window.position.y-3.85)
    cabin.set_meta("mesh_offset",cabin_base_y)
    window.set_meta("mesh_offset",glass_base_y)
- var secs:=0.02 if DisplayServer.get_name()=="headless" else (1.25 if game.state.map_id==FUTURE else 1.05)
- var previous_height:float=game.level.floor_height
- var next_height:float=marker.position.y
- var tween=game.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
- tween.tween_method(func(weight:float):
-  game.player.teleport_to(from.lerp(Vector2(x,y),weight))
-  if cabin and window:
-   var at:=lerpf(previous_height,next_height,weight)
-   cabin.position.y=cabin_base_y+at
-   window.position.y=glass_base_y+at,0.0,1.0,secs)
- await tween.finished
+   cabin.position.y=cabin_base_y+next_height
+   window.position.y=glass_base_y+next_height
  game.place_player(x,floor_at(game.state.map_id,marker))
+ game.player.artwork.play(&"idle")
+ await game.hud.reveal_from_ink()
  game.player.set_physics_process(true)
  game.mode=game.Mode.EXPLORE
  game.player.controllable=true
@@ -510,5 +499,6 @@ func finish_journey() -> void:
  tween.tween_method(func(p:Vector2):game.player.teleport_to(p),at,Vector2(4500,at.y),seconds)
  await tween.finished
  await game.hud.cover_with_ink()
+ game.mode=game.Mode.EXPLORE
  if game.get_parent().has_method("show_credits"):
   game.get_parent().show_credits()

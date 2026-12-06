@@ -32,7 +32,7 @@ const Escort=preload("res://scripts/ancient/ancient_escort.gd")
 const Cosart=preload("res://scripts/world/cosart_kit.gd")
 const CHAPTER_TITLES={
  "road":["永昌刻痕","水门将启 · 早船未开"],
- "ancient":["第一幕 · 明季水门","灯火初上 · 潮声暗涌"],
+ "ancient":["第一幕 · 嘉靖水门","灯火初上 · 潮声暗涌"],
  "modern":["第二幕 · 最后一渡","老埠将迁 · 灯火相聚"],
  "future":["第三幕 · 河岸未完","百年灯火 · 余音尚在"],
 }
@@ -85,6 +85,8 @@ var _talk_tween: Tween
 var _talk_base := Vector3.ONE
 var gate_impact_remaining := 0.0
 var _road_echo_played := false
+var _crisis_thunder_timer := 3.2
+var _last_objective_toast := ""
 const GUIDE_RANGE := 10.5
 const NEAR_RANGE := 2.0
 var ambient_cooldown := 0.0
@@ -369,6 +371,7 @@ func load_level(id:String,spawn:String="entry",exact_x:float=-1,on_arrival:Calla
  sound.set_scene(id)
  journey_visuals.enter(level)
  journey_visuals.frame(0.0)
+ if id=="alley":refresh_alley_props()
  for actor in level.find_children("*","MeshInstance3D",true,false):
   if not actor.has_meta("display_name"):continue
   var raw_name=str(actor.get_meta("display_name","")).replace("〔占位〕","").strip_edges()
@@ -568,6 +571,12 @@ func _process(delta:float) -> void:
  journey_visuals.frame(delta)
  var is_crisis=state.facts.get("alarm",false) and not state.facts.get("gate_closed",false)
  renderer.set_crisis_mood(is_crisis);sound.set_crisis(is_crisis)
+ if is_crisis and not level.interior and not is_instance_valid(watch_stage) and DisplayServer.get_name()!="headless":
+  _crisis_thunder_timer-=delta
+  if _crisis_thunder_timer<=0.0:
+   _crisis_thunder_timer=randf_range(7.0,12.5)
+   hud.lightning_flash(0.20)
+   sound.cue(["thunder_distant_rumble","thunder_distant_rumble_2","thunder_clap_mid"].pick_random(),0.04,1500,randf_range(0.92,1.05),-2.0)
  var soot:=level.get_node_or_null("WatchAftermath/Embers") as Node3D
  if soot:
   var time:=Time.get_ticks_msec()*0.001
@@ -600,7 +609,11 @@ func _process(delta:float) -> void:
  if state.map_id in [Journey.MODERN,Journey.FUTURE]:hud.location.text+=" · %dF"%state.floor_id
  if state.map_id==Journey.MODERN and state.facts.get("modern.crisis",false) and not state.choices.has("modern.ferry"):
   hud.location.text+="   待登船 %d / 40"%journey.capacity()
- hud.objective.text=journey.goal() if later else Story.objective(state)
+ var next_obj:String=journey.goal() if later else Story.objective(state)
+ if mode==Mode.EXPLORE and not next_obj.is_empty() and not _last_objective_toast.is_empty() and next_obj!=_last_objective_toast:
+  hud.notify("新目标 · "+next_obj)
+ if not next_obj.is_empty():_last_objective_toast=next_obj
+ hud.objective.text=next_obj
  journal_button.visible=mode==Mode.EXPLORE and not is_instance_valid(preview)
  satchel_button.visible=journal_button.visible and not later
  var recipient:=nearby_recipient() if satchel_button.visible else {}
@@ -665,9 +678,14 @@ func speak(id:String,done:Callable,extra_pages:Array=[]) -> void:
   var first_colon=text.find("：")
   var continuation=text.left(first_colon+1) if first_colon>0 and first_colon<13 else ""
   while text.length()>88:
-   var cut=86
-   for i in range(48,88):
+   var cut=-1
+   for i in range(24,88):
     if text[i] in ["。","！","？","；"]:cut=i+1
+   if cut<0:
+    for i in range(36,88):
+     if text[i] in ["，","、","："]:cut=i+1
+   if cut<0:cut=86
+   if cut<text.length() and text[cut] in ["”","’","」","》"]:cut+=1
    pages.append(text.substr(0,cut));text=continuation+text.substr(cut)
   if text!="":pages.append(text)
  pages.append_array(extra_pages)
@@ -784,6 +802,15 @@ func interact(marker) -> void:
  if mode!=Mode.EXPLORE or marker==null:return
  sound.cue("interact")
  var action=str(marker.action)
+ if action.begins_with("alley.") and state.map_id=="alley":
+  var already:bool=state.facts.get(action,false)
+  if action in ["alley.vendor","alley.lamp"] and not already:
+   state.facts[action]=true
+   refresh_alley_props()
+   sound.cue("on" if action=="alley.lamp" else "sack_thud")
+   save_pending=true
+  activity_reaction(Story.alley_line(action,state.step==8,already),marker.position)
+  return
  if state.map_id in ["ancient","workshop"] and state.visit_night_watch_site(action):save_pending=true
  if action=="ancient.shop":
   open_life_panel("river_shop",RiverShop.new(self))
@@ -1209,10 +1236,6 @@ func update_activity(delta:float) -> void:
  elif current_action in ["bamboo","promise"]:
   var bamboo=level.get_node("Mechanics/FishLantern")
   bamboo.tick(delta)
-func restart_mooring() -> void:
- mooring.cancel()
- mooring=BoatMooringGame.new(self)
-
 func bamboo_finished() -> void:
  var next_line:="promise" if current_action=="promise" else "bamboo.after"
  current_action=""
@@ -1291,10 +1314,6 @@ func _unhandled_input(event:InputEvent) -> void:
    return
   if mooring or current_action in ["bamboo","promise"]:
    if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_ESCAPE:
-    if mooring and mooring.accept_review_on_exit():
-     update_activity(0.0)
-     get_viewport().set_input_as_handled()
-     return
     if not mooring and level.get_node("Mechanics/FishLantern").accept_review_on_exit():
      get_viewport().set_input_as_handled()
      return
@@ -1334,6 +1353,12 @@ func _unhandled_input(event:InputEvent) -> void:
   get_viewport().set_input_as_handled()
  if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and mode==Mode.DIALOGUE and not hud.choices.visible:advance_dialogue_input()
 func notify(text:String) -> void:hud.notify(text)
+
+func refresh_alley_props() -> void:
+ var crates:=level.get_node_or_null("Scenery/AlleyCrates") as Node3D
+ if crates:crates.position.z=-1.46 if state.facts.get("alley.vendor",false) else -0.58
+ var lamp:=level.get_node_or_null("Scenery/AlleyShelterLamp") as Node3D
+ if lamp:lamp.visible=state.facts.get("alley.lamp",false)
 
 func activity_reaction(text:String,at:Vector3) -> void:
  ambient_bubble=false

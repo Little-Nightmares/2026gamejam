@@ -102,9 +102,12 @@ var music_filter_base_resonance := 0.55
 var music_filter_added := false
 var dialogue_focused := false
 const CRISIS_TRACK=preload("res://audio/bgm/teammate_suspense_loop.wav")
+const CRISIS_RAIN=preload("res://audio/sfx/rain_storm_loop.wav")
 var suspense:AudioStreamPlayer
+var crisis_rain:AudioStreamPlayer
 var suspense_active:=false
 var suspense_mix:=0.0
+var crisis_rain_mix:=0.0
 var scene_music_db:=0.0
 const BEDS={"modern":"bridge_traffic","ferry_deck":"ferry_diesel","future":"future_harbor"}
 const SOURCES=["frying","river_lap","ferry_diesel","paper"]
@@ -128,6 +131,13 @@ func _ready() -> void:
  loop.loop_mode=AudioStreamWAV.LOOP_FORWARD
  suspense.stream=loop
  add_child(suspense)
+ crisis_rain=AudioStreamPlayer.new()
+ crisis_rain.name="CrisisRain"
+ crisis_rain.bus=&"Ambience"
+ crisis_rain.process_mode=Node.PROCESS_MODE_PAUSABLE
+ crisis_rain.volume_db=-80.0
+ crisis_rain.stream=CRISIS_RAIN
+ add_child(crisis_rain)
  for player in [water,effects,world_cues,ui_effects]:
   player.process_mode=Node.PROCESS_MODE_PAUSABLE
  ui_effects.process_mode=Node.PROCESS_MODE_ALWAYS
@@ -178,6 +188,8 @@ func _prepare_music_filter() -> void:
  music_filter.resonance=0.55
 
 func _process(delta:float) -> void:
+ if is_instance_valid(music) and music.stream!=null and not music.playing and not music.stream_paused and watch_rhythm==null:
+  music.play()
  if music_filter==null:return
  var target:=music_filter_base_hz
  if get_tree().paused:target=PAUSE_CUTOFF_HZ
@@ -372,13 +384,19 @@ func set_journey_suspense(active:bool,resolved:=false) -> void:
 
 func duck(focused:bool,delta:float) -> void:
  dialogue_focused=focused
- var music_target=1.5 if crisis_mode else 0.0
+ var music_target=3.0 if crisis_mode else 2.0
  suspense_mix=move_toward(suspense_mix,float(suspense_active),delta/0.85)
  var fade:=smoothstep(0.0,1.0,suspense_mix)
  scene_music_db=lerpf(scene_music_db,music_target,1-exp(-delta*3.5))
  music.volume_db=scene_music_db+linear_to_db(maxf(0.0001,1.0-fade))
- suspense.volume_db=-6.0+linear_to_db(maxf(0.0001,fade))
+ suspense.volume_db=-1.5+linear_to_db(maxf(0.0001,fade))
  if not suspense_active and suspense_mix==0 and suspense.playing:suspense.stop()
+ var rain_wanted:=crisis_mode and watch_rhythm==null
+ crisis_rain_mix=move_toward(crisis_rain_mix,float(rain_wanted),delta/1.1)
+ if rain_wanted and not crisis_rain.playing:crisis_rain.play()
+ var rain_base:=-17.0 if indoors_mode else (-11.0 if focused else -7.5)
+ crisis_rain.volume_db=rain_base+linear_to_db(maxf(0.0001,crisis_rain_mix))
+ if not rain_wanted and crisis_rain_mix<=0.001 and crisis_rain.playing:crisis_rain.stop()
  var water_target=(-26.0 if watch_rhythm!=null else (-14.0 if indoors_mode else (-4.0 if focused else 0.0)))
  water.volume_db=lerpf(water.volume_db,water_target,1-exp(-delta*3.0))
  mix_weight=move_toward(mix_weight,1.0,delta/1.3)
@@ -387,7 +405,7 @@ func duck(focused:bool,delta:float) -> void:
  if mix_weight>=1.0 and old_district.playing:old_district.stop()
 
 func set_streams_paused(paused:bool) -> void:
- for audio_player in [music,suspense,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
+ for audio_player in [music,suspense,crisis_rain,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
   audio_player.stream_paused=paused
 
 func _exit_tree() -> void:
@@ -402,7 +420,7 @@ func _exit_tree() -> void:
      if AudioServer.get_bus_effect(bus,index)==music_filter:
       AudioServer.remove_bus_effect(bus,index)
       break
- for player in [music,suspense,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
+ for player in [music,suspense,crisis_rain,water,effects,ui_effects,district,old_district,voice,chapter_chime]+source_audio+cue_pool:
   if is_instance_valid(player):player.stop();player.stream=null
  _cue_cache.clear()
  _cue_times.clear()

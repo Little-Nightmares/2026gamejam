@@ -9948,7 +9948,7 @@ spawn = true
 [node name="Actors" type="Node3D" parent="." unique_id=1539110521]
 
 [node name="LaoWu" type="MeshInstance3D" parent="Actors" unique_id=90417010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 4.9, 0.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 4.6375, 0.08)
 material_override = SubResource("ShaderMaterial_wvlxv")
 cast_shadow = 2
 mesh = SubResource("QuadMesh_gdcbn")

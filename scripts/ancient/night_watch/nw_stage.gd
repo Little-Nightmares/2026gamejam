@@ -14,6 +14,7 @@ var tutorial_offer:=false
 const MenuView=preload("res://scripts/ancient/night_watch/nw_menu_view.gd")
 const Grid=preload("res://scripts/ancient/night_watch/nw_grid_rules.gd")
 const Sea=preload("res://scripts/ancient/night_watch/nw_sea_grid.gd")
+const Motion=preload("res://scripts/ancient/night_watch/nw_motion.gd")
 const Juice=preload("res://scripts/ancient/night_watch/nw_juice.gd")
 const RouteView=preload("res://scripts/ancient/night_watch/nw_route_view.gd")
 const D=preload("res://scripts/ancient/night_watch/nw_defs.gd")
@@ -39,6 +40,8 @@ const FLIP:=Rect2(389,289,118,23)
 const BACK:=Rect2(536,289,170,23)
 const BURN:=Rect2(19,430,122,21)
 const MOB:=Rect2(10,154,36,36)
+const MORALE_HIT:=Rect2(10,151,132,43)
+const PLAY_CARD:=Rect2(661,321,118,25)
 const DARK:=Color("121a23")
 const INDIGO:=Color("1c2834")
 const WOOD:=Color("5a4230")
@@ -52,7 +55,7 @@ const CITY_AID_CONTINUE:=Rect2(355,341,250,26)
 const FIRST_SINK_SECONDS:=0.85
 var first_sink_left:=0.0
 const GUIDE_COPY:=[
- "拖牌入海格，或按 1–5 选牌 · 留意水面四角水墨落点",
+ "单击手牌再点海格，或直接拖牌 · 留意水面四角水墨落点",
  "盯紧左侧来袭预警 · 漏伤 ≥4 会烧毁街坊印章",
  "过门已达标！可按 G 落闸稳赢，或全歼敌舰赢大捷赏金",
 ]
@@ -93,11 +96,14 @@ var end_confirm:=0.0
 var summary_choice:=0
 var frame_state:Dictionary={}
 var closure_caption:=""
+var closure_started:=0.0
 var gate_notice_seen:=false
 var gate_notice_left:=0.0
 var combo_banner:=""
 var combo_left:=0.0
 var combo_second_left:=0.0
+var turn_banner_text:=""
+var turn_banner_left:=0.0
 var hand_lift:Array[float]=[]
 var hand_velocity:Array[float]=[]
 var preview_data:Dictionary={}
@@ -247,11 +253,21 @@ func tick(delta:float) -> void:
    remaining-=dt
  if hover>=0 and hovered_for>=0.13 and hover!=observed_hand_slot and not dragging and not juice.busy():
   observed_hand_slot=hover
-  game.sound.cue("paper_fold",0.02,125,1.2,-10)
+  game.sound.cue("paper_fold",0.02,125,0.95,-12)
+ turn_banner_left=maxf(0.0,turn_banner_left-delta)
  if not juice.busy() and rules.mode=="play":
   var stamp:=Vector2i(rules.route.floor if rules.route else int(rules.s.watch),int(rules.s.round))
   if stamp!=observed_opening:
+   var watch_changed:bool=observed_opening.x!=stamp.x
    observed_opening=stamp
+   if not juice.silent and tutorial==null:
+    var w_idx:int=clampi(int(rules.s.watch),0,D.NUMERALS.size()-1)
+    var tw:int=rules.table_watch()
+    if watch_changed or int(rules.s.round)==1:
+     turn_banner_text="%s更 · %s · 第 %d 回合"%[D.NUMERALS[w_idx],D.WATCHES[tw],int(rules.s.round)]
+    else:
+     turn_banner_text="第 %d 回合 · 我方出牌阶段"%int(rules.s.round)
+    turn_banner_left=1.25
    if not rules.opening.is_empty() and not juice.silent:
     juice.begin()
     juice.beats(0.04,P.round_beats(rules.opening))
@@ -295,6 +311,22 @@ func _sync_turn_phase() -> void:
  turn_phase=TurnPhase.PLAYER_INPUT if rules.mode=="play" else TurnPhase.TRANSITION_POPUP
  frame_state.clear()
  closure_caption=""
+
+func _closure_banner(banner:Rect2) -> void:
+ var elapsed:=juice.time-closure_started
+ var alpha:=smoothstep(0.0,0.15,elapsed)*(1.0-smoothstep(0.97,Motion.CLOSURE_DURATION,elapsed))
+ var ink:=asset(UI_DIR,"ui_ink_wash_left")
+ var revealed:=banner.grow(-2.0)
+ revealed.size.x*=smoothstep(0.0,0.21,elapsed)
+ if revealed.size.x<1.0:return
+ draw_texture_rect_region(ink,revealed,Rect2(Vector2.ZERO,ink.get_size()*Vector2(revealed.size.x/(banner.size.x-4.0),1)),Color(DARK,alpha*0.94))
+ draw_line(Vector2(revealed.position.x,145),Vector2(revealed.end.x,145),Color(ACCENT,alpha*0.55),1)
+ draw_line(Vector2(revealed.position.x,169),Vector2(revealed.end.x,169),Color(ACCENT,alpha*0.55),1)
+ center(closure_caption,Vector2(480,163),22,Color(ACCENT,alpha))
+
+func _free_target_card() -> bool:
+ if selected<0 or selected>=rules.s.hand.size():return false
+ return not _lamp_selected() and not _area_selected() and not rules.requires_target(rules.s.hand[selected])
 
 func _hand_state() -> Dictionary:
  return frame_state if turn_phase==TurnPhase.ENEMY_ANIM and not frame_state.is_empty() else rules.s
@@ -462,6 +494,7 @@ func _draw() -> void:
   if not dragging:_tooltips(s)
   _aim()
   _draw_micro_guide()
+  if _free_target_card():_lacquer(PLAY_CARD,true,ACCENT);center("确认出牌",PLAY_CARD.get_center()+Vector2(0,5),14,ACCENT)
  juice.draw(self)
  _draw_flying_card()
  if tutorial!=null:_draw_tutorial_hints()
@@ -475,6 +508,11 @@ func _draw() -> void:
   center(combo_banner,Vector2(480,125),16,ACCENT)
   if combo_second_left>0.0 and combo_banner.begins_with("连沉 ×3"):
    _chip(Rect2(386,135,188,18),"连沉 ×2 · 更漏 +1",ACCENT,11)
+ elif turn_banner_left>0.0 and rules.mode=="play" and overlay.is_empty() and not _presentation_locked():
+  var alpha:=smoothstep(0.0,0.18,turn_banner_left)*smoothstep(0.0,0.16,1.25-turn_banner_left)
+  var tb:=Rect2(318,86,324,28)
+  _lacquer(tb,true,Color(ACCENT,alpha*0.85))
+  center(turn_banner_text,Vector2(480,104),14,Color(ACCENT,alpha))
  elif gate_notice_left>0.0 and rules.mode=="play" and overlay.is_empty() and not _presentation_locked():
   var caption:="民船已达标！可落闸收官，或全歼敌舰赢大捷"
   if not rules.can_seal_gate():caption="民船已达标！再挡一波，或击溃旗舰后落闸"
@@ -483,9 +521,7 @@ func _draw() -> void:
  if _presentation_locked():
   if not closure_caption.is_empty():
    var banner:=Rect2(288,124,384,64)
-   _lacquer(banner,true,ACCENT)
-   center(closure_caption,Vector2(480,152),22,ACCENT)
-   center("捷报已传 · 单击或按 Space 继续",Vector2(480,174),11,OLD_PAPER)
+   _closure_banner(banner)
   _ribbon(Rect2(381,324,194,18),"演出 ×2" if juice.speed>1 else "单击 / Space · 2×",ACCENT,10)
  elif rules.mode=="ending":
   if rules.outcome.result=="lost":center("城灯一盏盏熄去",Vector2(463,216),24,ACCENT)
@@ -570,7 +606,7 @@ func _oil_bar(rect:Rect2,value:float,hue:Color) -> void:
   draw_line(rect.position+Vector2(x,rect.size.y-2),rect.position+Vector2(x,rect.size.y-1),Color(INK,0.33))
 
 func _status(s:Dictionary) -> void:
- _prop("ink_wash_left",Rect2(0,48,154,352))
+ _prop("ink_wash_left",Rect2(0,48,152,232 if s.steles.is_empty() else 286))
  var loss:=juice.vignette
  var lp:=Vector2(10+roundf(sin(juice.time*104)*loss*5),56)
  _prop("lantern_hp_badge",Rect2(lp,Vector2(36,36)),Color.WHITE.lerp(Juice.RED,loss))
@@ -630,12 +666,15 @@ func _warning() -> void:
  var header:="危！回合末将失守" if leak>=rules.s.lamp else ("漏伤 −%d 城灯"%leak if unsafe else "本回合可全挡")
  if not forecast:header="留灯待下一更"
  _fit(header,Vector2(33,213),104,10,tint)
- if forecast:_fit("撞%d 火%d 盾%d→−%d"%[incoming.get("force",0),incoming.get("snuff",0),roundi(rules.s.gate),leak],Vector2(33,227),104,8,PAPER)
+ if forecast:
+  var detail:String="全数可挡 · 护盾 %d"%roundi(rules.s.gate) if not unsafe else "撞%d 火%d 盾%d→−%d"%[incoming.get("force",0),incoming.get("snuff",0),roundi(rules.s.gate),leak]
+  _fit(detail,Vector2(33,227),104,8,PAPER)
 
 func _lamp_box(cell:int) -> Rect2:
  return world.sea.lantern_box(self,cell)
 
 func _draw_pattern(s:Dictionary) -> void:
+ if s.steles.is_empty():return
  draw_line(Vector2(10,274),Vector2(142,274),Color(OLD_PAPER,0.43))
  text("城墙刻痕 %d/%d"%[s.steles.size(),rules.stele_capacity()],Vector2(12,290),10,PAPER)
  for i in range(rules.stele_capacity()):
@@ -728,7 +767,7 @@ func _sea_effect(data:Dictionary) -> void:
    juice.impact(at,Color("bd8859"),23,125,87)
    juice.impact(at,Juice.FIRE,17,125,-110)
    juice.impact(at,Juice.ICE,29,143,80)
-   juice.hit_stop=0.045
+   juice.hit_stop=Motion.HIT_PAUSE
    world.climax(Vector2(direction),0.58)
    game.sound.cue("boat_crash",0.01,115,0.94)
   "lightning_cell":
@@ -913,6 +952,15 @@ func _card_effect(card:Dictionary) -> String:
  return P.plain(card,{})+(" · 拓印 "+mark if not mark.is_empty() else "")
 
 func _tooltips(s:Dictionary) -> void:
+ if MORALE_HIT.has_point(_status_pointer(mouse_at)):
+  var panel:=Rect2(149,151,330,94)
+  _rail(panel,Color("977b57"),Color(0.09,0.14,0.15,0.99))
+  text("街坊民心 %d · 过门倍率 ×%.1f"%[s.morale,rules.morale_mult(s)],Vector2(159,171),14,ACCENT)
+  text("民心越高，所有过门牌与民船收益按此倍增。",Vector2(159,188),11,PAPER)
+  text("动员（解放民心）每更一次，消耗 %d 点。"%rules.mobilize_cost(),Vector2(159,203),11,PAPER)
+  text("三选一 · 本回合安渡再 ×1.4 / 护盾 +15 / 城灯 +5",Vector2(159,218),11,PAPER)
+  text("直接驱离伤害按牌面和敌舰状态结算。",Vector2(159,233),11,PAPER)
+  return
  if preview_index>=0 and preview_index<s.hand.size():
   var card:Dictionary=s.hand[preview_index]
   var words:=P.plain(card,preview_data)
@@ -953,6 +1001,9 @@ func _tooltips(s:Dictionary) -> void:
    var rack_words:="%s航道 · %s鱼灯（%s）　点亮后照亮整条航道：民船免费过门，敌船入道获 1 层破绽。同排双灯成「航道通明」，同列三灯成「纵列灯桥」。"%[lane_name,slot_name,"已点亮" if s.grid[cell] else "空架"]
    _help(rack_words,Rect2(676,265,270,66))
    return
+ if Rect2(424,18,152,36).has_point(mouse_at):
+  _help("过门进度 · 护送百姓与船只通过水门。攒满目标后可按 G 提前落闸稳赢，或全歼敌舰赢大捷。",Rect2(414,56,246,58))
+  return
  if TIDE_HIT.has_point(mouse_at):
   var tide_words:="涨潮时船走得快，落潮会让敌船搁浅。"
   if "R21" in s.relics:
@@ -1191,7 +1242,7 @@ func _ending() -> void:
  glow(page.get_center(),208,Color(1.0,0.63,0.26,0.21))
  tex(ART_DIR,"stele_victory_banner",page)
  var title:String={"won":"五更破晓","retreat":"弃城 · 守成","lost":"灯灭失守","exit":"更鼓未远"}[outcome.result]
- if outcome.story and outcome.result=="won":title="三更报晓"
+ if outcome.story and outcome.result=="won":title="水门报晓"
  center("永昌水门 · 本局战报",Vector2(480,108),12,OLD_PAPER)
  center(title,Vector2(480,146),36,PAPER)
  center(outcome.reason,Vector2(480,169),14,ACCENT)
@@ -1381,7 +1432,7 @@ func _act_card(index:int,goal_index:int) -> void:
  hover=-1
  target=mini(target,rules.s.intent.size()-1)
  if card.id not in ["watch_bell","flare"]:message=""
- game.sound.cue("paper_fold",0.02,90,1.28,-1)
+ game.sound.cue("paper_fold",0.02,90,0.98,-5)
 
 func _present_round(before:Dictionary) -> void:
  _round_timeline(before,rules.last)
@@ -1882,7 +1933,8 @@ func input(event:InputEvent) -> void:
  if BURN.has_point(mouse_at):
   _burn_card(selected if selected>=0 else hover)
   return
- if MOB.has_point(_status_pointer(mouse_at)):_open_mobilize();return
+ if MORALE_HIT.has_point(_status_pointer(mouse_at)):_open_mobilize();return
+ if PLAY_CARD.has_point(mouse_at) and _free_target_card():_play_selected();return
  if Rect2(875,361,65,17).has_point(mouse_at) and _has_whale():_whale_round();return
  for i in range(3):
   if _gadget_box(i).has_point(mouse_at):_use_gadget(i);return
@@ -1897,7 +1949,7 @@ func input(event:InputEvent) -> void:
  if Sea.inside(location):
   _aim_sea(location)
   if selected<0 and _can_escort():_escort()
-  elif _area_selected():_act_card(selected,target)
+  elif _free_target_card() or _area_selected():_act_card(selected,target)
   elif target>=0:
    if selected<0:
     intent_hover=target
@@ -1907,14 +1959,25 @@ func input(event:InputEvent) -> void:
   return
  var card:=_hand_at(mouse_at)
  if card>=0:
-  if selected==card and not rules.requires_target(rules.s.hand[card]) and not _lamp_selected():_act_card(card,target)
+  if selected==card:
+   if _free_target_card():
+    _play_selected()
+    return
+   if not _area_selected() and not _lamp_selected():
+    var foes:Array[int]=[]
+    for fi in range(rules.s.intent.size()):
+     var foe:Dictionary=rules.s.intent[fi]
+     if not view_neutral(fi) and int(foe.get("force",0))>0:foes.append(fi)
+    if foes.size()==1:
+     _act_card(selected,foes[0])
+     return
+   message="请点击海面上的敌船或目标格释放"
   else:
    _select_hand(card)
-   press_at=mouse_at
-   dragging=true
-   juice.grip(mouse_at)
-   game.sound.cue("paper_fold",0.01,90,1.08,-6)
-   game.sound.cue("paper_fold",0.02,95,0.91,-3)
+  press_at=mouse_at
+  dragging=true
+  juice.grip(mouse_at)
+  game.sound.cue("paper_fold",0.01,90,0.94,-8)
 
 func _has_whale() -> bool:
  return "egg_deepseek_whale" in rules.s.relics and rules.s.whale_charges>0
@@ -2055,10 +2118,10 @@ func _card_timeline(before:Dictionary,card:Dictionary,index:int,r:Rect2,result:D
  if Sea.inside(sea_cursor):impact_at=world.sea.center(self,sea_cursor)
  if r.get_center().distance_to(impact_at)<105:r.position=_hand_rect(index).position
  var tone:=Color(D.COLORS[card.school]).lightened(0.40)
- juice.flying_card={"card":card,"start":r.get_center(),"end":impact_at,"size":r.size,"duration":0.26,"tilt":juice.tilt,"index":index,"cost":result.cost}
- juice.queue(0.26,"card_land",{"at":impact_at,"color":tone,"school":card.school})
- var delay:=0.36
- var sea_end:=0.38
+ juice.flying_card={"card":card,"start":r.get_center(),"end":impact_at,"size":r.size,"duration":0.17,"tilt":juice.tilt,"index":index,"cost":result.cost}
+ juice.queue(0.17,"card_land",{"at":impact_at,"color":tone,"school":card.school})
+ var delay:=0.25
+ var sea_end:=0.26
  if is_cannon:
   var area:Array=result.get("sea_area",[])
   var hits:Array=[]
@@ -2072,7 +2135,7 @@ func _card_timeline(before:Dictionary,card:Dictionary,index:int,r:Rect2,result:D
     else:splashes.append(tile)
   else:hits.assign(fires)
   var sequence:=area if card.id=="ricochet" else []
-  var interval:=0.14 if card.id=="ricochet" else 0.057
+  var interval:=0.09 if card.id=="ricochet" else 0.036
   for i in range(hits.size()):
    var hit:Dictionary=hits[i]
    hit.critical=card.get("enchant","")=="crit" or card.id=="deep_dive"
@@ -2081,22 +2144,22 @@ func _card_timeline(before:Dictionary,card:Dictionary,index:int,r:Rect2,result:D
    var gun_time:=0.065+maxi(0,step)*interval
    var previous:Vector2i=sequence[step-1] if step>0 and not sequence.is_empty() else Sea.NONE
    juice.queue(gun_time,"launch",{"tile":tile,"previous":previous})
-   juice.queue(gun_time+0.28,"cannon_hit",hit)
-   delay=maxf(delay,gun_time+0.28)
+   juice.queue(gun_time+Motion.SHOT_DURATION,"cannon_hit",hit)
+   delay=maxf(delay,gun_time+Motion.SHOT_DURATION)
   for i in range(splashes.size()):
    var tile:Vector2i=splashes[i]
    var step:=sequence.find(tile) if not sequence.is_empty() else hits.size()+i
    var gun_time:=0.065+maxi(0,step)*interval
    var previous:Vector2i=sequence[step-1] if step>0 and not sequence.is_empty() else Sea.NONE
    juice.queue(gun_time,"launch",{"tile":tile,"previous":previous})
-   juice.queue(gun_time+0.28,"splash_only",{"tile":tile})
-   delay=maxf(delay,gun_time+0.28)
-  sea_end=_queue_sea_events(result.get("sea_events",[]),maxf(0.38,delay))
+   juice.queue(gun_time+Motion.SHOT_DURATION,"splash_only",{"tile":tile})
+   delay=maxf(delay,gun_time+Motion.SHOT_DURATION)
+  sea_end=_queue_sea_events(result.get("sea_events",[]),maxf(0.26,delay))
   _queue_sinks(fires.filter(func(hit):return not hit in hits),sea_end)
  else:
-  sea_end=_queue_sea_events(result.get("sea_events",[]),0.38)
+  sea_end=_queue_sea_events(result.get("sea_events",[]),0.26)
   _queue_sinks(fires,sea_end)
- juice.queue(maxf(sea_end+0.16,delay+0.05),"sea_refresh")
+ juice.queue(maxf(sea_end+0.09,delay+0.04),"sea_refresh")
  var beats:=P.card_beats(card,result)
  juice.beats(delay,beats)
  if int(result.progress)>=40 or P.major_retire(fires,rules.node.get("kind","")):
@@ -2111,7 +2174,7 @@ func _queue_sea_events(items:Array,start:float) -> float:
   match item.kind:
    "push","advance":
     juice.queue(next,"sea_event",item)
-    next+=0.16
+    next+=0.09
    "blast":
     if item.get("visual","")=="mine":
      juice.queue(next,"mine_charge",item)
@@ -2120,8 +2183,8 @@ func _queue_sea_events(items:Array,start:float) -> float:
     next+=0.12
    "collision":
     juice.queue(next,"collision_approach",item)
-    juice.queue(next+0.12,"sea_event",item)
-    next+=0.24
+    juice.queue(next+0.08,"sea_event",item)
+    next+=0.15
    _:
     juice.queue(next,"sea_event",item)
     if item.kind=="reef": next+=0.09
@@ -2204,8 +2267,8 @@ func _round_timeline(before:Dictionary,settled:Dictionary) -> void:
   else:
    juice.queue(next,"charge",data)
    juice.queue(next+0.06,"incoming_shot",data)
-   juice.queue(next+0.18,"guard_hit",data)
-   next+=0.22
+   juice.queue(next+0.13,"guard_hit",data)
+   next+=0.15
  _queue_sinks(P.removals(before.intent,rules.s.intent),next)
  var chain:=P.round_beats(settled.get("beats",[]))
  juice.beats(next,chain)
@@ -2263,10 +2326,11 @@ func _play_fx(kind:String,data:Dictionary) -> void:
    var tile:Vector2i=foe.sea_cell
    var at:=world.sea.center(self,tile)
    _layered_explosion(tile,0.91)
+   juice.ring(at,Color("fff7e7"),24,0.13,0.66)
    var dealt:=maxi(0,int(foe.force)-int(data.force))
    if dealt>0:juice.popups.append({"text":"驱离 −%d"%dealt,"index":mini(4,dealt/5),"age":0.0,"life":0.65,"final":dealt>=20,"critical":data.get("critical",false)})
    world.water_ring(world.sea.anchor(tile),0.85)
-   juice.hit_stop=0.045
+   juice.hit_stop=Motion.HIT_PAUSE
    world.add_shake(0.48)
    world.sea.knock(int(foe.serial),Vector3.LEFT)
    game.sound.cue("boat_crash",0.025,92,1.31,2.0)
@@ -2317,7 +2381,7 @@ func _play_fx(kind:String,data:Dictionary) -> void:
    if int(data.get("slot",-1))>=0 and data.slot<frame_intents.size() and not frame_intents[data.slot].is_empty():
     var attacker:Dictionary=frame_intents[data.slot]
     world.sea.knock(int(attacker.serial),Vector3.LEFT)
-    juice.hit_stop=0.045
+    juice.hit_stop=Motion.HIT_PAUSE
    if data.get("storm",false) and not Sea.inside(rules.s.get("lightning_cell",Sea.NONE)):world.lightning()
    if float(data.blocked)>0.0:
     world.block()
@@ -2350,13 +2414,15 @@ func _play_fx(kind:String,data:Dictionary) -> void:
    world.send_boat()
    game.sound.cue("splash",0.025,150,0.92,-4)
   "battle_close":
-   closure_caption="海面肃清 · 大捷！" if data.type=="cleared" else "全员入闸 · 落闸收官！"
+   closure_caption="海面肃清 · 民船齐渡" if data.type=="cleared" else "民船入闸 · 落闸收官"
+   closure_started=juice.time
    game.sound.cue("teammate_impact_stinger",0.0,400,1.0,1.0)
    world.send_boat()
-   if data.type=="evacuated":
-    juice.queue(juice.time+0.68,"seafront_seal")
-    juice.queue(juice.time+1.85,"seafront_close_end")
-   else:juice.queue(juice.time+1.65,"seafront_close_end")
+   if data.type=="evacuated":juice.queue(juice.time+0.35,"seafront_seal")
+   else:
+    world.muzzle_flash(1)
+    game.sound.cue("gate_slam",0.02,120,1.07,-6)
+   juice.queue(juice.time+Motion.CLOSURE_DURATION,"seafront_close_end")
    _grand_burst(_world_point(World.WATERLINE))
   "seafront_seal":world.seal_gate()
   "seafront_close_end":
@@ -2462,9 +2528,10 @@ func _drop_at_pointer() -> void:
   if Sea.inside(location):
    _aim_sea(location)
    if tutorial!=null and tutorial.step==1:_play_selected()
-   elif _area_selected():_act_card(selected,target)
+   elif _free_target_card() or _area_selected():_act_card(selected,target)
    elif target>=0:_choose_target(target)
   elif BANK.has_point(mouse_at) and not _area_selected():_play_selected()
+  elif _free_target_card() and mouse_at.y<410.0:_play_selected()
   else:_select_hand(-1)
  release_at=Vector2.INF
 

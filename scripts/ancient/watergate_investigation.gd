@@ -279,10 +279,10 @@ func _draw_echo(view: Stage) -> void:
 		var remnant := sin(fraction*TAU*15.5+7.0*age)*noise*8.0 + sin(i*3.5+age*4)*noise*4.0
 		wave.append(Vector2(x,171+carrier*(18+strength*9)+remnant))
 		reply.append(Vector2(x,172+sin(fraction*TAU*(FREQ/102.0)-5.5*age+deg_to_rad((angle-ANGLE)*5.0))*(9+strength*19)))
-	view.draw_polyline(reply,Color(0.97,0.67,0.39,0.36+strength*0.38),1.6,true)
+	view.draw_polyline(reply,Color(0.97,0.67,0.39,0.52+strength*0.42),1.8,true)
 	view.draw_polyline(wave,Color("a5ebbd").lerp(Color("a2bdab"),noise),2.0,true)
 	view.text("直达声 / 石壁反射",Vector2(74,108),14)
-	view.text("稳住共振 %.1f / 1.0 秒" % held,Vector2(75,226),13,Color("bdeac7"))
+	view.text("共振 %d%% · 稳住 %.1f / 1.0 秒" % [int(round(strength * 100.0)), held],Vector2(75,226),13,Color("bdeac7"))
 	var turn := [lerpf(-2.2,2.2,inverse_lerp(FREQ_LIMITS.x,FREQ_LIMITS.y,freq)),lerpf(-2.2,2.2,inverse_lerp(ANGLE_LIMITS.x,ANGLE_LIMITS.y,angle))]
 	for i in range(2):
 		var knot: Vector2 = KNOBS[i]
@@ -300,8 +300,10 @@ func _draw_echo(view: Stage) -> void:
 		view.center("锁定 · 明代铜牌残号",Vector2(600,315),16,Color("ffe3a0"))
 		view.center("「沈」「安」与半印相合",Vector2(600,337),13)
 	else:
-		view.center("沿石面寻找第二次回声",Vector2(598,311),14)
-		view.center("波形重合时，松手稳住呼吸",Vector2(598,336),13)
+		var f_hint := "✓ 频率已对准" if absf(freq - FREQ) <= 18.0 else ("频率偏低 → 按 D 升高" if freq < FREQ else "频率偏高 → 按 A 降低")
+		var a_hint := "✓ 角度已对准" if absf(angle - ANGLE) <= 6.0 else ("角度偏小 → 按 W 调大" if angle < ANGLE else "角度偏大 → 按 S 调小")
+		view.center(f_hint,Vector2(598,311),13,Color("a5ebbd") if absf(freq - FREQ) <= 18.0 else Color("ffe3a0"))
+		view.center(a_hint,Vector2(598,334),13,Color("a5ebbd") if absf(angle - ANGLE) <= 6.0 else Color("ffe3a0"))
 	view.hint = "A/D 调频　 W/S 调反射角　 或拖动旋钮　 共振稳住 1 秒　 Esc 返回"
 
 func _draw_archive(view: Stage) -> void:

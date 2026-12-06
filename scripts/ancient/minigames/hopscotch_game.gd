@@ -166,17 +166,27 @@ func _finish_throw() -> void:
 
 func _jump(mark: int, doubled: bool) -> void:
 	var required := order[turn]
-	if mark != required or (required in DOUBLE[level]) != doubled:
+	var need_double: bool = required in DOUBLE[level]
+	if mark in blocked:
 		just_wrong = mark
 		turn = 0
-		cursor = 0
+		cursor = order[0]
 		foot = Vector2(256, 340)
 		hop_anim = 0
 		double_toggle = false
-		note = ("踩到压格了。保留瓦片，从起点重来。" if mark in blocked else "顺序或脚法没对上。从起点重来，R 可重看。")
+		note = "踩到压瓦格了！从起点重跳，注意跨过画斜线的格。"
 		return
-	note = "到尽头转身，原路绕格回来。" if turn + 1 >= (order.size() + 1) / 2 else "记住下一格的位置。"
+	if mark != required or need_double != doubled:
+		just_wrong = mark
+		double_toggle = false
+		if mark != required:
+			note = "顺序不对：下一格应跳第 %d 格（%s脚）。" % [required + 1, "双" if need_double else "单"]
+		else:
+			note = "脚法不对：第 %d 格需要%s脚（按 F 或右键切换双脚）。" % [required + 1, "双" if need_double else "单"]
+		return
+	note = "到尽头转身，原路绕格回来。" if turn + 1 >= (order.size() + 1) / 2 else "稳！准备跳第 %d 格。" % (order[mini(turn + 1, order.size() - 1)] + 1)
 	just_wrong = -1
+	double_toggle = false
 	takeoff = foot
 	land = center(mark)
 	foot = land
@@ -215,7 +225,7 @@ func draw_stage(view: Stage) -> void:
 			view.draw_rect(cell.grow(-3), Color("f3cd82"), false, 1)
 		view.draw_rect(cell, ink, false, 2)
 		view.draw_line(cell.position + Vector2(1, 3), Vector2(cell.end.x - 4, cell.position.y + 2), Color(ink, 0.55), 1, true)
-		view.center(str(i + 1) if phase != Phase.HOP or loaded else ("∥" if i in DOUBLE[level] else "·"), at + Vector2(0, 5), 14, ink)
+		view.center(str(i + 1) + ("双" if i in DOUBLE[level] else ""), at + Vector2(0, 5), 14, ink)
 		if i in DOUBLE[level]:
 			view.draw_line(at + Vector2(-13,10),at + Vector2(-3,10), ink,1.5)
 			view.draw_line(at + Vector2(3,10),at + Vector2(13,10), ink,1.5)

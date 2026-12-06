@@ -52,8 +52,8 @@ static func settle(state,outcome:Dictionary,used:Array) -> bool:
    if summary.score>previous.get("victory",{}).get("score",-1):
     previous["victory"]=summary.duplicate(true)
  if outcome.result=="retreat" and not "全员撤入内城" in previous.inscriptions:previous.inscriptions.append("全员撤入内城")
- if (outcome.peak or outcome.grade in ["乙","甲","传世"]) and not "嘉靖三十七年水门记" in previous.inscriptions:
-  previous.inscriptions.append("嘉靖三十七年水门记")
+ if (outcome.peak or outcome.grade in ["乙","甲","传世"]) and not "嘉靖三十八年守夜记" in previous.inscriptions:
+  previous.inscriptions.append("嘉靖三十八年守夜记")
  if outcome.wind and not "风门碎作三盏灯" in previous.inscriptions:previous.inscriptions.append("风门碎作三盏灯")
  if outcome.result=="won" and not outcome.story:
   var stars:int=outcome.get("pact_stars",0)
@@ -134,7 +134,7 @@ static func valid(data:Variant) -> bool:
   if not data.get(field) is Array:return false
   var entries:Array=data[field]
   for name in entries:
-   if field=="inscriptions" and name not in ["全员撤入内城","嘉靖三十七年水门记","风门碎作三盏灯","雾开千帆","孤潮共守","永昌不灭 · 五更真结局"]:return false
+   if field=="inscriptions" and name not in ["全员撤入内城","嘉靖三十八年守夜记","嘉靖三十七年水门记","风门碎作三盏灯","雾开千帆","孤潮共守","永昌不灭 · 五更真结局"]:return false
    if field=="oddities" and (not D.RELICS.has(name) or not name.begins_with("egg_")):return false
    if field=="earned" and not D.RELICS.has(name):return false
  var best:Variant=data.get("best",{})
@@ -225,6 +225,10 @@ static func card_offers(cards:Array,cleared:bool,excluded:Array,roll:Callable) -
    if slot==1:return school==schools[1] or (school!=schools[0] and D.SPECIAL_NOTES.has(id))
    return school!=schools[0] and school!=schools[1])
   if scope.is_empty():scope=pool
+  if slot==2 and not result.any(func(offer):return "attack" in D.Catalog.pool_roles(D.card(offer.id))):
+   var capable:=scope.filter(func(id):return "attack" in D.Catalog.pool_roles(D.card(id)))
+   if capable.is_empty():capable=pool.filter(func(id):return "attack" in D.Catalog.pool_roles(D.card(id)))
+   if not capable.is_empty():scope=capable
   var weighted:Array=[]
   for id in scope:
    weighted.append(id)
@@ -234,4 +238,16 @@ static func card_offers(cards:Array,cleared:bool,excluded:Array,roll:Callable) -
   var pick:String=weighted[roll.call(weighted.size())]
   result.append({"kind":"card","id":pick,"upgraded":cleared and slot==0})
   pool.erase(pick)
+ return result
+
+static func shop_cards(pool:Array,roll:Callable) -> Array:
+ var remaining:=pool.duplicate()
+ var result:Array=[]
+ for wanted in [["attack"],["shield"],["move","lantern","device"]]:
+  var candidates:=remaining.filter(func(id):return D.Catalog.pool_roles(D.card(id)).any(func(role):return role in wanted))
+  if candidates.is_empty():candidates=remaining
+  if candidates.is_empty():break
+  var id:String=candidates[roll.call(candidates.size())]
+  result.append(id)
+  remaining.erase(id)
  return result

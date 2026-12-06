@@ -3,16 +3,10 @@ extends "res://scripts/ancient/minigames/resident_activity.gd"
 const Run = preload("res://scripts/ancient/minigames/ancient_run.gd")
 var run := Run.new()
 var round_best := 0
-var footwork := 0
 var falls := 0
-var tricks := 0
-var finale_bonus := 0
-var footing := 1.0
 const ART := "mg_12_shuttlecock"
 const FLOOR := 295.0
 const MOVE := Rect2(38, 113, 691, 197)
-const STYLES := ["普通接毽", "高踢蓄势", "转身花式"]
-const CHAIN_TEXT := {"high_spin":"高踢接转身", "double_turn":"双转身", "windward_turn":"迎风转身"}
 var x := 384.0
 var foot := 384.0
 var foot_target := 384.0
@@ -27,11 +21,12 @@ var right := false
 var pointer_control := false
 var combo := 0
 var score := 0
-var last_style := -1
+var high_flight := false
+var doubles := 0
 var special: Array = []
 var best := 0
 var flair := 0.0
-var note := "先开毽，沿落点跑位，再选脚法。"
+var note := "先开毽，再跟着地面的落点跑。"
 
 func _init(chapter) -> void:
 	open(chapter, "巷口踢毽子", "看影子接落点", "ancient")
@@ -53,8 +48,7 @@ func input(event: InputEvent) -> void:
 				if event.pressed: kick(0)
 			KEY_W, KEY_UP:
 				if event.pressed: kick(1)
-			KEY_E, KEY_SHIFT:
-				if event.pressed: kick(2)
+
 	elif event is InputEventMouseMotion:
 		var at := stage.local_point(event)
 		if MOVE.has_point(at):
@@ -65,17 +59,17 @@ func input(event: InputEvent) -> void:
 		if MOVE.has_point(at):
 			foot_target = at.x
 			pointer_control = true
-			if event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT]:
-				kick([MOUSE_BUTTON_LEFT, MOUSE_BUTTON_MIDDLE, MOUSE_BUTTON_RIGHT].find(event.button_index))
-		elif event.button_index == MOUSE_BUTTON_LEFT and Rect2(69, 325, 630, 32).has_point(at):
-			kick(clampi(int((at.x - 69) / 210), 0, 2))
+			if event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+				kick(int(event.button_index == MOUSE_BUTTON_RIGHT))
+		elif event.button_index == MOUSE_BUTTON_LEFT and Rect2(64, 325, 640, 32).has_point(at):
+			kick(int(at.x >= 384))
 
 func tick(delta: float) -> void:
 	if run.reviewing:return
 	run.tick(delta,game)
 	if run.done():
-		var quality:=mini(100,round_best*6+tricks*6+finale_bonus*4+mini(22,footwork))
-		run.review(game,"shuttle",quality,["最高连踢 %d · 花式 %d 次"%[round_best,tricks],"落地 %d 次 · 强风接住 %d 次"%[falls,finale_bonus]],["gust_chain"] if finale_bonus>=3 else [])
+		var quality := mini(100, round_best * 8 + doubles * 4)
+		run.review(game,"shuttle",quality,["最高连踢 %d · 双倍接毽 %d 次"%[round_best,doubles],"本轮落地 %d 次"%falls],[])
 		return
 	age += delta
 	var virtual := float(right) - float(left)
@@ -88,9 +82,7 @@ func tick(delta: float) -> void:
 	var phase_noise := float(run.seed%17)*0.19 if run.phase>0 else 0.0
 	var gain: float = [1.0,1.42,1.82][run.phase]
 	wind = float(gain)*(34.0*sin(age*0.74+phase_noise)+24.0*sin(age*1.37+1.2))
-	if run.phase>0:
-		var traveling:=virtual!=0 or (pointer_control and absf(foot-foot_target)>24)
-		footing=clampf(footing+delta*(-0.25 if traveling else 0.91),0.26,1)
+
 	flair = maxf(0, flair - delta)
 	if not active:
 		return
@@ -107,72 +99,78 @@ func tick(delta: float) -> void:
 		falls+=1
 		height = 0
 		game.sound.cue("sack_thud",0.05,240)
-		note = "本轮 %d 连踢 · %d 花式分。随时开下一轮。" % [combo, score]
+		note = "本轮 %d 连踢 · %d 分。随时开下一轮。" % [combo, score]
+
+func landing_x() -> float:
+	var time := maxf(0.0,(dy + sqrt(dy*dy+880.0*height))/440.0)
+	var forecast := x
+	var vx := dx
+	var t := age
+	while time > 0.0:
+		var dt := minf(time,0.05)
+		t += dt
+		var gust: float = [1.0,1.42,1.82][run.phase]
+		var offset := float(run.seed%17)*0.19 if run.phase>0 else 0.0
+		vx += (gust*(34.0*sin(t*0.74+offset)+24.0*sin(t*1.37+1.2))-vx*0.19)*dt
+		forecast += vx*dt
+		if forecast < 58 or forecast > 713:
+			vx *= -0.56
+			forecast = clampf(forecast,58,713)
+		time -= dt
+	return forecast
+
+func in_window() -> bool:
+	return active and dy < 0 and height >= 13 and height <= 55 and absf(x-foot) <= 48
 
 func kick(style: int) -> void:
+	var high := style == 1
 	if not active:
 		active = true
 		x = foot
 		height = 19
-		dy = 266 if style == 1 else 205
-		dx = 10
+		dy = 330 if high else 237
+		dx = 32
 		combo = 0
 		score = 0
-		last_style = style
-		note = "看浅影和风向，跑到它下面。"
-		game.sound.cue("shuttle_kick", 0.04)
+		high_flight = high
+		note = "跟着地面的落点，等毽子落进金环。"
+		game.sound.cue("shuttle_kick",0.04)
 		return
-	var range_x: float = [51.0, 42.0, 34.0][style]
-	var window := Vector2(7, 84) if style == 0 else (Vector2(9, 64) if style == 1 else Vector2(18, 46))
-	if absf(x - foot) > range_x*lerpf(0.72,1.0,footing) or dy >= 0 or height < window.x or height > window.y:
-		if style == 2 and dy < 0:
-			dx += signf(x - foot) * 44.0
+	if not in_window():
+		note = "先到落点下，等毽子落进金环。"
 		return
+	var doubled := high_flight
 	combo += 1
-	round_best=maxi(round_best,combo)
-	footwork+=1
-	if run.phase==2:finale_bonus+=1
-	if style==2:tricks+=1
-	var approach:=clampf((x-foot)/45,-1,1)
-	run.flash=0.18 if style==0 else 0.30
-	score += [1, 2, 4][style]
-	if style == 2:
-		flair = 0.46
-		if last_style == 1:
-			_chain("high_spin")
-		elif last_style == 2:
-			_chain("double_turn")
-		elif absf(wind) > 42.0:
-			_chain("windward_turn")
-	note = STYLES[style] + (" · %d 连踢" % combo)
-	if style == 2 and last_style == 1:
-		note = "高空蓄势接转身！巷口一阵喝彩。"
-		game.sound.cue("crowd_applause", 0.05, 450)
-	last_style = style
-	dx = -dx * (0.43 if style < 2 else 0.70) + (x - foot) * (1.3 if style == 0 else 2.3)
-	dy = [216.0, 335.0, 255.0][style]
-	if run.phase>0:dx+=approach*(38 if style==0 else 26)
-	height = maxf(19, height)
-	game.sound.cue("shuttle_kick",0.025,70,1.0+0.034*mini(combo,10),-1.0)
-	if combo > best or game.state.ancient_trace("shuttlecock_records", {}).get("special_chains", []) != special:
-		best = maxi(combo, best)
-		save_trace("ancient", "shuttlecock_records", {"max_combo":best,"special_chains":special.duplicate()})
-		update_result("ancient.shuttle", best, "shuttle")
-
-func _chain(id: String) -> void:
-	if id not in special:
-		special.append(id)
-	score += 5
-
+	score += 2 if doubled else 1
+	if doubled: doubles += 1
+	round_best = maxi(round_best,combo)
+	high_flight = high
+	flair = 0.34
+	run.flash = 0.20
+	note = "完美接高毽 · +2 分" if doubled else ("高踢 · 下次接住得 2 分" if high else "完美轻踢 · +1 分")
+	dx = -dx*0.53 + clampf((x-foot)*2.4,-62,62)
+	if absf(dx)<24:
+		dx += 46.0*(-1 if x>384 else 1)
+	dy = 340 if high else 236
+	height = maxf(19,height)
+	game.sound.cue("shuttle_kick",0.025,70,1.06+0.035*mini(combo,10),-1.0)
+	if combo > best:
+		best = combo
+		save_trace("ancient","shuttlecock_records",{"max_combo":best,"special_chains":special.duplicate()})
+		update_result("ancient.shuttle",best,"shuttle")
 func draw_stage(view: Stage) -> void:
 	view.tex(ART, "shuttle_alley_bg", view.ART)
-	view.hint = "A/D 或鼠标移动跑位　 Space / 左键接　 W / 中键高踢　 E、Shift / 右键转身　 Esc 离开"
+	view.hint = "A/D 或鼠标接落点 · Space / 左键 轻踢 · W / 右键 高踢 · Esc 离开"
 	var caster := Vector2(foot, FLOOR + 4)
 	ellipse(view, caster, 21, 4, Color(0.20, 0.22, 0.19, 0.40))
 	view.draw_arc(caster - Vector2(0, 7), 11, PI * 0.15, PI * 0.85, 23, Color("efd092"), 2, true)
 	var ball := Vector2(x, FLOOR - height)
+	var landing := landing_x() if active else foot
 	var shadow_size := lerpf(14.0, 33.0, clampf(height / 148, 0, 1))
-	ellipse(view, Vector2(x, FLOOR), shadow_size, shadow_size * 0.21, Color(0.15, 0.16, 0.14, 0.30 - minf(0.16, height * 0.001)))
+	ellipse(view, Vector2(landing, FLOOR), shadow_size, shadow_size * 0.21, Color(0.15, 0.16, 0.14, 0.30 - minf(0.16, height * 0.001)))
+	view.draw_arc(Vector2(landing,FLOOR),30,0,TAU,32,Color("eac58d"),1.5,true)
+	var ring := Color("fff0a8") if in_window() else Color(0.93,0.72,0.35,0.53)
+	view.draw_arc(Vector2(foot,FLOOR-34),21,0,TAU,28,ring,2,true)
 	var flag := Vector2(52, 89)
 	var flag_wind := wind if absf(wind) > 4.0 else (4.0 if wind >= 0.0 else -4.0)
 	view.draw_line(flag, flag + Vector2(0, 79), Color("504437"), 3)
@@ -186,13 +184,6 @@ func draw_stage(view: Stage) -> void:
 	view.part(ART, "shuttlecock", box(ball, Vector2(43, 53)), (age * (310 if flair > 0 else 132) if active else -5))
 	view.bubble(note, Vector2(381, 89), flair > 0.0)
 	view.text("%d 连踢 · 最高 %d" % [combo,best], Vector2(545, 124), 18)
-	var learned := PackedStringArray()
-	for name in special:
-		learned.append(CHAIN_TEXT[name])
-	if not learned.is_empty():
-		view.bubble("已会 " + " · ".join(learned), Vector2(604, 152))
-	for i in range(3):
-		view.button(Rect2(69 + i * 210, 325, 184, 33), ["接毽 · Space", "高踢 · W", "转身 · E"][i], active and last_style == i)
-	if run.phase>0:
-		view.draw_arc(Vector2(foot,FLOOR+8),15,0,maxf(0.1,TAU*footing),28,Color("d9c088"),1.5,true)
-	run.draw(view,["看影开毽","穿巷风 · 停步站稳","风口献技 · 保连踢或转身"][run.phase],false)
+	view.button(Rect2(64,325,303,33),"轻踢 · Space / 左键",in_window())
+	view.button(Rect2(400,325,304,33),"高踢 · W / 右键",high_flight)
+	run.draw(view,["看影开毽","穿巷风 · 跟住落点","风渐大 · 接高毽得双分"][run.phase],false)

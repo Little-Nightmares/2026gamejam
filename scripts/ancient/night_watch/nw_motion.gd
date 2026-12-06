@@ -1,6 +1,9 @@
 extends RefCounted
 ## Presentation-only clocks. Never advance or randomize the rules state.
-const SAIL_DURATION:=0.57
+const SAIL_DURATION:=0.40
+const SHOT_DURATION:=0.19
+const HIT_PAUSE:=0.016
+const CLOSURE_DURATION:=1.2
 
 static func sail(t:float) -> float:
  t=clampf(t,0.0,1.0)

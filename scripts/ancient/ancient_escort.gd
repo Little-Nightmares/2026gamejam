@@ -90,6 +90,9 @@ func tick(delta: float) -> bool:
 			game.sound.cue("splash",0.03,200)
 	previous = current
 	if alley:
+		if game.state.facts.get("alley.lamp",false) and absf(game.follower_x-1080.0)<94.0 and near and scared:
+			scared=false
+			soothe=0.0
 		if game.player.lantern_requested and current == 2 and not lee:
 			steadiness = maxf(0,steadiness-delta*(0.285 if shielded else 0.57))
 			game.renderer.add_shake(delta*0.18)

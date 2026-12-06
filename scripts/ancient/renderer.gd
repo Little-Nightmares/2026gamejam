@@ -662,7 +662,7 @@ func sync_atmosphere(actor_x:float,delta:float) -> void:
  fg_dust_particles.show()
  fg_dust_particles.position=Vector3(camera_x,2.0,5.2)
  fg_dust_particles.emitting=true
- var show_rain:bool=level.map_id in ["modern","ferry_deck"]
+ var show_rain:bool=level.map_id in ["modern","ferry_deck"] or (level.map_id in ["ancient","alley"] and crisis_target>0.0)
  rain_particles.visible=show_rain
  rain_particles.emitting=show_rain
  if show_rain:

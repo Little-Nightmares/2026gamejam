@@ -20,9 +20,18 @@ const WATCH_FORESHADOW={
  "gate.arrival":["沈安：潮已逼近三号线。外河有倭舟探路，先护百姓归门。"],
 }
 static func available(action:String,state) -> bool:
+ if action in ["alley.notch","alley.vendor","alley.lamp"]:return state.map_id=="alley"
  if action in ["door","road.neighbours","road.stele"]:return true
  if action in ["daily.rope","daily.guard"]:return state.step==5 and not state.facts.get(action.get_slice(".",1),false)
  return ACTION_STEPS.get(action,-1)==state.step
+
+static func alley_line(action:String,crisis:bool,already:bool) -> String:
+ match action:
+  "alley.notch":return "最深那道是旧年涨水刻的。雨还在下，别踩巷心那块松石。" if crisis else "墙缝里刻着几道旧水痕。街坊把竹匾抬高了一层，怕今夜又涨水。"
+  "alley.vendor":
+   if already:return "摊主：箱子贴墙放稳了，路留给后头的人。"
+   return "摊主：帮我把这箱顶到墙边。担子先搁着，让孩子过去。" if crisis else "摊主：来，搭把手把货箱靠墙。天色不好，得把巷心腾出来。"
+  _:return "檐下的灯还亮着，照得见靠墙的踏石。" if already else ("点亮檐角小灯。风到这里弱些，可以让孩子缓一口气。" if crisis else "檐角挡风，把灯点上，晚回的人能看见台阶。")
 static func focus(text:String) -> bool:
  return text in ["home","dinner","gate.closed","morning","promise"]
 

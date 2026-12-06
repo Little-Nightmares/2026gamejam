@@ -33,7 +33,7 @@ func tick(delta: float) -> void:
 func input(event: InputEvent) -> void:
 	if tap(event):
 		var key: int = event.physical_keycode
-		if key in [KEY_ENTER,KEY_SPACE]:
+		if key in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE,KEY_E]:
 			advance()
 		elif kind=="echoes":
 			if key in [KEY_RIGHT,KEY_D,KEY_TAB]: page=(page+1)%4

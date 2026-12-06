@@ -94,12 +94,10 @@ func run() -> void:
  expect("pancake_flip")
  begin("fish")
  var fish=game.journey.activities.minigame
- fish._set_aim(fish.schools[1].point)
+ fish.angle=0.0
  press(KEY_SPACE)
- press(KEY_SPACE,true)
  expect("fish_cast")
  game.journey.activities.tick(0.15)
- game.journey.activities.tick(1.10)
  expect("splash")
  begin("shuttle")
  press(KEY_SPACE)

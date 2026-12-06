@@ -132,6 +132,22 @@ VARIANTS: dict[str, dict[str, str]] = {
             "orchestral filler."
         ),
     },
+    "night_watch_ambient_battle": {
+        "raw_mp3": "night_watch_ambient_battle_raw.mp3",
+        "raw_wav": "night_watch_ambient_battle_decoded.wav",
+        "out_wav": "night_watch_ambient_battle.wav",
+        "bpm": "118",
+        "target_rms_db": "-16.5",
+        "prompt": (
+            "Dark atmospheric Ming dynasty coastal night-watch battle background music, seamless loopable "
+            "ambient tension, 118 BPM, 4/4 time, instrumental only, strictly NO vocals. Inspired by Chinese "
+            "traditional guqin low plucks, muted wooden clapper (bangzi) watchman pulses, deep taiko and "
+            "war-drum heartbeats, bowed erhu and low cello ostinato building steady tactical suspense "
+            "without abrupt stops or jarring transitions. Cinematic indie pixel-art tactical card game "
+            "soundtrack, warm low-mid mix, no harsh high frequencies, no rain or environmental SFX, "
+            "smooth sustained tail that loops seamlessly over 2 to 3 minutes."
+        ),
+    },
 }
 
 

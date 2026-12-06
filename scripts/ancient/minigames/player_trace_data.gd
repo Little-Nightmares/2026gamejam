@@ -156,7 +156,7 @@ static func valid_ancient_puzzles(ancient: Dictionary) -> bool:
 			return false
 		if not number(carving.get("completion"),0,1) or not number(carving.get("points"),0,5,true):
 			return false
-		if carving.get("inscription") not in ["丙寅水记","永昌守门","鱼灯同渡"]:
+		if carving.get("inscription") not in ["己未水记","丙寅水记","永昌守门","鱼灯同渡"]:
 			return false
 	return true
 

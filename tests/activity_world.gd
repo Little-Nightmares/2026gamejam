@@ -112,138 +112,52 @@ func check_run_seeds() -> void:
 	var sample:int=first.rng.randi()
 	check(sample==reset.rng.randi() and sample!=second.rng.randi(),"Round variation can be reproduced while distinct seeds choose different samples.")
 
-func cast_at(fish,id:String) -> void:
-	var pick:Vector2=Vector2.ZERO
+func cast_at(fish,id:String, size:=28, y:=185.0) -> void:
+	fish.angle=0.0
+	fish.schools.assign([{"id":id,"size":size,"point":Vector2(384,y),"band":3 if id=="chest" else 0,"speed":0.0}])
 	press(KEY_SPACE)
-	simulate(0.73)
-	for item in fish.schools:
-		if item.id==id:
-			pick=item.point
-			break
-	drag(fish.stage,pick)
-	press(KEY_SPACE,false)
-	check(fish.hook.is_equal_approx(pick),"Charge changes the casting arc without moving the landing point.")
-
-func steer(fish, chase_box:bool) -> void:
-	var seek_box:=false
-	for frame in range(1100):
-		if fish.phase!=fish.Phase.FIGHT:break
-		if chase_box and fish.chest_active and not fish.chest_ready and fish.catch_meter>0.43:
-			seek_box=true
-		if fish.chest_ready or fish.catch_meter<0.14:seek_box=false
-		var target:float=fish.chest_y if seek_box else fish.fish_y
-		var speed:float=0.0 if seek_box else fish.fish_velocity
-		var lift:bool=fish.bar_velocity>speed+(target-fish.bar)*6
-		if fish.held!=lift:press(KEY_SPACE,lift)
-		simulate(1.0/60.0)
-	press(KEY_SPACE,false)
-
-func hook_meme(fish,id:String) -> bool:
-	# Replay the seeded anomaly with ordinary casts until it rolls the desired encounter.
-	for sample in range(64):
-		fish.rng.seed=sample
-		fish.casts=fish.event_wait-1
-		cast_at(fish,"mandarin")
-		simulate(1.17)
-		if fish.phase==fish.Phase.FIGHT and fish.catch_id==id:return true
-		press(KEY_R)
-	return false
+	check(fish.phase==fish.Phase.DROP,"A single press sends the hook along the current angle.")
 
 func check_fishing_v2() -> void:
 	enter_activity("fish")
 	var fish=activities.minigame
-	press(KEY_E)
-	check(fish.bait==1,"Cycling changes the active bait.")
-	press(KEY_Q)
-	for i in range(6):
-		cast_at(fish,"crucian")
-		simulate(1.17)
-		steer(fish,false)
-		check(fish.tier==int((i+1)*0.5),"Catches unlock the four tiers in pairs.")
-	press(KEY_Z)
-	press(KEY_X)
-	check(fish.widening and fish.magnetic and fish.points==2,"Catch points purchase both permanent session upgrades.")
-	var whale_found:=hook_meme(fish,"egg_deepseek_whale")
-	check(whale_found,"A scheduled anomaly can produce the blue whale.")
-	if whale_found:
-		for frame in range(70):
-			if fish.whale_thinking:break
-			simulate(1.0/60.0)
-		var resting:float=fish.fish_y
-		simulate(0.42)
-		check(fish.whale_thinking and is_equal_approx(resting,fish.fish_y),"The whale visibly holds still through its thinking beat.")
-		for frame in range(48):
-			if not fish.whale_thinking:break
-			simulate(1.0/60.0)
-		simulate(0.20)
-		check(not fish.whale_thinking and absf(fish.fish_velocity)>0.65,"The whale surges after thinking.")
-		steer(fish,false)
-		var odds:Dictionary=game.state.ancient_trace("fishing_oddities",{})
-		check(odds.has("egg_deepseek_whale"),"An actual Meme landing writes to the separate oddities ledger.")
-		press(KEY_TAB)
-		press(KEY_RIGHT)
-		check(fish.book and fish.odd_page,"Oddities have their own keyboard-accessible page.")
-		press(KEY_TAB)
-	var dragon_found:=hook_meme(fish,"egg_meme_yellow_dino")
-	check(dragon_found,"A scheduled anomaly can produce the yellow dinosaur.")
-	if dragon_found:
-		var deep:=0
-		for frame in range(120):
-			if fish.fish_y>0.67:deep+=1
-			simulate(1.0/60.0)
-		check(deep>38,"The yellow dinosaur spends most of its effort near the bottom of the slot.")
+	var angle:float=fish.angle
+	simulate(0.2)
+	check(fish.angle>angle and fish.schools.size()>=13,"The hook swings automatically above a populated river.")
+	fish.angle=0.82
+	fish.schools.clear()
+	press(KEY_SPACE)
+	simulate(2.0)
+	check(fish.phase==fish.Phase.SWING and fish.records.is_empty(),"An empty cast returns without a catch.")
+	cast_at(fish,"crucian")
+	simulate(0.3)
+	check(fish.phase==fish.Phase.REEL and fish.haul.get("id")=="crucian","The hook latches a fish on contact.")
+	simulate(0.7)
+	check("crucian" in game.state.ancient_trace("fishing_collection",[]),"A landed fish expands the guide.")
+	check(int(game.state.ancient_trace("fishing_records_cm",{}).get("crucian",0))==28,"The guide persists the caught length.")
+	check(game.state.life_loop().items.crucian.count==1,"The same catch enters the satchel exactly once.")
+	cast_at(fish,"crucian")
+	simulate(1.1)
+	check(int(fish.stats.orders)==1,"Landing two crucians completes the first order.")
+	press(KEY_B)
+	var paused:float=fish.angle
+	simulate(0.5)
+	check(fish.book and fish.angle==paused,"The guide pauses hook movement.")
+	press(KEY_ESCAPE)
+	check(not fish.book and activities.minigame==fish and game.mode==game.Mode.ACTIVITY,"Escape closes only the catalogue.")
+	var coins:int=game.state.life_loop().coins
+	cast_at(fish,"chest",20,312)
+	simulate(2.8)
+	check(fish.stats.treasures.size()==1 and int(game.state.life_loop().coins)>coins,"A landed bottom chest pays coins without awarding a fish.")
+	cast_at(fish,"egg_doubao",25)
+	simulate(1.1)
+	check(int(game.state.ancient_trace("fishing_oddities",{}).get("egg_doubao",0))==1,"Rare catches retain the oddities collection.")
+	Life.catch_landed(game,"gold_carp",80,"")
+	check(game.level.has_node("ActivityResults/fish"),"A new fish updates the world.")
 	press(KEY_ESCAPE)
 
 func check_resident_ancient() -> void:
 	check_run_seeds()
-	enter_activity("fish")
-	var fish=activities.minigame
-	check(fish.schools.size()>=12,"All three waters immediately show visible targets.")
-	fish.rng.seed=117
-	cast_at(fish,"crucian")
-	check(fish.phase==fish.Phase.CAST and fish.bite_delay>=0.6 and fish.bite_delay<=1.2,"A cast lands by a target and hooks inside the short window.")
-	simulate(1.2)
-	check(fish.phase==fish.Phase.FIGHT,"The near cast reaches the real fight.")
-	press(KEY_SPACE)
-	simulate(0.18)
-	check(fish.bar_velocity<0,"Holding accelerates the box upward.")
-	press(KEY_SPACE,false)
-	steer(fish,false)
-	check("crucian" in game.state.ancient_trace("fishing_collection",[]),"An actual covered fish lands and expands the guide.")
-	check(game.state.life_loop().items.crucian.count==1,"The same catch enters the satchel exactly once.")
-	cast_at(fish,"crucian")
-	simulate(1.16)
-	steer(fish,false)
-	check(int(fish.stats.orders)==1 and int(fish.stats.goal)==1,"The fisherman rotates commissions on actual catches.")
-	press(KEY_TAB)
-	var paused:float=fish.age
-	simulate(3.0)
-	check(fish.age==paused,"Reading the guide pauses physics without resetting a session.")
-	press(KEY_ESCAPE)
-	check(not fish.book and activities.minigame==fish and game.mode==game.Mode.ACTIVITY,"Escape closes only the fishing catalogue.")
-	press(KEY_B)
-	press(KEY_TAB)
-	fish.stats.goal=2
-	cast_at(fish,"mandarin")
-	simulate(1.16)
-	check(fish.phase==fish.Phase.FIGHT and fish.catch_id=="mandarin","Bridge fish fight after actual targeting.")
-	steer(fish,true)
-	check(fish.stats.treasures.size()>0 and int(fish.stats.orders)==2,"Hooked treasure is banked together with the landed fish.")
-	check(game.state.life_loop().coins>=5,"A landed chest pays real river-street coins.")
-	var intact:Dictionary=fish.stats.treasures.duplicate()
-	cast_at(fish,"mandarin")
-	simulate(1.12)
-	if fish.phase==fish.Phase.FIGHT:
-		fish.chest_ready=true
-		fish.catch_meter=0.02
-		fish.bar=0.88
-		fish.fish_y=0.1
-		simulate(0.19)
-	check(fish.stats.treasures==intact,"Dropping the fish cannot bank a primed chest.")
-	check(game.level.has_node("ActivityResults/fish"),"New river fish appear in the world.")
-	simulate(73.0)
-	check(fish.phase==fish.Phase.READY and game.mode==game.Mode.ACTIVITY,"The quay stays open without any fixed shift timer.")
-	press(KEY_ESCAPE)
 	enter_activity("shuttle")
 	var shuttle = activities.minigame
 	press(KEY_W)
@@ -251,10 +165,10 @@ func check_resident_ancient() -> void:
 		drag(shuttle.stage, Vector2(shuttle.x, 290))
 		simulate(1.0 / 60.0)
 		if shuttle.dy < 0 and shuttle.height > 22 and shuttle.height < 39:
-			press(KEY_E)
+			press(KEY_SPACE)
 			break
 	var record: Dictionary = game.state.ancient_trace("shuttlecock_records", {})
-	check(record.get("max_combo", 0) == 1 and "high_spin" in record.get("special_chains", []), "A high kick followed by a legal turn kick unlocks the special chain.")
+	check(record.get("max_combo",0)==1 and shuttle.score==2,"A perfect catch after a high kick saves the combo and earns double points.")
 	simulate(2.0)
 	check(not shuttle.active, "Uncaught shuttle lands.")
 	click(shuttle.stage, Vector2(166,343), MOUSE_BUTTON_LEFT)
@@ -474,26 +388,25 @@ func run() -> void:
 	game.state.step = 5
 	landmark("rope")
 	var mooring = game.mooring
-	press(KEY_2)
-	press(KEY_E)
-	simulate(1.05)
-	press(KEY_E, false)
-	var rope_work: float = mooring.work[1]
-	var before_release_sag: float = mooring.rope.sag[1]
-	press(KEY_Q)
-	simulate(0.45)
-	press(KEY_Q, false)
-	check(mooring.work[1] < rope_work and mooring.rope.sag[1] > before_release_sag, "Paying out at the crest lets the selected stern rope sag.")
-	simulate(1.17)
-	check("退" in mooring.phase_text, "The wave advisory distinguishes the retreat.")
-	click(mooring.stage, Closeups.POSTS[1], MOUSE_BUTTON_LEFT)
-	simulate(53.0)
-	click(mooring.stage, Closeups.POSTS[1], MOUSE_BUTTON_LEFT,false)
-	check(mooring.run.phase==2 and not game.state.facts.get("rope",false),"Final water remains playable before delivery.")
-	simulate(18.0)
-	check(mooring.run.reviewing and mooring.run.elapsed==70,"Full tidal cycle reaches review without automatic delivery.")
-	press(KEY_ENTER);simulate(0.03)
-	check(game.state.facts.get("rope", false) and game.state.ancient_trace("boat_mooring") != null, "Both ends auto-tie and record the story fact.")
+	simulate(3.0)
+	check(game.mooring==mooring and not game.state.facts.get("rope",false),"Idle time cannot finish the knot.")
+	click(mooring.stage,Closeups.POSTS[0],MOUSE_BUTTON_LEFT)
+	for frame in range(90):
+		if mooring.ready(0):break
+		simulate(1.0/60.0)
+	click(mooring.stage,Closeups.POSTS[0],MOUSE_BUTTON_LEFT,false)
+	simulate(0.02)
+	check(mooring.ready(0) and not mooring.ready(1) and game.mooring==mooring,"An adjusted bow alone does not finish the knot.")
+	var before_sag: float = mooring.rope.sag[1]
+	click(mooring.stage,Closeups.POSTS[1],MOUSE_BUTTON_RIGHT)
+	for frame in range(90):
+		if mooring.ready(1):break
+		simulate(1.0/60.0)
+	check(mooring.ready(1) and mooring.rope.sag[1]>before_sag and game.mooring==mooring,"Paying out softens the stern line; holding still allows correction.")
+	click(mooring.stage,Closeups.POSTS[1],MOUSE_BUTTON_RIGHT,false)
+	simulate(0.02)
+	check(game.mooring==null and game.player.controllable and game.state.facts.get("rope",false),"Releasing the correctly adjusted lines settles and returns to play immediately.")
+	check(mooring.elapsed<6.5 and game.state.ancient_trace("boat_mooring")!=null,"Both lines record the story trace without a timed round or review.")
 	var moored = game.level.get_node("Mechanics/MooringRope")
 	var boat_z: float = moored.boat.position.z
 	check(game.load_level("ancient", "entry"), "The quay reloads.")

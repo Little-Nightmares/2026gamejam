@@ -392,13 +392,15 @@ def build_traveler() -> None:
     print(f"TRAVELER_REBUILT albedo={TRAVELER_PATH} normal={TRAVELER_NORM_PATH} size={out_sheet.size}")
 
 
-def build_npc_atlases() -> None:
+def build_npc_atlases(prefix="") -> None:
     """Rebuild all 31 NPC city_motion atlases (704x576, 4x3) with articulated gait + paired OpenGL normals."""
     targets = sorted(glob.glob(os.path.join(CITY_MOTION_DIR, "*.png")))
     targets = [p for p in targets if not p.endswith("_normal.png")]
     rebuilt = 0
     for dst_path in targets:
         fname = os.path.basename(dst_path)
+        if not fname.startswith(prefix):
+            continue
         src_path = os.path.join(CITIZENS_DIR, fname)
         if not os.path.exists(src_path):
             # Fallback: try idle counterpart
@@ -430,7 +432,9 @@ def build_npc_atlases() -> None:
         base.paste(sprite, (bx, by))
 
         # Split at hip (~68% down the sprite height) and separate left/right halves cleanly (strictly 2 legs, never 4!)
-        hip_y = by + int(nh * 0.68)
+        is_porter = fname.startswith("ancient_river_porter_")
+        # Keep both baskets and their ropes on the upper-body layer.
+        hip_y = by + int(nh * (0.73 if is_porter else 0.68))
         upper_img = Image.new("RGBA", (cell_w, cell_h), (0, 0, 0, 0))
         upper_img.paste(base.crop((0, 0, cell_w, hip_y + 2)), (0, 0))
         lower_full = base.crop((0, hip_y, cell_w, foot_y))
@@ -451,10 +455,10 @@ def build_npc_atlases() -> None:
                 bob = int(round(math.sin(phase * 2.0) * 1.0))
                 paste_alpha(cell, base, (0, bob))
             else:
-                bob = int(round(-abs(math.cos(phase)) * 2.5 + 1.2))
-                lean = math.sin(phase) * 2.2
-                f_swing = math.sin(phase) * 14.0
-                b_swing = -math.sin(phase) * 14.0
+                bob = int(round(-abs(math.cos(phase)) * (1.25 if is_porter else 2.5) + 1.2))
+                lean = math.sin(phase) * (0.9 if is_porter else 2.2)
+                f_swing = math.sin(phase) * (11.0 if is_porter else 14.0)
+                b_swing = -f_swing
                 f_lift = max(0.0, -math.cos(phase)) * 3.0
                 b_lift = max(0.0, math.cos(phase)) * 3.0
 
@@ -487,5 +491,9 @@ def build_npc_atlases() -> None:
 
 
 if __name__ == "__main__":
-    build_traveler()
-    build_npc_atlases()
+    import sys
+    if "--porter-only" in sys.argv:
+        build_npc_atlases("ancient_river_porter_")
+    else:
+        build_traveler()
+        build_npc_atlases()

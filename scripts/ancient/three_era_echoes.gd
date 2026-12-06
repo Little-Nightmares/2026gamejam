@@ -2,7 +2,7 @@ extends RefCounted
 
 const Data = preload("res://scripts/ancient/future_puzzle_data.gd")
 const Watch = preload("res://scripts/ancient/night_watch/nw_rewards.gd")
-const LABELS := ["明季水门","最后一渡","河岸未完"]
+const LABELS := ["嘉靖水门","最后一渡","河岸未完"]
 const SCENES := ["青石高岸","末班旧渡","夜灯水湾"]
 const THEMES := ["有人举灯过险滩。","有人在岸上等一盏灯。","有人在灯下听见河水。"]
 
@@ -28,7 +28,7 @@ static func wall_inscription(state) -> String:
 	var lamps:String="城灯 %d 盏未绝"%watch.lamps_kept
 	if watch.lamps_kept==0:lamps="灯火尽暗" if watch.lamps_max>0 else "灯数失载"
 	var closing:String={"won":"合城安渡","retreat":"护民撤入内城","lost":"水门失守"}[watch.result]
-	return "嘉靖三十八年秋夜，%s守水门，%s，%s。"%[watch.commander_name,lamps,closing]
+	return "嘉靖三十八年冬夜，%s守水门，%s，%s。"%[watch.commander_name,lamps,closing]
 
 static func fire_inscription(state) -> String:
 	var districts:Array=Watch.history(state).get("burnt_districts",[])

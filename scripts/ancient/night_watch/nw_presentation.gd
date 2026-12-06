@@ -233,7 +233,7 @@ const SHORT_RULES := {
  "powder_fuse":["驱离 5", "殉爆伤害改16"],
  "borrow_plate":["拆敌甲 8", "等量变护盾"],
  "purify_embers":["净化两张污牌", "每张烧敌 4"],
- "line_spear":["驱离 12", "无视龟船掩护"],
+ "line_spear":["驱离 12", "无视覆棚掩护"],
  "paired_watch":["点亮 1 盏", "成对灯抽 2"],
  "iron_hawser":["驱离 7", "前邻同受迟滞"],
  "common_shout":["民心 +2", "有民船则抽2"],
